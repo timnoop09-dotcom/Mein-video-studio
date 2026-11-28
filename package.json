@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render src/index.ts BuzzerBeater out/video.mp4"
+    "render": "remotion render src/index.ts BuzzerBeater out/video_silent.mp4 && scripts/audio.sh out/video_silent.mp4 out/video.mp4",
+    "voiceover": "python scripts/voiceover.py ${KOKORO_DIR:-models} out/voiceover.wav"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
