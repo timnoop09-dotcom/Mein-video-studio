@@ -28,3 +28,8 @@ node scripts/stills.mjs 60 300 # preview stills -> out/s<frame>.png
 - `src/scene/Arena.tsx` – court, crowd, lights, hoop/net
 - `src/scene/Effects.tsx` – arrows, sparks, distance marker, ball trail
 - `src/StepBack.tsx` – composition plus text overlays
+
+## English voice-over
+- `scripts/voiceover.py` – voice-over lines with timestamps (Kokoro TTS, voice `am_michael`)
+- `audio/soundtrack.wav` – final mix: voice-over + arena noise (cheer after the swish) + sneaker squeak
+- Muxed afterwards: `ffmpeg -i out/video_silent.mp4 -i audio/soundtrack.wav -c:v copy -c:a aac -shortest out/video.mp4`
