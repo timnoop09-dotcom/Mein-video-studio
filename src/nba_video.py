@@ -9,6 +9,8 @@ import subprocess
 from functools import lru_cache
 
 import numpy as np
+
+import court
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
@@ -161,42 +163,16 @@ def make_background():
 
 BG = None
 OVERLAY = None
-CLIP_DIR = os.path.join(os.path.dirname(__file__), "..", "assets", "clips")
-
-
-class Footage:
-    """Liest einen Clip als 1080x1920-RGB-Frames (9:16-Zuschnitt) nacheinander per FFmpeg."""
-
-    def __init__(self, path, start=0.0):
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-              f"fps={FPS},eq=saturation=1.15:contrast=1.05")
-        self.proc = subprocess.Popen(
-            ["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", str(start), "-i", path,
-             "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-an", "-"],
-            stdout=subprocess.PIPE)
-        self.last = None
-
-    def next(self):
-        buf = self.proc.stdout.read(W * H * 3)
-        if len(buf) == W * H * 3:
-            self.last = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
-        return self.last
-
-    def close(self):
-        self.proc.kill()
-
-
 def make_overlay():
     """Abdunklung: oben/unten stärker, damit Texte gut lesbar sind."""
     y = np.linspace(0, 1, H)
-    a = 0.62 + 0.25 * (np.abs(y - 0.5) * 2) ** 2
+    a = 0.50 + 0.30 * (np.abs(y - 0.5) * 2) ** 2
     arr = np.zeros((H, W, 4), np.uint8)
     arr[..., :3] = (6, 8, 20)
     arr[..., 3] = (a * 255).astype(np.uint8)[:, None]
     return Image.fromarray(arr)
 
 
-FOOTAGE = {}  # Szenen-Index -> Footage
 
 
 # ---------------------------------------------------------------- scenes
@@ -211,17 +187,9 @@ def label(frame, s, cy, lt, delay=0.0, a=1.0, color=GREY, size=44):
 
 def s_hook(f, lt, d):
     a = 1 - ease_out((lt - (d - 0.3)) / 0.3)
-    # Ball fällt rein und springt
-    tb = lt
-    if tb < 0.6:
-        by = -150 + (560 + 150) * (tb / 0.6) ** 2
-    else:
-        bt = (tb - 0.6)
-        by = 560 - abs(math.sin(bt * 3.2)) * 160 * math.exp(-bt * 1.2)
-    ball(f, W / 2, by, 260, angle=lt * 160, alpha=a)
     lines = [("WARUM IST ES", WHITE, 92), ("SO SCHWER,", WHITE, 92),
              ("IN DIE NBA", ORANGE, 120), ("ZU KOMMEN?", WHITE, 92)]
-    y = 900
+    y = 330
     for i, (s, c, sz) in enumerate(lines):
         p = ease_back((lt - 0.5 - i * 0.28) / 0.45)
         text(f, s, sz, W / 2, y, c, alpha=clamp(p) * a, scale=0.6 + 0.4 * p, glow=(c == ORANGE))
@@ -402,9 +370,6 @@ def s_outro(f, lt, d):
     text(f, "SCHAFFEN ES.", 110, W / 2, 1150, ORANGE, alpha=a * clamp(p), scale=0.6 + 0.4 * p,
          glow=True)
     label(f, "Würdest du es schaffen?", 1400, lt, 1.4, a, GREY, 56)
-    if FOOTAGE:
-        label(f, "Videos: Wikimedia Commons (CC BY / CC BY-SA) – siehe CREDITS", 1840, lt, 0.5,
-              a * 0.8, GREY, 24)
 
 
 SCENES = [
@@ -423,11 +388,12 @@ def sfx_events():
     ev = []
     # Hook: Ball landet und springt aus, Textzeilen ploppen
     ev.append(("bounce", 0.6, 1.0))
-    for k in range(1, 4):
-        ev.append(("bounce", 0.6 + k * math.pi / 3.2, 0.7 ** k))
+    for k in range(1, 3):  # Dribbling: Bodenkontakt alle 0.98 s
+        ev.append(("bounce", 0.6 + k * 0.98, 0.9))
     for i in range(4):
         ev.append(("pop", 0.55 + i * 0.28, 0.8))
-    ev += [("riser", 2.6, 0.8), ("impact", 3.6, 1.0)]
+    ev += [("squeak", 2.4, 0.9), ("riser", 2.5, 0.6), ("impact", 3.42, 1.0),
+           ("swish", 3.42, 0.8)]
     # Szenenwechsel
     for start, _, _ in SCENES[2:]:
         ev.append(("whoosh", start - 0.25, 0.8))
@@ -452,7 +418,9 @@ def sfx_events():
     ev += [("bounce", 25.65, 0.9), ("pop", 25.95, 0.7), ("pop", 26.15, 0.7),
            ("impact", 26.4, 0.9), ("swish", 27.0, 1.0), ("pop", 27.05, 0.5)]
     # Hallen-Effekte
-    ev += [("cheer", 3.6, 0.9), ("squeak", 7.7, 0.8), ("squeak", 12.2, 0.7),
+    ev += [("swish", 9.8, 0.9), ("bounce", 10.3, 0.6)]
+    ev += [("swish", 21.0 + k * 1.5 + 1.07, 0.5) for k in range(3)]
+    ev += [("cheer", 3.45, 1.0), ("squeak", 7.7, 0.8), ("squeak", 12.2, 0.7),
            ("cheer", 16.9, 0.6), ("squeak", 20.9, 0.8), ("cheer", 26.4, 1.0),
            ("buzzer", 27.9, 0.8)]
     return ev
@@ -462,14 +430,20 @@ def render_frame(t):
     f = BG.copy()
     for idx, (start, dur, fn) in enumerate(SCENES):
         if start <= t < start + dur:
-            fo = FOOTAGE.get(idx)
-            if fo is not None and fo.next() is not None:
-                f = fo.last.copy()
-                f.alpha_composite(OVERLAY)
+            f = court.ANIMS[idx](t - start).filter(ImageFilter.GaussianBlur(1.6))
+            f.alpha_composite(OVERLAY)
             fn(f, t - start, dur)
             if idx > 0 and t - start < 0.12:  # kurzer Blitz beim Schnitt
                 fl = Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (t - start) / 0.12))))
                 f.alpha_composite(fl)
+    # Kamera-Wackler beim Dunk und beim Schluss-Impact
+    for ts in (3.42, 26.4):
+        if 0 <= t - ts < 0.35:
+            amp = 22 * (1 - (t - ts) / 0.35)
+            dx, dy = int(amp * math.sin(t * 90)), int(amp * math.cos(t * 70))
+            g = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+            g.alpha_composite(f.resize((W + 60, H + 106)), (-30 + dx, -53 + dy))
+            f = g
     # Fortschrittsbalken oben
     dr = ImageDraw.Draw(f)
     dr.rectangle((0, 0, W, 10), fill=(255, 255, 255, 30))
@@ -481,11 +455,6 @@ def main():
     global BG, OVERLAY
     BG = make_background()
     OVERLAY = make_overlay()
-    for idx in range(len(SCENES)):
-        clip = os.path.join(CLIP_DIR, f"scene{idx}.mp4")
-        if os.path.exists(clip):
-            FOOTAGE[idx] = Footage(clip)
-    print(f"{len(FOOTAGE)} Szenen mit echtem Footage", flush=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     out_dir = os.path.dirname(os.path.abspath(OUT))
     silent = os.path.join(out_dir, ".video_silent.mp4")

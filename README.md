@@ -1,9 +1,12 @@
 # Mein Video Studio
 
-Videos werden mit Python (Pillow) gerendert und per Pipe an FFmpeg übergeben.
-Musik und Soundeffekte werden in `src/audio.py` synthetisch erzeugt (numpy/scipy, keine fremden Samples).
+Alles im Video ist selbst erzeugt – keine fremden Clips, Bilder oder Musik:
+
+- `src/court.py` – prozedural animierte Basketball-Szenen (Halle, Spieler mit Skelett-Animation, Ball, Korb)
+- `src/nba_video.py` – Texte, Grafiken, Timing; rendert per Pillow und kodiert mit FFmpeg
+- `src/audio.py` – synthetisierte Soundeffekte und Hallen-Atmosphäre (numpy/scipy)
 
 ```bash
 pip install pillow numpy scipy
-python3 src/nba_video.py   # -> out/video.mp4 (1080x1920, 30 fps, 29 s, AAC-Stereo)
+python3 src/nba_video.py   # -> out/video.mp4 (1080x1920, 30 fps, 29 s)
 ```
