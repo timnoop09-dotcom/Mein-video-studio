@@ -378,6 +378,42 @@ SCENES = [
 ]
 
 
+def sfx_events():
+    """(Effekt, Zeitpunkt in s, Lautstärke) – synchron zu den Animationen oben."""
+    ev = []
+    # Hook: Ball landet und springt aus, Textzeilen ploppen
+    ev.append(("bounce", 0.6, 1.0))
+    for k in range(1, 4):
+        ev.append(("bounce", 0.6 + k * math.pi / 3.2, 0.7 ** k))
+    for i in range(4):
+        ev.append(("pop", 0.55 + i * 0.28, 0.8))
+    ev += [("riser", 2.6, 0.8), ("impact", 3.6, 1.0)]
+    # Szenenwechsel
+    for start, _, _ in SCENES[2:]:
+        ev.append(("whoosh", start - 0.25, 0.8))
+    # 60 Draft-Picks
+    ev += [("pop", 3.8, 1.0), ("ding", 5.5, 0.9), ("pop", 5.25, 0.6)]
+    ev += [("tick", 4.0 + i * 0.1, 0.8) for i in range(15)]
+    # 0,03 %
+    ev += [("pop", 8.1, 1.0), ("ding", 9.8, 1.0), ("pop", 10.05, 0.7)]
+    ev += [("tick", 8.3 + i * 0.1, 0.6) for i in range(15)]
+    # 450 Kaderplätze
+    ev += [("pop", 12.6, 1.0), ("pop", 12.85, 0.6), ("ding", 14.5, 0.9),
+           ("pop", 14.25, 0.5), ("pop", 14.85, 0.5)]
+    ev += [("tick", 12.7 + c * 0.06, 0.6) for c in range(0, 30, 2)]
+    # Welt
+    ev += [("pop", 16.85, 0.8), ("pop", 17.0, 0.8), ("ding", 18.9, 0.9), ("pop", 17.65, 0.5)]
+    ev += [("tick", 17.3 + i * 0.12, 0.6) for i in range(14)]
+    # Talent reicht nicht
+    ev += [("impact", 21.3, 0.5)]
+    for i in range(4):
+        ev += [("whoosh", 21.75 + i * 0.4, 0.35), ("check", 22.0 + i * 0.4, 1.0)]
+    # Outro
+    ev += [("bounce", 25.65, 0.9), ("pop", 25.95, 0.7), ("pop", 26.15, 0.7),
+           ("impact", 26.4, 0.9), ("swish", 27.0, 1.0), ("pop", 27.05, 0.5)]
+    return ev
+
+
 def render_frame(t):
     f = BG.copy()
     for start, dur, fn in SCENES:
@@ -394,10 +430,13 @@ def main():
     global BG
     BG = make_background()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    out_dir = os.path.dirname(os.path.abspath(OUT))
+    silent = os.path.join(out_dir, ".video_silent.mp4")
+    wav = os.path.join(out_dir, ".audio.wav")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-           "-movflags", "+faststart", os.path.abspath(OUT)]
+           silent]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(DURATION * FPS)
     for i in range(n):
@@ -408,6 +447,14 @@ def main():
     proc.wait()
     if proc.returncode != 0:
         raise SystemExit("FFmpeg-Fehler")
+    print("Audio wird erzeugt ...", flush=True)
+    from audio import build_audio
+    build_audio(wav, DURATION, sfx_events())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav,
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                    "-movflags", "+faststart", os.path.abspath(OUT)], check=True)
+    os.remove(silent)
+    os.remove(wav)
     print("Fertig:", os.path.abspath(OUT))
 
 
