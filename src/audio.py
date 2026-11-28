@@ -317,7 +317,7 @@ def build_audio(path, duration, events, music_on=True, voice=None):
         mix = mix * (1 - 0.55 * venv) * 0.6 + vo * 0.95
 
     mix = np.tanh(mix * 1.1)  # weicher Limiter
-    mix /= max(1e-9, np.abs(mix).max()) / 0.89
+    mix /= max(1e-9, np.abs(mix).max()) / 0.75
     pcm = (mix.T * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:
         w.setnchannels(2)

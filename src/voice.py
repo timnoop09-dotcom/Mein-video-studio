@@ -1,81 +1,53 @@
-"""Deutsches Voice-over mit Piper TTS (Stimme „Thorsten“, Open Source).
+"""Englisches Voice-over mit Kokoro TTS (Open Source, Apache-2.0, sehr natürliche Stimmen).
 
-Die Stimme wird beim ersten Lauf von den Piper-GitHub-Releases nach assets/voices/ geladen.
-synth_lines(lines) -> Liste (startzeit, float32-Audio @ 44,1 kHz)
+Modell + Stimmen werden beim ersten Lauf von den kokoro-onnx-GitHub-Releases nach
+assets/voices/ geladen (~350 MB). synth_lines(lines) -> Liste (startzeit, float32 @ 44,1 kHz)
 """
 import os
-import tarfile
 import urllib.request
 
 import numpy as np
 from scipy.signal import resample_poly
 
 SR = 44100
-VOICE = "de-thorsten-low"
-VOICE_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-thorsten-low.tar.gz"
+VOICE = "af_heart"        # andere Stimmen z. B.: am_michael, am_fenrir, af_bella, bm_george
+LANG = "en-us"
+BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+FILES = ["kokoro-v1.0.onnx", "voices-v1.0.bin"]
 VOICE_DIR = os.path.join(os.path.dirname(__file__), "..", "assets", "voices")
 
 
-def ensure_voice():
-    model = os.path.join(VOICE_DIR, f"{VOICE}.onnx")
-    if not os.path.exists(model):
-        os.makedirs(VOICE_DIR, exist_ok=True)
-        tgz = os.path.join(VOICE_DIR, "voice.tar.gz")
-        print("Lade Stimme ...", flush=True)
-        urllib.request.urlretrieve(VOICE_URL, tgz)
-        with tarfile.open(tgz) as t:
-            t.extractall(VOICE_DIR, filter="data")
-        os.remove(tgz)
-    return model
+def ensure_model():
+    os.makedirs(VOICE_DIR, exist_ok=True)
+    paths = []
+    for f in FILES:
+        p = os.path.join(VOICE_DIR, f)
+        if not os.path.exists(p):
+            print(f"Lade {f} ...", flush=True)
+            urllib.request.urlretrieve(BASE + f, p + ".part")
+            os.replace(p + ".part", p)
+        paths.append(p)
+    return paths
 
 
-def _fix_phonemes(voice):
-    """Neuere espeak-Versionen zerlegen „ç“ (Ich-Laut) in „c“ + Cedille, die alte Stimme kennt
-    aber nur das zusammengesetzte Zeichen -> wieder zusammenfügen (sonst „nikt“ statt „nicht“)."""
-    import unicodedata
-    orig = voice.phonemize
-
-    def fixed(text):
-        out = []
-        for sent in orig(text):
-            merged = []
-            for ph in sent:
-                if merged and unicodedata.combining(ph):
-                    comp = unicodedata.normalize("NFC", merged[-1] + ph)
-                    if len(comp) == 1:
-                        merged[-1] = comp
-                        continue
-                merged.append(ph)
-            out.append(merged)
-        return out
-
-    voice.phonemize = fixed
-
-
-def synth_lines(lines):
+def synth_lines(lines, voice=VOICE):
     """lines: [(start_s, max_dauer_s, text)]. Zu lange Sätze werden etwas schneller gesprochen."""
-    from piper import PiperVoice, SynthesisConfig
+    from kokoro_onnx import Kokoro
 
-    voice = PiperVoice.load(ensure_voice())
-    _fix_phonemes(voice)
-    src_sr = voice.config.sample_rate
+    k = Kokoro(*ensure_model())
     out = []
     for start, max_dur, text in lines:
-        scale = 1.0
+        speed = 1.05
         for _ in range(4):
-            cfg = SynthesisConfig(length_scale=scale, noise_scale=0.6, noise_w_scale=0.7)
-            pcm = np.concatenate([c.audio_int16_array for c in voice.synthesize(text, cfg)])
-            dur = len(pcm) / src_sr
-            if dur <= max_dur or scale <= 0.8:
+            audio, src_sr = k.create(text, voice=voice, speed=speed, lang=LANG)
+            idx = np.where(np.abs(audio) > 0.01)[0]
+            audio = audio[max(0, idx[0] - 200): idx[-1] + 1500] if len(idx) else audio
+            dur = len(audio) / src_sr
+            if dur <= max_dur or speed >= 1.3:
                 break
-            scale = max(0.8, scale * max_dur / dur)
-        audio = pcm.astype(np.float32) / 32768
-        audio = resample_poly(audio, SR, src_sr).astype(np.float32)
-        # Stille am Anfang/Ende abschneiden
-        idx = np.where(np.abs(audio) > 0.02)[0]
-        if len(idx):
-            audio = audio[max(0, idx[0] - 400): idx[-1] + 2000]
-        print(f"  VO {start:5.2f}s  {len(audio) / SR:4.2f}s (max {max_dur:.1f}, Tempo {1 / scale:.2f}x)"
+            speed = min(1.3, speed * dur / max_dur * 1.02)
+        audio = resample_poly(audio.astype(np.float64), SR, src_sr).astype(np.float32)
+        print(f"  VO {start:5.2f}s  {len(audio) / SR:4.2f}s (max {max_dur:.1f}, Tempo {speed:.2f}x)"
               f"  {text}", flush=True)
         out.append((start, audio))
     return out

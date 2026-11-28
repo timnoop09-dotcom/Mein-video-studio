@@ -187,8 +187,8 @@ def label(frame, s, cy, lt, delay=0.0, a=1.0, color=GREY, size=44):
 
 def s_hook(f, lt, d):
     a = 1 - ease_out((lt - (d - 0.3)) / 0.3)
-    lines = [("WARUM IST ES", WHITE, 92), ("SO SCHWER,", WHITE, 92),
-             ("IN DIE NBA", ORANGE, 120), ("ZU KOMMEN?", WHITE, 92)]
+    lines = [("WHY IS IT", WHITE, 92), ("SO HARD TO", WHITE, 92),
+             ("MAKE IT TO", WHITE, 92), ("THE NBA?", ORANGE, 130)]
     y = 330
     for i, (s, c, sz) in enumerate(lines):
         p = ease_back((lt - 0.5 - i * 0.28) / 0.45)
@@ -198,11 +198,11 @@ def s_hook(f, lt, d):
 
 def s_draft(f, lt, d):
     a = scene_alpha(lt, d)
-    label(f, "JEDES JAHR GIBT ES NUR", 640, lt, 0.0, a)
+    label(f, "EVERY YEAR THERE ARE ONLY", 640, lt, 0.0, a)
     n = int(round(60 * ease_out((lt - 0.3) / 1.6)))
     p = ease_back((lt - 0.2) / 0.5)
     text(f, str(n), 380, W / 2, 900, ORANGE, alpha=a * clamp(p), scale=0.5 + 0.5 * p, glow=True)
-    label(f, "DRAFT-PICKS", 1150, lt, 0.5, a, WHITE, 96)
+    label(f, "DRAFT PICKS", 1150, lt, 0.5, a, WHITE, 96)
     # 60 Punkte = 2 Runden x 30 Teams
     for i in range(60):
         row, col = divmod(i, 15)
@@ -210,15 +210,15 @@ def s_draft(f, lt, d):
         y = 1330 + row * 52
         pi = ease_back((lt - 0.4 - i * 0.025) / 0.3)
         paste(f, circle_sprite(34, ORANGE if i < n else DIM), x, y, clamp(pi) * 1.0, a)
-    label(f, "2 Runden × 30 Teams", 1600, lt, 1.6, a, GREY, 48)
+    label(f, "2 rounds × 30 teams", 1600, lt, 1.6, a, GREY, 48)
 
 
 def s_odds(f, lt, d):
     a = scene_alpha(lt, d)
-    label(f, "VON ALLEN HIGHSCHOOL-SPIELERN", 420, lt, 0.0, a, GREY, 44)
-    label(f, "IN DEN USA SCHAFFEN ES", 480, lt, 0.1, a, GREY, 44)
+    label(f, "OF ALL HIGH SCHOOL PLAYERS", 420, lt, 0.0, a, GREY, 44)
+    label(f, "IN THE U.S., ONLY", 480, lt, 0.1, a, GREY, 44)
     p = ease_back((lt - 0.3) / 0.5)
-    text(f, "0,03 %", 230, W / 2, 680, ORANGE, alpha=a * clamp(p), scale=0.5 + 0.5 * p, glow=True)
+    text(f, "0.03%", 230, W / 2, 680, ORANGE, alpha=a * clamp(p), scale=0.5 + 0.5 * p, glow=True)
     # Punktraster: alle grau, einer leuchtet orange
     cols, rows, sp = 30, 22, 30
     x0 = W / 2 - (cols - 1) * sp / 2
@@ -239,16 +239,16 @@ def s_odds(f, lt, d):
         paste(f, circle_sprite(60, ORANGE, ring=4), x0 + sc * sp, y0 + sr * sp,
               clamp(ps) * pulse, a * 0.9)
         paste(f, circle_sprite(22, ORANGE), x0 + sc * sp, y0 + sr * sp, clamp(ps) * 1.2, a)
-    label(f, "≈ 1 von 3.000", 1640, lt, 2.2, a, WHITE, 84)
+    label(f, "≈ 1 in 3,000", 1640, lt, 2.2, a, WHITE, 84)
 
 
 def s_spots(f, lt, d):
     a = scene_alpha(lt, d)
-    label(f, "IN DER GANZEN LIGA GIBT ES", 470, lt, 0.0, a, GREY, 44)
+    label(f, "IN THE WHOLE LEAGUE THERE ARE", 470, lt, 0.0, a, GREY, 44)
     n = int(round(450 * ease_out((lt - 0.3) / 1.8)))
     p = ease_back((lt - 0.2) / 0.5)
     text(f, str(n), 280, W / 2, 680, ORANGE, alpha=a * clamp(p), scale=0.5 + 0.5 * p, glow=True)
-    label(f, "KADERPLÄTZE", 880, lt, 0.4, a, WHITE, 96)
+    label(f, "ROSTER SPOTS", 880, lt, 0.4, a, WHITE, 96)
     cols, rows = 30, 15
     sp = 31
     x0 = W / 2 - (cols - 1) * sp / 2
@@ -261,14 +261,14 @@ def s_spots(f, lt, d):
         x, y = x0 + c * sp, y0 + r * sp
         col = ORANGE if i < n else DIM
         paste(f, circle_sprite(22, col), x, y, ease_back(pi), a)
-    label(f, "30 Teams × 15 Spieler", 1530, lt, 1.8, a, GREY, 48)
-    label(f, "Und fast alle sind schon besetzt.", 1620, lt, 2.4, a, WHITE, 48)
+    label(f, "30 teams × 15 players", 1530, lt, 1.8, a, GREY, 48)
+    label(f, "And almost all of them are taken.", 1620, lt, 2.4, a, WHITE, 48)
 
 
 def s_world(f, lt, d):
     a = scene_alpha(lt, d)
-    label(f, "DIE GANZE WELT", 380, lt, 0.0, a, WHITE, 96)
-    label(f, "WILL REIN", 490, lt, 0.15, a, ORANGE, 96)
+    label(f, "THE WHOLE WORLD", 380, lt, 0.0, a, WHITE, 96)
+    label(f, "WANTS IN", 490, lt, 0.15, a, ORANGE, 96)
     # stilisierter Globus
     cx, cy, R = W / 2, 980, 300
     pg = ease_out((lt - 0.2) / 0.6)
@@ -292,8 +292,8 @@ def s_world(f, lt, d):
             paste(f, circle_sprite(20, ORANGE), x, y, ease_back(pi), a)
     n = int(round(125 * ease_out((lt - 0.5) / 1.6)))
     text(f, f"{n}", 170, W / 2, 1420, ORANGE, alpha=a * ease_out((lt - 0.4) / 0.4), glow=True)
-    label(f, "internationale NBA-Spieler", 1560, lt, 0.8, a, WHITE, 52)
-    label(f, "aus 43 Ländern (Saison 2024/25)", 1630, lt, 1.2, a, GREY, 40)
+    label(f, "international NBA players", 1560, lt, 0.8, a, WHITE, 52)
+    label(f, "from 43 countries (2024–25 season)", 1630, lt, 1.2, a, GREY, 40)
 
 
 @lru_cache(maxsize=None)
@@ -316,11 +316,11 @@ def globe_lines(R):
 
 def s_talent(f, lt, d):
     a = scene_alpha(lt, d)
-    label(f, "TALENT ALLEIN", 470, lt, 0.0, a, WHITE, 100)
+    label(f, "TALENT ALONE", 470, lt, 0.0, a, WHITE, 100)
     p = ease_back((lt - 0.3) / 0.45)
-    text(f, "REICHT NICHT", 100, W / 2, 600, ORANGE, alpha=a * clamp(p), scale=0.6 + 0.4 * p,
+    text(f, "ISN'T ENOUGH", 100, W / 2, 600, ORANGE, alpha=a * clamp(p), scale=0.6 + 0.4 * p,
          glow=True)
-    items = ["Größe & Athletik", "10.000+ Stunden Training", "Mentale Stärke", "Glück & Timing"]
+    items = ["Size & athleticism", "10,000+ hours of training", "Mental toughness", "Luck & timing"]
     for i, s in enumerate(items):
         pi = ease_out((lt - 0.8 - i * 0.4) / 0.45)
         y = 860 + i * 190
@@ -364,12 +364,12 @@ def s_outro(f, lt, d):
     bp = ease_back((lt - 0.0) / 0.6)
     bob = math.sin(lt * 3) * 15
     ball(f, W / 2, 600 + bob, 300, angle=lt * 90, alpha=a * clamp(bp))
-    label(f, "NUR DIE BESTEN", 900, lt, 0.3, a, WHITE, 96)
-    label(f, "DER BESTEN", 1010, lt, 0.5, a, WHITE, 96)
+    label(f, "ONLY THE BEST", 900, lt, 0.3, a, WHITE, 96)
+    label(f, "OF THE BEST", 1010, lt, 0.5, a, WHITE, 96)
     p = ease_back((lt - 0.8) / 0.5)
-    text(f, "SCHAFFEN ES.", 110, W / 2, 1150, ORANGE, alpha=a * clamp(p), scale=0.6 + 0.4 * p,
+    text(f, "MAKE IT.", 110, W / 2, 1150, ORANGE, alpha=a * clamp(p), scale=0.6 + 0.4 * p,
          glow=True)
-    label(f, "Würdest du es schaffen?", 1400, lt, 1.4, a, GREY, 56)
+    label(f, "Would you make it?", 1400, lt, 1.4, a, GREY, 56)
 
 
 SCENES = [
@@ -383,15 +383,15 @@ SCENES = [
 ]
 
 
-# Voice-over: (Start, maximale Dauer, Text) – Zahlen ausgeschrieben für die Aussprache
+# Voice-over (englisch): (Start, maximale Dauer, Text) – Zahlen ausgeschrieben
 VOICE_LINES = [
-    (0.25, 3.2, "Warum ist es so schwer, in die NBA zu kommen?"),
-    (3.85, 3.8, "Jedes Jahr gibt es nur sechzig Draft-Picks. Zwei Runden, dreißig Teams."),
-    (8.0, 4.2, "Von allen Highschool-Spielern in den USA schafft es nur etwa einer von dreitausend."),
-    (12.6, 4.0, "In der ganzen Liga gibt es nur rund vierhundertfünfzig Kaderplätze."),
-    (17.0, 3.8, "Und die ganze Welt will rein: über hundertzwanzig internationale Spieler."),
-    (21.2, 4.2, "Talent allein reicht nicht. Du brauchst Athletik, Training, mentale Stärke und Glück."),
-    (25.8, 3.0, "Nur die Besten der Besten schaffen es. Würdest du es schaffen?"),
+    (0.25, 3.2, "Why is it so hard to make it to the NBA?"),
+    (3.85, 3.8, "Every year, there are only sixty draft picks. Two rounds, thirty teams."),
+    (8.0, 4.2, "Of all U.S. high school players, only about one in three thousand makes it."),
+    (12.6, 4.0, "In the entire league, there are only about four hundred fifty roster spots."),
+    (17.0, 3.8, "And the whole world wants in. Over a hundred and twenty international players."),
+    (21.2, 4.2, "Talent alone isn't enough. You need size, training, mental toughness, and luck."),
+    (25.8, 3.1, "Only the best of the best make it. Would you make it?"),
 ]
 
 
