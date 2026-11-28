@@ -120,7 +120,7 @@ export function ballTexture() {
 export const COURT = {x0: -14, x1: 14, z0: -4, z1: 20};
 export function courtTexture() {
   return cached('court', () => {
-    const PX = 150; // pixels per meter
+    const PX = 110; // pixels per meter
     const W = (COURT.x1 - COURT.x0) * PX;
     const H = (COURT.z1 - COURT.z0) * PX;
     const [c, g] = canvas(W, H);
