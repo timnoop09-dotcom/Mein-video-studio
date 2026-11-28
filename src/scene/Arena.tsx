@@ -28,7 +28,7 @@ const Lights: React.FC = () => {
     l.position.set(3.5, 13, 10);
     l.target.position.set(0.5, 0, 5.8);
     l.castShadow = true;
-    l.shadow.mapSize.set(2048, 2048);
+    l.shadow.mapSize.set(1024, 1024);
     l.shadow.bias = -0.0004;
     l.shadow.camera.near = 4;
     l.shadow.camera.far = 30;

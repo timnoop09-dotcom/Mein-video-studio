@@ -154,7 +154,7 @@ export const StepBack: React.FC = () => {
   const {width, height} = useVideoConfig();
   return (
     <AbsoluteFill style={{background: '#140b07'}}>
-      <ThreeCanvas width={width} height={height} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, position: [4, 1.6, 10]}}>
+      <ThreeCanvas width={width} height={height} dpr={0.6} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, position: [4, 1.6, 10]}}>
         <World frame={frame} />
       </ThreeCanvas>
       {/* warm cinematic grade + vignette */}
