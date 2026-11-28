@@ -383,6 +383,18 @@ SCENES = [
 ]
 
 
+# Voice-over: (Start, maximale Dauer, Text) – Zahlen ausgeschrieben für die Aussprache
+VOICE_LINES = [
+    (0.25, 3.2, "Warum ist es so schwer, in die NBA zu kommen?"),
+    (3.85, 3.8, "Jedes Jahr gibt es nur sechzig Draft-Picks. Zwei Runden, dreißig Teams."),
+    (8.0, 4.2, "Von allen Highschool-Spielern in den USA schafft es nur etwa einer von dreitausend."),
+    (12.6, 4.0, "In der ganzen Liga gibt es nur rund vierhundertfünfzig Kaderplätze."),
+    (17.0, 3.8, "Und die ganze Welt will rein: über hundertzwanzig internationale Spieler."),
+    (21.2, 4.2, "Talent allein reicht nicht. Du brauchst Athletik, Training, mentale Stärke und Glück."),
+    (25.8, 3.0, "Nur die Besten der Besten schaffen es. Würdest du es schaffen?"),
+]
+
+
 def sfx_events():
     """(Effekt, Zeitpunkt in s, Lautstärke) – synchron zu den Animationen oben."""
     ev = []
@@ -475,7 +487,9 @@ def main():
         raise SystemExit("FFmpeg-Fehler")
     print("Audio wird erzeugt ...", flush=True)
     from audio import build_audio
-    build_audio(wav, DURATION, sfx_events(), music_on=False)
+    from voice import synth_lines
+    vo = synth_lines(VOICE_LINES)
+    build_audio(wav, DURATION, sfx_events(), music_on=False, voice=vo)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav,
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     "-movflags", "+faststart", os.path.abspath(OUT)], check=True)

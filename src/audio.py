@@ -279,7 +279,7 @@ def build_music(duration, drop=3.6, outro=25.6):
     return music + drums
 
 
-def build_audio(path, duration, events, music_on=True):
+def build_audio(path, duration, events, music_on=True, voice=None):
     music = build_music(duration) if music_on else np.zeros((2, int(duration * SR)))
     # sanftes Ein-/Ausblenden der Musik
     t = np.arange(music.shape[1]) / SR
@@ -303,6 +303,18 @@ def build_audio(path, duration, events, music_on=True):
     env = lp(env, 8)
     duck = 1 - np.clip(env * 0.8, 0, 0.35)
     mix = music * duck + sfx
+
+    if voice:  # Voice-over: aufbereiten und Rest darunter ducken
+        vo = np.zeros(music.shape[1])
+        for ts, a in voice:
+            a = hp(a.astype(np.float64), 90)
+            a /= max(1e-9, np.abs(a).max())
+            a = np.tanh(2.2 * a) / np.tanh(2.2)          # Kompression -> präsenter
+            i = int(ts * SR)
+            a = a[: len(vo) - i]
+            vo[i:i + len(a)] += a
+        venv = np.clip(lp(np.abs(vo), 5) * 4, 0, 1)
+        mix = mix * (1 - 0.55 * venv) * 0.6 + vo * 0.95
 
     mix = np.tanh(mix * 1.1)  # weicher Limiter
     mix /= max(1e-9, np.abs(mix).max()) / 0.89
