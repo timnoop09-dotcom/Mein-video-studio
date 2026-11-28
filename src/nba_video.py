@@ -402,6 +402,9 @@ def s_outro(f, lt, d):
     text(f, "SCHAFFEN ES.", 110, W / 2, 1150, ORANGE, alpha=a * clamp(p), scale=0.6 + 0.4 * p,
          glow=True)
     label(f, "Würdest du es schaffen?", 1400, lt, 1.4, a, GREY, 56)
+    if FOOTAGE:
+        label(f, "Videos: Wikimedia Commons (CC BY / CC BY-SA) – siehe CREDITS", 1840, lt, 0.5,
+              a * 0.8, GREY, 24)
 
 
 SCENES = [
@@ -448,6 +451,10 @@ def sfx_events():
     # Outro
     ev += [("bounce", 25.65, 0.9), ("pop", 25.95, 0.7), ("pop", 26.15, 0.7),
            ("impact", 26.4, 0.9), ("swish", 27.0, 1.0), ("pop", 27.05, 0.5)]
+    # Hallen-Effekte
+    ev += [("cheer", 3.6, 0.9), ("squeak", 7.7, 0.8), ("squeak", 12.2, 0.7),
+           ("cheer", 16.9, 0.6), ("squeak", 20.9, 0.8), ("cheer", 26.4, 1.0),
+           ("buzzer", 27.9, 0.8)]
     return ev
 
 
