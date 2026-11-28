@@ -160,6 +160,43 @@ def make_background():
 
 
 BG = None
+OVERLAY = None
+CLIP_DIR = os.path.join(os.path.dirname(__file__), "..", "assets", "clips")
+
+
+class Footage:
+    """Liest einen Clip als 1080x1920-RGB-Frames (9:16-Zuschnitt) nacheinander per FFmpeg."""
+
+    def __init__(self, path, start=0.0):
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"fps={FPS},eq=saturation=1.15:contrast=1.05")
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-ss", str(start), "-i", path,
+             "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-an", "-"],
+            stdout=subprocess.PIPE)
+        self.last = None
+
+    def next(self):
+        buf = self.proc.stdout.read(W * H * 3)
+        if len(buf) == W * H * 3:
+            self.last = Image.frombuffer("RGB", (W, H), buf).convert("RGBA")
+        return self.last
+
+    def close(self):
+        self.proc.kill()
+
+
+def make_overlay():
+    """Abdunklung: oben/unten stärker, damit Texte gut lesbar sind."""
+    y = np.linspace(0, 1, H)
+    a = 0.62 + 0.25 * (np.abs(y - 0.5) * 2) ** 2
+    arr = np.zeros((H, W, 4), np.uint8)
+    arr[..., :3] = (6, 8, 20)
+    arr[..., 3] = (a * 255).astype(np.uint8)[:, None]
+    return Image.fromarray(arr)
+
+
+FOOTAGE = {}  # Szenen-Index -> Footage
 
 
 # ---------------------------------------------------------------- scenes
@@ -416,9 +453,16 @@ def sfx_events():
 
 def render_frame(t):
     f = BG.copy()
-    for start, dur, fn in SCENES:
+    for idx, (start, dur, fn) in enumerate(SCENES):
         if start <= t < start + dur:
+            fo = FOOTAGE.get(idx)
+            if fo is not None and fo.next() is not None:
+                f = fo.last.copy()
+                f.alpha_composite(OVERLAY)
             fn(f, t - start, dur)
+            if idx > 0 and t - start < 0.12:  # kurzer Blitz beim Schnitt
+                fl = Image.new("RGBA", (W, H), (255, 255, 255, int(150 * (1 - (t - start) / 0.12))))
+                f.alpha_composite(fl)
     # Fortschrittsbalken oben
     dr = ImageDraw.Draw(f)
     dr.rectangle((0, 0, W, 10), fill=(255, 255, 255, 30))
@@ -427,8 +471,14 @@ def render_frame(t):
 
 
 def main():
-    global BG
+    global BG, OVERLAY
     BG = make_background()
+    OVERLAY = make_overlay()
+    for idx in range(len(SCENES)):
+        clip = os.path.join(CLIP_DIR, f"scene{idx}.mp4")
+        if os.path.exists(clip):
+            FOOTAGE[idx] = Footage(clip)
+    print(f"{len(FOOTAGE)} Szenen mit echtem Footage", flush=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     out_dir = os.path.dirname(os.path.abspath(OUT))
     silent = os.path.join(out_dir, ".video_silent.mp4")
@@ -449,7 +499,7 @@ def main():
         raise SystemExit("FFmpeg-Fehler")
     print("Audio wird erzeugt ...", flush=True)
     from audio import build_audio
-    build_audio(wav, DURATION, sfx_events())
+    build_audio(wav, DURATION, sfx_events(), music_on=False)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav,
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     "-movflags", "+faststart", os.path.abspath(OUT)], check=True)

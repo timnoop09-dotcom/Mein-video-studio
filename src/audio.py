@@ -176,7 +176,45 @@ def sfx_swish():
     return hp(noise(d), 3500) * shape * 0.35
 
 
+def sfx_squeak():
+    d = 0.22
+    t = t_axis(d)
+    f = 2600 + 900 * np.sin(2 * np.pi * 9 * t) + 600 * t / d
+    s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + np.sin(2 * np.pi * np.cumsum(f) / SR)
+    shape = np.sin(np.pi * t / d) ** 0.7
+    return bp(s, 1500, 7000) * shape * 0.18
+
+
+def sfx_buzzer():
+    d = 0.9
+    t = t_axis(d)
+    s = np.sign(np.sin(2 * np.pi * 220 * t)) + 0.5 * np.sign(np.sin(2 * np.pi * 331 * t))
+    e = np.minimum(t / 0.01, 1) * np.minimum((d - t) / 0.05, 1)
+    return lp(s, 3000) * e * 0.22
+
+
+def crowd_layer(dur, seed=1):
+    """Gemurmel einer vollen Halle: viele gefilterte Rauschbänder mit langsamer Modulation."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    out = np.zeros(n)
+    t = np.arange(n) / SR
+    for lo in (250, 450, 800, 1400, 2400):
+        band = bp(rng.uniform(-1, 1, n), lo, lo * 1.7)
+        mod = 0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(0.2, 1.2) * t + rng.uniform(0, 6))
+        out += band * mod
+    return out / 3
+
+
+def sfx_cheer():
+    d = 2.2
+    t = t_axis(d)
+    e = np.minimum(t / 0.25, 1) * np.exp(-np.maximum(t - 0.4, 0) / 0.7)
+    return crowd_layer(d, seed=int(RNG.integers(1e6))) * e * 1.4
+
+
 SFX = {
+    "squeak": sfx_squeak, "buzzer": sfx_buzzer, "cheer": sfx_cheer,
     "whoosh": sfx_whoosh, "pop": sfx_pop, "tick": sfx_tick, "ding": sfx_ding,
     "impact": sfx_impact, "bounce": sfx_bounce, "check": sfx_check, "riser": sfx_riser,
     "swish": sfx_swish,
@@ -241,14 +279,20 @@ def build_music(duration, drop=3.6, outro=25.6):
     return music + drums
 
 
-def build_audio(path, duration, events):
-    music = build_music(duration)
+def build_audio(path, duration, events, music_on=True):
+    music = build_music(duration) if music_on else np.zeros((2, int(duration * SR)))
     # sanftes Ein-/Ausblenden der Musik
     t = np.arange(music.shape[1]) / SR
     fade = np.clip(t / 0.4, 0, 1) * np.clip((duration - t) / 1.8, 0, 1)
     music *= fade * 0.45
 
     sfx = np.zeros_like(music)
+    if not music_on:  # Hallen-Atmosphäre als Klangbett
+        amb = crowd_layer(duration, seed=3)
+        tt = np.arange(len(amb)) / SR
+        amb *= np.clip(tt / 0.6, 0, 1) * np.clip((duration - tt) / 1.5, 0, 1) * 0.12
+        add(sfx, amb, 0, 1.0, pan=-0.3)
+        add(sfx, np.roll(amb, SR // 3), 0, 1.0, pan=0.3)
     for ev in events:
         name, ts = ev[0], ev[1]
         gain = ev[2] if len(ev) > 2 else 1.0
