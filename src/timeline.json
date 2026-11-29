@@ -1,0 +1,22 @@
+{
+  "fps": 30,
+  "duration": 30,
+  "steps": [0.45, 0.95, 1.45, 1.95],
+  "sneakerSet": 2.45,
+  "N0": 0.8,
+  "heartStart": 3.0,
+  "quietStart": 7.6,
+  "quietEnd": 11.2,
+  "N1": 8.0,
+  "bounces": [12.25, 13.05],
+  "sneakerSet2": 13.75,
+  "N2": 14.0,
+  "inhale": [16.2, 18.2],
+  "N3a": 18.45,
+  "exhale": [18.5, 20.1],
+  "N3b": 19.95,
+  "kneeBend": 20.1,
+  "release": 21.0,
+  "swish": 26.0,
+  "roar": 26.08
+}
