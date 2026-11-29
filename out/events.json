@@ -223,7 +223,7 @@
    "slow": true
   },
   {
-   "t": 13.7,
+   "t": 13.9,
    "type": "squeak",
    "gain": 0.9,
    "slow": true
@@ -231,7 +231,7 @@
   {
    "t": 14.3,
    "type": "squeak",
-   "gain": 0.8,
+   "gain": 1,
    "slow": true
   },
   {
@@ -249,19 +249,19 @@
   {
    "t": 14.9,
    "type": "thud",
-   "gain": 0.8,
+   "gain": 0.7,
+   "slow": true
+  },
+  {
+   "t": 15.6,
+   "type": "thud",
+   "gain": 0.6,
    "slow": true
   },
   {
    "t": 15.8,
    "type": "rustle",
    "gain": 0.8,
-   "slow": true
-  },
-  {
-   "t": 15.95,
-   "type": "thud",
-   "gain": 0.9,
    "slow": true
   },
   {
@@ -272,15 +272,16 @@
   },
   {
    "t": 16.75,
-   "type": "thud",
-   "gain": 1,
+   "type": "bodyfall",
+   "gain": 1.1,
    "slow": true
   },
   {
-   "t": 16.85,
-   "type": "bodyfall",
+   "t": 16.8,
+   "type": "slide",
    "gain": 1,
-   "slow": true
+   "slow": true,
+   "len": 2
   },
   {
    "t": 17.5,
@@ -595,7 +596,7 @@
    "text": "By the time they try to recover, their feet can't catch up —"
   },
   {
-   "start": 21.5,
+   "start": 21.4,
    "text": "and the lane is wide open."
   }
  ],

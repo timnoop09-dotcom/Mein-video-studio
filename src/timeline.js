@@ -30,103 +30,83 @@ export const SLOW_OUT = 17.4;
 export const isSlow = (t) => t > SLOW_IN + 0.2 && t < SLOW_OUT;
 export const CUT_C = 20.0; // cut to side view
 
-// ---------- Scene A/B (front view from the baseline) ----------
-export const P_S = 7.4; // player scale (px per unit)
-export const D_S0 = 9.0; // defender base scale
-export const P_GROUND = 1440;
+// ---------- Scene A/B (SIDE view duel at the top of the key) ----------
+// Player faces right (toward the hoop), defender faces left. "z" = depth (+ toward camera).
+export const P_S = 7.0; // player scale (px per unit)
+export const D_S0 = 7.0;
+export const GROUND = 1560;
+export const depthY = (z) => GROUND + z * 110;
+export const depthK = (z) => 1 + z * 0.13;
 
 export const P = {
-  hipX: (t) =>
-    kf(t, [
-      [0, 690], [6.5, 690], [7.3, 745], [9.8, 752], [10.8, 730], [12.5, 726],
-      [13.6, 640], [17.4, 590, 'l'], [18.4, 330, 'i'], [20, -220, 'l'],
-    ]),
-  hipH: (t) => // hip height in units above floor
-    kf(t, [[0, 37], [6.5, 37], [7.3, 33.5], [9.8, 34], [12.4, 31.5], [13.6, 32], [17.4, 33], [18.4, 35]]),
-  lean: (t) =>
-    kf(t, [[0, 0], [6.4, 1], [7.3, 15], [9.8, 13], [10.8, 7], [12.6, 5], [13.5, -13], [17.4, -16], [18.4, -22]]),
-  tilt: (t) => kf(t, [[0, 0], [6.4, 0], [7.3, 9], [9.8, 7], [11, 2], [12.6, 0], [13.5, -6], [18, -4]]),
-  footR: (t) => // player's right foot = screen LEFT
-    kf(t, [[0, 572], [12.9, 572], [13.6, 520, 'o'], [17.4, 500, 'l'], [17.75, 380], [18.5, 170], [19.2, -60], [20, -300]]),
-  footRLift: (t) =>
-    Math.max(0, kf(t, [[12.95, 0], [13.25, 1], [13.6, 0]])) + runLift(t, 17.45, 0),
-  footL: (t) => // player's left foot = screen RIGHT (jab foot)
-    kf(t, [[0, 808], [6.6, 808], [7.15, 892, 'o'], [12.3, 890], [14.8, 840, 'l'], [17.4, 790, 'l'], [18.1, 470], [18.9, 250], [19.6, -40], [20, -200]]),
-  footLLift: (t) => Math.max(0, kf(t, [[6.62, 0], [6.85, 1], [7.15, 0]])) * 0.9 + runLift(t, 17.45, 0.5),
+  hipX: (t) => kf(t, [[0, 330], [6.5, 330], [7.3, 365], [9.8, 362], [12.4, 350], [13.5, 420], [17.4, 560, 'l'], [18.6, 900, 'i'], [20, 1450, 'l']]),
+  z: (t) => kf(t, [[0, 0], [6.6, 0], [7.3, -0.45], [9.8, -0.45], [12.4, -0.35], [13.6, 0.45], [17.4, 0.8], [18.6, 1.1], [20, 1.15]]),
+  hipH: (t) => kf(t, [[0, 37], [6.5, 37], [7.3, 33.5], [9.8, 34], [12.4, 31.5], [13.6, 32], [17.4, 33], [18.4, 37]]),
+  lean: (t) => kf(t, [[0, 7], [6.4, 8], [7.3, 17], [9.8, 15], [10.8, 11], [12.4, 13], [13.5, 24], [17.4, 23], [18.6, 20]]),
+  // stride phase (cycles) for the drive past the defender
+  phase: (t) => kf(t, [[13.4, 0], [17.4, 1.6, 'l'], [20, 1.6 + 2.6 * 2.3, 'l']]),
 };
-function runLift(t, start, phase) {
-  if (t < start) return 0;
-  const f = 2.4; // strides/s
-  const v = Math.sin(2 * Math.PI * (f * (t - start) + phase * 0.5) + 0.0);
-  return Math.max(0, v) * 1.3;
-}
 
 export const D = {
-  hipX: (t) =>
-    kf(t, [[0, 360], [7.45, 360], [7.75, 420, 'o'], [8.25, 490, 'o'], [9.6, 520], [13.4, 528], [13.9, 560], [14.6, 610], [16.9, 700], [20, 712]]),
-  ground: (t) => kf(t, [[0, 1835], [14.2, 1838], [15.1, 1880], [16.0, 1930], [16.8, 1985]]),
-  scale: (t) => kf(t, [[0, D_S0], [14.2, D_S0], [16.8, 11.4]]),
-  hipH: (t) => kf(t, [[0, 33], [7.45, 31], [9.6, 31.5], [13.6, 30], [14.6, 31], [15.6, 27], [16.4, 20, 'i'], [16.8, 9, 'i'], [17.3, 10], [20, 10]]),
-  lean: (t) => kf(t, [[0, 0], [7.5, 5], [9.6, 2], [13.6, 8], [14.6, -6], [15.4, 12], [16.2, 22], [16.8, 26], [18, 20]]),
-  footL: (t) => // defender faces away; his left = screen left
-    kf(t, [[0, 205], [7.6, 205], [7.95, 300], [8.45, 350], [9.6, 380], [13.8, 380], [14.4, 430], [15.1, 455], [16.2, 560], [16.8, 600]]),
-  footLLift: (t) => Math.max(0, kf(t, [[7.55, 0], [7.8, 0.7], [7.95, 0], [8.2, 0], [8.35, 0.6], [8.45, 0], [14.0, 0], [14.3, 0.8], [14.6, 0], [15.6, 0], [15.95, 1.1], [16.2, 0]])),
-  footR: (t) =>
-    kf(t, [[0, 515], [7.45, 515], [7.7, 600], [8.2, 660], [9.6, 670], [13.6, 680], [14.0, 720], [14.9, 790], [15.6, 830], [16.8, 880]]),
-  footRLift: (t) => Math.max(0, kf(t, [[7.45, 0], [7.58, 0.7], [7.7, 0], [8.05, 0], [8.15, 0.6], [8.22, 0], [14.6, 0], [14.85, 1.2], [15.05, 0], [16.6, 0], [16.75, 0.6], [16.85, 0]])),
+  hipX: (t) => kf(t, [[0, 745], [13.6, 745], [14.6, 765], [16.75, 790], [18.9, 1030, 'o'], [20, 1035]]),
+  z: (t) => kf(t, [[0, 0], [7.45, 0], [7.8, -0.3, 'o'], [8.4, -0.62, 'o'], [13.3, -0.62], [13.9, -0.48], [16.75, -0.32]]),
+  hipH: (t) => kf(t, [[0, 33], [7.45, 31], [9.6, 31.5], [13.6, 30], [14.3, 31.5], [15.3, 27], [16.2, 18, 'i'], [16.75, 7.5, 'i'], [17.1, 8.5], [17.4, 7.5], [20, 7.5]]),
+  // lean in his own facing direction: + = forward (toward player), - = falling back
+  lean: (t) => kf(t, [[0, 3], [7.5, 7], [9.6, 5], [13.6, 8], [14.3, -4], [15.3, -16], [16.2, -30], [16.75, -50], [17.6, -58], [20, -55]]),
+  // feet: forward offset (units, toward player) and lift (units)
+  footN: (t) => kf(t, [[0, 9], [7.45, 9], [7.65, 4], [8.3, 7], [13.8, 8], [14.4, 22], [15.2, 30], [16.2, 34], [16.75, 37]]),
+  footF: (t) => kf(t, [[0, -9], [7.45, -9], [7.95, -4], [8.4, -8], [13.8, -7], [14.6, 10], [15.4, 22], [16.4, 30], [16.75, 32]]),
+  footNLift: (t) => Math.max(0, kf(t, [[7.45, 0], [7.55, 3], [7.65, 0], [14.0, 0], [14.6, 6], [15.2, 2], [16.2, 6], [16.75, 0]])),
+  footFLift: (t) => Math.max(0, kf(t, [[7.8, 0], [7.9, 3], [7.95, 0], [8.25, 0], [8.33, 3], [8.4, 0], [14.2, 0], [14.9, 8], [15.6, 3], [16.4, 4], [16.75, 0]])),
 };
 
-// Ball dribble events for scene A/B: {t, kind:'catch'|'floor', hand:'L'|'R', dx(units rel hip), ...}
-// L = player's left hand = screen right.
+// Ball dribble events, side view. hand 'F' = far (left) hand, 'N' = near (right) hand.
 const dribA = [];
 (function build() {
-  // normal low dribbles, left hand, ~0.56s period
   let t = 0.15;
   while (t < 12.3) {
-    const per = t < 6.5 ? 0.56 : t < 10.3 ? 0.5 : 0.95; // slower once slow-mo begins
-    dribA.push({ t, kind: 'catch', hand: 'L', dx: t > 6.8 && t < 10.5 ? 26 : 21 });
-    dribA.push({ t: t + per / 2, kind: 'floor', hand: 'L', dx: t > 6.8 && t < 10.5 ? 28 : 23 });
+    const per = t < 6.5 ? 0.56 : t < 10.3 ? 0.5 : 0.95;
+    dribA.push({ t, kind: 'catch', hand: 'F', dx: 24 });
+    dribA.push({ t: t + per / 2, kind: 'floor', hand: 'F', dx: 27 });
     t += per;
   }
-  // crossover: final left-hand catch, snap across low to the right hand (slow motion)
-  dribA.push({ t: 12.45, kind: 'catch', hand: 'L', dx: 22 });
-  dribA.push({ t: 12.95, kind: 'floor', hand: 'X', dx: 0, cross: true });
-  dribA.push({ t: 13.45, kind: 'catch', hand: 'R', dx: -22 });
-  dribA.push({ t: 14.45, kind: 'floor', hand: 'R', dx: -26 });
-  dribA.push({ t: 15.45, kind: 'catch', hand: 'R', dx: -24 });
-  dribA.push({ t: 16.45, kind: 'floor', hand: 'R', dx: -28 });
-  dribA.push({ t: 17.45, kind: 'catch', hand: 'R', dx: -26 });
+  dribA.push({ t: 12.45, kind: 'catch', hand: 'F', dx: 23 });
+  dribA.push({ t: 12.95, kind: 'floor', hand: 'X', dx: 17, cross: true });
+  dribA.push({ t: 13.45, kind: 'catch', hand: 'N', dx: 16 });
+  dribA.push({ t: 14.45, kind: 'floor', hand: 'N', dx: 20 });
+  dribA.push({ t: 15.45, kind: 'catch', hand: 'N', dx: 17 });
+  dribA.push({ t: 16.45, kind: 'floor', hand: 'N', dx: 21 });
+  dribA.push({ t: 17.45, kind: 'catch', hand: 'N', dx: 18 });
   let u = 17.45;
   while (u < 20) {
-    dribA.push({ t: u + 0.22, kind: 'floor', hand: 'R', dx: -30 });
-    dribA.push({ t: u + 0.44, kind: 'catch', hand: 'R', dx: -27 });
+    dribA.push({ t: u + 0.22, kind: 'floor', hand: 'N', dx: 22 });
+    dribA.push({ t: u + 0.44, kind: 'catch', hand: 'N', dx: 18 });
     u += 0.44;
   }
 })();
 export const DRIBBLE_A = dribA;
 
+// returns ball position in world + its depth side
 export function ballA(t) {
   const ev = DRIBBLE_A;
   let i = 0;
   while (i < ev.length - 2 && ev[i + 1].t < t) i++;
   const a = ev[i], b = ev[i + 1];
+  const zOf = (e) => P.z(e.t) + (e.hand === 'F' ? -0.28 : e.hand === 'N' ? 0.28 : 0);
   const pos = (e) => {
-    const hx = P.hipX(e.t) + e.dx * P_S;
-    const hy = e.kind === 'floor' ? P_GROUND - 5.5 * P_S : P_GROUND - 26 * P_S;
-    return { x: hx, y: hy };
+    const k = depthK(zOf(e));
+    const g = depthY(zOf(e));
+    return { x: P.hipX(e.t) + e.dx * P_S * k, y: e.kind === 'floor' ? g - 5.6 * P_S * k : g - 26 * P_S * k, z: zOf(e) };
   };
   const pa = pos(a), pb = pos(b);
-  let u = clamp((t - a.t) / (b.t - a.t), 0, 1);
-  let yu;
-  if (a.kind === 'catch') yu = Math.pow(u, 1.5); // pushed down, accelerating
-  else yu = 1 - Math.pow(1 - u, 1.5); // rebounding up, decelerating
-  const x = lerp(pa.x, pb.x, a.kind === 'catch' && b.cross ? smooth(u) : u);
-  const y = lerp(pa.y, pb.y, yu);
-  // squash at floor contact
+  const u = clamp((t - a.t) / (b.t - a.t), 0, 1);
+  const yu = a.kind === 'catch' ? Math.pow(u, 1.5) : 1 - Math.pow(1 - u, 1.5);
   const near = Math.min(Math.abs(t - a.t) * (a.kind === 'floor' ? 1 : 99), Math.abs(t - b.t) * (b.kind === 'floor' ? 1 : 99));
-  const squash = near < 0.04 ? 1 - (0.04 - near) * 3 : 1;
   const hand = a.kind === 'catch' ? a.hand : b.hand;
-  return { x, y, squash, hand, crossing: !!(a.cross || b.cross) };
+  return {
+    x: lerp(pa.x, pb.x, u), y: lerp(pa.y, pb.y, yu), z: lerp(pa.z, pb.z, u),
+    squash: near < 0.04 ? 1 - (0.04 - near) * 3 : 1, hand, crossing: !!(a.cross || b.cross),
+  };
 }
 
 // ---------- Scene C (side view: drive + layup) ----------
@@ -176,7 +156,7 @@ export function soundEvents() {
   for (const t of C_DRIB) add(t + 0.26, 'dribble', 0.9);
   add(BALL_C[4][0], 'dribble', 0.7); add(BALL_C[6][0], 'dribble', 0.45); add(BALL_C[8][0], 'dribble', 0.25);
   // sneaker squeaks
-  [[2.3, 0.35], [4.6, 0.3], [6.95, 0.9], [7.15, 0.6], [7.6, 0.85], [8.3, 0.75], [12.35, 1.0], [13.3, 1.0], [13.7, 0.9], [14.3, 0.8], [17.55, 0.9], [18.05, 0.7], [23.42, 0.85], [23.78, 1.0], [25.0, 0.5]]
+  [[2.3, 0.35], [4.6, 0.3], [6.95, 0.9], [7.15, 0.6], [7.6, 0.85], [8.3, 0.75], [12.35, 1.0], [13.3, 1.0], [13.9, 0.9], [14.3, 1.0], [17.55, 0.9], [18.05, 0.7], [23.42, 0.85], [23.78, 1.0], [25.0, 0.5]]
     .forEach(([t, g]) => add(t, 'squeak', g));
   // jersey rustle
   [[1.2, 0.3], [3.4, 0.3], [6.8, 0.6], [7.3, 0.5], [7.7, 0.5], [12.8, 0.7], [14.5, 0.8], [15.8, 0.8], [17.5, 0.6], [21.0, 0.4], [23.9, 0.7], [24.9, 0.5]]
@@ -185,7 +165,8 @@ export function soundEvents() {
   for (const t of STEP_C) add(t, 'step', 0.35);
   [17.75, 18.15, 18.55, 18.95, 19.35].forEach((t) => add(t, 'step', 0.45));
   // stumble
-  add(14.9, 'thud', 0.8); add(15.95, 'thud', 0.9); add(16.75, 'thud', 1.0); add(16.85, 'bodyfall', 1.0);
+  // stumble: feet slip, scramble, falls backward and slides on the hardwood
+  add(14.9, 'thud', 0.7); add(15.6, 'thud', 0.6); add(16.75, 'bodyfall', 1.1); add(16.8, 'slide', 1.0, { len: 2.0 });
   // layup
   add(24.72, 'board', 1.0); add(25.12, 'rim', 0.25); add(25.2, 'swish', 1.0);
   add(25.25, 'crowdroar', 1.0);
@@ -199,5 +180,5 @@ export const NARRATION = [
   { start: 5.75, text: 'Sell the drive in one direction so the defender commits their momentum.' },
   { start: 10.9, text: 'Once their balance shifts, snap a low crossover the other way.' },
   { start: 16.2, text: "By the time they try to recover, their feet can't catch up —" },
-  { start: 21.5, text: 'and the lane is wide open.' },
+  { start: 21.4, text: 'and the lane is wide open.' },
 ];

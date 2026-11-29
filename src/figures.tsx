@@ -269,9 +269,23 @@ export type SidePose = {
   headUp?: number; // deg look up
   mouth?: number;
   pal: Palette; idp: string;
+  flip?: boolean; // face left (mirrored)
+  hair?: 'afro' | 'short';
+  mustache?: boolean;
+  number?: string;
 };
 
 export const SideFigure: React.FC<SidePose> = (p) => {
+  if (!p.flip) return <SideFigureInner {...p} />;
+  const m = (q: Pt) => ({ x: 2 * p.hipX - q.x, y: q.y });
+  return (
+    <g transform={`translate(${2 * p.hipX},0) scale(-1,1)`}>
+      <SideFigureInner {...p} footN={m(p.footN)} footF={m(p.footF)} handN={m(p.handN)} handF={m(p.handF)} />
+    </g>
+  );
+};
+
+const SideFigureInner: React.FC<SidePose> = (p) => {
   const { s, pal } = p;
   const hip: Pt = { x: p.hipX, y: p.ground - p.hipH * s };
   const L1 = 23 * s, L2 = 23.5 * s;
@@ -336,7 +350,7 @@ export const SideFigure: React.FC<SidePose> = (p) => {
         {/* torso */}
         <path d={`M${T(-7.5, 0)} C${T(-9.5, -12)} ${T(-9, -24)} ${T(-6.5, -32)} L${T(5.5, -32)} C${T(9, -24)} ${T(9.5, -12)} ${T(7, 0)} Z`} fill={`url(#sjersey-${p.idp})`} stroke={pal.jerseyDark} strokeWidth={0.8 * s} />
         <path d={`M${T(-6.5, -32)} C${T(-3, -24)} ${T(3, -24)} ${T(5.5, -32)}`} fill={pal.skin} stroke={pal.trim} strokeWidth={1.5 * s} />
-        <text x={hip.x + 1 * s} y={hip.y - 9 * s} textAnchor="middle" fontFamily="DejaVu Serif, serif" fontWeight={700} fontSize={11 * s} fill={pal.trim} stroke={pal.jerseyDark} strokeWidth={0.4 * s} opacity={0.9}>10</text>
+        <text x={hip.x + 1 * s} y={hip.y - 9 * s} transform={p.flip ? `translate(${2 * (hip.x + 1 * s)},0) scale(-1,1)` : undefined} textAnchor="middle" fontFamily="DejaVu Serif, serif" fontWeight={700} fontSize={11 * s} fill={pal.trim} stroke={pal.jerseyDark} strokeWidth={0.4 * s} opacity={0.9}>{p.number ?? '10'}</text>
         {/* neck */}
         <rect x={hip.x - 3 * s} y={hip.y - 40 * s} width={7.5 * s} height={10 * s} rx={3 * s} fill={pal.skin} />
       </g>
@@ -344,19 +358,27 @@ export const SideFigure: React.FC<SidePose> = (p) => {
       <g transform={`rotate(${-hu}, ${headC.x}, ${headC.y + 6 * s})`}>
         <ellipse cx={headC.x} cy={headC.y} rx={10.6 * s} ry={11.6 * s} fill={`url(#sface-${p.idp})`} />
         <path d={`M${headC.x + 9.5 * s},${headC.y - 1 * s} q${3.6 * s},${3 * s} ${0.8 * s},${5.2 * s}`} fill={pal.skin} stroke={pal.skinDark} strokeWidth={0.6 * s} />
-        <g fill={pal.hair}>
-          <ellipse cx={headC.x - 2.5 * s} cy={headC.y - 7.5 * s} rx={11.5 * s} ry={8 * s} />
-          {Array.from({ length: 11 }).map((_, i) => {
-            const a = Math.PI * (0.85 + (i / 10) * 1.2);
-            return <circle key={i} cx={headC.x - 2.5 * s + Math.cos(a) * 11 * s} cy={headC.y - 6 * s + Math.sin(a) * 8.6 * s} r={2.6 * s} />;
-          })}
-        </g>
+        {p.hair === 'short' ? (
+          <path fill={pal.hair} d={`M${headC.x - 10.8 * s},${headC.y + 3 * s} C${headC.x - 12.5 * s},${headC.y - 12 * s} ${headC.x + 4 * s},${headC.y - 17 * s} ${headC.x + 9.6 * s},${headC.y - 5.5 * s} C${headC.x + 5 * s},${headC.y - 8.5 * s} ${headC.x - 2 * s},${headC.y - 7 * s} ${headC.x - 4.5 * s},${headC.y - 2 * s} C${headC.x - 6.5 * s},${headC.y + 2 * s} ${headC.x - 8 * s},${headC.y + 6 * s} ${headC.x - 10.8 * s},${headC.y + 3 * s} Z`} />
+        ) : (
+          <g fill={pal.hair}>
+            <ellipse cx={headC.x - 2.5 * s} cy={headC.y - 7.5 * s} rx={11.5 * s} ry={8 * s} />
+            {Array.from({ length: 11 }).map((_, i) => {
+              const a = Math.PI * (0.85 + (i / 10) * 1.2);
+              return <circle key={i} cx={headC.x - 2.5 * s + Math.cos(a) * 11 * s} cy={headC.y - 6 * s + Math.sin(a) * 8.6 * s} r={2.6 * s} />;
+            })}
+          </g>
+        )}
         <ellipse cx={headC.x - 2 * s} cy={headC.y + 1.4 * s} rx={2.2 * s} ry={3.2 * s} fill={pal.skinDark} />
         <ellipse cx={headC.x + 5.8 * s} cy={headC.y + 0.4 * s} rx={1.5 * s} ry={2.2 * s} fill="#fffaf2" />
         <circle cx={headC.x + 6.4 * s} cy={headC.y + 0.2 * s - hu * 0.03 * s} r={1.15 * s} fill="#1a0b05" />
         <path d={`M${headC.x + 3.8 * s},${headC.y - 3.2 * s} q${2.6 * s},${-1.3 * s} ${5 * s},${0.3 * s}`} stroke={pal.hair} strokeWidth={1.2 * s} fill="none" strokeLinecap="round" />
-        <path d={`M${headC.x + 9.3 * s},${headC.y + 7.6 * s} q${-2 * s},${-0.6 * s} ${-4.4 * s},${0.6 * s} q${2 * s},${1.4 * s} ${4.6 * s},${0.4 * s} Z`} fill={pal.hair} />
-        <path d={`M${headC.x + 8.6 * s},${headC.y + 9.7 * s} l${-2.6 * s},${0.2 * s}`} stroke="#2a0d08" strokeWidth={0.8 * s} strokeLinecap="round" />
+        {p.mustache !== false && <path d={`M${headC.x + 9.3 * s},${headC.y + 7.6 * s} q${-2 * s},${-0.6 * s} ${-4.4 * s},${0.6 * s} q${2 * s},${1.4 * s} ${4.6 * s},${0.4 * s} Z`} fill={pal.hair} />}
+        {(p.mouth ?? 0) > 0.5 ? (
+          <ellipse cx={headC.x + 7.6 * s} cy={headC.y + 9.6 * s} rx={1.6 * s} ry={1.5 * s * (p.mouth ?? 1)} fill="#2a0d08" />
+        ) : (
+          <path d={`M${headC.x + 8.6 * s},${headC.y + 9.7 * s} l${-2.6 * s},${0.2 * s}`} stroke="#2a0d08" strokeWidth={0.8 * s} strokeLinecap="round" />
+        )}
       </g>
       {armDraw(shN, armN, false, 'an')}
       <defs>

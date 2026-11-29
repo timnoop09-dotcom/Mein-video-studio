@@ -101,8 +101,19 @@ def swish(slow):
     x *= 1 + 0.5 * np.sin(2 * np.pi * 34 * t)
     return x * 1.1
 
-GEN = dict(dribble=dribble, rustle=rustle, step=step, thud=thud, bodyfall=bodyfall, board=board, rim=rim, swish=swish)
-GAIN = dict(dribble=0.9, squeak=0.42, rustle=0.5, step=0.5, thud=0.8, bodyfall=0.9, board=0.7, rim=0.4, swish=0.75)
+def slide(slow):
+    n = int(SR * 2.0)
+    tt = np.arange(n) / SR
+    e = np.clip(tt / 0.03, 0, 1) * np.exp(-tt / 0.7)
+    fr = bp(noise(n), 250, 2200) * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * tt))
+    hiss = bp(noise(n), 2500, 8000) * 0.3
+    # skin/shoe squeal on the varnish
+    f = 1500 * (1 + 0.1 * np.sin(2 * np.pi * 30 * tt)) * np.exp(-tt * 0.3)
+    sq = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.35) * 0.25
+    return (fr + hiss + sq) * e * 0.9
+
+GEN = dict(slide=slide, dribble=dribble, rustle=rustle, step=step, thud=thud, bodyfall=bodyfall, board=board, rim=rim, swish=swish)
+GAIN = dict(slide=0.6, dribble=0.9, squeak=0.42, rustle=0.5, step=0.5, thud=0.8, bodyfall=0.9, board=0.7, rim=0.4, swish=0.75)
 
 dry = np.zeros(N)
 slow_bus = np.zeros(N)

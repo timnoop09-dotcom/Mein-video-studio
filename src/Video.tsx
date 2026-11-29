@@ -6,7 +6,7 @@ import { Vignette } from './Arena';
 import { FPS, NARRATION, CUT_C, SLOW_IN, SLOW_OUT, smooth } from './timeline.js';
 
 // Narration clip lengths (seconds) of the generated voice lines
-const DURS = [4.54, 4.63, 4.27, 3.8, 2.5];
+const DURS = [4.17, 4.28, 3.74, 3.4, 1.71];
 
 const Captions: React.FC<{ t: number }> = ({ t }) => {
   const idx = NARRATION.findIndex((n, i) => t >= n.start - 0.15 && t < n.start + DURS[i] + 0.5);

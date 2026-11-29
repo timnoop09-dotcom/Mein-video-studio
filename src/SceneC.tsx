@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { SideFigure, PLAYER, Ball } from './figures';
+import { SideFigure, PLAYER, DEFENDER, Ball } from './figures';
 import { Crowd, makeCrowd, Beams, Dust } from './Arena';
 import { W, H, C, C_S, C_GROUND, RIM, BOARD_X, BALL_C, BALL_C_RELEASE, C_DRIB, kf, smooth, clamp, lerp } from './timeline.js';
 
@@ -207,6 +207,20 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
         </g>
         <ellipse cx={hipX + 4 * S} cy={C_GROUND + 3} rx={22 * S * (1 - clamp((hipH - 44) / 60, 0, 0.5))} ry={4 * S} fill="url(#shadowC)" />
         <ellipse cx={ball.x} cy={C_GROUND + 2} rx={R * 1.1} ry={R * 0.3} fill="#1a0a03" opacity={0.35 * clamp(1 - (C_GROUND - ball.y) / 500, 0.1, 1)} />
+        {/* the defender, still sitting where he slid to */}
+        {(() => {
+          const dx = -1660, ds = S * 1.1, g = C_GROUND + 30;
+          const f = (u: number) => dx - u * ds;
+          return (
+            <g>
+              <ellipse cx={dx - 6 * ds} cy={g + 3} rx={30 * ds} ry={4 * ds} fill="url(#shadowC)" />
+              <SideFigure idp="dC" pal={DEFENDER} s={ds} hipX={dx} ground={g} hipH={7.5} lean={-55 + Math.sin(t * 2) * 2}
+                footN={{ x: f(37), y: g - 2.5 * ds }} footF={{ x: f(32), y: g - 2.5 * ds }}
+                handN={{ x: f(-22), y: g - 3 * ds }} handF={{ x: f(-19), y: g - 3 * ds }}
+                flip hair="short" mustache={false} number="4" headUp={kf(t, [[20, 10], [21, -10]])} mouth={1} />
+            </g>
+          );
+        })()}
         {figure}
         {/* ball (behind net/front rim once at the rim) */}
         <Ball id="bC" x={ball.x} y={ball.y} r={R} rot={t * 520} squash={ball.sq} />
