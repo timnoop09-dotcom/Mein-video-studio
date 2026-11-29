@@ -4,14 +4,14 @@ import {T, clamp01, ramp, states} from './timeline';
 
 // Voiceover lines: start time (s) + duration, matching audio/mix.py
 const VO: {t: number; d: number; text: string}[] = [
-  {t: 0.4, d: 2.24, text: 'Final second. Tie game.'},
-  {t: 2.9, d: 2.28, text: 'Ten thousand people screaming —'},
-  {t: 5.5, d: 3.54, text: 'yet inside his mind, everything goes dead silent.'},
-  {t: 9.5, d: 1.83, text: 'This is the flow state.'},
-  {t: 11.8, d: 6.61, text: 'His brain filters out every distraction, locks onto a single target, and makes time feel like it’s slowing down.'},
-  {t: 18.8, d: 1.9, text: 'No more overthinking.'},
-  {t: 20.9, d: 3.22, text: 'Just muscle memory, breath, and that glowing rim.'},
-  {t: 24.5, d: 4.03, text: 'When the mind lets go completely, the body hits the shot on its own.'},
+  {t: 0.4, d: 2.21, text: 'Final second. Tie game.'},
+  {t: 2.9, d: 1.74, text: 'Ten thousand people, screaming…'},
+  {t: 5.5, d: 3.32, text: 'Yet inside his mind, everything goes dead silent.'},
+  {t: 9.5, d: 1.35, text: 'This is the flow state.'},
+  {t: 11.8, d: 6.65, text: 'His brain filters out every distraction, locks onto a single target, and makes time feel like it’s slowing down.'},
+  {t: 18.8, d: 1.35, text: 'No more overthinking.'},
+  {t: 20.9, d: 3.41, text: 'Just muscle memory, breath, and that glowing rim.'},
+  {t: 24.5, d: 4.05, text: 'When the mind lets go completely, the body hits the shot on its own.'},
 ];
 
 const Caption: React.FC<{s: number}> = ({s}) => {

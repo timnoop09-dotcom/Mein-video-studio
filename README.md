@@ -14,7 +14,7 @@ championship game, told as the player's brain drops into the flow state.
 - **Overlays** (`src/Overlay.tsx`): scoreboard, word-by-word captions, title, vignette, light flash.
 - **Audio** (`audio/`): no music. All foley (crowd, muffled silence, heartbeat, breathing,
   leather creak, slow-motion whoosh, net swish, crowd explosion, sneaker squeaks) is synthesized
-  by `audio/mix.py`; the narrator is Kokoro TTS (voice `am_onyx`, `audio/gen_vo.py`).
+  by `audio/mix.py`; the narrator is Kokoro TTS (blend of `am_michael` + `am_fenrir`, phrased with natural pauses, `audio/gen_vo.py`).
   The finished mix lives in `public/mix.wav`.
 
 ### Commands
