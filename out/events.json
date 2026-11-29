@@ -1,0 +1,604 @@
+{
+ "events": [
+  {
+   "t": 0.43,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 0.99,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 1.2,
+   "type": "rustle",
+   "gain": 0.3,
+   "slow": false
+  },
+  {
+   "t": 1.55,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 2.11,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 2.3,
+   "type": "squeak",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 2.67,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 3.23,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 3.4,
+   "type": "rustle",
+   "gain": 0.3,
+   "slow": false
+  },
+  {
+   "t": 3.79,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 4.35,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 4.6,
+   "type": "squeak",
+   "gain": 0.3,
+   "slow": false
+  },
+  {
+   "t": 4.91,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 5.47,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 6.03,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 6.59,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 6.8,
+   "type": "rustle",
+   "gain": 0.6,
+   "slow": false
+  },
+  {
+   "t": 6.95,
+   "type": "squeak",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 7.12,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 7.15,
+   "type": "squeak",
+   "gain": 0.6,
+   "slow": false
+  },
+  {
+   "t": 7.3,
+   "type": "rustle",
+   "gain": 0.5,
+   "slow": false
+  },
+  {
+   "t": 7.6,
+   "type": "squeak",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 7.62,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 7.7,
+   "type": "rustle",
+   "gain": 0.5,
+   "slow": false
+  },
+  {
+   "t": 8.12,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 8.3,
+   "type": "squeak",
+   "gain": 0.75,
+   "slow": false
+  },
+  {
+   "t": 8.62,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 9.12,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 9.62,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 10.12,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 10.845,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": true
+  },
+  {
+   "t": 11.795,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": true
+  },
+  {
+   "t": 12.35,
+   "type": "squeak",
+   "gain": 1,
+   "slow": true
+  },
+  {
+   "t": 12.745,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": true
+  },
+  {
+   "t": 12.8,
+   "type": "rustle",
+   "gain": 0.7,
+   "slow": true
+  },
+  {
+   "t": 12.95,
+   "type": "dribble",
+   "gain": 1.25,
+   "slow": true
+  },
+  {
+   "t": 13.3,
+   "type": "squeak",
+   "gain": 1,
+   "slow": true
+  },
+  {
+   "t": 13.7,
+   "type": "squeak",
+   "gain": 0.9,
+   "slow": true
+  },
+  {
+   "t": 14.3,
+   "type": "squeak",
+   "gain": 0.8,
+   "slow": true
+  },
+  {
+   "t": 14.45,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": true
+  },
+  {
+   "t": 14.5,
+   "type": "rustle",
+   "gain": 0.8,
+   "slow": true
+  },
+  {
+   "t": 14.9,
+   "type": "thud",
+   "gain": 0.8,
+   "slow": true
+  },
+  {
+   "t": 15.8,
+   "type": "rustle",
+   "gain": 0.8,
+   "slow": true
+  },
+  {
+   "t": 15.95,
+   "type": "thud",
+   "gain": 0.9,
+   "slow": true
+  },
+  {
+   "t": 16.45,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": true
+  },
+  {
+   "t": 16.75,
+   "type": "thud",
+   "gain": 1,
+   "slow": true
+  },
+  {
+   "t": 16.85,
+   "type": "bodyfall",
+   "gain": 1,
+   "slow": true
+  },
+  {
+   "t": 17.5,
+   "type": "rustle",
+   "gain": 0.6,
+   "slow": false
+  },
+  {
+   "t": 17.55,
+   "type": "squeak",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 17.67,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 17.75,
+   "type": "step",
+   "gain": 0.45,
+   "slow": false
+  },
+  {
+   "t": 18.05,
+   "type": "squeak",
+   "gain": 0.7,
+   "slow": false
+  },
+  {
+   "t": 18.11,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 18.15,
+   "type": "step",
+   "gain": 0.45,
+   "slow": false
+  },
+  {
+   "t": 18.55,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 18.55,
+   "type": "step",
+   "gain": 0.45,
+   "slow": false
+  },
+  {
+   "t": 18.95,
+   "type": "step",
+   "gain": 0.45,
+   "slow": false
+  },
+  {
+   "t": 18.99,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 19.35,
+   "type": "step",
+   "gain": 0.45,
+   "slow": false
+  },
+  {
+   "t": 19.43,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 19.87,
+   "type": "dribble",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 20.12,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 20.26,
+   "type": "dribble",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 20.38,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 20.64,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 20.78,
+   "type": "dribble",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 20.9,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 21,
+   "type": "rustle",
+   "gain": 0.4,
+   "slow": false
+  },
+  {
+   "t": 21.16,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 21.3,
+   "type": "dribble",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 21.42,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 21.68,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 21.82,
+   "type": "dribble",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 21.94,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 22.2,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 22.34,
+   "type": "dribble",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 22.46,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 22.72,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 22.86,
+   "type": "dribble",
+   "gain": 0.9,
+   "slow": false
+  },
+  {
+   "t": 22.98,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 23.24,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 23.42,
+   "type": "squeak",
+   "gain": 0.85,
+   "slow": false
+  },
+  {
+   "t": 23.42,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 23.78,
+   "type": "squeak",
+   "gain": 1,
+   "slow": false
+  },
+  {
+   "t": 23.78,
+   "type": "step",
+   "gain": 0.35,
+   "slow": false
+  },
+  {
+   "t": 23.9,
+   "type": "rustle",
+   "gain": 0.7,
+   "slow": false
+  },
+  {
+   "t": 24.72,
+   "type": "board",
+   "gain": 1,
+   "slow": false
+  },
+  {
+   "t": 24.9,
+   "type": "rustle",
+   "gain": 0.5,
+   "slow": false
+  },
+  {
+   "t": 24.95,
+   "type": "thud",
+   "gain": 0.55,
+   "slow": false
+  },
+  {
+   "t": 25,
+   "type": "squeak",
+   "gain": 0.5,
+   "slow": false
+  },
+  {
+   "t": 25.12,
+   "type": "rim",
+   "gain": 0.25,
+   "slow": false
+  },
+  {
+   "t": 25.2,
+   "type": "swish",
+   "gain": 1,
+   "slow": false
+  },
+  {
+   "t": 25.25,
+   "type": "crowdroar",
+   "gain": 1,
+   "slow": false
+  },
+  {
+   "t": 25.72,
+   "type": "dribble",
+   "gain": 0.7,
+   "slow": false
+  },
+  {
+   "t": 26.5,
+   "type": "dribble",
+   "gain": 0.45,
+   "slow": false
+  },
+  {
+   "t": 26.98,
+   "type": "dribble",
+   "gain": 0.25,
+   "slow": false
+  }
+ ],
+ "narration": [
+  {
+   "start": 0.7,
+   "text": "An ankle breaker isn't magic — it's weight transfer and timing."
+  },
+  {
+   "start": 5.75,
+   "text": "Sell the drive in one direction so the defender commits their momentum."
+  },
+  {
+   "start": 10.9,
+   "text": "Once their balance shifts, snap a low crossover the other way."
+  },
+  {
+   "start": 16.2,
+   "text": "By the time they try to recover, their feet can't catch up —"
+  },
+  {
+   "start": 21.5,
+   "text": "and the lane is wide open."
+  }
+ ],
+ "slowIn": 10.3,
+ "slowOut": 17.4
+}

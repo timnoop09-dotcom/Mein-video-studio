@@ -1,0 +1,27 @@
+{
+  "name": "mein-video-studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "render": "node scripts/dump-events.mjs && npx remotion render src/index.ts AnkleBreaker out/video.mp4 --codec=h264 --crf=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/timnoop09-dotcom/Mein-video-studio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/timnoop09-dotcom/Mein-video-studio/issues"
+  },
+  "homepage": "https://github.com/timnoop09-dotcom/Mein-video-studio#readme",
+  "dependencies": {
+    "@remotion/cli": "^4.0.300",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.300"
+  }
+}
