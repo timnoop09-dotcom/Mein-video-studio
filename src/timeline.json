@@ -1,0 +1,29 @@
+{
+  "fps": 30,
+  "duration": 37.5,
+  "vo": [
+    {"file": "vo/line_00.wav", "start": 0.5},
+    {"file": "vo/line_01.wav", "start": 2.9},
+    {"file": "vo/line_02.wav", "start": 5.9},
+    {"file": "vo/line_03.wav", "start": 11.9},
+    {"file": "vo/line_04.wav", "start": 22.0},
+    {"file": "vo/line_05.wav", "start": 31.9},
+    {"file": "vo/line_06.wav", "start": 34.0}
+  ],
+  "slowmoStart": 6.0,
+  "contact": 20.6,
+  "analysisStart": 23.8,
+  "endCardStart": 31.6,
+  "bball": {
+    "dribbles": [0.35, 0.85, 1.35, 1.8, 2.25, 2.7, 3.15, 3.6, 4.05, 4.5, 4.95],
+    "squeaks": [1.25, 2.95, 4.75, 5.4, 5.85],
+    "steps": [1.5, 1.95, 2.4, 2.85, 3.3, 3.75, 4.2, 4.65, 5.1, 5.45, 5.85],
+    "land": 22.6
+  },
+  "soccer": {
+    "touches": [0.4, 1.0, 1.6, 2.2, 2.8, 3.4, 4.0, 4.6],
+    "flick": 5.1,
+    "pivots": [2.5, 4.3, 5.8],
+    "land": 21.3
+  }
+}
