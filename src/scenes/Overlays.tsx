@@ -26,10 +26,8 @@ export const TitleCard: React.FC = () => {
             fontSize: 210,
             lineHeight: 1,
             letterSpacing: 6,
-            background: `linear-gradient(100deg, #8a8f99 0%, #ffffff ${sweep - 20}%, #fff7e0 ${sweep}%, #9aa0aa ${sweep + 25}%, #6d727c 100%)`,
-            WebkitBackgroundClip: 'text',
-            color: 'transparent',
-            filter: 'drop-shadow(0 0 30px rgba(200,16,46,0.75)) drop-shadow(0 8px 10px rgba(0,0,0,0.9))',
+            color: `hsl(220, 8%, ${78 + 16 * Math.max(0, Math.sin(((sweep + 120) / 340) * Math.PI))}%)`,
+            textShadow: '0 2px 0 #5d626c, 0 5px 0 #3a3e46, 0 0 34px rgba(200,16,46,0.85), 0 10px 18px rgba(0,0,0,0.9)',
           }}
         >
           BETRAYAL
@@ -106,8 +104,8 @@ export const Caption: React.FC<{text: string; dur: number; highlight?: string[];
                 fontSize: size,
                 letterSpacing: 1.5,
                 color: hl ? '#ff2d3d' : '#ffffff',
-                opacity: on ? 1 : 0,
-                transform: `scale(${on ? pop : 0.6})`,
+                visibility: on ? 'visible' : 'hidden',
+                transform: on ? `scale(${pop})` : undefined,
                 textShadow: '0 0 4px #000, 0 4px 0 #000, 0 6px 22px rgba(0,0,0,0.9)',
                 WebkitTextStroke: '2px rgba(0,0,0,0.7)',
               }}
