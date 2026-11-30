@@ -1,0 +1,4 @@
+node_modules/
+out/*.jpg
+assets/piper/
+assets/vo/raw*.wav

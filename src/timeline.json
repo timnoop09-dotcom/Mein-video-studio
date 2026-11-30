@@ -1,0 +1,62 @@
+{
+  "fps": 30,
+  "duration": 40,
+  "cuts": [
+    6.0,
+    11.5,
+    17.5,
+    23.5,
+    29.5,
+    34.0
+  ],
+  "vo": [
+    {
+      "start": 0.8,
+      "file": "l1.wav",
+      "text": "Behind the glittering facades of Los Angeles… a storm is brewing.",
+      "dur": 3.918
+    },
+    {
+      "start": 5.4,
+      "file": "l2.wav",
+      "text": "At the center of it all: the Los Angeles Clippers.",
+      "dur": 3.212
+    },
+    {
+      "start": 9.2,
+      "file": "l3.wav",
+      "text": "The allegation? Systematic circumvention of the salary cap.",
+      "dur": 4.04
+    },
+    {
+      "start": 13.6,
+      "file": "l4.wav",
+      "text": "Secret payments. Hidden deals… slipping past the NBA’s strict rules.",
+      "dur": 4.576
+    },
+    {
+      "start": 19.0,
+      "file": "l5.wav",
+      "text": "But now… the FBI is stepping in.",
+      "dur": 1.626
+    },
+    {
+      "start": 21.3,
+      "file": "l6.wav",
+      "text": "Federal investigators are combing through contracts, accounts, and the people behind them.",
+      "dur": 5.075
+    },
+    {
+      "start": 27.0,
+      "file": "l7.wav",
+      "text": "This is no longer just about league sanctions.",
+      "dur": 2.602
+    },
+    {
+      "start": 30.4,
+      "file": "l8.wav",
+      "text": "This is about federal law… and a scandal that could shake the entire league.",
+      "dur": 3.835
+    }
+  ]
+}
