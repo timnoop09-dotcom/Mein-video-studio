@@ -1,0 +1,4 @@
+node_modules/
+build/
+out/*
+!out/video.mp4
