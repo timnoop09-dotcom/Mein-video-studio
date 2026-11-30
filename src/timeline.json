@@ -1,0 +1,183 @@
+{
+ "total": 1742,
+ "shots": {
+  "arena": [
+   0,
+   138
+  ],
+  "trophy": [
+   138,
+   195
+  ],
+  "lineup": [
+   195,
+   300
+  ],
+  "coachAlone": [
+   300,
+   396
+  ],
+  "laptop": [
+   396,
+   468
+  ],
+  "coachShock": [
+   468,
+   525
+  ],
+  "team": [
+   525,
+   669
+  ],
+  "coachLooks": [
+   669,
+   720
+  ],
+  "coachLine": [
+   720,
+   790
+  ],
+  "defend": [
+   790,
+   870
+  ],
+  "hiding": [
+   1373,
+   1445
+  ],
+  "blackout": [
+   1445,
+   1472
+  ],
+  "vote": [
+   1472,
+   1742
+  ]
+ },
+ "alibis": [
+  [
+   870,
+   976
+  ],
+  [
+   976,
+   1073
+  ],
+  [
+   1073,
+   1185
+  ],
+  [
+   1185,
+   1279
+  ],
+  [
+   1279,
+   1373
+  ]
+ ],
+ "vo": [
+  {
+   "id": "n01",
+   "at": 15,
+   "dur": 3.69,
+   "text": "Tomorrow night... the biggest game of their lives begins."
+  },
+  {
+   "id": "n02",
+   "at": 140,
+   "dur": 1.741,
+   "text": "The NBA Finals."
+  },
+  {
+   "id": "n03",
+   "at": 197,
+   "dur": 3.093,
+   "text": "Five players. One dream. One championship."
+  },
+  {
+   "id": "n04",
+   "at": 302,
+   "dur": 2.571,
+   "text": "But tonight... something went terribly wrong."
+  },
+  {
+   "id": "n05",
+   "at": 398,
+   "dur": 3.958,
+   "text": "Someone leaked the team's secret game plan to their biggest rivals."
+  },
+  {
+   "id": "n06",
+   "at": 527,
+   "dur": 4.326,
+   "text": "The coach knows the information could only have come from one of these five players."
+  },
+  {
+   "id": "n07",
+   "at": 674,
+   "dur": 1.591,
+   "text": "He looks at them and says:"
+  },
+  {
+   "id": "c01",
+   "at": 727,
+   "dur": 1.962,
+   "text": "One of you betrayed this team."
+  },
+  {
+   "id": "n08",
+   "at": 793,
+   "dur": 2.392,
+   "text": "One by one... they defend themselves."
+  },
+  {
+   "id": "p_marcus",
+   "at": 875,
+   "dur": 3.045,
+   "text": "Me? I'm the captain! Why would I sell out my own team?"
+  },
+  {
+   "id": "p_jayden",
+   "at": 981,
+   "dur": 2.759,
+   "text": "I was in my hotel room all night. I swear, Coach!"
+  },
+  {
+   "id": "p_anthony",
+   "at": 1078,
+   "dur": 3.258,
+   "text": "Fifteen years in this league. I have never betrayed anyone."
+  },
+  {
+   "id": "p_chris",
+   "at": 1190,
+   "dur": 2.661,
+   "text": "Check my phone. I wasn't even online last night."
+  },
+  {
+   "id": "p_daniel",
+   "at": 1284,
+   "dur": 2.647,
+   "text": "Why is everybody looking at me? It wasn't me!"
+  },
+  {
+   "id": "n09",
+   "at": 1378,
+   "dur": 1.784,
+   "text": "But one of them... is lying."
+  },
+  {
+   "id": "n10",
+   "at": 1481,
+   "dur": 1.515,
+   "text": "Who is the traitor?"
+  },
+  {
+   "id": "n11",
+   "at": 1545,
+   "dur": 1.285,
+   "text": "You decide."
+  }
+ ]
+}

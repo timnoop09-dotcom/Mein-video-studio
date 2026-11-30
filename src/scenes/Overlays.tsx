@@ -288,3 +288,32 @@ export const Flash: React.FC<{color?: string; len?: number; peak?: number}> = ({
   const op = interpolate(f, [0, 1, len], [peak, peak, 0], clamp);
   return <AbsoluteFill style={{background: color, opacity: op}} />;
 };
+
+// ------------------------------------------- Spoken alibi (player colour)
+export const Quote: React.FC<{text: string; dur: number; look: Look}> = ({text, dur, look}) => {
+  const f = useCurrentFrame();
+  const total = dur * 30;
+  const words = text.split(' ');
+  const chars = words.reduce((a, w) => a + w.length + 1, 0);
+  const op = interpolate(f, [0, 3, total + 2, total + 9], [0, 1, 1, 0], clamp);
+  const accent = look.id === 'anthony' ? look.trim : look.id === 'chris' ? '#ffffff' : look.jersey;
+  let acc = 0;
+  return (
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 1290, opacity: op}}>
+      <div style={{width: 920, textAlign: 'center', lineHeight: 1.16, background: 'rgba(5,6,10,0.55)', borderLeft: `10px solid ${accent}`, borderRadius: 12, padding: '14px 22px'}}>
+        {words.map((w, i) => {
+          const at = (acc / chars) * total;
+          acc += w.length + 1;
+          const on = f >= at - 1;
+          return (
+            <span key={i} style={{display: 'inline-block', margin: '0 8px', fontFamily: ANTON, fontSize: 60, color: '#ffffff', visibility: on ? 'visible' : 'hidden', textShadow: '0 3px 0 #000, 0 6px 18px rgba(0,0,0,0.9)'}}>
+              {i === 0 ? '“' : ''}
+              {w.toUpperCase()}
+              {i === words.length - 1 ? '”' : ''}
+            </span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};

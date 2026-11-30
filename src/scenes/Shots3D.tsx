@@ -6,7 +6,16 @@ import {COACH, PLAYERS, Look} from '../three/cast';
 import {Cam, Env, V3, lerp3, ease, Spot, clamp01} from '../three/common';
 import {Arena, Trophy} from '../three/Arena';
 import {LockerRoom} from '../three/LockerRoom';
-import coachEnv from '../../public/audio/coach_env.json';
+import lipsync from '../../public/audio/lipsync.json';
+import {SHOTS, voAt} from '../timeline';
+
+const LIP = lipsync as Record<string, number[]>;
+// Mouth opening for a speaker `id` at local frame `f` of a shot whose voice starts `offset` frames in.
+const mouth = (id: string, f: number, offset: number) => {
+  const env = LIP[id] ?? [];
+  const i = f - offset;
+  return i >= 0 && i < env.length ? env[i] : 0;
+};
 
 const W = 1080;
 const H = 1920;
@@ -235,9 +244,7 @@ export const CoachLooksShot: React.FC = () => {
 export const CoachLineShot: React.FC = () => {
   const f = useCurrentFrame();
   const t = (f + 720) / 30;
-  const env = coachEnv as number[];
-  const idx = f - 7; // c01 starts 7 frames into this shot
-  const a = idx >= 0 && idx < env.length ? env[idx] : 0;
+  const a = mouth('c01', f, voAt('c01') - SHOTS.coachLine[0]);
   const p = ease(f / 70);
   const headY = 2.02 * COACH.height;
   return (
@@ -257,32 +264,74 @@ export const CoachLineShot: React.FC = () => {
   );
 };
 
-export const CLOSE_LEN = 19;
-
-export const CloseupShot: React.FC = () => {
+// "One by one... they defend themselves." – slow track along the line-up.
+export const DefendShot: React.FC = () => {
   const f = useCurrentFrame();
-  const i = Math.min(4, Math.floor(f / CLOSE_LEN));
-  const lf = f - i * CLOSE_LEN;
-  const look = PLAYERS[i];
-  const t = (f + 790) / 30;
+  const len = SHOTS.defend[1] - SHOTS.defend[0];
+  const t = (f + SHOTS.defend[0]) / 30;
+  const p = ease(f / len);
+  return (
+    <Canvas exposure={1.05} env={0.3}>
+      <Cam pos={lerp3([3.2, 1.7, 3.2], [-2.6, 1.75, 3.6], p)} target={lerp3([1.2, 1.75, LOCKER_Z], [-1.0, 1.75, LOCKER_Z], p)} fov={44} roll={0.02} />
+      <LockerRoom mood="team" lights={0.85} />
+      <Team f={f + 500} t={t} />
+    </Canvas>
+  );
+};
+
+// Per-player body language while giving their alibi.
+const alibiExpr = (look: Look, f: number, a: number): Partial<Expr> => {
+  const t = f / 30;
+  const b = blink(f, 3, 75);
+  const talkHead = {headPitch: a * 0.05 + Math.sin(t * 2.2) * 0.02, headYaw: Math.sin(t * 1.3) * 0.06, mouthOpen: Math.min(1, a * 1.3)};
+  switch (look.id) {
+    case 'marcus': // indignant captain
+      return {...talkHead, browAngle: -0.15, browRaise: 0.014 + a * 0.01, lid: 0.12 + b * 0.88, smile: -0.3, lookX: 0.05};
+    case 'jayden': // pleading rookie
+      return {...talkHead, browAngle: -0.85, browRaise: 0.016, lid: 0.02 + b * 0.98, smile: -0.5, gulp: (Math.sin(t * 3) + 1) / 2};
+    case 'anthony': // calm, cold veteran
+      return {...talkHead, headYaw: 0.02, browAngle: 0.35, lid: 0.4 + b * 0.6, smile: -0.2, lookX: 0};
+    case 'chris': // defensive, irritated
+      return {...talkHead, browAngle: 0.65, lid: 0.3 + b * 0.7, smile: -0.8, lookX: Math.sin(t * 2) * 0.12, sweat: (t * 0.5) % 1};
+    default: // panicking
+      return {...talkHead, browAngle: -0.7, browRaise: 0.012, lid: 0.05 + b * 0.95, smile: -0.6, lookX: Math.sign(Math.sin(t * 5)) * 0.25, sweat: (t * 0.6) % 1, headYaw: Math.sin(t * 4) * 0.08};
+  }
+};
+
+export const AlibiShot: React.FC<{index: number; range: readonly [number, number]}> = ({index, range}) => {
+  const f = useCurrentFrame();
+  const look = PLAYERS[index];
+  const id = `p_${look.id}`;
+  const len = range[1] - range[0];
+  const a = mouth(id, f, voAt(id) - range[0]);
+  const t = (f + range[0]) / 30;
   const headY = 2.02 * look.height;
-  const x = lockerX(i);
-  const z = LOCKER_Z + lockerZ(i);
-  const s = i % 2 ? 1 : -1;
-  const p = ease(lf / CLOSE_LEN);
+  const x = lockerX(index);
+  const z = LOCKER_Z + lockerZ(index);
+  const s = index % 2 ? 1 : -1;
+  const p = ease(f / len);
+  const low = look.id === 'anthony' ? -0.25 : 0;
+  const gesture = Math.min(1, a * 1.5);
   return (
     <Canvas exposure={1.1} env={0.35}>
       <Cam
-        pos={add([x + s * 0.2, headY - 0.04, z + 2.15 - p * 0.3], shake(lf, 0.006, i))}
+        pos={add([x + s * (0.45 - p * 0.25), headY - 0.04 + low, z + 2.3 - p * 0.45], shake(f, 0.003, index))}
         target={[x, headY - 0.2, z]}
         fov={40}
-        roll={s * 0.045}
+        roll={s * 0.03}
       />
       <LockerRoom mood="team" lights={0.85} />
-      <Character look={look} t={t} position={[x, 0, z]} expr={nervous(look, lf * 1.6 + 7, 1.2)} />
-      {/* neighbours in the background for depth */}
+      <Character
+        look={look}
+        t={t}
+        position={[x, 0, z]}
+        expr={alibiExpr(look, f, a)}
+        pose={{armL: [-0.25 - gesture * 0.35, 0.16], armR: [-0.1 - gesture * 0.15, 0.14], elbowL: 0.5 + gesture * 0.6, elbowR: 0.25}}
+      />
       {PLAYERS.map((pl, j) =>
-        j === i ? null : <Character key={pl.id} look={pl} t={t} position={[lockerX(j), 0, LOCKER_Z + lockerZ(j)]} expr={nervous(pl, f, 1)} />,
+        j === index ? null : (
+          <Character key={pl.id} look={pl} t={t} position={[lockerX(j), 0, LOCKER_Z + lockerZ(j)]} expr={{...nervous(pl, f + j * 9, 1), lookX: (x - lockerX(j)) * 0.25}} />
+        ),
       )}
       <Spot pos={[x + s * 1.2, headY + 0.8, z + 1.6]} target={[x, headY, z]} intensity={18} angle={0.4} penumbra={1} color="#ffe3c2" shadow={false} />
       <Spot pos={[x - s * 1.0, headY + 0.4, z - 1.0]} target={[x, headY, z]} intensity={22} angle={0.5} penumbra={1} color="#5d8bff" shadow={false} />
@@ -300,8 +349,9 @@ export const flicker = (f: number) => {
 
 export const HidingShot: React.FC = () => {
   const f = useCurrentFrame();
-  const t = (f + 885) / 30;
-  const p = ease(f / 69);
+  const len = SHOTS.hiding[1] - SHOTS.hiding[0];
+  const t = (f + SHOTS.hiding[0]) / 30;
+  const p = ease(f / len);
   const L = flicker(f);
   return (
     <Canvas exposure={1.05} env={0.3 * L + 0.02}>

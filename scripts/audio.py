@@ -1,28 +1,90 @@
-"""Builds the complete 40 s soundtrack for THE NBA BETRAYAL – EPISODE 1.
+"""Builds the complete soundtrack for THE NBA BETRAYAL – EPISODE 1.
 
- * processes the Kokoro voice lines (deeper cinematic narrator, coach in a room)
+ * plans the shot/voice timeline from the real voice-line lengths
+   (writes src/timeline.json, read by the Remotion code)
+ * processes the Kokoro voice lines (light, natural-sounding treatment)
  * synthesises the suspense score + sound design with numpy
- * ducks music under the voice and masters to streaming loudness
- * writes public/audio/mix.wav and public/audio/coach_env.json (lip sync)
+ * ducks music under the voices and masters to streaming loudness
+ * writes public/audio/mix.wav and public/audio/lipsync.json
 
 Usage: python3 scripts/audio.py   (run from repo root, after scripts/voice.py)
 """
-import json, subprocess, os
+import json, subprocess, os, math
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 
-SR = 48000
-DUR = 40.0
-N = int(SR * DUR)
 FPS = 30
+SR = 48000
 rng = np.random.default_rng(42)
 os.makedirs("public/audio", exist_ok=True)
-os.makedirs("build/vo", exist_ok=True)
 
-# Voice-over placements in frames (keep in sync with src/timeline.ts)
-VO_AT = {"n01": 15, "n02": 140, "n03": 197, "n04": 302, "n05": 398, "n06": 527, "n07": 674,
-         "c01": 727, "n08": 792, "n09": 886, "n10": 990, "n11": 1046}
+# ------------------------------------------------------------------ plan
+raw = json.load(open("build/vo/raw_durations.json"))
+fr = lambda sec: math.ceil(sec * FPS)
+PLAYERS = ["marcus", "jayden", "anthony", "chris", "daniel"]
+
+# Fixed first part (arena -> coach's line); voice start frames.
+VO_AT = {"n01": 15, "n02": 140, "n03": 197, "n04": 302, "n05": 398, "n06": 527, "n07": 674, "c01": 727}
+SHOTS = {
+    "arena": [0, 138], "trophy": [138, 195], "lineup": [195, 300], "coachAlone": [300, 396],
+    "laptop": [396, 468], "coachShock": [468, 525], "team": [525, 669], "coachLooks": [669, 720],
+    "coachLine": [720, 790],
+}
+cur = 790
+VO_AT["n08"] = cur + 3
+SHOTS["defend"] = [cur, cur + fr(raw["n08"]) + 8]
+cur = SHOTS["defend"][1]
+ALIBIS = []
+for pid in PLAYERS:
+    vid = f"p_{pid}"
+    VO_AT[vid] = cur + 5
+    length = fr(raw[vid]) + 14
+    ALIBIS.append([cur, cur + length])
+    cur += length
+VO_AT["n09"] = cur + 5
+SHOTS["hiding"] = [cur, cur + max(72, fr(raw["n09"]) + 18)]
+cur = SHOTS["hiding"][1]
+SHOTS["blackout"] = [cur, cur + 27]
+cur += 27
+VOTE_LEN = 270
+SHOTS["vote"] = [cur, cur + VOTE_LEN]
+VO_AT["n10"] = cur + 9
+VO_AT["n11"] = cur + 9 + fr(raw["n10"]) + 18
+TOTAL = cur + VOTE_LEN
+
+TEXT = {
+    "n01": "Tomorrow night... the biggest game of their lives begins.",
+    "n02": "The NBA Finals.",
+    "n03": "Five players. One dream. One championship.",
+    "n04": "But tonight... something went terribly wrong.",
+    "n05": "Someone leaked the team's secret game plan to their biggest rivals.",
+    "n06": "The coach knows the information could only have come from one of these five players.",
+    "n07": "He looks at them and says:",
+    "c01": "One of you betrayed this team.",
+    "n08": "One by one... they defend themselves.",
+    "p_marcus": "Me? I'm the captain! Why would I sell out my own team?",
+    "p_jayden": "I was in my hotel room all night. I swear, Coach!",
+    "p_anthony": "Fifteen years in this league. I have never betrayed anyone.",
+    "p_chris": "Check my phone. I wasn't even online last night.",
+    "p_daniel": "Why is everybody looking at me? It wasn't me!",
+    "n09": "But one of them... is lying.",
+    "n10": "Who is the traitor?",
+    "n11": "You decide.",
+}
+json.dump({
+    "total": TOTAL, "shots": SHOTS, "alibis": ALIBIS,
+    "vo": [{"id": k, "at": v, "dur": raw[k], "text": TEXT[k]} for k, v in VO_AT.items()],
+}, open("src/timeline.json", "w"), indent=1)
+
+DUR = TOTAL / FPS
+N = int(SR * DUR)
+T = lambda frame: frame / FPS
+T_DEFEND = T(SHOTS["defend"][0])
+T_HIDE = T(SHOTS["hiding"][0])
+T_BLACK = T(SHOTS["blackout"][0])
+T_VOTE = T(SHOTS["vote"][0])
+print(f"total {TOTAL} frames = {DUR:.2f}s; alibis {T(ALIBIS[0][0]):.1f}-{T_HIDE:.1f}s, vote at {T_VOTE:.1f}s")
 
 # ------------------------------------------------------------------ helpers
 def t_axis(d):
@@ -148,36 +210,34 @@ def note(n):  # MIDI -> Hz
 def ffproc(src, dst, chain):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", chain, "-ar", str(SR), "-ac", "1", dst], check=True)
 
-NARR_CHAIN = ("rubberband=pitch=0.9:formant=preserved,highpass=f=60,"
-              "equalizer=f=110:t=q:w=1:g=4,equalizer=f=3000:t=q:w=1.2:g=2,"
-              "acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=4,"
-              "aecho=0.8:0.5:40|70:0.12|0.07")
-COACH_CHAIN = ("rubberband=pitch=0.93:formant=preserved,highpass=f=70,"
-               "equalizer=f=180:t=q:w=1:g=3,equalizer=f=2500:t=q:w=1:g=3,"
-               "acompressor=threshold=-22dB:ratio=4:attack=3:release=100:makeup=5,"
-               "aecho=0.8:0.6:25|55:0.22|0.12")
+# Light, natural treatment: no pitch shifting, no echo. Warmth + presence + gentle compression.
+NARR_CHAIN = ("highpass=f=60,equalizer=f=130:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.5:g=1.5,"
+              "deesser=i=0.3,acompressor=threshold=-21dB:ratio=2.5:attack=10:release=180:makeup=3")
+CAST_CHAIN = ("highpass=f=75,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=2800:t=q:w=1.2:g=2,"
+              "deesser=i=0.3,acompressor=threshold=-22dB:ratio=3:attack=6:release=150:makeup=3")
 
-voice = np.zeros(N)
-coach_env = []
+voice = np.zeros(N)       # narrator (dry, intimate)
+cast = np.zeros(N)        # on-screen characters (get locker-room reverb)
+lipsync = {}
 for vid, frame in VO_AT.items():
+    on_screen = not vid.startswith("n")
     src = f"build/vo/{vid}_raw.wav"
     dst = f"build/vo/{vid}.wav"
-    ffproc(src, dst, COACH_CHAIN if vid.startswith("c") else NARR_CHAIN)
+    ffproc(src, dst, CAST_CHAIN if on_screen else NARR_CHAIN)
     x, sr = sf.read(dst)
     assert sr == SR
-    x = x / (np.abs(x).max() + 1e-9) * (0.92 if vid.startswith("c") else 0.85)
+    x = x / (np.abs(x).max() + 1e-9) * (0.9 if on_screen else 0.85)
     at = frame / FPS
-    end = at + len(x) / SR
-    print(f"{vid}: {at:6.2f}s -> {end:6.2f}s")
-    place(voice, x, at)
-    if vid == "c01":
+    print(f"{vid}: {at:6.2f}s -> {at + len(x) / SR:6.2f}s")
+    place(cast if on_screen else voice, x, at)
+    if on_screen:
         spf = SR // FPS
-        for k in range(0, len(x), spf):
-            coach_env.append(float(np.sqrt(np.mean(x[k:k + spf] ** 2))))
-ce = np.array(coach_env)
-ce = np.clip(ce / (ce.max() + 1e-9) * 1.2 - 0.08, 0, 1)
-ce = np.convolve(ce, [0.25, 0.5, 0.25], mode="same")
-json.dump([round(v, 3) for v in ce], open("public/audio/coach_env.json", "w"))
+        e = np.array([np.sqrt(np.mean(x[k:k + spf] ** 2)) for k in range(0, len(x), spf)])
+        e = np.clip(e / (e.max() + 1e-9) * 1.25 - 0.08, 0, 1)
+        e = np.convolve(e, [0.25, 0.5, 0.25], mode="same")
+        lipsync[vid] = [round(float(v), 3) for v in e]
+json.dump(lipsync, open("public/audio/lipsync.json", "w"))
+cast = stereo_reverb(cast, 0.16, 1.0, 6.0, 5000)[:, 0]
 
 # ------------------------------------------------------------------ music
 mus = np.zeros((N, 2))
@@ -191,7 +251,7 @@ def span(a, b):
 drone = (np.sin(2 * np.pi * 36.71 * t_all) * 0.6 + np.sin(2 * np.pi * 73.42 * t_all) * 0.35
          + lp(saw(73.42, DUR, 0.003) + saw(73.42, DUR, -0.004), 260) * 0.25)
 drone *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * t_all)
-dmask = np.clip(t_all / 1.5, 0, 1) * (t_all < 31.8)
+dmask = np.clip(t_all / 1.5, 0, 1) * (t_all < T_BLACK)
 mus[:, 0] += drone * dmask * 0.32
 mus[:, 1] += drone * dmask * 0.32
 
@@ -205,9 +265,11 @@ mus[:, 1] += lp(pad, 2500) * pmask * 0.03
 hb = heartbeat()
 for tt in np.arange(0.3, 13.0, 1.0):
     place(mus, hb, tt, 0.55)
-for tt in np.arange(26.3, 31.6, 0.5):
+for tt in np.arange(T_DEFEND, T_HIDE, 1.2):
+    place(mus, hb, tt, 0.35)
+for tt in np.arange(T_HIDE, T_BLACK - 0.2, 0.5):
     place(mus, hb, tt, 0.45)
-for tt in np.arange(33.6, 40.0, 1.15):
+for tt in np.arange(T_VOTE + 0.9, DUR, 1.15):
     place(mus, hb, tt, 0.5)
 
 # title / lineup impacts
@@ -267,44 +329,51 @@ place(mus, boom(2.2, 75, 30), 17.5, 0.7)
 place(mus, strings([note(38)], 2.6, a=0.2, r=1.0, cutoff=400), 23.9, 0.18)
 place(mus, boom(2.0, 50, 25), 23.95, 0.35)
 
-# F. Build to climax (26.3 – 31.8)
-ostinato(26.33, 31.8, 0.125, 12, 0.2, pattern=(62, 62, 65, 62, 64, 62, 60, 61))
-for k, c in enumerate([[50, 57, 62, 65], [46, 53, 58, 62], [49, 52, 57, 61]]):
-    place(mus, strings([note(n) for n in c] + [note(c[0] + 24)], 1.9, a=0.25, r=0.3, cutoff=3000), 26.33 + k * 1.85, 0.4)
-for k in range(5):
-    tt = (790 + 19 * k) / FPS
-    place(mus, boom(1.2, 90, 40), tt, 0.5)
-    place(sfx, whoosh(0.35), tt - 0.25, 0.45, pan=(-0.5 if k % 2 else 0.5))
-roll_t = 29.4
+# F. Alibis: tense, sparse bed so every voice is clear; a hit + whoosh on each cut
+place(mus, strings([note(38), note(45)], T_HIDE - T_DEFEND, a=1.5, r=1.0, cutoff=500), T_DEFEND, 0.2)
+pulse_t = T_DEFEND
+while pulse_t < T_HIDE - 0.3:
+    x = lp(saw(note(26), 0.18, 0.002), 180) * env_adsr(int(0.18 * SR), 0.005, 0.05, 0, 0.1, 0.4)
+    place(mus, x, pulse_t, 0.35)
+    pulse_t += 0.6
+for k, (a_f, _) in enumerate(ALIBIS):
+    tt = T(a_f)
+    place(mus, boom(1.4, 85, 35), tt, 0.4)
+    place(sfx, whoosh(0.4), tt - 0.3, 0.4, pan=(-0.5 if k % 2 else 0.5))
+
+# G. "But one of them is lying": build to climax until the blackout
+ostinato(T_HIDE, T_BLACK, 0.125, 12, 0.22, pattern=(62, 62, 65, 62, 64, 62, 60, 61))
+place(mus, strings([note(n) for n in (50, 57, 62, 65, 74)], T_BLACK - T_HIDE + 0.1, a=0.3, r=0.1, cutoff=3000), T_HIDE, 0.45)
+place(mus, boom(1.5, 80, 30), T_HIDE, 0.6)
+roll_t = T_HIDE + 0.3
 step = 0.25
-while roll_t < 31.75:
-    place(mus, taiko(), roll_t, 0.35 + (roll_t - 29.4) * 0.15)
+while roll_t < T_BLACK - 0.05:
+    place(mus, taiko(), roll_t, 0.35 + (roll_t - T_HIDE) * 0.15)
     roll_t += step
     step = max(0.06, step * 0.88)
-place(mus, riser(2.4, 1.0, 100, 1400), 29.4, 0.45)
-place(mus, braam(note(38), 1.0, 1.3), 30.8, 0.6)
-# hard stop of all music at the blackout
-mus[int(31.8 * SR):] *= 0.0
+place(mus, riser(T_BLACK - T_HIDE, 1.0, 100, 1400), T_HIDE, 0.45)
+place(mus, braam(note(38), 1.0, 1.3), T_BLACK - 1.0, 0.6)
+mus[int(T_BLACK * SR):] *= 0.0  # hard stop at the blackout
 
-# G. Blackout (31.8 – 32.7): power-down, breaker clunk, suspense sting
+# H. Blackout: power-down, breaker clunk, suspense sting
 t = t_axis(0.9)
 pd = np.sin(2 * np.pi * np.cumsum(420 * np.exp(-t * 4) + 30) / SR) * np.exp(-t * 3.5)
 buzz = bp(saw(120, 0.9), 200, 4000) * np.exp(-t * 6)
-place(sfx, pd * 0.5 + buzz * 0.3, 31.8, 0.9)
-place(sfx, boom(1.5, 120, 40, 0.8), 31.82, 0.9)
+place(sfx, pd * 0.5 + buzz * 0.3, T_BLACK, 0.9)
+place(sfx, boom(1.5, 120, 40, 0.8), T_BLACK + 0.02, 0.9)
 sting_t = t_axis(0.95)
 sting = np.zeros_like(sting_t)
 for n in (74, 75, 80, 81):
     sting += np.sin(2 * np.pi * note(n) * sting_t) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * sting_t))
 sting *= (sting_t / 0.95) ** 2
-place(sfx, lp(sting, 5000) * 0.12, 31.85)
-place(sfx, heartbeat(), 32.0, 0.8)
-# Vote screen: one last impact then silence
-place(mus, boom(3.5, 65, 22, 1.0), 32.7, 1.0)
-place(mus, braam(note(38), 1.2, 1.0), 32.7, 0.5)
-low = np.sin(2 * np.pi * 36.71 * t_all) * np.clip((t_all - 33.5) / 2, 0, 1) * np.clip((40 - t_all) / 0.5, 0, 1)
+place(sfx, lp(sting, 5000) * 0.12, T_BLACK + 0.05)
+place(sfx, heartbeat(), T_BLACK + 0.2, 0.8)
+# I. Vote screen: one last impact, then near-silence
+place(mus, boom(3.5, 65, 22, 1.0), T_VOTE, 1.0)
+place(mus, braam(note(38), 1.2, 1.0), T_VOTE, 0.5)
+low = np.sin(2 * np.pi * 36.71 * t_all) * np.clip((t_all - T_VOTE - 0.8) / 2, 0, 1) * np.clip((DUR - t_all) / 0.5, 0, 1)
 mus[:, 0] += low * 0.15; mus[:, 1] += low * 0.15
-for tt in np.arange(36.2, 39.6, 0.5):
+for tt in np.arange(T_VOTE + 3.5, DUR - 0.4, 0.5):
     place(sfx, tick(), tt, 0.18, pan=-0.2)
 
 # Arena ambience (0 – 10 s): distant crowd murmur + big room tone
@@ -326,15 +395,16 @@ sfx = stereo_reverb(sfx, 0.25, 2.0, 2.5, 7000)
 
 # ------------------------------------------------------------------ mix
 # Sidechain duck: music -10 dB under voice, extra dip on the coach line
-v_env = np.abs(voice)
+v_env = np.abs(voice + cast)
 v_env = lp(v_env, 8, 1)
 v_env = np.clip(v_env / (v_env.max() + 1e-9) * 4, 0, 1)
 duck = 1 - 0.62 * v_env
 coach_dip = np.ones(N)
 coach_dip[span(24.05, 26.4)] = 0.45
+coach_dip[span(T(ALIBIS[0][0]), T_HIDE)] = 0.6
 duck = lp(duck * coach_dip, 6, 1)
 
-voice_st = np.stack([voice, voice], 1)
+voice_st = np.stack([voice + cast, voice + cast], 1)
 voice_st = stereo_reverb(voice_st, 0.1, 1.2, 5.0, 5000)
 mix = voice_st * 1.0 + mus * duck[:, None] * 0.55 + sfx * 0.7
 # fade in/out guards
@@ -343,6 +413,6 @@ mix[-int(0.15 * SR):] *= np.linspace(1, 0, int(0.15 * SR))[:, None]
 mix = np.tanh(mix / (np.abs(mix).max() + 1e-9) * 1.4) * 0.9
 sf.write("build/mix_pre.wav", mix.astype(np.float32), SR)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "build/mix_pre.wav",
-                "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-ar", str(SR), "-t", "40",
+                "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-ar", str(SR), "-t", f"{DUR:.3f}",
                 "public/audio/mix.wav"], check=True)
 print("wrote public/audio/mix.wav", sf.info("public/audio/mix.wav").duration)
