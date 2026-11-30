@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import t from './timeline.json';
-import {SceneArena, SceneBall, SceneBoard, SceneCourthouse, SceneDocs, SceneHallway, SceneSkybox} from './scenes';
+import {SceneArena, SceneBall, SceneBoard, SceneCourthouse, SceneDocs, SceneDribble, SceneDunk, SceneHallway, SceneLocker, SceneSkybox, SceneSwish} from './scenes';
 
 const FPS = t.fps;
 const TOTAL = t.duration * FPS;
@@ -11,11 +11,15 @@ const bounds = [0, ...cutFrames, TOTAL];
 
 const scenes = [
   {C: SceneArena, label: 'LOS ANGELES, CA — 02:47 AM'},
-  {C: SceneHallway, label: 'FIELD OFFICE · LOS ANGELES'},
+  {C: SceneDunk, label: ''},
   {C: SceneDocs, label: 'EXHIBIT 14-B'},
+  {C: SceneDribble, label: ''},
   {C: SceneSkybox, label: 'VIP SUITE · LEVEL 5'},
+  {C: SceneHallway, label: 'FIELD OFFICE · LOS ANGELES'},
   {C: SceneBoard, label: 'TASK FORCE · ROOM 3'},
+  {C: SceneLocker, label: 'LOCKER ROOM · EVIDENCE'},
   {C: SceneCourthouse, label: 'FEDERAL COURTHOUSE'},
+  {C: SceneSwish, label: ''},
   {C: SceneBall, label: ''},
 ];
 
@@ -54,7 +58,7 @@ const FinanceFigures: React.FC = () => {
   );
 };
 
-const HL = ['Los Angeles Clippers', 'salary cap', 'FBI', 'federal law', 'Secret payments', 'Hidden deals', 'entire league'];
+const HL = ['Los Angeles Clippers', 'NBA’s', 'salary cap', 'FBI', 'federal law', 'Secret payments', 'Hidden deals', 'entire league'];
 const highlight = (text: string) => {
   const re = new RegExp(`(${HL.join('|')})`, 'g');
   return text.split(re).map((p, i) => (HL.includes(p) ? <span key={i} style={{color: '#ff3b52'}}>{p}</span> : <React.Fragment key={i}>{p}</React.Fragment>));
@@ -78,9 +82,9 @@ const Subtitles: React.FC = () => {
 
 const Title: React.FC = () => {
   const f = useCurrentFrame(); // local to ball scene
-  const op = interpolate(f, [30, 50, 118, 140], [0, 1, 1, 0], clamp);
-  const sp = interpolate(f, [30, 140], [26, 40], clamp);
-  const disc = interpolate(f, [148, 158, 175, 180], [0, 1, 1, 0], clamp);
+  const op = interpolate(f, [12, 28, 100, 118], [0, 1, 1, 0], clamp);
+  const sp = interpolate(f, [12, 118], [26, 40], clamp);
+  const disc = interpolate(f, [120, 128, 145, 150], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 470, width: '100%', textAlign: 'center', opacity: op}}>
@@ -138,7 +142,7 @@ const Hud: React.FC = () => {
   const f = useCurrentFrame();
   const s = f / FPS;
   const tc = `${String(Math.floor(s)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`;
-  const op = interpolate(f, [10, 30, TOTAL - 200, TOTAL - 170], [0, 0.75, 0.75, 0], clamp);
+  const op = interpolate(f, [10, 30, cutFrames[cutFrames.length - 1] - 20, cutFrames[cutFrames.length - 1]], [0, 0.75, 0.75, 0], clamp);
   return (
     <div style={{position: 'absolute', top: 175, left: 70, right: 70, display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 24, letterSpacing: 3, color: '#9fd0dc', opacity: op}}>
       <span>CASE FILE // 26-LA-0417</span>
@@ -156,7 +160,7 @@ export const Trailer: React.FC = () => (
         {i === scenes.length - 1 && <Title />}
       </Sequence>
     ))}
-    <Sequence from={0} durationInFrames={cutFrames[5]}><FinanceFigures /></Sequence>
+    <Sequence from={0} durationInFrames={cutFrames[cutFrames.length - 1]}><FinanceFigures /></Sequence>
     <CutFlash />
     <Grade />
     <Hud />

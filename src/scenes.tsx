@@ -255,17 +255,17 @@ export const SceneHallway: React.FC = () => {
 // ---------- 3. Macro documents ----------
 export const SceneDocs: React.FC = () => {
   const f = useCurrentFrame();
-  const push = interpolate(f, [0, 180], [1.0, 1.18], clamp);
-  const focusBlur = interpolate(f, [0, 25, 60], [9, 3, 0], clamp);
-  const draw = interpolate(f, [55, 140], [0, 1], {...clamp, easing: ease});
+  const push = interpolate(f, [0, 120], [1.0, 1.18], clamp);
+  const focusBlur = interpolate(f, [0, 15, 35], [9, 3, 0], clamp);
+  const draw = interpolate(f, [28, 100], [0, 1], {...clamp, easing: ease});
   const cx = 600, cy = 1060, rx = 330, ry = 70;
   const ang = -Math.PI * 0.95 + draw * Math.PI * 2.15;
   const penX = cx + Math.cos(ang) * rx, penY = cy + Math.sin(ang) * ry;
-  const penIn = interpolate(f, [35, 55], [0, 1], clamp);
+  const penIn = interpolate(f, [12, 28], [0, 1], clamp);
   const circ = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2) * 1.08;
   const lines: [string, string, boolean?][] = [
     ['CONSULTING SERVICES AGREEMENT', '', true],
-    ['Contract ref.', 'SA-2291-LA'],
+    ['Player', '█████████'],
     ['Term', '4 YEARS'],
     ['Base compensation', '$ 7,000,000.00'],
     ['Deferred bonus (ext.)', '$ 21,000,000.00'],
@@ -372,6 +372,26 @@ export const SceneSkybox: React.FC = () => {
           <line x1={540} y1={1150} x2={540} y2={1420} stroke="#6e8ea0" strokeWidth={3} opacity={0.6} />
           <ellipse cx={540} cy={1275} rx={95} ry={30} fill="none" stroke="#6e8ea0" strokeWidth={3} opacity={0.6} />
           <ellipse cx={540} cy={1280} rx={420} ry={140} fill="#b8452a" opacity={0.08} filter="url(#blur40)" />
+          {/* players shooting around below */}
+          {[[330, 1300, 0], [610, 1240, 1], [760, 1360, 2], [470, 1380, 3]].map(([x, y, i]) => {
+            const jump = i === 1 ? Math.max(0, Math.sin(f / 12)) * 22 : Math.abs(Math.sin(f / 9 + i)) * 4;
+            return (
+              <g key={i} transform={`translate(${x + Math.sin(f / 30 + i) * 20} ${y - jump}) scale(1.8)`}>
+                <ellipse cx={0} cy={jump + 2} rx={16} ry={4} fill="#000" opacity={0.6} />
+                <rect x={-9} y={-62} width={18} height={44} rx={6} fill="#060a10" />
+                <rect x={-8} y={-20} width={6} height={20} fill="#060a10" />
+                <rect x={2} y={-20} width={6} height={20} fill="#060a10" />
+                <circle cx={0} cy={-70} r={8} fill="#060a10" />
+                <rect x={-9} y={-62} width={18} height={20} fill="#c8102e" opacity={0.5} />
+              </g>
+            );
+          })}
+          {(() => {
+            const ph = (f % 45) / 45;
+            const x = 610 + ph * (540 - 610), y = 1170 - Math.sin(ph * Math.PI) * 180 - ph * 60;
+            return <circle cx={x} cy={y} r={7} fill="#d8763a" />;
+          })()}
+          <g transform="translate(540 1150) scale(0.18)"><ellipse cx={0} cy={0} rx={80} ry={14} fill="none" stroke="#e2461f" strokeWidth={14} /><rect x={-210} y={-300} width={420} height={260} fill="none" stroke="#cfefff" strokeWidth={10} strokeOpacity={0.5} /></g>
           {/* scoreboard dark */}
           <rect x={470} y={330} width={140} height={90} fill="#05080c" stroke="#203040" />
           <rect x={485} y={345} width={110} height={8} fill="#ff2340" opacity={0.6} filter="url(#glow)" />
@@ -387,7 +407,7 @@ export const SceneSkybox: React.FC = () => {
           <rect x={-100} y={1560} width={420} height={4} fill="#5a1b22" opacity={0.6} />
         </g>
         {/* executive silhouette foreground */}
-        <g transform={`translate(${720 + dx * 0.4} 0)`}>
+        <g transform={`translate(${860 + dx * 0.4} 0)`}>
           <path d="M -60 760 Q -140 760 -150 900 Q -150 1000 -100 1040 Q -330 1100 -380 1300 L -420 1920 L 420 1920 L 380 1300 Q 330 1100 120 1040 Q 160 1000 160 900 Q 150 760 60 760 Q 0 740 -60 760 Z" fill="#000" />
           {/* face rim from phone */}
           <path d="M -140 880 Q -150 960 -110 1030" stroke="#bfe6ff" strokeWidth={6} fill="none" opacity={0.7 * screenOn} filter="url(#soft)" />
@@ -460,11 +480,19 @@ export const SceneBoard: React.FC = () => {
             <line x1={0} y1={60} x2={380} y2={60} stroke="#9fd0dc" strokeDasharray="8 8" />
             <text x={0} y={52} fontFamily="DejaVu Sans Mono" fontSize={18} fill="#9fd0dc">CAP LIMIT</text>
           </g>
-          {/* table */}
-          <g transform="translate(600 1380)">
-            {['WIRE 2291  $7.0M', 'WIRE 2304  $3.5M', 'WIRE 2317  $3.5M', 'WIRE 2342  $7.0M'].map((t, i) => (
-              <text key={i} x={0} y={i * 38} fontFamily="DejaVu Sans Mono" fontSize={26} fill={i % 2 ? '#cfe9f0' : '#ff6b7d'}>{t}</text>
+          {/* half-court play diagram */}
+          <g transform="translate(610 1330)">
+            <rect x={0} y={0} width={380} height={300} fill="none" stroke="#9fd0dc" strokeWidth={3} />
+            <rect x={130} y={0} width={120} height={150} fill="none" stroke="#9fd0dc" strokeWidth={3} />
+            <circle cx={190} cy={150} r={60} fill="none" stroke="#9fd0dc" strokeWidth={3} />
+            <path d="M 25 0 L 25 70 Q 190 330 355 70 L 355 0" fill="none" stroke="#9fd0dc" strokeWidth={3} />
+            <circle cx={190} cy={30} r={12} fill="none" stroke="#ff6b7d" strokeWidth={3} />
+            {[[80, 200], [300, 210], [190, 250], [60, 90], [330, 90]].map(([x, y], i) => (
+              <text key={i} x={x} y={y} textAnchor="middle" fontFamily="DejaVu Sans Mono" fontWeight="bold" fontSize={30} fill="#cfe9f0">O</text>
             ))}
+            <path d="M 80 190 Q 120 120 170 60" stroke="#ff3550" strokeWidth={4} fill="none" strokeDasharray="10 8" strokeDashoffset={-f} />
+            <path d="M 300 200 Q 260 140 210 70" stroke="#ff3550" strokeWidth={4} fill="none" strokeDasharray="10 8" strokeDashoffset={-f} />
+            <text x={0} y={-14} fontFamily="DejaVu Sans Mono" fontSize={20} fill="#9fd0dc">ROSTER / CAP SHEET 25-26</text>
           </g>
           {/* red strings */}
           {links.map(([a, b], i) => {
@@ -498,9 +526,9 @@ export const SceneBoard: React.FC = () => {
 // ---------- 6. Courthouse flashes ----------
 export const SceneCourthouse: React.FC = () => {
   const f = useCurrentFrame();
-  const s = interpolate(f, [0, 135], [1.0, 1.1], clamp);
+  const s = interpolate(f, [0, 90], [1.0, 1.1], clamp);
   const flashes = new Array(16).fill(0).map((_, i) => ({
-    t: Math.floor(random(`ft${i}`) * 125),
+    t: Math.floor(random(`ft${i}`) * 82),
     x: 80 + random(`fx${i}`) * 920,
     y: 1350 + random(`fy${i}`) * 300,
   }));
@@ -584,9 +612,9 @@ export const SceneCourthouse: React.FC = () => {
 // ---------- 7. Ball center court ----------
 export const SceneBall: React.FC = () => {
   const f = useCurrentFrame();
-  const s = interpolate(f, [0, 180], [1.0, 1.22], {...clamp, easing: Easing.out(Easing.quad)});
+  const s = interpolate(f, [0, 150], [1.0, 1.22], {...clamp, easing: Easing.out(Easing.quad)});
   const lightOn = interpolate(f, [0, 4, 8, 12], [0, 1, 0.4, 1], clamp);
-  const fade = interpolate(f, [100, 150], [1, 0], clamp);
+  const fade = interpolate(f, [80, 122], [1, 0], clamp);
   const bx = 540, by = 1170;
   return (
     <AbsoluteFill style={{background: '#000'}}>
@@ -631,6 +659,293 @@ export const SceneBall: React.FC = () => {
           <ellipse cx={bx - 30} cy={by - 160} rx={40} ry={18} fill="#fff" opacity={0.18} filter="url(#soft)" />
           <Dust seed="ball" n={45} x0={bx - 420} x1={bx + 420} y0={0} y1={by} />
         </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ================= BASKETBALL INSERTS =================
+const Limb: React.FC<{pts: number[][]; w: number; color: string; filter?: string; opacity?: number}> = ({pts, w, color, filter, opacity = 1}) => (
+  <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" filter={filter} opacity={opacity} />
+);
+
+const BallSvg: React.FC<{x: number; y: number; r: number; rot?: number; id: string; dark?: boolean}> = ({x, y, r, rot = 0, id, dark}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <defs>
+      <radialGradient id={`bg-${id}`} cx="0.38" cy="0.3" r="0.8">
+        <stop offset="0" stopColor={dark ? '#5a2a12' : '#e98a45'} />
+        <stop offset="0.6" stopColor={dark ? '#2a1006' : '#8a3b14'} />
+        <stop offset="1" stopColor="#140602" />
+      </radialGradient>
+      <clipPath id={`bc-${id}`}><circle r={r} /></clipPath>
+    </defs>
+    <circle r={r} fill={`url(#bg-${id})`} />
+    <g clipPath={`url(#bc-${id})`} stroke="#120603" strokeWidth={r * 0.05} fill="none">
+      <line x1={-r} y1={0} x2={r} y2={0} />
+      <path d={`M 0 ${-r} Q ${r * 0.3} 0 0 ${r}`} />
+      <path d={`M ${-r * 0.7} ${-r * 0.72} Q ${-r * 0.1} 0 ${-r * 0.7} ${r * 0.72}`} />
+      <path d={`M ${r * 0.7} ${-r * 0.72} Q ${r * 1.3} 0 ${r * 0.7} ${r * 0.72}`} />
+    </g>
+  </g>
+);
+
+const Hoop: React.FC<{x: number; y: number; s: number; netWave?: number; glow?: boolean}> = ({x, y, s, netWave = 0, glow}) => {
+  const f = useCurrentFrame();
+  const strands = 9;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {/* backboard */}
+      <rect x={-210} y={-300} width={420} height={260} fill="#9fd8ff" opacity={0.06} stroke="#cfefff" strokeWidth={6} strokeOpacity={0.55} filter={glow ? 'url(#glow)' : undefined} />
+      <rect x={-75} y={-180} width={150} height={110} fill="none" stroke="#cfefff" strokeWidth={6} strokeOpacity={0.55} />
+      <rect x={-12} y={-40} width={24} height={40} fill="#5a1b10" />
+      {/* net */}
+      {new Array(strands).fill(0).map((_, i) => {
+        const u = i / (strands - 1) - 0.5;
+        const top = u * 150, bot = u * 80;
+        const wv = Math.sin(f / 3 + i) * netWave * 18;
+        return <path key={i} d={`M ${top} 0 Q ${top * 0.8 + wv} 60 ${bot + wv * 1.4} 130`} stroke="#e8eef2" strokeWidth={3} fill="none" opacity={0.75} />;
+      })}
+      {[30, 65, 100].map((yy, j) => (
+        <path key={j} d={`M ${-75 + yy * 0.27} ${yy} Q 0 ${yy + 12 + netWave * Math.sin(f / 3 + j) * 12} ${75 - yy * 0.27} ${yy}`} stroke="#e8eef2" strokeWidth={2.5} fill="none" opacity={0.55} />
+      ))}
+      {/* rim */}
+      <ellipse cx={0} cy={0} rx={80} ry={14} fill="none" stroke="#e2461f" strokeWidth={9} />
+    </g>
+  );
+};
+
+// ---------- Slow-motion dunk (backlit silhouette) ----------
+export const SceneDunk: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [0, 70], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const slam = interpolate(f, [70, 82], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
+  const px = 470 + p * 40, py = 1500 - p * 430 + slam * 40;
+  const s = interpolate(f, [0, 105], [1.0, 1.12], clamp);
+  const ballX = px + 175 - slam * 120, ballY = py - 470 + slam * 160;
+  const netWave = f > 78 ? Math.exp(-(f - 78) / 12) : 0;
+  const silh = '#010204';
+  const rim = '#8fd8f5';
+  const body = (color: string, filter?: string, op = 1) => (
+    <g opacity={op}>
+      {/* legs: one tucked, one trailing */}
+      <Limb pts={[[px - 30, py - 40], [px - 120, py + 90], [px - 70, py + 230]]} w={62} color={color} filter={filter} />
+      <Limb pts={[[px + 30, py - 40], [px + 90, py + 60], [px + 40, py + 120]]} w={62} color={color} filter={filter} />
+      {/* torso */}
+      <Limb pts={[[px, py - 60], [px + 40, py - 300]]} w={130} color={color} filter={filter} />
+      {/* dunking arm */}
+      <Limb pts={[[px + 70, py - 330], [px + 140, py - 420], [px + 170 - slam * 110, py - 450 + slam * 140]]} w={44} color={color} filter={filter} />
+      {/* off arm */}
+      <Limb pts={[[px - 10, py - 320], [px - 120, py - 260], [px - 170, py - 170]]} w={42} color={color} filter={filter} />
+      <circle cx={px + 55} cy={py - 395} r={56} fill={color} filter={filter} />
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{background: '#010306'}}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <Defs />
+        <defs>
+          <radialGradient id="dunkBack" cx="0.6" cy="0.33" r="0.55">
+            <stop offset="0" stopColor="#cfefff" stopOpacity="0.95" />
+            <stop offset="0.25" stopColor="#3f8fb0" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#010306" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <g transform={`translate(540 960) scale(${s}) translate(-540 -960)`}>
+          <rect width={W} height={H} fill="url(#dunkBack)" />
+          {/* god rays */}
+          {new Array(7).fill(0).map((_, i) => (
+            <polygon key={i} points={`${640},${620} ${-200 + i * 220},${2000} ${-120 + i * 220},${2000}`} fill="#bfe6ff" opacity={0.05 + 0.03 * Math.sin(f / 15 + i)} filter="url(#blur14)" />
+          ))}
+          {/* crowd bokeh */}
+          {new Array(40).fill(0).map((_, i) => {
+            const r = (k: string) => random(`bk${i}${k}`);
+            const on = random(`bko${i}-${Math.floor(f / 8)}`) > 0.6;
+            return <circle key={i} cx={r('x') * W} cy={300 + r('y') * 700} r={14 + r('r') * 28} fill={r('c') > 0.7 ? '#ff3b52' : '#cfefff'} opacity={on ? 0.35 : 0.08} filter="url(#blur6)" />;
+          })}
+          <Hoop x={700} y={830} s={1.25} netWave={netWave} />
+          {/* rim light pass then silhouette */}
+          <g transform="translate(-7 -5)">{body(rim, 'url(#blur6)', 0.9)}</g>
+          {body(silh)}
+          <BallSvg x={ballX} y={ballY} r={58} rot={f * 3} id="dunk" dark />
+          <circle cx={ballX - 14} cy={ballY - 20} r={58} fill="none" stroke={rim} strokeWidth={4} opacity={0.5} filter="url(#soft)" />
+          {/* floor haze */}
+          <rect x={0} y={1500} width={W} height={420} fill="#1b4f86" opacity={0.25} filter="url(#blur40)" />
+        </g>
+        <Dust seed="dunk" n={40} color="#cfefff" />
+        <rect width={W} height={H} fill="#e8f6ff" opacity={f >= 80 && f < 86 ? (86 - f) / 14 : 0} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Dribble macro on hardwood ----------
+export const SceneDribble: React.FC = () => {
+  const f = useCurrentFrame();
+  const beat = 15; // frames per bounce (0.5 s)
+  const ph = (f % beat) / beat;
+  const h = 1 - (2 * ph - 1) ** 2; // 0 at floor
+  const floorY = 1380;
+  const by = floorY - 85 - h * 620;
+  const squash = h < 0.06 ? 1 - (0.06 - h) * 3 : 1;
+  const bx = 560 + Math.sin(f / 20) * 30;
+  const dx = interpolate(f, [0, 75], [30, -40], clamp);
+  const contact = ph < 0.08 || ph > 0.96;
+  return (
+    <AbsoluteFill style={{background: '#030202'}}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <Defs />
+        <defs>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#2a1a0e" />
+            <stop offset="0.4" stopColor="#6b4524" />
+            <stop offset="1" stopColor="#1a0f07" />
+          </linearGradient>
+          <radialGradient id="dribSpot" cx="0.52" cy="0.68" r="0.5">
+            <stop offset="0" stopColor="#000" stopOpacity="0" />
+            <stop offset="1" stopColor="#000" stopOpacity="0.92" />
+          </radialGradient>
+        </defs>
+        <g transform={`translate(${dx} 0)`}>
+          {/* background arena blur */}
+          {new Array(24).fill(0).map((_, i) => (
+            <circle key={i} cx={random(`db${i}`) * W} cy={500 + random(`dby${i}`) * 500} r={30 + random(`dbr${i}`) * 40} fill={i % 4 ? '#3fa0c9' : '#ff3b52'} opacity={0.18} filter="url(#blur14)" />
+          ))}
+          {/* floor */}
+          <polygon points={`-200,${floorY - 260} ${W + 200},${floorY - 260} ${W + 600},${H} -600,${H}`} fill="url(#wood)" />
+          {new Array(22).fill(0).map((_, i) => {
+            const u = (i / 21 - 0.5);
+            return <line key={i} x1={540 + u * 1500} y1={floorY - 260} x2={540 + u * 4200} y2={H} stroke="#000" strokeOpacity={0.3} strokeWidth={3} />;
+          })}
+          {/* painted court line */}
+          <polygon points={`-200,${floorY - 120} ${W + 200},${floorY - 160} ${W + 200},${floorY - 140} -200,${floorY - 96}`} fill="#eee6d6" opacity={0.7} />
+          {/* reflection of ball */}
+          <ellipse cx={bx} cy={floorY + 40 + h * 300} rx={70} ry={30} fill="#e98a45" opacity={0.12 * (1 - h)} filter="url(#blur14)" />
+          {/* shadow */}
+          <ellipse cx={bx} cy={floorY} rx={90 - h * 40} ry={22 - h * 10} fill="#000" opacity={0.85 - h * 0.5} filter="url(#blur6)" />
+          {/* sneakers */}
+          {[[300, 0], [820, 1]].map(([sx, k]) => {
+            const lift = k === 1 ? Math.max(0, Math.sin(f / 9)) * 30 : 0;
+            return (
+              <g key={k} transform={`translate(${sx} ${floorY + 120 - lift}) scale(${k ? -1 : 1} 1)`}>
+                <path d="M -170 0 Q -180 -70 -120 -90 L -20 -110 Q 40 -170 110 -150 Q 150 -90 170 -40 L 175 0 Z" fill="#06070a" />
+                <path d="M -175 0 L 178 0 L 175 24 L -172 24 Z" fill="#d9dde2" />
+                <path d="M -170 0 Q -180 -70 -120 -90 L -20 -110" stroke="#8fd8f5" strokeWidth={4} fill="none" opacity={0.5} />
+                <path d="M -60 -60 L 60 -95" stroke="#c8102e" strokeWidth={10} />
+                {/* leg */}
+                <rect x={30} y={-560} width={110} height={420} fill="#020306" />
+              </g>
+            );
+          })}
+          {/* dribbling hand */}
+          <g opacity={interpolate(h, [0.6, 1], [0, 1], clamp)}>
+            <path d={`M ${bx - 70} ${by - 95} Q ${bx} ${by - 150} ${bx + 75} ${by - 95} L ${bx + 140} ${by - 400} L ${bx + 20} ${by - 420} Z`} fill="#020306" />
+            <path d={`M ${bx - 70} ${by - 95} Q ${bx} ${by - 150} ${bx + 75} ${by - 95}`} stroke="#8fd8f5" strokeWidth={4} fill="none" opacity={0.4} />
+          </g>
+          {/* ball */}
+          <g transform={`translate(${bx} ${by + 85}) scale(${1 / squash} ${squash}) translate(${-bx} ${-(by + 85)})`}>
+            <BallSvg x={bx} y={by} r={85} rot={-f * 6} id="drib" />
+          </g>
+          {/* impact dust */}
+          {contact && new Array(14).fill(0).map((_, i) => (
+            <circle key={i} cx={bx + (random(`imp${i}${Math.floor(f / beat)}`) - 0.5) * 260} cy={floorY - 10 - random(`impy${i}`) * 50} r={3 + random(`impr${i}`) * 4} fill="#f2e2c8" opacity={0.6} />
+          ))}
+        </g>
+        <rect width={W} height={H} fill="url(#dribSpot)" />
+        <Dust seed="drib" n={30} y0={700} y1={1500} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Locker room: jersey as evidence ----------
+export const SceneLocker: React.FC = () => {
+  const f = useCurrentFrame();
+  const s = interpolate(f, [0, 90], [1.0, 1.14], {...clamp, easing: ease});
+  const sway = Math.sin(f / 18) * 1.6;
+  const flick = random(`lk${Math.floor(f / 2)}`) > 0.93 ? 0.6 : 1;
+  return (
+    <AbsoluteFill style={{background: '#020304'}}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <Defs />
+        <defs>
+          <linearGradient id="beam2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#e6f6ff" stopOpacity="0.4" />
+            <stop offset="1" stopColor="#e6f6ff" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="jersey" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#1d3f8f" />
+            <stop offset="0.5" stopColor="#13285e" />
+            <stop offset="1" stopColor="#070d22" />
+          </linearGradient>
+          <radialGradient id="lockSpot" cx="0.5" cy="0.45" r="0.45">
+            <stop offset="0" stopColor="#000" stopOpacity="0" />
+            <stop offset="1" stopColor="#000" stopOpacity="0.9" />
+          </radialGradient>
+        </defs>
+        <g transform={`translate(540 960) scale(${s}) translate(-540 -960)`} opacity={flick}>
+          {/* lockers */}
+          {new Array(7).fill(0).map((_, i) => (
+            <g key={i}>
+              <rect x={-150 + i * 210} y={300} width={200} height={1300} fill={i === 3 ? '#0f1a22' : '#070b10'} stroke="#13202a" strokeWidth={6} />
+              {[0, 1, 2, 3].map((v) => <rect key={v} x={-120 + i * 210} y={340 + v * 22} width={140} height={8} fill="#020304" />)}
+              <text x={-50 + i * 210} y={440} textAnchor="middle" fontFamily="DejaVu Sans Mono" fontSize={22} fill="#2a3a46">{`#${(i * 7 + 3) % 40}`}</text>
+            </g>
+          ))}
+          <polygon points="490,150 590,150 860,1650 220,1650" fill="url(#beam2)" filter="url(#blur14)" />
+          {/* hanger + jersey */}
+          <g transform={`rotate(${sway} 540 560)`}>
+            <path d="M 540 520 q 0 -40 30 -40" stroke="#9aa6ae" strokeWidth={6} fill="none" />
+            <path d="M 400 600 L 540 540 L 680 600" stroke="#9aa6ae" strokeWidth={8} fill="none" />
+            <path d="M 400 600 Q 430 600 455 590 Q 540 660 625 590 Q 650 600 680 600 L 700 720 Q 660 760 660 820 L 680 1180 L 400 1180 L 420 820 Q 420 760 380 720 Z" fill="url(#jersey)" />
+            <path d="M 455 590 Q 540 660 625 590" stroke="#c8102e" strokeWidth={14} fill="none" />
+            <path d="M 400 600 L 380 720 M 680 600 L 700 720" stroke="#c8102e" strokeWidth={10} />
+            <text x={540} y={790} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={54} fill="#e8edf2" letterSpacing={6}>LOS ANGELES</text>
+            <text x={540} y={1000} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={210} fill="none" stroke="#e8edf2" strokeWidth={8}>00</text>
+            {/* evidence tag */}
+            <g transform={`rotate(${8 + sway * 2} 640 640)`}>
+              <line x1={640} y1={620} x2={700} y2={760} stroke="#d9cfa8" strokeWidth={3} />
+              <rect x={660} y={760} width={170} height={100} fill="#d8c88a" />
+              <text x={745} y={800} textAnchor="middle" fontFamily="DejaVu Sans Mono" fontWeight="bold" fontSize={22} fill="#1a1205">EVIDENCE</text>
+              <text x={745} y={835} textAnchor="middle" fontFamily="DejaVu Sans Mono" fontSize={20} fill="#8a0f1f">EX. 22-C</text>
+            </g>
+          </g>
+          {/* bench, ball, sneakers */}
+          <rect x={60} y={1380} width={960} height={50} fill="#1a120b" />
+          <rect x={60} y={1380} width={960} height={6} fill="#5a3a20" />
+          <BallSvg x={300} y={1312} r={68} id="lock" />
+          <path d="M 640 1380 Q 640 1330 690 1320 L 780 1310 Q 830 1300 850 1350 L 855 1380 Z" fill="#06070a" />
+          <path d="M 700 1340 L 800 1325" stroke="#c8102e" strokeWidth={8} />
+        </g>
+        <rect width={W} height={H} fill="url(#lockSpot)" />
+        <Dust seed="lock" n={40} x0={250} x1={830} y0={200} y1={1600} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- Slow-motion swish ----------
+export const SceneSwish: React.FC = () => {
+  const f = useCurrentFrame();
+  const by = interpolate(f, [0, 45], [380, 1240], {...clamp, easing: Easing.in(Easing.quad)});
+  const netWave = f > 36 ? Math.exp(-(f - 36) / 18) * 1.6 : 0;
+  const s = interpolate(f, [0, 60], [1.15, 1.25], clamp);
+  return (
+    <AbsoluteFill style={{background: '#010204'}}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <Defs />
+        <defs>
+          <radialGradient id="swSpot" cx="0.5" cy="0.4" r="0.5">
+            <stop offset="0" stopColor="#2c5f78" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#010204" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width={W} height={H} fill="url(#swSpot)" />
+        <g transform={`translate(540 900) scale(${s * 2.2}) translate(-540 -900)`}>
+          {/* ball behind net front */}
+          <BallSvg x={540} y={(by - 900) / 2.2 + 900 - 60} r={60} rot={f * 2} id="sw" />
+          <Hoop x={540} y={880} s={1} netWave={netWave} glow />
+        </g>
+        <Dust seed="sw" n={35} />
       </svg>
     </AbsoluteFill>
   );

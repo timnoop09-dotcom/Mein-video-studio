@@ -2,61 +2,65 @@
   "fps": 30,
   "duration": 40,
   "cuts": [
-    6.0,
-    11.5,
-    17.5,
-    23.5,
-    29.5,
-    34.0
+    4.5,
+    8.0,
+    12.0,
+    14.5,
+    18.5,
+    22.0,
+    27.0,
+    30.0,
+    33.0,
+    35.0
   ],
   "vo": [
     {
-      "start": 0.8,
+      "start": 0.6,
       "file": "l1.wav",
       "text": "Behind the glittering facades of Los Angeles… a storm is brewing.",
-      "dur": 3.918
+      "dur": 4.429
     },
     {
-      "start": 5.4,
+      "start": 5.35,
       "file": "l2.wav",
       "text": "At the center of it all: the Los Angeles Clippers.",
-      "dur": 3.212
+      "dur": 3.159
     },
     {
-      "start": 9.2,
+      "start": 8.85,
       "file": "l3.wav",
       "text": "The allegation? Systematic circumvention of the salary cap.",
-      "dur": 4.04
+      "dur": 4.087
     },
     {
-      "start": 13.6,
+      "start": 13.25,
       "file": "l4.wav",
-      "text": "Secret payments. Hidden deals… slipping past the NBA’s strict rules.",
-      "dur": 4.576
+      "text": "Secret payments. Hidden deals. Slipping past the NBA’s strict rules.",
+      "dur": 5.04
     },
     {
-      "start": 19.0,
+      "start": 18.6,
       "file": "l5.wav",
       "text": "But now… the FBI is stepping in.",
-      "dur": 1.626
+      "dur": 2.178
     },
     {
-      "start": 21.3,
+      "start": 21.05,
       "file": "l6.wav",
       "text": "Federal investigators are combing through contracts, accounts, and the people behind them.",
-      "dur": 5.075
+      "dur": 5.729
     },
     {
-      "start": 27.0,
+      "start": 27.05,
       "file": "l7.wav",
       "text": "This is no longer just about league sanctions.",
-      "dur": 2.602
+      "dur": 2.833
     },
     {
-      "start": 30.4,
+      "start": 30.15,
       "file": "l8.wav",
-      "text": "This is about federal law… and a scandal that could shake the entire league.",
-      "dur": 3.835
+      "text": "This is about federal law. And a scandal that could shake the entire league.",
+      "dur": 4.763
     }
   ]
 }

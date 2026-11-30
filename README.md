@@ -7,7 +7,8 @@ Remotion project (1080x1920, 30 fps).
 - `src/Trailer.tsx` – edit, subtitles, HUD, grade, grain, letterbox
 - `src/timeline.json` – cut points + voice-over timing (shared by video and audio)
 - `src/audio.py` – synthesizes score/SFX and mixes the VO -> `public/soundtrack.wav`
-- `assets/vo/l*.wav` – English VO (Piper TTS, voice `en-us-ryan-high`, pitched down)
+- `assets/vo/l*.wav` – English VO (Kokoro TTS, blend 75% `am_michael` + 25% `am_fenrir`, speed 0.9, slight pitch-down with formant preservation)
+  Model files (not committed): github.com/thewh1teagle/kokoro-onnx releases `model-files-v1.0` -> `assets/kokoro/`
 
 ```
 python3 src/audio.py

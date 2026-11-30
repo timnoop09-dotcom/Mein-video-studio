@@ -1,4 +1,5 @@
 node_modules/
 out/*.jpg
 assets/piper/
+assets/kokoro/
 assets/vo/raw*.wav
