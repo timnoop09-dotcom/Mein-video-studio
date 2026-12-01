@@ -10,10 +10,10 @@ SR = 44100
 DUR = 60.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
-VOICE = os.environ.get("PIPER_VOICE", os.path.join(ROOT, "audio", "voice", "de-thorsten-low.onnx"))
-if not os.path.exists(VOICE):  # CC0 Thorsten voice (piper)
+VOICE = os.environ.get("PIPER_VOICE", os.path.join(ROOT, "audio", "voice", "en-us-ryan-low.onnx"))
+if not os.path.exists(VOICE):  # Ryan (US English male) voice for piper
     os.makedirs(os.path.dirname(VOICE), exist_ok=True)
-    subprocess.run(f"curl -sL https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-thorsten-low.tar.gz | tar xz -C {os.path.dirname(VOICE)}", shell=True, check=True)
+    subprocess.run(f"curl -sL https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-low.tar.gz | tar xz -C {os.path.dirname(VOICE)}", shell=True, check=True)
 
 def t_arr(d): return np.arange(int(SR * d)) / SR
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -258,7 +258,7 @@ def synth(i, text, scale):
         subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', raw, '--length-scale', str(scale),
                         '--sentence-silence', '0'], input=text.encode(), check=True, capture_output=True)
         # deeper + warmer: -1.2 semitones, low shelf, gentle compression, short room
-        p = 2 ** (-1.2 / 12)
+        p = 2 ** (-0.8 / 12)
         af = (f"asetrate=16000*{p:.5f},aresample=44100,atempo={1/p:.5f},highpass=f=70,"
               "equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1.5:g=2,"
               "acompressor=threshold=-20dB:ratio=3:attack=5:release=120,aecho=0.8:0.5:28|46:0.18|0.12")

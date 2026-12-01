@@ -4,10 +4,10 @@ import { timing, prog, easeOut, clamp } from './lib';
 
 const FONT = "'Inter Display', 'Inter', 'DejaVu Sans', sans-serif";
 const OPTIONS = [
-  'Den Auslandsvertrag sofort unterschreiben',
-  'Für die Familie zu Hause bleiben',
-  'Erst noch ein Jahr lokal spielen und reifen',
-  'Mit der Familie sprechen und um den Abflug kämpfen',
+  'Sign the overseas contract right now',
+  'Stay home for his family',
+  'Play one more year locally and grow',
+  'Talk to his family and fight for the move',
 ];
 
 /** Story captions in the lower third (lines 1-8), then the 4-choice prompt. */
@@ -35,8 +35,8 @@ export const Overlay: React.FC<{ t: number }> = ({ t }) => {
           {/* upper-middle title */}
           <div style={{ position: 'absolute', left: 60, right: 60, top: 250, textAlign: 'center', opacity: easeOut(prog(t, q.start - 0.1, q.start + 0.35)),
             transform: `scale(${0.9 + 0.1 * easeOut(prog(t, q.start - 0.1, q.start + 0.4))})` }}>
-            <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: 6, color: '#f3c766', textTransform: 'uppercase', textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>Deine Wahl</div>
-            <div style={{ fontSize: 86, fontWeight: 900, color: '#fff', letterSpacing: -1.5, textShadow: '0 4px 24px rgba(0,0,0,0.85)' }}>Was soll er tun?</div>
+            <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: 6, color: '#f3c766', textTransform: 'uppercase', textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>Your choice</div>
+            <div style={{ fontSize: 86, fontWeight: 900, color: '#fff', letterSpacing: -1.5, textShadow: '0 4px 24px rgba(0,0,0,0.85)' }}>What should he do?</div>
           </div>
           {/* lower-third choice cards (kept left of TikTok's right-side buttons) */}
           <div style={{ position: 'absolute', left: 56, width: 860, top: 1200, display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -59,7 +59,7 @@ export const Overlay: React.FC<{ t: number }> = ({ t }) => {
             <div style={{ position: 'absolute', left: 0, right: 0, top: 455, textAlign: 'center', opacity: easeOut(prog(t, final.start - 0.1, final.start + 0.25)) }}>
               <span style={{ display: 'inline-block', padding: '12px 34px', borderRadius: 40, background: '#e2402c', color: '#fff', fontSize: 44, fontWeight: 900, letterSpacing: -0.5,
                 transform: `scale(${1 + 0.06 * Math.sin((t - final.start) * 8)})`, boxShadow: '0 6px 26px rgba(226,64,44,0.5)' }}>
-                Du entscheidest! Schreib 1, 2, 3 oder 4
+                You decide! Comment 1, 2, 3 or 4
               </span>
             </div>
           )}
