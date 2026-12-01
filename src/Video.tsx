@@ -39,11 +39,11 @@ export const Video: React.FC = () => {
   const S = shot.C;
   return (
     <AbsoluteFill style={{ background: 'black' }}>
-      <Grade warmth={warmth} desat={live >= freezeT ? 0.35 : 0} exposure={live >= freezeT ? 0.88 : 1}>
+      <Grade warmth={warmth} desat={live >= freezeT ? 0.35 : 0} exposure={(live >= freezeT ? 0.92 : 1) * kf(t, [[0, 1.35], [22, 1.3], [28, 1.1], [36, 1.15], [60, 1.15]])}>
         <S t={t} />
       </Grade>
-      <Vignette strength={0.7} />
-      <Grain frame={frame} opacity={0.16} />
+      <Vignette strength={0.45} />
+      <Grain frame={frame} opacity={0.05} />
       <Flash t={live} at={freezeT} dur={0.35} max={0.6} />
       {[2.2, 10, 12.4, 14.8, 17.2, 19.4, 28, 31.9].map((c) => <Flash key={c} t={live} at={c} dur={0.12} max={0.25} />)}
       <Overlay t={live} />

@@ -5,7 +5,7 @@
     "audio": "python3 audio/build_audio.py",
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts BasketballDrama out/render_raw.mp4 --crf=18",
-    "final": "ffmpeg -y -v error -i out/render_raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/video.mp4",
+    "final": "ffmpeg -y -v error -i out/render_raw.mp4 -c:v copy -af loudnorm=I=-12:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/video.mp4",
     "build": "npm run audio && npm run render && npm run final"
   },
   "dependencies": {

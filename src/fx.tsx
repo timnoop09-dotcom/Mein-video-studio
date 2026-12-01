@@ -21,13 +21,13 @@ export const Vignette: React.FC<{ strength?: number }> = ({ strength = 0.75 }) =
 
 /** Colour grade: warmth 0 = cold teal/amber, 1 = rich golden. Applied as CSS filter + split-tone overlays. */
 export const Grade: React.FC<{ warmth: number; children: React.ReactNode; exposure?: number; desat?: number }> = ({ warmth, children, exposure = 1, desat = 0 }) => {
-  const sat = (0.62 + warmth * 0.5) * (1 - desat);
-  const contrast = 1.12 + warmth * 0.12;
+  const sat = (1.05 + warmth * 0.3) * (1 - desat);
+  const contrast = 1.03 + warmth * 0.06;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ filter: `saturate(${sat}) contrast(${contrast}) brightness(${exposure})` }}>{children}</AbsoluteFill>
       {/* shadows tint (teal -> deep brown) */}
-      <AbsoluteFill style={{ mixBlendMode: 'soft-light', background: `rgba(${Math.round(20 + warmth * 90)},${Math.round(70 - warmth * 25)},${Math.round(95 - warmth * 70)},${0.55 - warmth * 0.15})` }} />
+      <AbsoluteFill style={{ mixBlendMode: 'soft-light', background: `rgba(${Math.round(20 + warmth * 90)},${Math.round(70 - warmth * 25)},${Math.round(95 - warmth * 70)},${0.3 - warmth * 0.12})` }} />
       {/* highlights tint (amber -> gold) */}
       <AbsoluteFill style={{ mixBlendMode: 'overlay', background: `radial-gradient(ellipse at 50% 30%, rgba(255,${Math.round(170 + warmth * 30)},${Math.round(90 - warmth * 20)},${0.10 + warmth * 0.14}) 0%, rgba(0,0,0,0) 70%)` }} />
     </AbsoluteFill>

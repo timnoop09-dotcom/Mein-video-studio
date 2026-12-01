@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Player, Ball, POSES, mixPose } from '../Player';
 import { Rain, Bokeh, Glow, Breath, W, H } from '../fx';
+import { Face } from '../Face';
 import { beats, kf, prog, easeOut, easeInOut, shake, dribbleHeight, rnd, clamp } from '../lib';
 
 const DawnSky: React.FC<{ sun: number }> = ({ sun }) => (
@@ -152,46 +153,11 @@ export const S2Face: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ overflow: 'hidden', background: '#141a22' }}>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg,#1b2433 0%,#3f4253 40%,#b2774a 62%,#2a2730 100%)', filter: 'blur(4px)' }} />
       <Glow x={980} y={1080} r={520} color="rgba(255,170,90,0.9)" opacity={0.6 + k * 0.3} />
-      <svg width={W} height={H} style={{ position: 'absolute', transform: `scale(${zoom})`, transformOrigin: '50% 50%' }}>
-        <defs>
-          <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#1c110c" /><stop offset="0.7" stopColor="#3d2519" /><stop offset="1" stopColor="#7a4a2e" />
-          </linearGradient>
-        </defs>
-        <g transform={`translate(0,${breathe})`}>
-          {/* hood */}
-          <path d="M150,520 Q170,260 470,240 Q700,240 760,420 L700,470 Q560,330 380,400 Q260,470 250,900 L260,1500 L60,1500 Q80,800 150,520 Z" fill="#2f3237" />
-          {/* head profile facing right */}
-          <path d="M300,560 Q330,380 520,370 Q700,372 742,520 Q752,600 748,640 L800,760 Q808,780 786,790 L756,796 Q764,830 756,850 Q770,870 756,890 Q740,900 742,930 Q736,990 680,1000 Q620,1004 590,1040 L580,1180 L330,1180 Q300,1000 300,860 Z" fill="url(#skin)" />
-          {/* hair */}
-          <path d="M300,600 Q310,380 520,366 Q690,368 735,500 Q640,430 470,460 Q360,490 330,640 Z" fill="#0d0907" />
-          {/* ear */}
-          <ellipse cx={440} cy={720} rx={40} ry={62} fill="#2a1912" />
-          {/* eye + brow (determined) */}
-          <path d="M660,640 Q700,628 730,640" stroke="#0d0907" strokeWidth={12} fill="none" strokeLinecap="round" />
-          <path d="M680,690 Q705,682 726,690" stroke="#0a0605" strokeWidth={7} fill="none" />
-          <circle cx={712} cy={690} r={4} fill="#f2d2a8" opacity={0.9} />
-          {/* rim light edge */}
-          <path d="M520,370 Q700,372 742,520 Q752,600 748,640 L800,760 Q808,780 786,790 L756,796 Q764,830 756,850 Q770,870 756,890 Q740,900 742,930 Q736,990 680,1000" stroke="#ffbf7a" strokeWidth={7} fill="none" opacity={0.85} style={{ filter: 'blur(2px)' }} />
-          {/* hoodie body */}
-          <path d="M240,1100 Q420,1040 640,1080 Q860,1130 940,1400 L980,1920 L100,1920 Q120,1300 240,1100 Z" fill="#33363c" />
-          <path d="M640,1080 Q860,1130 940,1400" stroke="#d99a5c" strokeWidth={5} fill="none" opacity={0.6} style={{ filter: 'blur(2px)' }} />
-          {/* sweat drops */}
-          {Array.from({ length: 14 }).map((_, i) => {
-            const sx = 560 + rnd(`fx${i}`) * 190, sy0 = 470 + rnd(`fy${i}`) * 420;
-            const slide = (rnd(`fs${i}`) > 0.6 ? ((t * 40 + rnd(`fo${i}`) * 80) % 120) : 0);
-            const tw = 0.5 + 0.5 * Math.sin(t * 9 + i * 1.7);
-            return (
-              <g key={i}>
-                <ellipse cx={sx} cy={sy0 + slide} rx={5} ry={8} fill="#ffe2bd" opacity={0.35 + tw * 0.5} />
-                <circle cx={sx + 1} cy={sy0 + slide - 3} r={2} fill="#fff" opacity={tw} />
-              </g>
-            );
-          })}
-        </g>
+      <svg width={W} height={H} style={{ position: 'absolute', transform: `scale(${zoom}) translateY(${breathe}px)`, transformOrigin: '50% 50%' }}>
+        <Face rim="#ffc27e" collar="hood" t={t} sweat gazeX={0.6} gazeY={-0.2} lid={0.18} />
       </svg>
-      <Breath t={t} at={17.7} x={830} y={860} />
-      <Breath t={t} at={18.6} x={830} y={860} />
+      <Breath t={t} at={17.7} x={900} y={980} />
+      <Breath t={t} at={18.6} x={900} y={980} />
       <Rain t={t} density={50} seed="fr" opacity={0.18} />
     </AbsoluteFill>
   );

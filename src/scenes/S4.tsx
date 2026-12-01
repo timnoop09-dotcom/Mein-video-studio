@@ -49,7 +49,7 @@ export const S4Apartment: React.FC<{ t: number }> = ({ t }) => {
           <rect x={20} y={1000} width={520} height={200} rx={30} fill="#3b2b26" />
           <rect x={20} y={920} width={90} height={260} rx={30} fill="#33251f" />
           <rect x={60} y={900} width={460} height={140} rx={30} fill="#45332c" />
-          <Player x={360} y={1190} pose={POSES.rest} outfit="mother" female scale={0.95} rim="#ffcf8a" rimDx={0} rimDy={-4} shade={0.55} />
+          <Player x={360} y={1190} pose={POSES.rest} outfit="mother" female eyesClosed scale={0.95} rim="#ffcf8a" rimDx={0} rimDy={-4} shade={0.55} />
           <path d="M140,1100 Q300,1040 470,1080 L480,1170 L130,1180 Z" fill="#6b5446" opacity={0.95} />
           {/* lamp */}
           <rect x={560} y={980} width={60} height={220} fill="#2a1f18" />

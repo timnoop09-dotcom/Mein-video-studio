@@ -10,10 +10,20 @@ SR = 44100
 DUR = 60.0
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
-VOICE = os.environ.get("PIPER_VOICE", os.path.join(ROOT, "audio", "voice", "en-us-ryan-low.onnx"))
-if not os.path.exists(VOICE):  # Ryan (US English male) voice for piper
-    os.makedirs(os.path.dirname(VOICE), exist_ok=True)
-    subprocess.run(f"curl -sL https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-low.tar.gz | tar xz -C {os.path.dirname(VOICE)}", shell=True, check=True)
+VDIR = os.path.join(ROOT, "audio", "voice")
+VOICE_NAME = os.environ.get("KOKORO_VOICE", "am_michael")  # natural US male narrator (Kokoro TTS)
+_kokoro = None
+def kokoro():
+    global _kokoro
+    if _kokoro is None:
+        os.makedirs(VDIR, exist_ok=True)
+        base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+        for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+            if not os.path.exists(os.path.join(VDIR, f)):
+                subprocess.run(["curl", "-sL", "-o", os.path.join(VDIR, f), base + f], check=True)
+        from kokoro_onnx import Kokoro
+        _kokoro = Kokoro(os.path.join(VDIR, "kokoro-v1.0.onnx"), os.path.join(VDIR, "voices-v1.0.bin"))
+    return _kokoro
 
 def t_arr(d): return np.arange(int(SR * d)) / SR
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
@@ -252,30 +262,27 @@ sfx_total = sfx + rain * rain_auto + room + crowd
 lines = [l.strip() for l in open(os.path.join(ROOT, 'audio', 'vo_lines.txt'), encoding='utf-8') if l.strip()]
 vo_dir = os.path.join(ROOT, 'audio', 'vo')
 os.makedirs(vo_dir, exist_ok=True)
-def synth(i, text, scale):
+def synth(i, text, speed):
+    import soundfile as sf
     raw = os.path.join(vo_dir, f'raw{i}.wav'); proc = os.path.join(vo_dir, f'l{i}.wav')
-    if VOICE:
-        subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', raw, '--length-scale', str(scale),
-                        '--sentence-silence', '0'], input=text.encode(), check=True, capture_output=True)
-        # deeper + warmer: -1.2 semitones, low shelf, gentle compression, short room
-        p = 2 ** (-0.8 / 12)
-        af = (f"asetrate=16000*{p:.5f},aresample=44100,atempo={1/p:.5f},highpass=f=70,"
-              "equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1.5:g=2,"
-              "acompressor=threshold=-20dB:ratio=3:attack=5:release=120,aecho=0.8:0.5:28|46:0.18|0.12")
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', af, '-ar', str(SR), '-ac', '1', proc], check=True)
+    audio, sr = kokoro().create(text, voice=VOICE_NAME, speed=speed, lang='en-us')
+    sf.write(raw, audio, sr)
+    # gentle warmth + presence + leveling; no pitch tricks so it stays human
+    af = ("highpass=f=60,equalizer=f=120:t=q:w=1:g=2.5,equalizer=f=3000:t=q:w=1.5:g=2,"
+          "acompressor=threshold=-22dB:ratio=3:attack=8:release=150:makeup=2")
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', af, '-ar', str(SR), '-ac', '1', proc], check=True)
     sr, x = wavfile.read(proc)
     x = x.astype(np.float32) / (32768 if x.dtype == np.int16 else 1)
-    # trim silence
     nz = np.where(np.abs(x) > 0.01)[0]
-    return x[max(0, nz[0] - 200): nz[-1] + 4000]
+    return x[max(0, nz[0] - 600): nz[-1] + 6000]
 
 # schedule: fixed starts for story lines; cliffhanger is packed back-to-back
-fixed = {0: 0.9, 1: 3.5, 2: 10.4, 3: 13.4, 4: 22.8, 5: 28.8, 6: 36.3, 7: 38.8}
+fixed = {0: 0.9, 1: 3.5, 2: 10.4, 3: 13.4, 4: 22.8, 5: 28.8, 6: 36.05, 7: 39.2}
 vo = np.zeros(N)
 timing = []
 cur = 46.2
 for i, text in enumerate(lines):
-    clip = synth(i + 1, text, 1.08 if i < 8 else 0.95)
+    clip = synth(i + 1, text, 0.92 if i < 8 else 1.05)
     start = fixed.get(i, cur)
     if i >= 8 and i == 8: start = 46.2
     elif i > 8: start = cur
@@ -293,8 +300,9 @@ win = int(0.25 * SR)
 env = np.convolve(env, np.ones(win) / win, mode='same')
 env = np.clip(env / (env.max() * 0.15), 0, 1)
 env = np.convolve(env, np.ones(win) / win, mode='same')
-duck = 1 - 0.55 * env
-mix = music * duck[:, None] * 0.75 + (sfx_total * (1 - 0.3 * env))[:, None] * 0.8 + vo[:, None] * 1.25
+duck = 1 - 0.38 * env
+vo = vo / (np.max(np.abs(vo)) + 1e-9)
+mix = music * duck[:, None] * 1.1 + (sfx_total * (1 - 0.3 * env))[:, None] * 0.8 + vo[:, None] * 0.95
 # fades
 mix[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))[:, None]
 mix[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))[:, None]

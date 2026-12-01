@@ -69,8 +69,8 @@ export const S5Face: React.FC<{ t: number }> = ({ t }) => {
           {Array.from({ length: 22 }).map((_, i) => <circle key={i} cx={760 + rnd(`fb${i}`) * 320} cy={200 + rnd(`fc${i}`) * 900} r={14 + rnd(`fd${i}`) * 30} fill={i % 3 ? '#5f86ad' : '#ffb257'} opacity={0.35} />)}
         </svg>
         <svg width={W} height={H} style={{ position: 'absolute' }}>
-          <g transform="translate(-40,-120)">
-            <Face rim="#ffc27e" collar="jacket" t={t} under="#8fc2ff" underOpacity={b * 0.75} />
+          <g transform="translate(-20,-60)">
+            <Face rim="#ffc27e" collar="jacket" t={t} under="#8fc2ff" underOpacity={b * 0.75} gazeX={0.3} gazeY={b > 0 ? 0.9 : 0.5} lid={0.22} />
           </g>
         </svg>
       </AbsoluteFill>
