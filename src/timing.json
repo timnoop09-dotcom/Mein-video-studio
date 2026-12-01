@@ -1,23 +1,28 @@
 [
  {
+  "text": "Meet a poor kid from the block with one big dream: becoming a pro basketball player.",
+  "start": 0.45,
+  "end": 6.085
+ },
+ {
   "text": "Where he came from, there was no luxury.",
-  "start": 0.9,
-  "end": 3.322
+  "start": 6.435,
+  "end": 8.857
  },
  {
   "text": "Just rough asphalt, rain — and a ball that never gave up.",
-  "start": 3.5,
-  "end": 7.391
+  "start": 9.207,
+  "end": 13.098
  },
  {
   "text": "While others were still asleep, he trained.",
-  "start": 10.4,
-  "end": 12.85
+  "start": 13.448,
+  "end": 15.899
  },
  {
   "text": "In the rain, with sore muscles, day after day — no excuses.",
-  "start": 13.4,
-  "end": 17.578
+  "start": 16.249,
+  "end": 20.426
  },
  {
   "text": "Setbacks didn't break him.",
@@ -36,8 +41,8 @@
  },
  {
   "text": "But the team is far away, his family needs him, and a safe path is waiting at home.",
-  "start": 39.2,
-  "end": 45.143
+  "start": 39.343,
+  "end": 45.286
  },
  {
   "text": "What should he do?",

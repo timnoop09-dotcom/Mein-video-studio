@@ -277,19 +277,19 @@ def synth(i, text, speed):
     return x[max(0, nz[0] - 600): nz[-1] + 6000]
 
 # schedule: fixed starts for story lines; cliffhanger is packed back-to-back
-fixed = {0: 0.9, 1: 3.5, 2: 10.4, 3: 13.4, 4: 22.8, 5: 28.8, 6: 36.05, 7: 39.2}
+# 0 = intro; story lines start no earlier than their scene, never overlapping
+fixed = {0: 0.45, 3: 11.8, 5: 22.8, 6: 28.8, 7: 36.05, 9: 46.2}
+Q = 9  # 'What should he do?'
 vo = np.zeros(N)
 timing = []
-cur = 46.2
+cur = 0.0
 for i, text in enumerate(lines):
-    clip = synth(i + 1, text, 0.92 if i < 8 else 1.05)
-    start = fixed.get(i, cur)
-    if i >= 8 and i == 8: start = 46.2
-    elif i > 8: start = cur
+    clip = synth(i + 1, text, 0.95 if i == 0 else 0.92 if i < Q else 1.05)
+    start = max(fixed.get(i, 0), cur)
     add(vo, clip, start)
     end = start + len(clip) / SR
     timing.append({'text': text, 'start': round(start, 3), 'end': round(end, 3)})
-    cur = end + (0.55 if i == 8 else 0.18)
+    cur = end + (0.55 if i == Q else 0.35 if i < Q else 0.18)
 print('VO ends at', timing[-1]['end'])
 assert timing[-1]['end'] < 59.9, 'voiceover overruns 60s'
 json.dump(timing, open(os.path.join(ROOT, 'src', 'timing.json'), 'w'), ensure_ascii=False, indent=1)
@@ -300,9 +300,13 @@ win = int(0.25 * SR)
 env = np.convolve(env, np.ones(win) / win, mode='same')
 env = np.clip(env / (env.max() * 0.15), 0, 1)
 env = np.convolve(env, np.ones(win) / win, mode='same')
-duck = 1 - 0.38 * env
+duck = 1 - 0.72 * env
 vo = vo / (np.max(np.abs(vo)) + 1e-9)
-mix = music * duck[:, None] * 1.1 + (sfx_total * (1 - 0.3 * env))[:, None] * 0.8 + vo[:, None] * 0.95
+mix = music * duck[:, None] * 0.42 + (sfx_total * (1 - 0.6 * env))[:, None] * 0.55 + vo[:, None] * 0.95
+act = np.abs(vo) > 0.02
+act = np.convolve(act.astype(float), np.ones(SR // 10), 'same') > 0
+rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+print(f"voice {rms(vo[act] * 0.95):.1f} dB | music under voice {rms(mix[act, 0] - vo[act] * 0.95):.1f} dB | music alone {rms(mix[~act, 0]):.1f} dB")
 # fades
 mix[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))[:, None]
 mix[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))[:, None]

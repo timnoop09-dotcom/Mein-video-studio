@@ -12,11 +12,12 @@ const OPTIONS = [
 
 /** Story captions in the lower third (lines 1-8), then the 4-choice prompt. */
 export const Overlay: React.FC<{ t: number }> = ({ t }) => {
-  const story = timing.slice(0, 8);
+  const qi = timing.findIndex((l) => l.text.startsWith('What should'));
+  const story = timing.slice(0, qi);
   const cap = story.find((l) => t >= l.start - 0.1 && t < l.end + 0.35);
-  const q = timing[8];
-  const opts = timing.slice(9, 13);
-  const final = timing[13];
+  const q = timing[qi];
+  const opts = timing.slice(qi + 1, qi + 5);
+  const final = timing[qi + 5];
   const showChoice = t >= q.start - 0.1;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
