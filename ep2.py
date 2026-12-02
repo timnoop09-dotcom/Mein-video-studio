@@ -73,10 +73,10 @@ def fbm(h, w, octaves=6, base=4, seed=0, persistence=0.55):
     return out / tot
 
 
-def concrete(h, w, seed, base=0.36):
+def concrete(h, w, seed, base=0.36, tint=(1.02, 1.0, 0.95)):
     n1, n2 = fbm(h, w, 6, 6, seed), fbm(h, w, 4, 36, seed + 1, 0.6)
     g = base + 0.2 * (n1 - 0.5) + 0.1 * (n2 - 0.5)
-    return np.stack([g * 1.02, g, g * 0.95], -1)
+    return np.stack([g * tint[0], g * tint[1], g * tint[2]], -1)
 
 
 def to_img(a):
@@ -88,6 +88,7 @@ def to_arr(im):
 
 
 G = lambda v: (int(v * 255),) * 3          # grey albedo -> RGB tuple
+C = lambda r, g, b: (int(r * 255), int(g * 255), int(b * 255))     # coloured albedo
 
 
 # ----------------------------------------------------------------------------------- sets
@@ -96,7 +97,7 @@ TUN_VP = (700, 770)
 
 def set_tunnel():
     W, H = 1400, 1700
-    a = concrete(H, W, 31, 0.34)
+    a = concrete(H, W, 31, 0.34, (0.92, 1.0, 0.9))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     rr = np.maximum(np.abs(xx - TUN_VP[0]) / 560, np.abs(yy - TUN_VP[1]) / 600)
     a *= (0.05 + 0.95 * np.clip(rr, 0, 1) ** 1.2)[..., None]
@@ -105,13 +106,13 @@ def set_tunnel():
     vx, vy = TUN_VP
     for (px, py, wd, c) in [(-560, -470, 30, 0.42), (-560, -400, 18, 0.36), (560, -480, 26, 0.4), (560, 330, 16, 0.3)]:
         f = 0.03
-        d.polygon([(vx + px, vy + py - wd / 2), (vx + px * f, vy + py * f - 1), (vx + px * f, vy + py * f + 1), (vx + px, vy + py + wd / 2)], fill=G(c))
+        d.polygon([(vx + px, vy + py - wd / 2), (vx + px * f, vy + py * f - 1), (vx + px * f, vy + py * f + 1), (vx + px, vy + py + wd / 2)], fill=C(c * 1.3, c * 0.8, c * 0.55))
     for i in range(12):                                   # floor joints converge to the far end
         x0 = vx + (-460 + i * 84)
         d.line([(x0, vy + 600), (vx + (x0 - vx) * 0.03, vy + 18)], fill=G(0.2), width=2)
     for k in range(5):                                    # puddles near the camera
         cx, cy = vx - 300 + k * 150, vy + 520 + (k % 2) * 40
-        d.ellipse([cx - 90, cy - 16, cx + 90, cy + 16], fill=G(0.16))
+        d.ellipse([cx - 90, cy - 16, cx + 90, cy + 16], fill=C(0.1, 0.16, 0.2))
     return to_arr(im), np.zeros((H, W), np.float32)
 
 
@@ -120,7 +121,7 @@ SH_O, SH_R = (600, 540), 120          # shaft: opening (manhole) centre + radius
 
 def set_shaft():
     W, H = 1200, 1700
-    a = concrete(H, W, 41, 0.36)
+    a = concrete(H, W, 41, 0.36, (1.0, 0.95, 0.86))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     ox, oy = SH_O
     r = np.sqrt((xx - ox) ** 2 + ((yy - oy) * 0.9) ** 2)
@@ -133,17 +134,17 @@ def set_shaft():
     # ladder: rails converge towards the opening, rungs with perspective spacing
     L0, R0 = (400, 1700), (800, 1700)
     L1, R1 = (575, oy + SH_R - 6), (625, oy + SH_R - 6)
-    d.polygon([(L0[0] - 16, L0[1]), (L0[0] + 16, L0[1]), (L1[0] + 3, L1[1]), (L1[0] - 3, L1[1])], fill=G(0.55))
-    d.polygon([(R0[0] - 16, R0[1]), (R0[0] + 16, R0[1]), (R1[0] + 3, R1[1]), (R1[0] - 3, R1[1])], fill=G(0.55))
+    d.polygon([(L0[0] - 16, L0[1]), (L0[0] + 16, L0[1]), (L1[0] + 3, L1[1]), (L1[0] - 3, L1[1])], fill=C(0.66, 0.4, 0.24))
+    d.polygon([(R0[0] - 16, R0[1]), (R0[0] + 16, R0[1]), (R1[0] + 3, R1[1]), (R1[0] - 3, R1[1])], fill=C(0.66, 0.4, 0.24))
     for i in range(22):
         f = 1 - 1 / (1 + i * 0.32)
         lx, ly = L0[0] + (L1[0] - L0[0]) * f, L0[1] + (L1[1] - L0[1]) * f
         rx, ry = R0[0] + (R1[0] - R0[0]) * f, R0[1] + (R1[1] - R0[1]) * f
-        d.line([(lx, ly), (rx, ry)], fill=G(0.6), width=max(2, int(16 * (1 - f))))
+        d.line([(lx, ly), (rx, ry)], fill=C(0.72, 0.46, 0.28), width=max(2, int(16 * (1 - f))))
         d.line([(lx, ly + 10 * (1 - f)), (rx, ry + 10 * (1 - f))], fill=G(0.2), width=max(1, int(6 * (1 - f))))
     for k in range(6):                                    # rust streaks
         x = ox - 380 + k * 150
-        d.line([(x, 0), (x + 20, 1700)], fill=G(0.22), width=3)
+        d.line([(x, 0), (x + 20, 1700)], fill=C(0.34, 0.2, 0.12), width=3)
     d.ellipse([ox - SH_R, oy - SH_R, ox + SH_R, oy + SH_R], fill=G(0.05))        # the hole (lid drawn dynamically)
     return to_arr(im), np.zeros((H, W), np.float32)
 
@@ -159,16 +160,17 @@ def car(d, x, yg, w, burned, door=False):
     body = [(x, yg - h * 0.35), (x + w * 0.06, yg - h * 0.62), (x + w * 0.3, yg - h * 0.66), (x + w * 0.4, yg - h),
             (x + w * 0.74, yg - h), (x + w * 0.86, yg - h * 0.64), (x + w, yg - h * 0.56), (x + w, yg - h * 0.3)]
     c = 0.14 if burned else 0.42
-    d.polygon(body + [(x + w, yg - h * 0.16), (x, yg - h * 0.16)], fill=G(c))
+    body_col = C(0.2, 0.13, 0.1) if burned else C(0.62, 0.1, 0.1)
+    d.polygon(body + [(x + w, yg - h * 0.16), (x, yg - h * 0.16)], fill=body_col)
     win = [(x + w * 0.42, yg - h * 0.93), (x + w * 0.72, yg - h * 0.93), (x + w * 0.82, yg - h * 0.66), (x + w * 0.33, yg - h * 0.66)]
     d.polygon(win, fill=G(0.04))
-    d.line([(x + w * 0.57, yg - h * 0.93), (x + w * 0.57, yg - h * 0.66)], fill=G(c), width=8)
+    d.line([(x + w * 0.57, yg - h * 0.93), (x + w * 0.57, yg - h * 0.66)], fill=body_col, width=8)
     if not burned:
         d.line([(x + w * 0.1, yg - h * 0.5), (x + w * 0.95, yg - h * 0.5)], fill=G(0.6), width=4)
     else:
         for k in range(14):
             px = x + w * (0.05 + 0.065 * k)
-            d.line([(px, yg - h * 0.6), (px + 8, yg - h * 0.2)], fill=G(0.24), width=3)
+            d.line([(px, yg - h * 0.6), (px + 8, yg - h * 0.2)], fill=C(0.42, 0.22, 0.1), width=3)
     for wx in (x + w * 0.2, x + w * 0.8):
         rr = h * 0.27
         if burned:
@@ -178,12 +180,12 @@ def car(d, x, yg, w, burned, door=False):
             d.ellipse([wx - rr, yg - rr * 2 + 6, wx + rr, yg + 6], fill=G(0.05))
             d.ellipse([wx - rr * 0.5, yg - rr * 1.5 + 6, wx + rr * 0.5, yg - rr * 0.5 + 6], fill=G(0.5))
     if door:
-        d.polygon([(x + w * 0.42, yg - h * 0.66), (x + w * 0.3, yg - h * 0.95), (x + w * 0.26, yg - h * 0.2), (x + w * 0.42, yg - h * 0.2)], fill=G(0.36))
+        d.polygon([(x + w * 0.42, yg - h * 0.66), (x + w * 0.3, yg - h * 0.95), (x + w * 0.26, yg - h * 0.2), (x + w * 0.42, yg - h * 0.2)], fill=C(0.5, 0.08, 0.08))
 
 
 def set_street():
     W, H = 4600, 1700
-    a = concrete(H, W, 51, 0.36)
+    a = concrete(H, W, 51, 0.36, (0.95, 0.98, 1.04))
     emis = np.zeros((H, W), np.float32)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     sky = yy < 860
@@ -200,7 +202,7 @@ def set_street():
     x = 0
     while x < W:
         w_ = r.uniform(120, 300); top = r.uniform(430, 760)
-        d.rectangle([x, top, x + w_, 900], fill=G(0.05)); o.rectangle([x, top, x + w_, 900], fill=255)
+        d.rectangle([x, top, x + w_, 900], fill=C(0.04, 0.045, 0.07)); o.rectangle([x, top, x + w_, 900], fill=255)
         if r.random() < 0.3:                 # broken top
             d.polygon([(x, top), (x + w_ * 0.4, top - 60), (x + w_ * 0.6, top + 30), (x + w_, top - 20), (x + w_, top + 40), (x, top + 40)], fill=G(0.05))
             o.polygon([(x, top), (x + w_ * 0.4, top - 60), (x + w_ * 0.6, top + 30), (x + w_, top - 20), (x + w_, top + 40), (x, top + 40)], fill=255)
@@ -220,26 +222,28 @@ def set_street():
             continue
         w_ = r.uniform(460, 720); top = r.uniform(260, 470)
         base = r.uniform(0.3, 0.42)
-        d.rectangle([x, top, x + w_, 1120], fill=G(base)); o.rectangle([x, top, x + w_, 1120], fill=255)
-        d.rectangle([x, top, x + w_, top + 18], fill=G(base * 0.6))
+        fac = [(1.35, 0.72, 0.55), (1.15, 1.05, 0.85), (0.85, 0.98, 1.15), (1.25, 1.0, 0.6), (0.95, 1.1, 0.95)][k % 5]
+        FC = lambda v: C(v * fac[0], v * fac[1], v * fac[2])
+        d.rectangle([x, top, x + w_, 1120], fill=FC(base)); o.rectangle([x, top, x + w_, 1120], fill=255)
+        d.rectangle([x, top, x + w_, top + 18], fill=FC(base * 0.6))
         for fy in np.arange(top + 70, 880, 150):
-            d.line([(x, fy + 110), (x + w_, fy + 110)], fill=G(base * 0.75), width=4)
+            d.line([(x, fy + 110), (x + w_, fy + 110)], fill=FC(base * 0.75), width=4)
             for wx in np.arange(x + 50, x + w_ - 80, 112):
                 kind = r.random()
-                d.rectangle([wx, fy, wx + 62, fy + 88], fill=G(0.04))
+                d.rectangle([wx, fy, wx + 62, fy + 88], fill=C(0.03, 0.04, 0.07))
                 if kind < 0.25:              # broken glass shards
-                    d.polygon([(wx, fy), (wx + r.uniform(15, 40), fy), (wx, fy + r.uniform(20, 60))], fill=G(0.5))
+                    d.polygon([(wx, fy), (wx + r.uniform(15, 40), fy), (wx, fy + r.uniform(20, 60))], fill=C(0.45, 0.55, 0.62))
                     d.polygon([(wx + 62, fy + 88), (wx + 62 - r.uniform(10, 40), fy + 88), (wx + 62, fy + 88 - r.uniform(20, 50))], fill=G(0.45))
                 elif kind < 0.38:            # boarded up
-                    d.line([(wx - 4, fy + 10), (wx + 66, fy + 70)], fill=G(0.5), width=10)
-                    d.line([(wx - 4, fy + 70), (wx + 66, fy + 14)], fill=G(0.46), width=10)
+                    d.line([(wx - 4, fy + 10), (wx + 66, fy + 70)], fill=C(0.6, 0.45, 0.28), width=10)
+                    d.line([(wx - 4, fy + 70), (wx + 66, fy + 14)], fill=C(0.55, 0.4, 0.25), width=10)
                 elif kind < 0.5:             # curtain
-                    d.polygon([(wx, fy), (wx + 30, fy), (wx + 18, fy + 88), (wx, fy + 88)], fill=G(0.22))
+                    d.polygon([(wx, fy), (wx + 30, fy), (wx + 18, fy + 88), (wx, fy + 88)], fill=C(0.4, 0.12, 0.14))
         # ground floor: shutters / shop glass
         d.rectangle([x + 20, 900, x + w_ - 20, 1120], fill=G(0.1))
         if k % 2 == 0:
             for sy in range(905, 1118, 12):
-                d.line([(x + 24, sy), (x + w_ - 24, sy)], fill=G(0.34), width=5)
+                d.line([(x + 24, sy), (x + w_ - 24, sy)], fill=C(0.3, 0.38, 0.36), width=5)
         k += 1
         # rooftop clutter against the sky
         if r.random() < 0.6:
@@ -248,19 +252,19 @@ def set_street():
             d.line([(tx + 45, top - 90), (tx + 45, top - 200)], fill=G(0.06), width=6); o.line([(tx + 45, top - 90), (tx + 45, top - 200)], fill=255, width=6)
         x += w_ + 10
     # graffiti on shutters (same typeface)
-    d.text((150, 960), "HELP US", font=font(92), fill=G(0.72))
-    d.text((3420, 985), "THEY HEAR YOU", font=font(60), fill=G(0.7))
+    d.text((150, 960), "HELP US", font=font(92), fill=C(0.85, 0.12, 0.1))
+    d.text((3420, 985), "THEY HEAR YOU", font=font(60), fill=C(0.2, 0.8, 0.85))
     # sidewalk, curb, road
     d.rectangle([0, 1120, W, 1192], fill=G(0.42))
     for sx in range(0, W, 140):
         d.line([(sx, 1120), (sx - 20, 1192)], fill=G(0.3), width=2)
     d.rectangle([0, 1192, W, 1204], fill=G(0.55))
     road = np.asarray(im, np.float32)
-    road[1204:] = road[1204:] * 0 + (0.27 + 0.1 * (fbm(H - 1204, W, 5, 20, 54) - 0.5))[..., None] * 255
+    road[1204:] = road[1204:] * 0 + (0.27 + 0.1 * (fbm(H - 1204, W, 5, 20, 54) - 0.5))[..., None] * np.array([0.92, 0.95, 1.05]) * 255
     im = Image.fromarray(road.astype(np.uint8))
     d = ImageDraw.Draw(im)
     for lx in range(0, W, 220):
-        d.polygon([(lx, 1432), (lx + 130, 1432), (lx + 136, 1446), (lx + 6, 1446)], fill=G(0.58))
+        d.polygon([(lx, 1432), (lx + 130, 1432), (lx + 136, 1446), (lx + 6, 1446)], fill=C(0.85, 0.7, 0.2))
     for _ in range(40):                      # cracks + papers
         cx, cy = r.uniform(0, W), r.uniform(1220, 1690)
         d.line([(cx, cy), (cx + r.uniform(-90, 90), cy + r.uniform(-20, 20))], fill=G(0.14), width=2)
@@ -273,12 +277,12 @@ def set_street():
     car(d, 1930, 1452, 500, True)
     car(d, 3480, 1410, 470, False, door=True)
     bx0, bx1 = BUS_X
-    d.rectangle([bx0, 930, bx1, 1400], fill=G(0.46))
-    d.rectangle([bx0, 1300, bx1, 1400], fill=G(0.2))
+    d.rectangle([bx0, 930, bx1, 1400], fill=C(0.85, 0.62, 0.1))
+    d.rectangle([bx0, 1300, bx1, 1400], fill=C(0.25, 0.2, 0.12))
     for wx in range(bx0 + 30, bx1 - 80, 118):
         d.rectangle([wx, 980, wx + 96, 1110], fill=G(0.05))
-    d.rectangle([bx0 + 20, 1150, bx1 - 20, 1170], fill=G(0.62))
-    d.text((bx0 + 40, 1190), "42  NORTH BRIDGE", font=font(40), fill=G(0.75))
+    d.rectangle([bx0 + 20, 1150, bx1 - 20, 1170], fill=C(0.2, 0.2, 0.22))
+    d.text((bx0 + 40, 1190), "42  NORTH BRIDGE", font=font(40), fill=C(0.12, 0.1, 0.08))
     for wx in (bx0 + 130, bx1 - 140):
         d.ellipse([wx - 70, 1330, wx + 70, 1470], fill=G(0.04))
         d.ellipse([wx - 30, 1370, wx + 30, 1430], fill=G(0.4))
@@ -289,8 +293,8 @@ def set_street():
     d.line([(1520, 1330), (1660, 1300), (1690, 1360), (1550, 1395), (1520, 1330)], fill=G(0.55), width=5)
     # streetlights
     for (lx, ly, _) in STREETLIGHTS:
-        d.rectangle([lx - 70, ly - 10, lx - 60, 1190], fill=G(0.2))
-        d.line([(lx - 65, ly + 4), (lx, ly - 6)], fill=G(0.2), width=10)
+        d.rectangle([lx - 70, ly - 10, lx - 60, 1190], fill=C(0.12, 0.25, 0.2))
+        d.line([(lx - 65, ly + 4), (lx, ly - 6)], fill=C(0.12, 0.25, 0.2), width=10)
         d.polygon([(lx - 30, ly - 14), (lx + 34, ly - 14), (lx + 24, ly + 8), (lx - 20, ly + 8)], fill=G(0.3))
         o.rectangle([lx - 70, ly - 20, lx + 34, 1190], fill=255)
     a = to_arr(im)
@@ -305,34 +309,34 @@ def set_under():
     a = concrete(H, W, 61, 0.28)
     im = to_img(a)
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 900], fill=G(0.16))                          # bus underside
+    d.rectangle([0, 0, W, 900], fill=C(0.2, 0.16, 0.12))               # bus underside
     for y_ in range(300, 880, 110):
-        d.rectangle([0, y_, W, y_ + 24], fill=G(0.3))
+        d.rectangle([0, y_, W, y_ + 24], fill=C(0.42, 0.26, 0.16))
         d.rectangle([0, y_ + 24, W, y_ + 30], fill=G(0.08))
     for bx in (330, 770):
-        d.rectangle([bx, 0, bx + 50, 900], fill=G(0.32))
+        d.rectangle([bx, 0, bx + 50, 900], fill=C(0.45, 0.28, 0.18))
     d.rectangle([0, 740, W, 785], fill=G(0.4))                         # axle
     d.ellipse([460, 700, 640, 820], fill=G(0.34))                     # differential
     d.line([(700, 820), (1100, 860)], fill=G(0.42), width=30)         # exhaust
     for k in range(9):
         x = 60 + k * 120
         d.line([(x, 890), (x + 3, 905 + (k % 3) * 9)], fill=G(0.05), width=5)    # drips
-    d.rectangle([0, 870, W, 900], fill=G(0.12))
+    d.rectangle([0, 860, W, 900], fill=C(0.7, 0.5, 0.08))
     for (x0_, x1_) in ((40, 280), (820, 1060)):                        # tyres framing the gap
         d.ellipse([x0_, 700, x1_, 1250], fill=G(0.04))
         for k in range(9):
             yy_ = 730 + k * 58
             d.line([(x0_ + 8, yy_), (x0_ + 34, yy_ + 20)], fill=G(0.14), width=6)
         d.ellipse([x0_ + 70, 860, x1_ - 70, 1090], fill=G(0.3))
-    d.rectangle([280, 900, 820, 1140], fill=G(0.45))                   # the street beyond (lit)
+    d.rectangle([280, 900, 820, 1140], fill=C(0.42, 0.42, 0.46))       # the street beyond (lit)
     for k in range(3):
-        d.polygon([(300 + k * 200, 1080), (400 + k * 200, 1080), (404 + k * 200, 1092), (304 + k * 200, 1092)], fill=G(0.7))
+        d.polygon([(300 + k * 200, 1080), (400 + k * 200, 1080), (404 + k * 200, 1092), (304 + k * 200, 1092)], fill=C(0.85, 0.7, 0.2))
     d.rectangle([0, 1140, W, H], fill=G(0.22))                         # asphalt right under us
     r = np.random.default_rng(62)
     for _ in range(70):
         x, y = r.uniform(0, W), r.uniform(1150, H)
         d.ellipse([x - 4, y - 3, x + 4, y + 3], fill=G(0.36))
-    d.ellipse([250, 1300, 760, 1440], fill=G(0.1))                     # oil puddle
+    d.ellipse([250, 1300, 760, 1440], fill=C(0.08, 0.1, 0.16))         # oil puddle
     return to_arr(im), np.zeros((H, W), np.float32)
 
 
@@ -341,18 +345,18 @@ CROSS = (880, 780)
 
 def set_pharmacy():
     W, H = 2600, 1700
-    a = concrete(H, W, 71, 0.38)
+    a = concrete(H, W, 71, 0.38, (0.95, 1.02, 1.0))
     im = to_img(a)
     d = ImageDraw.Draw(im)
     # exterior x 0..1100
-    d.rectangle([0, 0, 1100, 600], fill=G(0.25))
+    d.rectangle([0, 0, 1100, 600], fill=C(0.2, 0.32, 0.34))
     for wy in (120, 330):
         for wx in range(80, 1000, 190):
             d.rectangle([wx, wy, wx + 110, wy + 150], fill=G(0.05))
-    d.rectangle([60, 700, 1040, 860], fill=G(0.5))
-    d.text((100, 735), "PHARMACY", font=font(84), fill=G(0.12))
+    d.rectangle([60, 700, 1040, 860], fill=C(0.08, 0.45, 0.3))
+    d.text((100, 735), "PHARMACY", font=font(84), fill=C(0.92, 0.95, 0.92))
     cx, cy = CROSS
-    d.rectangle([cx - 22, cy - 70, cx + 22, cy + 70], fill=G(0.85)); d.rectangle([cx - 70, cy - 22, cx + 70, cy + 22], fill=G(0.85))
+    d.rectangle([cx - 22, cy - 70, cx + 22, cy + 70], fill=C(0.3, 1.0, 0.5)); d.rectangle([cx - 70, cy - 22, cx + 70, cy + 22], fill=C(0.3, 1.0, 0.5))
     d.rectangle([120, 920, 500, 1410], fill=G(0.06))                   # shop window, broken
     for (p, q) in [((120, 920), (260, 1060)), ((500, 940), (380, 1120)), ((120, 1410), (240, 1260))]:
         d.polygon([p, q, (p[0], q[1])], fill=G(0.55))
@@ -365,8 +369,8 @@ def set_pharmacy():
         x, y = r.uniform(480, 960), r.uniform(1430, 1560)
         d.polygon([(x, y), (x + r.uniform(6, 20), y + 3), (x + 4, y + r.uniform(5, 14))], fill=G(0.75))
     # interior x 1100..2600
-    d.rectangle([1100, 0, W, 1160], fill=G(0.42))
-    d.rectangle([1100, 1160, W, H], fill=G(0.3))
+    d.rectangle([1100, 0, W, 1160], fill=C(0.5, 0.62, 0.6))
+    d.rectangle([1100, 1160, W, H], fill=C(0.36, 0.34, 0.32))
     for x in range(1100, W, 120):
         d.line([(x, 1160), (x - 60, H)], fill=G(0.24), width=2)
     for sy in (640, 820, 1000):                                         # shelves
@@ -377,26 +381,26 @@ def set_pharmacy():
             if kind < 0.18:
                 x += w_ + 10; continue                                  # looted gap
             if kind < 0.5:
-                d.rectangle([x, sy - h_, x + w_, sy], fill=G(r.uniform(0.5, 0.8)))
-                d.rectangle([x + 6, sy - h_ * 0.7, x + w_ - 6, sy - h_ * 0.45], fill=G(0.3))
+                d.rectangle([x, sy - h_, x + w_, sy], fill=[C(0.85, 0.85, 0.82), C(0.8, 0.25, 0.2), C(0.25, 0.45, 0.8), C(0.9, 0.75, 0.2)][int(r.integers(0, 4))])
+                d.rectangle([x + 6, sy - h_ * 0.7, x + w_ - 6, sy - h_ * 0.45], fill=C(0.95, 0.95, 0.95))
             elif kind < 0.8:
-                d.rounded_rectangle([x, sy - h_ * 0.8, x + w_ * 0.7, sy], 8, fill=G(0.62))
-                d.rectangle([x + w_ * 0.2, sy - h_ * 0.95, x + w_ * 0.5, sy - h_ * 0.8], fill=G(0.25))
+                d.rounded_rectangle([x, sy - h_ * 0.8, x + w_ * 0.7, sy], 8, fill=C(0.45, 0.65, 0.85))
+                d.rectangle([x + w_ * 0.2, sy - h_ * 0.95, x + w_ * 0.5, sy - h_ * 0.8], fill=C(0.15, 0.3, 0.7))
             else:
-                d.rectangle([x, sy - 40, x + w_, sy], fill=G(0.7))
-                d.line([(x + w_ / 2, sy - 40), (x + w_ / 2, sy)], fill=G(0.35), width=8)
-                d.line([(x, sy - 20), (x + w_, sy - 20)], fill=G(0.35), width=8)
+                d.rectangle([x, sy - 40, x + w_, sy], fill=C(0.92, 0.92, 0.9))
+                d.line([(x + w_ / 2, sy - 40), (x + w_ / 2, sy)], fill=C(0.85, 0.15, 0.15), width=8)
+                d.line([(x, sy - 20), (x + w_, sy - 20)], fill=C(0.85, 0.15, 0.15), width=8)
             x += w_ + 8
     for px in (1150, 1540, 1930):
         d.rectangle([px, 480, px + 14, 1160], fill=G(0.2))
     for _ in range(14):                                                 # boxes on the floor
         x, y = r.uniform(1150, 1950), r.uniform(1170, 1400)
-        d.rectangle([x, y - 40, x + 70, y], fill=G(r.uniform(0.45, 0.7)))
-    d.rectangle([2000, 900, 2560, 1180], fill=G(0.5))                   # counter
-    d.rectangle([2000, 890, 2560, 912], fill=G(0.7))
+        d.rectangle([x, y - 40, x + 70, y], fill=C(r.uniform(0.5, 0.7), r.uniform(0.4, 0.55), 0.3))
+    d.rectangle([2000, 900, 2560, 1180], fill=C(0.55, 0.38, 0.22))      # counter
+    d.rectangle([2000, 890, 2560, 912], fill=C(0.8, 0.8, 0.78))
     d.rectangle([2060, 820, 2190, 890], fill=G(0.2))                    # register
     d.rectangle([2300, 500, 2480, 900], fill=G(0.05))                   # back door (dark)
-    d.text((2040, 980), "Rx", font=font(80), fill=G(0.25))
+    d.text((2040, 980), "Rx", font=font(80), fill=C(0.08, 0.4, 0.25))
     return to_arr(im), np.zeros((H, W), np.float32)
 
 
@@ -420,8 +424,8 @@ def set_bridge():
     im = to_img(a)
     occ = Image.new("L", (W, H), 0)
     d, o = ImageDraw.Draw(im), ImageDraw.Draw(occ)
-    def both(fn, *args, c=0.05, **kw):
-        getattr(d, fn)(*args, fill=G(c), **kw); getattr(o, fn)(*args, fill=255, **kw)
+    def both(fn, *args, c=0.05, col=None, **kw):
+        getattr(d, fn)(*args, fill=col or G(c), **kw); getattr(o, fn)(*args, fill=255, **kw)
     # bridge: deck, towers, cables
     both("rectangle", [1150, 930, W, 985], c=0.07)
     for tx in (1900, 3100):
@@ -461,11 +465,11 @@ def set_bridge():
         x += w_ + 6
     # checkpoint: containers, gate, wire, watchtower
     gx, gt, gw, gh = GATE
-    for (cx0, cy0, cw, ch, c) in [(620, 820, 320, 180, 0.34), (1060, 820, 320, 180, 0.3), (640, 650, 300, 170, 0.28),
-                                  (1080, 650, 300, 170, 0.32)]:
-        both("rectangle", [cx0, cy0, cx0 + cw, cy0 + ch], c=c)
+    for (cx0, cy0, cw, ch, cc) in [(620, 820, 320, 180, (0.6, 0.18, 0.12)), (1060, 820, 320, 180, (0.12, 0.3, 0.55)),
+                                   (640, 650, 300, 170, (0.2, 0.42, 0.25)), (1080, 650, 300, 170, (0.75, 0.42, 0.1))]:
+        both("rectangle", [cx0, cy0, cx0 + cw, cy0 + ch], col=C(*cc))
         for rx in range(int(cx0) + 14, int(cx0 + cw), 22):
-            d.line([(rx, cy0 + 8), (rx, cy0 + ch - 8)], fill=G(c * 0.7), width=4)
+            d.line([(rx, cy0 + 8), (rx, cy0 + ch - 8)], fill=C(*(v * 0.7 for v in cc)), width=4)
     d.text((1085, 858), "SAFE ZONE", font=font(54), fill=G(0.8))
     both("rectangle", [gx - gw / 2 - 20, gt - 30, gx + gw / 2 + 20, gt], c=0.2)
     d.rectangle([gx - gw / 2, gt, gx + gw / 2, gt + gh], fill=G(0.03))            # dark gap (doors drawn live)
@@ -492,7 +496,7 @@ ARM_WOUND = (830, 1140)
 
 def set_arm():
     W, H = 1400, 1700
-    a = concrete(H, W, 91, 0.26)
+    a = concrete(H, W, 91, 0.26, (1.05, 0.98, 0.88))
     im = to_img(a)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 1250, W, H], fill=G(0.2))
@@ -502,19 +506,19 @@ def set_arm():
     wid = lambda u: 150 - 40 * u
     pts = [tuple(p0 + (p1 - p0) * u + n * wid(u)) for u in np.linspace(0, 1, 20)] + \
           [tuple(p0 + (p1 - p0) * u - n * wid(u)) for u in np.linspace(1, 0, 20)]
-    d.polygon(pts, fill=G(0.62))
+    d.polygon(pts, fill=C(0.82, 0.6, 0.48))
     for k in range(6):                                                  # volume shading stripe
         u0 = 0.05 + k * 0.16
         q = p0 + (p1 - p0) * u0
-        d.line([tuple(q - n * wid(u0) * 0.85), tuple(q - n * wid(u0))], fill=G(0.5), width=30)
+        d.line([tuple(q - n * wid(u0) * 0.85), tuple(q - n * wid(u0))], fill=C(0.66, 0.46, 0.36), width=30)
     hc = p1 + v * 70                                                    # hand (fist)
-    d.ellipse([hc[0] - 110, hc[1] - 95, hc[0] + 110, hc[1] + 95], fill=G(0.6))
+    d.ellipse([hc[0] - 110, hc[1] - 95, hc[0] + 110, hc[1] + 95], fill=C(0.8, 0.58, 0.46))
     for k in range(4):
-        d.line([(hc[0] + 40, hc[1] - 70 + k * 42), (hc[0] + 100, hc[1] - 60 + k * 42)], fill=G(0.45), width=5)
+        d.line([(hc[0] + 40, hc[1] - 70 + k * 42), (hc[0] + 100, hc[1] - 60 + k * 42)], fill=C(0.6, 0.4, 0.32), width=5)
     sl0 = p0 + (p1 - p0) * 0.18                                         # torn sleeve
     sleeve = [tuple(p0 - v * 400 + n * 220), tuple(sl0 + n * 190), tuple(sl0 + n * 120 + v * 40), tuple(sl0 + v * 10),
               tuple(sl0 - n * 90 + v * 50), tuple(sl0 - n * 200), tuple(p0 - v * 400 - n * 230)]
-    d.polygon(sleeve, fill=G(0.16))
+    d.polygon(sleeve, fill=C(0.22, 0.25, 0.15))
     for k in range(5):
         q = sl0 + n * (150 - k * 70)
         d.line([tuple(q), tuple(q + v * 30 - n * 10)], fill=G(0.1), width=6)
@@ -524,15 +528,15 @@ def set_arm():
     ImageDraw.Draw(bruise).ellipse([wx - 110, wy - 70, wx + 110, wy + 70], fill=140)
     from PIL import ImageFilter
     bruise = np.asarray(bruise.filter(ImageFilter.GaussianBlur(28)), np.float32) / 255
-    arr = to_arr(im) * (1 - 0.45 * bruise[..., None])
+    arr = to_arr(im) * (1 - bruise[..., None] * np.array([0.3, 0.55, 0.45]))
     im = to_img(arr); d = ImageDraw.Draw(im)
     for side in (-1, 1):
         for k in range(7):
             ang = math.pi * (0.15 + 0.7 * k / 6)
             tx = wx + math.cos(ang) * 75 * (1 if side > 0 else 1)
             ty = wy + side * (math.sin(ang) * 38 + 8)
-            d.ellipse([tx - 9, ty - 6, tx + 9, ty + 6], fill=G(0.12))
-    d.line([(wx - 70, wy + 10), (wx + 60, wy - 6)], fill=G(0.2), width=3)
+            d.ellipse([tx - 9, ty - 6, tx + 9, ty + 6], fill=C(0.4, 0.04, 0.05))
+    d.line([(wx - 70, wy + 10), (wx + 60, wy - 6)], fill=C(0.5, 0.08, 0.08), width=3)
     return to_arr(im), np.zeros((H, W), np.float32)
 
 
@@ -772,15 +776,15 @@ def draw_actors(img, t, x0, y0, glows):
                         x = 1960 + 230 * p
                         yf = 1170 + 160 * p
                         wag = math.sin(t * 18) * 30 * smooth((kk - 1.2) / 0.5)
-                        ex, ey = dog(d, x - x0, yf - y0, 1.15 + 0.25 * p, 1, kk * 7 * (p < 0.98), wag, G(0.5))
+                        ex, ey = dog(d, x - x0, yf - y0, 1.15 + 0.25 * p, 1, kk * 7 * (p < 0.98), wag, C(0.62, 0.45, 0.28))
                         glows.append((ex, ey, 3.5, 1.0, (1.0, 0.85, 0.4), 1.2))
                 elif mode == "walk":
                     cx, cy, z, _ = camera(t)
                     x = cx + 90 / z + math.sin(t * 0.7) * 20
-                    dog(d, x - x0, 1560 - y0, 1.7, 1, t * 7, math.sin(t * 14) * 18, G(0.5))
+                    dog(d, x - x0, 1560 - y0, 1.7, 1, t * 7, math.sin(t * 14) * 18, C(0.62, 0.45, 0.28))
                 elif mode == "growl":
                     x = 1170 + 40 * smooth((t - S_("GROWL")) / 1.5)
-                    dog(d, x - x0, 1560 - y0, 1.7, -1, 0.0, -25 + math.sin(t * 40) * 2, G(0.5), growl=True)
+                    dog(d, x - x0, 1560 - y0, 1.7, -1, 0.0, -25 + math.sin(t * 40) * 2, C(0.62, 0.45, 0.28), growl=True)
     # set-specific live pieces
     if S == "tunnel":                         # ribs rushing past
         vx, vy = TUN_VP
@@ -817,7 +821,7 @@ def draw_actors(img, t, x0, y0, glows):
                 d.line([(bx - x0, gt - y0), (bx - x0, gt + gh - y0)], fill=G(0.12), width=6)
         if SCRIPT[i]["id"] == "GATE" and p > 0.05:
             w_open = p * gw * 0.96
-            d.rectangle([gx - w_open / 2 - x0, gt - y0, gx + w_open / 2 - x0, gt + gh - y0], fill=G(0.75))   # lit courtyard
+            d.rectangle([gx - w_open / 2 - x0, gt - y0, gx + w_open / 2 - x0, gt + gh - y0], fill=C(0.95, 0.85, 0.65))   # lit courtyard
             for n, sx in enumerate((gx - 45, gx + 5, gx + 50)):                                          # people waving us in
                 if abs(sx - gx) < w_open / 2:
                     hh = 150 + n * 8
@@ -846,9 +850,9 @@ def draw_actors(img, t, x0, y0, glows):
         if kk > 0:
             q = ease_out(kk / 0.45)
             gx_, gy_ = 1020, 1010 - (1 - q) * 380
-            col = G(0.08)
+            col = C(0.06, 0.06, 0.06)
             d.polygon([(gx_ - 150 - x0, gy_ - 420 - y0), (gx_ + 30 - x0, gy_ - 420 - y0), (gx_ + 70 - x0, gy_ - 120 - y0),
-                       (gx_ - 120 - x0, gy_ - 90 - y0)], fill=G(0.12))                      # sleeve
+                       (gx_ - 120 - x0, gy_ - 90 - y0)], fill=C(0.25, 0.28, 0.18))           # sleeve
             d.ellipse([gx_ - 130 - x0, gy_ - 150 - y0, gx_ + 70 - x0, gy_ + 40 - y0], fill=col)   # back of the hand
             for f in range(4):                                                               # fingers wrapping
                 fx = gx_ - 110 + f * 44
@@ -914,7 +918,9 @@ def render_scene(t):
     amb = {"tunnel": 0.02, "shaft": 0.03, "street": 0.55, "under": 0.3, "pharmacy": 0.16, "bridge": 0.42, "arm": 0.22}[S]
     if S in ("street", "bridge"):
         amb *= sl
-    L = np.zeros(X.shape + (3,), np.float32) + np.array([0.82, 0.9, 1.05], np.float32) * amb
+    dawn = float(np.clip((sl - 0.55) / 0.95, 0, 1))
+    amb_col = np.array([0.55, 0.72, 1.15], np.float32) * (1 - dawn) + np.array([1.1, 0.88, 0.78], np.float32) * dawn
+    L = np.zeros(X.shape + (3,), np.float32) + amb_col * amb
     acc = np.zeros((ch, cw), np.float32)
 
     def pool(px, py, rad, lvl, col):
@@ -926,24 +932,24 @@ def render_scene(t):
         for n, (lx, ly, mode) in enumerate(STREETLIGHTS):
             lvl = {"on": 1.0, "off": 0.0, "flicker": flicker(t, n, 0.8)}[mode]
             if lvl > 0:
-                pool(lx, 1250, 330, 1.25 * lvl, (1.0, 0.78, 0.5))
-                pool(lx, ly + 60, 90, 0.8 * lvl, (1.0, 0.8, 0.55))
-                glows.append((lx - x0, ly + 2 - y0, 10, 1.6 * lvl, (1.0, 0.8, 0.5), 1.2))
+                pool(lx, 1250, 330, 1.35 * lvl, (1.0, 0.62, 0.26))
+                pool(lx, ly + 60, 90, 0.8 * lvl, (1.0, 0.66, 0.3))
+                glows.append((lx - x0, ly + 2 - y0, 10, 1.6 * lvl, (1.0, 0.7, 0.3), 1.2))
         fl = 0.8 + 0.2 * math.sin(t * 11) * math.sin(t * 4.3)
-        pool(FIRE[0], FIRE[1], 140, 0.6 * fl, (1.0, 0.6, 0.3))
-        glows.append((FIRE[0] - x0, FIRE[1] - y0, 18, 0.9 * fl, (1.0, 0.6, 0.3), 1.0))
+        pool(FIRE[0], FIRE[1], 140, 0.7 * fl, (1.0, 0.45, 0.15))
+        glows.append((FIRE[0] - x0, FIRE[1] - y0, 18, 1.0 * fl, (1.0, 0.45, 0.12), 1.0))
     if S == "under":
         band = np.exp(-((Y - 1020) / 190) ** 2) * (0.7 + 0.3 * np.exp(-((X - 550) / 500) ** 2)) + 0.7 * np.exp(-((Y - 800) / 170) ** 2)
-        L += np.array([1.0, 0.8, 0.55], np.float32) * (1.5 * band)[..., None]
+        L += np.array([1.0, 0.66, 0.32], np.float32) * (1.5 * band)[..., None]
     if S == "pharmacy":
         lvl = flicker(t, 3, 0.6)
-        pool(CROSS[0], CROSS[1] + 150, 300, 0.9 * lvl, (0.75, 1.0, 0.8))
-        glows.append((CROSS[0] - x0, CROSS[1] - y0, 15, 0.9 * lvl, (0.7, 1.0, 0.75), 1.4))
+        pool(CROSS[0], CROSS[1] + 150, 300, 0.9 * lvl, (0.35, 1.0, 0.55))
+        glows.append((CROSS[0] - x0, CROSS[1] - y0, 15, 0.9 * lvl, (0.3, 1.0, 0.5), 1.4))
     if S == "shaft":
         p = lid_open(t)
         if p > 0:
-            pool(SH_O[0], SH_O[1], 380, 1.3 * p, (0.8, 0.9, 1.1))
-            glows.append((SH_O[0] - x0, SH_O[1] - y0, SH_R * 0.9, 1.9 * p, (0.85, 0.9, 1.0), 0.0))
+            pool(SH_O[0], SH_O[1], 380, 1.3 * p, (0.6, 0.78, 1.2))
+            glows.append((SH_O[0] - x0, SH_O[1] - y0, SH_R * 0.9, 1.9 * p, (0.7, 0.82, 1.1), 0.0))
     if S == "bridge":
         for (fx, fy) in FLOODS:
             pool(fx, fy + 300, 280, 0.9, (1.0, 0.92, 0.8))
@@ -954,8 +960,8 @@ def render_scene(t):
             sk = -1
         if sk > 0:
             sy_ = SUN[1] - 140 * ease_out(sk / 3.0)
-            glows.append((SUN[0] - x0, sy_ - y0, 24, 2.4 * min(1.0, sk / 0.8), (1.0, 0.85, 0.55), 1.6))
-            pool(SUN[0], sy_, 900, 0.5 * min(1.0, sk / 0.8), (1.0, 0.85, 0.6))
+            glows.append((SUN[0] - x0, sy_ - y0, 24, 2.4 * min(1.0, sk / 0.8), (1.0, 0.75, 0.35), 1.6))
+            pool(SUN[0], sy_, 900, 0.5 * min(1.0, sk / 0.8), (1.0, 0.7, 0.4))
     if S == "arm":
         pool(700, 600, 900, 0.5, (1.0, 0.95, 0.85))
     if sc.get("flash"):
@@ -972,7 +978,11 @@ def render_scene(t):
             lvl = 1.0 if math.sin(t * 41) > -0.7 else 0.5
         L += np.array([1.0, 0.93, 0.8], np.float32) * (lvl * beam)[..., None]
     L = np.repeat(np.repeat(L, 2, 0), 2, 1)[:ch, :cw]
-    img = alb * L + emis[..., None] * np.array([0.8, 0.88, 1.0], np.float32) * sl
+    hy = np.clip((np.arange(ch, dtype=np.float32) + y0) / 950, 0, 1)[:, None, None]
+    top = np.array([0.22, 0.32, 0.8], np.float32) * (1 - dawn) + np.array([0.45, 0.55, 0.95], np.float32) * dawn
+    hor = np.array([0.45, 0.42, 0.75], np.float32) * (1 - dawn) + np.array([1.25, 0.62, 0.45], np.float32) * dawn
+    sky_col = top + (hor - top) * hy
+    img = alb * L + emis[..., None] * sky_col * sl
     if glows:
         gy, gx = np.mgrid[0:ch, 0:cw].astype(np.float32)
         for (px, py, sg, lvl, col, aw) in glows:
@@ -1026,11 +1036,10 @@ def post(pil, accm, t, focus=None):
         yy, xx = np.mgrid[0:RH, 0:RW].astype(np.float32)
         dd = np.sqrt((xx - fx * RW / OW) ** 2 + (yy - fy * RH / OH) ** 2)
         a = a * (1 - fs * np.clip((dd - 50) / 160, 0, 1))[..., None]
-    v = np.clip(0.55 * a.max(-1) + 0.45 * (a @ np.array([0.299, 0.587, 0.114], np.float32)), 0, 1) ** 0.85
-    out = _BG + (_TX - _BG) * v[..., None]
-    am = np.asarray(accm, np.float32) / 255.0
-    w = np.clip(am * 1.6, 0, 1)[..., None] * np.clip(v * 1.8, 0, 1)[..., None]
-    out = out * (1 - w) + _AC * w
+    a = np.clip(a, 0, 1)
+    lum = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    a = np.clip(lum + (a - lum) * 1.3, 0, 1) ** 0.86          # colour grade: richer colours, gentle lift
+    out = _BG + (1.0 - _BG) * a                              # shadows sit in the house navy #0B0F17
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)
 
 
