@@ -341,9 +341,11 @@ bed = np.tanh(bed * 1.2) / 1.2  # soft clip
 sf.write(ROOT / "public/audio/sfx.wav", bed.astype(np.float32), SR)
 
 # ---------------------------------------------------------------- final mix (ffmpeg)
+PITCH = SCRIPT["voice"].get("pitch", 1.0)  # <1 = deeper; tempo is restored so timing is unchanged
 fc = (
-    "[0:a]aresample=48000,highpass=f=70,"
-    "equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=220:t=q:w=1:g=1.5,"
+    f"[0:a]asetrate={int(24000 * PITCH)},aresample=24000,atempo={1 / PITCH:.4f},"
+    "aresample=48000,highpass=f=55,equalizer=f=140:t=q:w=1:g=2.5,"
+    "equalizer=f=3000:t=q:w=1.2:g=3,equalizer=f=400:t=q:w=1:g=-1.5,"
     "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,"
     "aecho=0.8:0.5:38|71:0.16|0.09,volume=1.25,asplit=2[v][vsc];"
     "[1:a]volume=0.95[b];"

@@ -20,8 +20,12 @@ FPS = SCRIPT["fps"]
 SR = 24000
 
 kokoro = Kokoro(str(ROOT / "tts/models/kokoro-v1.0.onnx"), str(ROOT / "tts/models/voices-v1.0.bin"))
-VOICE = SCRIPT["voice"]["name"]
-LANG = SCRIPT["voice"]["lang"]
+VCFG = SCRIPT["voice"]
+VOICE = VCFG["name"]
+LANG = VCFG["lang"]
+SPEED_SCALE = VCFG.get("speedScale", 1.0)
+# optional blend of several Kokoro voices (style vectors are mixed linearly)
+STYLE = sum(w * kokoro.get_voice_style(n) for n, w in VCFG["blend"].items()) if "blend" in VCFG else VOICE
 
 
 def trim(x: np.ndarray, thresh=0.012, pad=0.03) -> np.ndarray:
@@ -53,12 +57,13 @@ for scene in SCRIPT["scenes"]:
     highlight_at = None
     hl = norm_word(scene["highlight"])
     for ci, ch in enumerate(scene["chunks"]):
-        key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{ch['speed']}_{ch['t']}".lower())[:120]
+        spd = round(ch["speed"] * SPEED_SCALE, 3)
+        key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{spd}_{ch['t']}".lower())[:120]
         cpath = cache_dir / f"{key}.wav"
         if cpath.exists():
             audio, _ = sf.read(cpath, dtype="float32")
         else:
-            audio, sr = kokoro.create(ch["t"], voice=VOICE, speed=ch["speed"], lang=LANG)
+            audio, sr = kokoro.create(ch["t"], voice=STYLE, speed=spd, lang=LANG)
             assert sr == SR
             audio = trim(audio.astype(np.float32))
             sf.write(cpath, audio, SR)

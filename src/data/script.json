@@ -3,7 +3,16 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "voice": { "name": "af_heart", "lang": "en-us" },
+  "voice": {
+    "name": "michael60_onyx40",
+    "blend": {
+      "am_michael": 0.6,
+      "am_onyx": 0.4
+    },
+    "lang": "en-us",
+    "speedScale": 1.09,
+    "pitch": 0.917
+  },
   "wheel": {
     "winnerIndex": 6,
     "turns": 6,
@@ -13,16 +22,56 @@
     "spinEndOffset": 0.35
   },
   "monsters": [
-    { "code": "M-01", "name": "SALT CHOIR", "icon": "choir" },
-    { "code": "M-02", "name": "TALLOW MAN", "icon": "tallow" },
-    { "code": "M-03", "name": "MOTHWIFE", "icon": "moth" },
-    { "code": "M-04", "name": "KNOCK-BACK", "icon": "knock" },
-    { "code": "M-05", "name": "PALE TENANT", "icon": "tenant" },
-    { "code": "M-06", "name": "GULLET TREE", "icon": "tree" },
-    { "code": "M-07", "name": "ECHOWICK", "icon": "echowick" },
-    { "code": "M-08", "name": "DROWNED USHER", "icon": "usher" },
-    { "code": "M-09", "name": "STILL CHILD", "icon": "child" },
-    { "code": "M-10", "name": "RAIN DEACON", "icon": "deacon" }
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
   ],
   "scenes": [
     {
@@ -31,11 +80,28 @@
       "text": "Ten things crawled out of the fog tonight.",
       "highlight": "Ten",
       "chunks": [
-        { "t": "Ten things", "speed": 0.88, "pause": 0.18 },
-        { "t": "crawled out of the fog tonight.", "speed": 0.9, "pause": 0.35 }
+        {
+          "t": "Ten things",
+          "speed": 0.88,
+          "pause": 0.18
+        },
+        {
+          "t": "crawled out of the fog tonight.",
+          "speed": 0.9,
+          "pause": 0.35
+        }
       ],
       "leadIn": 0.35,
-      "sfx": [{ "type": "boom", "at": 0.0 }, { "type": "whoosh", "at": 0.5 }],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.0
+        },
+        {
+          "type": "whoosh",
+          "at": 0.5
+        }
+      ],
       "plan": "Wheel of 10 monsters fades up out of fog, camera pushes in from wide, wheel kicks into a fast spin."
     },
     {
@@ -44,11 +110,24 @@
       "text": "Only one of them… is hunting you.",
       "highlight": "hunting",
       "chunks": [
-        { "t": "Only one of them...", "speed": 0.9, "pause": 0.45 },
-        { "t": "is hunting you.", "speed": 0.84, "pause": 0.4 }
+        {
+          "t": "Only one of them...",
+          "speed": 0.9,
+          "pause": 0.45
+        },
+        {
+          "t": "is hunting you.",
+          "speed": 0.84,
+          "pause": 0.4
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "heartbeat", "at": 0.3 }],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.3
+        }
+      ],
       "plan": "Wheel blurs at full speed, pointer rattles, camera drifts closer; ticks slow down, vignette tightens."
     },
     {
@@ -57,11 +136,24 @@
       "text": "Its name… is the Echowick.",
       "highlight": "Echowick",
       "chunks": [
-        { "t": "Its name...", "speed": 0.86, "pause": 0.55 },
-        { "t": "is the Echowick.", "speed": 0.8, "pause": 1.0 }
+        {
+          "t": "Its name...",
+          "speed": 0.86,
+          "pause": 0.55
+        },
+        {
+          "t": "is the Echowick.",
+          "speed": 0.8,
+          "pause": 1.0
+        }
       ],
       "leadIn": 0.15,
-      "sfx": [{ "type": "lock", "at": "highlight" }],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight"
+        }
+      ],
       "plan": "Last three ticks crawl, wheel stops on M-07, segment floods Blood Red, camera punches into the icon, ESCAPED TONIGHT callout."
     },
     {
@@ -69,9 +161,25 @@
       "visual": "dock",
       "text": "You missed the last ferry off Harrow Point.",
       "highlight": "ferry",
-      "chunks": [{ "t": "You missed the last ferry off Harrow Point.", "speed": 0.92, "pause": 0.45 }],
+      "chunks": [
+        {
+          "t": "You missed the last ferry off Harrow Point.",
+          "speed": 0.92,
+          "pause": 0.45
+        }
+      ],
       "leadIn": 0.2,
-      "sfx": [{ "type": "waves", "at": 0.0, "dur": 4.5 }, { "type": "horn", "at": 0.6 }],
+      "sfx": [
+        {
+          "type": "waves",
+          "at": 0.0,
+          "dur": 4.5
+        },
+        {
+          "type": "horn",
+          "at": 0.6
+        }
+      ],
       "plan": "Wide dock at night, wanderer silhouette at pier end, ferry light shrinking into fog. Timestamp 23:47 + map pin HARROW POINT. Slow pan right."
     },
     {
@@ -79,9 +187,22 @@
       "visual": "path",
       "text": "So you take the old lighthouse path home.",
       "highlight": "lighthouse",
-      "chunks": [{ "t": "So you take the old lighthouse path home.", "speed": 0.94, "pause": 0.4 }],
+      "chunks": [
+        {
+          "t": "So you take the old lighthouse path home.",
+          "speed": 0.94,
+          "pause": 0.4
+        }
+      ],
       "leadIn": 0.15,
-      "sfx": [{ "type": "steps", "at": 0.4, "count": 6, "interval": 0.55 }],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 0.4,
+          "count": 6,
+          "interval": 0.55
+        }
+      ],
       "plan": "Cliff headland, dark lighthouse, lantern-lined path snaking up. Wanderer walks in. Callout 3.2 KM. Camera pulls back to reveal, then drifts up."
     },
     {
@@ -90,11 +211,24 @@
       "text": "Earlier, the old ferryman leaned close and gave you a rule.",
       "highlight": "rule",
       "chunks": [
-        { "t": "Earlier,", "speed": 0.9, "pause": 0.25 },
-        { "t": "the old ferryman leaned close... and gave you a rule.", "speed": 0.92, "pause": 0.4 }
+        {
+          "t": "Earlier,",
+          "speed": 0.9,
+          "pause": 0.25
+        },
+        {
+          "t": "the old ferryman leaned close... and gave you a rule.",
+          "speed": 0.92,
+          "pause": 0.4
+        }
       ],
       "leadIn": 0.15,
-      "sfx": [{ "type": "rewind", "at": 0.0 }],
+      "sfx": [
+        {
+          "type": "rewind",
+          "at": 0.0
+        }
+      ],
       "plan": "Flashback frame (EARLIER · 21:10). Old ferryman with cap, beard and pipe leans toward the wanderer, raises a finger. Push in on his face."
     },
     {
@@ -102,9 +236,20 @@
       "visual": "rule1",
       "text": "Never blow out a lantern on the path.",
       "highlight": "lantern",
-      "chunks": [{ "t": "Never blow out a lantern on the path.", "speed": 0.88, "pause": 0.4 }],
+      "chunks": [
+        {
+          "t": "Never blow out a lantern on the path.",
+          "speed": 0.88,
+          "pause": 0.4
+        }
+      ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "stamp", "at": 0.25 }],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.25
+        }
+      ],
       "plan": "RULE 1 card. Close-up lantern on stone cairn, flame flickers, ferryman's warning finger in foreground. Slow push + tilt."
     },
     {
@@ -112,9 +257,24 @@
       "visual": "rule2",
       "text": "And never answer a voice that sounds like yours.",
       "highlight": "yours",
-      "chunks": [{ "t": "And never answer a voice... that sounds like yours.", "speed": 0.88, "pause": 0.55 }],
+      "chunks": [
+        {
+          "t": "And never answer a voice... that sounds like yours.",
+          "speed": 0.88,
+          "pause": 0.55
+        }
+      ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "stamp", "at": 0.25 }, { "type": "whisper", "at": "highlight" }],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.25
+        },
+        {
+          "type": "whisper",
+          "at": "highlight"
+        }
+      ],
       "plan": "RULE 2 card. Two mirrored profiles (wanderer vs dark double) with identical waveforms between them; the double's wave turns red on 'yours'."
     },
     {
@@ -122,9 +282,21 @@
       "visual": "fog",
       "text": "Now the fog rolls in, thick off the water.",
       "highlight": "fog",
-      "chunks": [{ "t": "Now the fog rolls in... thick off the water.", "speed": 0.95, "pause": 0.35 }],
+      "chunks": [
+        {
+          "t": "Now the fog rolls in... thick off the water.",
+          "speed": 0.95,
+          "pause": 0.35
+        }
+      ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "wind", "at": 0.0, "dur": 4.0 }],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0.0,
+          "dur": 4.0
+        }
+      ],
       "plan": "Side view: wanderer walks the cliff path, sea below. Fog banks roll in layer by layer until the far lanterns are halos. Pan with walker."
     },
     {
@@ -133,11 +305,26 @@
       "text": "One by one… the lanterns ahead go dark.",
       "highlight": "dark",
       "chunks": [
-        { "t": "One by one...", "speed": 0.9, "pause": 0.4 },
-        { "t": "the lanterns ahead go dark.", "speed": 0.9, "pause": 0.45 }
+        {
+          "t": "One by one...",
+          "speed": 0.9,
+          "pause": 0.4
+        },
+        {
+          "t": "the lanterns ahead go dark.",
+          "speed": 0.9,
+          "pause": 0.45
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "snuffs", "at": 0.5, "count": 5, "interval": 0.55 }],
+      "sfx": [
+        {
+          "type": "snuffs",
+          "at": 0.5,
+          "count": 5,
+          "interval": 0.55
+        }
+      ],
       "plan": "Perspective row of lanterns receding; from the far end each one snuffs with a smoke curl. Counter LANTERNS LIT 7 → 2. Camera dollies forward."
     },
     {
@@ -145,9 +332,20 @@
       "visual": "chime",
       "text": "Behind you, something chimes.",
       "highlight": "chimes",
-      "chunks": [{ "t": "Behind you... something chimes.", "speed": 0.88, "pause": 0.55 }],
+      "chunks": [
+        {
+          "t": "Behind you... something chimes.",
+          "speed": 0.88,
+          "pause": 0.55
+        }
+      ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "chime", "at": "highlight" }],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": "highlight"
+        }
+      ],
       "plan": "Wanderer freezes, head snaps over shoulder (3/4 close). Red ripple rings bloom in fog behind. Quick zoom on face."
     },
     {
@@ -156,11 +354,26 @@
       "text": "Then footsteps… matching yours exactly.",
       "highlight": "exactly",
       "chunks": [
-        { "t": "Then footsteps...", "speed": 0.95, "pause": 0.35 },
-        { "t": "matching yours... exactly.", "speed": 0.9, "pause": 0.4 }
+        {
+          "t": "Then footsteps...",
+          "speed": 0.95,
+          "pause": 0.35
+        },
+        {
+          "t": "matching yours... exactly.",
+          "speed": 0.9,
+          "pause": 0.4
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "steps_double", "at": 0.3, "count": 6, "interval": 0.5 }],
+      "sfx": [
+        {
+          "type": "steps_double",
+          "at": 0.3,
+          "count": 6,
+          "interval": 0.5
+        }
+      ],
       "plan": "Top-down on the gravel: your boot prints appear, then long narrow prints land in sync behind them, highlighted red. Camera tracks forward."
     },
     {
@@ -169,11 +382,25 @@
       "text": "Between the rocks, something impossibly tall is keeping pace.",
       "highlight": "tall",
       "chunks": [
-        { "t": "Between the rocks,", "speed": 0.98, "pause": 0.2 },
-        { "t": "something impossibly tall... is keeping pace.", "speed": 0.95, "pause": 0.4 }
+        {
+          "t": "Between the rocks,",
+          "speed": 0.98,
+          "pause": 0.2
+        },
+        {
+          "t": "something impossibly tall... is keeping pace.",
+          "speed": 0.95,
+          "pause": 0.4
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "drone_swell", "at": 0.0, "dur": 4.5 }],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0.0,
+          "dur": 4.5
+        }
+      ],
       "plan": "Wide: standing stones in fog, wanderer small in foreground; the Echowick's elongated silhouette glides between stones, wick-tip ember glowing. HEIGHT: UNKNOWN callout."
     },
     {
@@ -182,11 +409,24 @@
       "text": "It calls your name… in your own voice.",
       "highlight": "voice",
       "chunks": [
-        { "t": "It calls your name...", "speed": 0.92, "pause": 0.45 },
-        { "t": "in your own voice.", "speed": 0.8, "pause": 0.55 }
+        {
+          "t": "It calls your name...",
+          "speed": 0.92,
+          "pause": 0.45
+        },
+        {
+          "t": "in your own voice.",
+          "speed": 0.8,
+          "pause": 0.55
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "whisper", "at": 0.9 }],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": 0.9
+        }
+      ],
       "plan": "Extreme close on wanderer's eyes (wide, sweat); from the fog a waveform drifts in and morphs into a perfect copy of yours, flashing red."
     },
     {
@@ -195,11 +435,24 @@
       "text": "You bite your tongue. You do not answer.",
       "highlight": "not",
       "chunks": [
-        { "t": "You bite your tongue.", "speed": 0.92, "pause": 0.35 },
-        { "t": "You do not answer.", "speed": 0.82, "pause": 0.5 }
+        {
+          "t": "You bite your tongue.",
+          "speed": 0.92,
+          "pause": 0.35
+        },
+        {
+          "t": "You do not answer.",
+          "speed": 0.82,
+          "pause": 0.5
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "heartbeat", "at": 0.1 }],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ],
       "plan": "Wanderer presses hand over mouth, eyes shut; heartbeat pulses the vignette; fog fingers creep in from both sides."
     },
     {
@@ -207,9 +460,20 @@
       "visual": "cabin",
       "text": "Up ahead, a cabin window is glowing.",
       "highlight": "cabin",
-      "chunks": [{ "t": "Up ahead... a cabin window is glowing.", "speed": 0.92, "pause": 0.4 }],
+      "chunks": [
+        {
+          "t": "Up ahead... a cabin window is glowing.",
+          "speed": 0.92,
+          "pause": 0.4
+        }
+      ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "warm", "at": 0.3 }],
+      "sfx": [
+        {
+          "type": "warm",
+          "at": 0.3
+        }
+      ],
       "plan": "Fog parts: lone cabin on the cliff edge, window glowing, one lantern lit by the door. Camera pushes toward the window."
     },
     {
@@ -217,9 +481,26 @@
       "visual": "run",
       "text": "You run inside and slam the door.",
       "highlight": "slam",
-      "chunks": [{ "t": "You run inside... and slam the door.", "speed": 1.02, "pause": 0.45 }],
+      "chunks": [
+        {
+          "t": "You run inside... and slam the door.",
+          "speed": 1.02,
+          "pause": 0.45
+        }
+      ],
       "leadIn": 0.05,
-      "sfx": [{ "type": "steps", "at": 0.1, "count": 5, "interval": 0.24 }, { "type": "slam", "at": "highlight" }],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 0.1,
+          "count": 5,
+          "interval": 0.24
+        },
+        {
+          "type": "slam",
+          "at": "highlight"
+        }
+      ],
       "plan": "Wanderer sprints toward the door (running pose), cut on 'slam' to interior: door slams, camera shake, dust."
     },
     {
@@ -228,11 +509,25 @@
       "text": "The ferryman is waiting by the fire… smiling.",
       "highlight": "ferryman",
       "chunks": [
-        { "t": "The ferryman is waiting by the fire...", "speed": 0.88, "pause": 0.5 },
-        { "t": "smiling.", "speed": 0.78, "pause": 0.55 }
+        {
+          "t": "The ferryman is waiting by the fire...",
+          "speed": 0.88,
+          "pause": 0.5
+        },
+        {
+          "t": "smiling.",
+          "speed": 0.78,
+          "pause": 0.55
+        }
       ],
       "leadIn": 0.2,
-      "sfx": [{ "type": "fire", "at": 0.0, "dur": 4.8 }],
+      "sfx": [
+        {
+          "type": "fire",
+          "at": 0.0,
+          "dur": 4.8
+        }
+      ],
       "plan": "Cabin interior: fireplace, the ferryman in a chair turns his head and smiles. But he left on the ferry. Slow push in."
     },
     {
@@ -241,12 +536,29 @@
       "text": "“You made it,” he whispers… in your voice.",
       "highlight": "your",
       "chunks": [
-        { "t": "You made it,", "speed": 0.8, "pause": 0.3 },
-        { "t": "he whispers...", "speed": 0.9, "pause": 0.4 },
-        { "t": "in your voice.", "speed": 0.78, "pause": 0.55 }
+        {
+          "t": "You made it,",
+          "speed": 0.8,
+          "pause": 0.3
+        },
+        {
+          "t": "he whispers...",
+          "speed": 0.9,
+          "pause": 0.4
+        },
+        {
+          "t": "in your voice.",
+          "speed": 0.78,
+          "pause": 0.55
+        }
       ],
       "leadIn": 0.15,
-      "sfx": [{ "type": "whisper", "at": 0.15 }],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": 0.15
+        }
+      ],
       "plan": "Close on the ferryman's smiling mouth; quote callout; his waveform matches the wanderer's and turns Blood Red."
     },
     {
@@ -255,11 +567,24 @@
       "text": "And his shadow on the wall wears a long, hooked wick.",
       "highlight": "wick",
       "chunks": [
-        { "t": "And his shadow on the wall...", "speed": 0.88, "pause": 0.35 },
-        { "t": "wears a long, hooked wick.", "speed": 0.8, "pause": 0.6 }
+        {
+          "t": "And his shadow on the wall...",
+          "speed": 0.88,
+          "pause": 0.35
+        },
+        {
+          "t": "wears a long, hooked wick.",
+          "speed": 0.8,
+          "pause": 0.6
+        }
       ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "sting", "at": "highlight" }],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
       "plan": "Camera tilts up from the ferryman to the firelit wall: his shadow stretches, the head bends into the Echowick's hooked wick with a red ember."
     },
     {
@@ -267,9 +592,20 @@
       "visual": "twist",
       "text": "The rule was never meant to save you.",
       "highlight": "never",
-      "chunks": [{ "t": "The rule was never meant... to save you.", "speed": 0.84, "pause": 0.5 }],
+      "chunks": [
+        {
+          "t": "The rule was never meant... to save you.",
+          "speed": 0.84,
+          "pause": 0.5
+        }
+      ],
       "leadIn": 0.2,
-      "sfx": [{ "type": "boom", "at": 0.2 }],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.2
+        }
+      ],
       "plan": "Top-down map: every lit lantern on the trail forms a red funnel leading only to the cabin. Rule cards crack."
     },
     {
@@ -277,9 +613,24 @@
       "visual": "home",
       "text": "It was meant to bring you home.",
       "highlight": "home",
-      "chunks": [{ "t": "It was meant... to bring you home.", "speed": 0.78, "pause": 2.4 }],
+      "chunks": [
+        {
+          "t": "It was meant... to bring you home.",
+          "speed": 0.78,
+          "pause": 2.4
+        }
+      ],
       "leadIn": 0.1,
-      "sfx": [{ "type": "snuff", "at": "end-1.6" }, { "type": "drone_end", "at": 0.0 }],
+      "sfx": [
+        {
+          "type": "snuff",
+          "at": "end-1.6"
+        },
+        {
+          "type": "drone_end",
+          "at": 0.0
+        }
+      ],
       "plan": "Exterior cabin; window light dies, last lantern snuffs, smoke curls into a hook. Title THE ECHOWICK. Cut to black."
     }
   ]
