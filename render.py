@@ -20,11 +20,19 @@ RED = (226, 28, 36)
 BLACK = (0, 0, 0)
 
 SCRIPT = json.load(open(os.path.join(ROOT, "script.json")))
-DUR = [2.6, 2.8, 2.7, 3.0, 2.6, 3.0, 2.6, 2.8, 2.6, 3.6]
+VO = json.load(open(os.path.join(ROOT, "assets/voice/durations.json")))
+NS = len(SCRIPT)
+(OUTBREAK, DEAD, BUNKER, RADIO, OUTSIDE, FOUND, DOOR_S, GLASS, SIL, FLASH, SUP, LOCK,
+ SCRATCH, ABOVE, OPEN_S, NEVER, INSIDE, HERE) = range(18)
+DUR = [max(2.5, v - 0.3) for v in VO]
+DUR[OUTBREAK] = VO[0] + 0.4
+DUR[HERE] = 3.9
 START = np.concatenate([[0], np.cumsum(DUR)])[:-1].tolist()
 TOTAL = float(sum(DUR))
-BLACK_AT = START[9] + 2.75            # final cut to black
-VO_DELAY = 0.25
+BLACK_AT = START[HERE] + 3.0            # final cut to black
+VO_START = [0.4] + [START[i] - 0.2 for i in range(1, NS)]
+# caption animation per scene (each sentence gets its own)
+ANIM = [2, 15, 16, 13, 17, 0, 1, 14, 3, 4, 5, 6, 10, 11, 7, 12, 8, 9]
 
 rng = np.random.default_rng(7)
 
@@ -68,10 +76,67 @@ WIN_X, WIN_Y, WIN_W, WIN_H = 95, 70, 150, 115          # inside the door leaf
 LAMP = (300, 322)
 VENT = (1690, 420)                                     # centre of vent opening
 VENT_W, VENT_H = 230, 140
+OX = 1000                                              # intro area (cot, radio, tally wall) left of the door
+LAMP2 = (560, 470)
+DIAL = (800, 812)
+
+
+def draw_intro(img):
+    d = ImageDraw.Draw(img)
+    r = np.random.default_rng(17)
+    # tally marks: 41 days scratched into the wall
+    n = 0
+    for g in range(9):
+        gx, gy = 90 + (g % 5) * 92, 540 + (g // 5) * 120
+        for k in range(5):
+            if n >= 41:
+                break
+            if k < 4:
+                x = gx + k * 16 + r.uniform(-2, 2)
+                d.line([(x, gy + r.uniform(-4, 4)), (x + r.uniform(-4, 4), gy + 80 + r.uniform(-4, 4))], fill=(205, 198, 186), width=5)
+            else:
+                d.line([(gx - 8, gy + 62), (gx + 64, gy + 14)], fill=(205, 198, 186), width=5)
+            n += 1
+    # photo taped to the wall
+    d.rectangle([660, 560, 760, 690], fill=(190, 185, 170))
+    d.rectangle([670, 570, 750, 650], fill=(70, 75, 80))
+    for (px, py, rr_) in [(690, 610, 14), (725, 605, 12)]:
+        d.ellipse([px - rr_, py - rr_, px + rr_, py + rr_], fill=(150, 130, 115))
+        d.rectangle([px - rr_ - 4, py + rr_, px + rr_ + 4, 650], fill=(95, 90, 110))
+    d.rectangle([690, 552, 740, 566], fill=(210, 205, 170))
+    # cot with sleeping bag
+    d.rectangle([60, 1000, 520, 1016], fill=(60, 62, 58))
+    for lx in (70, 500):
+        d.rectangle([lx, 1000, lx + 12, 1120], fill=(50, 52, 50))
+    d.rounded_rectangle([70, 935, 512, 1004], 26, fill=(72, 82, 56))
+    d.line([(120, 960), (480, 958)], fill=(52, 60, 40), width=4)
+    d.rounded_rectangle([80, 915, 190, 960], 18, fill=(150, 145, 130))
+    # table + radio
+    d.rectangle([590, 880, 910, 896], fill=(92, 70, 48))
+    for lx in (600, 892):
+        d.rectangle([lx, 896, lx + 12, 1120], fill=(70, 54, 38))
+    d.rectangle([640, 760, 870, 880], fill=(58, 54, 44))
+    d.rectangle([640, 760, 870, 770], fill=(80, 76, 64))
+    for gx in range(660, 745, 12):
+        for gy in range(785, 865, 12):
+            d.ellipse([gx, gy, gx + 6, gy + 6], fill=(25, 24, 20))
+    d.rectangle([760, 795, 845, 830], fill=(160, 120, 60))
+    d.line([(800, 797), (806, 828)], fill=(40, 20, 10), width=3)
+    for kx in (775, 830):
+        d.ellipse([kx - 11, 845, kx + 11, 867], fill=(30, 30, 28))
+    d.line([(860, 762), (930, 560)], fill=(140, 140, 136), width=4)
+    # wall-mounted emergency lamp
+    lx, ly = LAMP2
+    d.rectangle([lx - 30, ly - 34, lx + 30, ly - 26], fill=(40, 38, 36))
+    d.ellipse([lx - 24, ly - 26, lx + 24, ly + 20], fill=(200, 190, 185))
+    for k in range(-22, 23, 11):
+        d.line([(lx + k, ly - 26), (lx + k, ly + 18)], fill=(35, 33, 30), width=3)
+    # jerry cans / boots on floor
+    d.rectangle([930, 1010, 990, 1120], fill=(70, 80, 50))
 
 
 def build_world():
-    h, w = WH, WW
+    h, w = WH, WW + OX
     n1 = fbm(h, w, 7, 6, 1)
     n2 = fbm(h, w, 5, 30, 2, 0.6)
     n3 = fbm(h, w, 4, 3, 3)
@@ -95,7 +160,10 @@ def build_world():
     floor = yy > 1120
     alb[floor] = alb[floor] * 0.7
     alb[(yy > 1120) & (yy < 1128)] *= 0.3
-    img = Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8))
+    intro = Image.fromarray((np.clip(alb[:, :OX], 0, 1) * 255).astype(np.uint8))
+    draw_intro(intro)
+    img = Image.fromarray((np.clip(alb[:, OX:], 0, 1) * 255).astype(np.uint8))
+    w = WW
     d = ImageDraw.Draw(img)
     r = np.random.default_rng(11)
     # cracks
@@ -206,7 +274,8 @@ def build_world():
     for k in range(8):
         xr = x0 + 70 + k * 18
         d.line([(xr + 40, y1 + 14), (xr + 40 + r.uniform(-3, 3), y1 + 14 + r.uniform(15, 60))], fill=(70, 45, 30), width=2)
-    alb = np.asarray(img, np.float32) / 255.0
+    alb = np.concatenate([np.asarray(intro, np.float32), np.asarray(img, np.float32)], 1) / 255.0
+    h, w = alb.shape[:2]
     # global grime overlay
     grime = fbm(h, w, 5, 12, 9)
     alb *= (0.75 + 0.45 * grime)[..., None]
@@ -323,6 +392,12 @@ print("building world...", file=sys.stderr)
 WORLD = build_world()
 DOOR = build_door()
 HAND = build_hand()
+# shift room coordinates right of the intro area
+DOOR_X += OX
+LAMP = (LAMP[0] + OX, LAMP[1])
+VENT = (VENT[0] + OX, VENT[1])
+WW += OX
+LAMPS = [LAMP2, LAMP]
 MESH = np.zeros((WIN_H, WIN_W), bool)
 MESH[::16, :] = True
 MESH[:, ::16] = True
@@ -330,21 +405,22 @@ MESH[1::16, :] = True
 
 # ----------------------------------------------------------------------------------- events
 BANGS = []
-t = 0.35
-while t < START[3] - 0.15:
+t = START[FOUND] + 0.45
+while t < START[SIL] - 0.15:
     BANGS.append(t)
     if rng.random() < 0.3:
         BANGS.append(t + 0.16)
-    gap = rng.uniform(0.38, 0.75) if t < START[2] else rng.uniform(0.28, 0.5)
+    gap = rng.uniform(0.38, 0.75) if t < START[GLASS] else rng.uniform(0.28, 0.5)
     t += gap
-BANGS.append(START[3] - 0.12)                       # last, loudest bang right before silence
-BANGS = sorted(set(round(b, 3) for b in BANGS if b < START[3]))
+BANGS.append(START[SIL] - 0.12)                       # last, loudest bang right before silence
+BANGS = sorted(set(round(b, 3) for b in BANGS if b < START[SIL]))
 BANG_ZOMBIE = [int(rng.integers(0, 3)) for _ in BANGS]
+THUD = START[OUTSIDE] + 1.15          # first distant hit, before anyone is seen
 
 
 def bang_energy(t, decay=7.0):
     e = 0.0
-    for b in BANGS:
+    for b in BANGS + [THUD]:
         if b <= t < b + 1.0:
             e += math.exp(-(t - b) * decay)
     return e
@@ -352,17 +428,30 @@ def bang_energy(t, decay=7.0):
 
 # ----------------------------------------------------------------------------------- camera
 KEYS = [  # t, cx, cy, zoom
-    (0.0, 300, 570, 0.95),
-    (START[3], 300, 545, 1.08),
-    (START[4] + 0.6, 300, 545, 1.12),
-    (START[5], 960, 740, 1.05),
-    (START[6] - 0.2, 1080, 730, 1.07),
-    (START[6] + 0.6, 1470, 820, 1.02),
-    (START[7] + 0.9, 1690, 560, 1.06),
-    (START[8], 1690, 500, 1.22),
-    (START[9], 1690, 480, 1.55),
-    (START[9] + 1.4, 1690, 470, 1.85),
-    (TOTAL, 1690, 470, 1.85),
+    (0.0, 300, 640, 1.35),                                   # tally marks on the wall
+    (START[DEAD] - 0.3, 330, 650, 1.28),
+    (START[DEAD] + 2.2, 300, 780, 1.05),                    # down to the cot
+    (START[BUNKER] + 0.3, 330, 760, 1.0),
+    (START[RADIO] - 0.2, 720, 720, 1.0),                    # photo + radio
+    (START[RADIO] + 0.6, 790, 800, 1.45),                   # push in on the radio
+    (START[OUTSIDE] + 1.25, 780, 790, 1.4),
+    (START[OUTSIDE] + 2.3, OX + 300, 560, 0.95),            # whip to the door
+    (START[SIL], OX + 300, 545, 1.08),
+    (START[FLASH] + 0.6, OX + 300, 545, 1.12),
+    (START[SUP], OX + 960, 740, 1.05),
+    (START[LOCK] - 0.2, OX + 1080, 730, 1.07),
+    (START[LOCK] + 0.6, OX + 1470, 820, 1.02),
+    (START[SCRATCH] + 0.4, OX + 1420, 760, 1.04),
+    (START[SCRATCH] + 1.4, OX + 1250, 700, 1.06),           # where is that sound?
+    (START[SCRATCH] + 2.4, OX + 1360, 640, 1.06),
+    (START[ABOVE] + 0.5, OX + 1300, 600, 1.05),
+    (START[ABOVE] + 2.2, OX + 1330, 370, 1.05),             # tilt up to the ceiling pipe
+    (START[OPEN_S] + 0.9, OX + 1690, 560, 1.06),            # beam lands on the vent
+    (START[NEVER], OX + 1690, 530, 1.12),
+    (START[INSIDE], OX + 1690, 500, 1.3),
+    (START[HERE], OX + 1690, 480, 1.55),
+    (START[HERE] + 1.4, OX + 1690, 470, 1.85),
+    (TOTAL, OX + 1690, 470, 1.85),
 ]
 
 
@@ -378,13 +467,17 @@ def camera(t):
         _, cx, cy, z = KEYS[-1]
     # handheld tremble
     amp = 1.0
-    if t < START[3]:
+    if t < START[FOUND]:
+        amp = 0.7          # tired, calm
+    elif t < START[SIL]:
         amp = 1.4
-    elif t < START[4]:
+    elif t < START[FLASH]:
         amp = 0.9          # holding breath
-    elif START[7] + 0.9 < t < START[9]:
+    elif START[SCRATCH] < t < START[OPEN_S]:
+        amp = 1.25
+    elif START[OPEN_S] + 0.9 < t < START[HERE]:
         amp = 0.55         # flashlight freezes on vent
-    if t > START[9] + 1.0:
+    if t > START[HERE] + 1.0:
         amp = 9.0          # panic
     s = (math.sin(t * 2.1 + 1) * 0.6 + math.sin(t * 3.7 + 2) * 0.3 + math.sin(t * 7.9) * 0.15 + math.sin(t * 13.3 + 4) * 0.08)
     s2 = (math.sin(t * 1.7 + 3) * 0.6 + math.sin(t * 4.3 + 1) * 0.3 + math.sin(t * 9.1 + 2) * 0.15 + math.sin(t * 15.1) * 0.08)
@@ -392,8 +485,8 @@ def camera(t):
     jx = s * 6 * amp + e * 9 * math.sin(t * 90)
     jy = s2 * 6 * amp + e * 12 * math.sin(t * 77 + 1)
     rot = math.radians(s * 0.8 * min(amp, 3) + e * 0.9 * math.sin(t * 60))
-    if t > START[9] + 1.0:   # violent whip
-        k = t - START[9] - 1.0
+    if t > START[HERE] + 1.0:   # violent whip
+        k = t - START[HERE] - 1.0
         jx += math.sin(k * 31) * 35 + math.sin(k * 17) * 45
         jy += math.sin(k * 23 + 1) * 50 + k * 90
         rot += math.radians(math.sin(k * 19) * 10)
@@ -403,12 +496,16 @@ def camera(t):
 # ----------------------------------------------------------------------------------- lighting
 def red_level(t):
     """Emergency red light intensity."""
-    if t < START[3] + 2.0:
+    if t < 0.0:
+        return 0.0
+    if t < START[SIL] + 2.0:
         base = 1.0
+        if START[RADIO] + 1.6 < t < START[RADIO] + 1.75:
+            base = 0.45     # the lights stutter
         base -= 0.35 * min(1.0, bang_energy(t, 18.0))     # dips on impact
         base *= 0.92 + 0.08 * math.sin(t * 37) * math.sin(t * 11)
         return base
-    k = t - (START[3] + 2.0)
+    k = t - (START[SIL] + 2.0)
     seq = [(0.0, 1.0), (0.12, 0.1), (0.2, 0.9), (0.34, 0.05), (0.5, 0.6), (0.56, 0.0)]
     v = 0.0
     for tt, vv in seq:
@@ -417,15 +514,26 @@ def red_level(t):
     return v
 
 
+def dial_level(t):
+    """Radio dial glow: alive, then it fades out ("went quiet")."""
+    if t > START[SIL]:
+        return 0.0
+    v = 0.8 + 0.2 * math.sin(t * 23) * math.sin(t * 7)
+    k = t - (START[RADIO] + 1.2)
+    if k > 0:
+        v *= max(0.0, 1 - k / 1.3) * (0.3 if int(k * 14) % 3 == 0 else 1)
+    return max(v, 0.06) if t < START[OUTSIDE] else 0.06
+
+
 def flash_level(t):
-    on = START[4] + 0.25
+    on = START[FLASH] + 0.25
     if t < on:
         return 0.0
     k = t - on
     if k < 0.25:
         return [0.0, 0.8, 0.1, 1.0, 0.3, 1.0][min(5, int(k / 0.045))]
     v = 1.0
-    if START[9] + 1.0 < t:
+    if START[HERE] + 1.0 < t:
         v = 1.0 if math.sin(t * 45) > -0.6 else 0.35       # panic flicker
     return v
 
@@ -433,14 +541,17 @@ def flash_level(t):
 def beam_screen(t, cam_prev, cam_now):
     cx = RW / 2 + math.sin(t * 1.3) * 18 + math.sin(t * 3.1) * 8
     cy = RH / 2 + 40 + math.sin(t * 1.1 + 2) * 16
-    if START[5] < t < START[7] + 0.9:      # scanning: beam leads the pan
+    if START[SUP] < t < START[OPEN_S] + 0.9:      # scanning: beam leads the pan
         cx += (cam_now[0] - cam_prev[0]) * FPS * 0.12
         cy += math.sin(t * 2.4) * 40
-    if START[7] + 0.9 <= t < START[9] + 1.0:   # frozen on the vent
+    if START[SCRATCH] < t < START[ABOVE]:          # nervous darting
+        cx += math.sin(t * 5.3) * 70
+        cy += math.sin(t * 4.1 + 1) * 50
+    if START[OPEN_S] + 0.9 <= t < START[HERE] + 1.0:   # frozen on the vent
         cx = RW / 2 + math.sin(t * 9) * 2.5
         cy = RH / 2 - 10 + math.sin(t * 7) * 2.5
-    if t >= START[9] + 1.0:
-        k = t - START[9] - 1.0
+    if t >= START[HERE] + 1.0:
+        k = t - START[HERE] - 1.0
         cx += math.sin(k * 25) * 220
         cy += math.cos(k * 19) * 260
     return cx, cy
@@ -456,8 +567,15 @@ def window_content(t):
     img = Image.fromarray((np.clip(bg, 0, 1) * 255).astype(np.uint8))
     d = ImageDraw.Draw(img)
     present = 1.0
-    if t > START[3]:
-        present = 1.0 - smooth((t - START[3] - 0.5) / 1.2)   # they withdraw in silence
+    if t < START[FOUND] + 0.35:
+        present = 0.0
+        k = (t - START[OUTSIDE] - 2.2) / 1.3
+        if 0 < k < 1:                     # something walks past the glass
+            x = (-0.4 + 1.8 * k) * w
+            d.ellipse([x - 26, h * 0.45, x + 26, h * 0.45 + 64], fill=(10, 11, 10))
+            d.ellipse([x - 62, h * 0.45 + 50, x + 62, h * 1.3], fill=(10, 11, 10))
+    elif t > START[SIL]:
+        present = 1.0 - smooth((t - START[SIL] - 0.5) / 1.2)   # they withdraw in silence
     if present > 0.01:
         zs = [(-0.05, 0.9, 1.1), (0.45, 1.3, 0.95), (0.95, 0.7, 1.15)]
         for zi, (bx, sp, sc) in enumerate(zs):
@@ -481,7 +599,7 @@ def window_content(t):
                     fx = px - ps * 0.75 + f * ps * 0.5
                     d.line([(fx, py - ps * 0.5), (fx + (f - 1.5) * 4, py - ps * 2.0)], fill=(4, 4, 4), width=int(ps * 0.32))
     # crack appears in scene 3 (glass)
-    if t > START[2] + 1.3:
+    if t > START[GLASS] + 1.3:
         cx, cy = w * 0.62, h * 0.4
         r = np.random.default_rng(3)
         for k in range(7):
@@ -500,7 +618,11 @@ MOTES = np.stack([rng.uniform(0, WW, 2600), rng.uniform(260, 1150, 2600), rng.un
 DUST = []
 for b in BANGS:
     n = 70
-    DUST.append((b, rng.uniform(40, 560, n), rng.uniform(300, 330, n), rng.uniform(40, 220, n), rng.uniform(-20, 20, n)))
+    DUST.append((b, rng.uniform(DOOR_X - 90, DOOR_X + 430, n), rng.uniform(300, 330, n), rng.uniform(40, 220, n), rng.uniform(-20, 20, n)))
+DUST.append((THUD, rng.uniform(400, 1300, 160), rng.uniform(300, 330, 160), rng.uniform(40, 220, 160), rng.uniform(-20, 20, 160)))
+for k in range(10):     # grit trickling from the ceiling while it scratches
+    tt_ = START[SCRATCH] + k * 0.55
+    DUST.append((tt_, rng.uniform(VENT[0] - 420, VENT[0] - 60, 25), rng.uniform(300, 320, 25), rng.uniform(30, 90, 25), rng.uniform(-8, 8, 25)))
 
 
 def get_crop(x0, y0, cw, ch):
@@ -569,8 +691,8 @@ def render_scene(t):
         alb[iy, ix] = np.maximum(alb[iy, ix], br[:, None])
         alb[iy + 1, ix] = np.maximum(alb[iy + 1, ix], br[:, None] * 0.6)
     # falling grit streams from ceiling during banging
-    if t < START[3] + 0.6:
-        for k, sx in enumerate((150, 380, 470)):
+    if t < START[SIL] + 0.6:
+        for k, sx in enumerate((DOOR_X + 20, DOOR_X + 250, DOOR_X + 340)):
             amt = min(1.0, bang_energy(t, 2.0)) * (0.6 + 0.4 * math.sin(k + t))
             if amt > 0.05:
                 c = int(sx - x0)
@@ -581,7 +703,7 @@ def render_scene(t):
 
     # ---- hand + eyes (vent)
     vx, vy = VENT
-    hand_t = t - (START[9] + 0.15)
+    hand_t = t - (START[HERE] + 0.15)
     if hand_t > 0:
         s = 0.2 + 0.75 * ease_out(hand_t / 0.6)
         if hand_t > 0.85:
@@ -597,9 +719,16 @@ def render_scene(t):
     L = np.zeros_like(alb) + np.array([0.012, 0.013, 0.016], np.float32)
     rl = red_level(t)
     if rl > 0:
-        d2 = ((X - LAMP[0]) ** 2 + (Y - LAMP[1] - 40) ** 2)
         red = np.array([1.0, 0.10, 0.07], np.float32)
-        L += red * (rl * (0.20 + 1.35 * np.exp(-d2 / (2 * 330 ** 2)) + 0.6 * np.exp(-d2 / (2 * 90 ** 2))))[..., None]
+        acc = 0.20
+        for (lx_, ly_) in LAMPS:
+            d2 = ((X - lx_) ** 2 + (Y - ly_ - 40) ** 2)
+            acc = acc + 1.35 * np.exp(-d2 / (2 * 330 ** 2)) + 0.6 * np.exp(-d2 / (2 * 90 ** 2))
+        L += red * (rl * acc)[..., None]
+    dl = dial_level(t)
+    if dl > 0:
+        d2 = (X - DIAL[0]) ** 2 + (Y - DIAL[1]) ** 2
+        L += np.array([1.0, 0.62, 0.25], np.float32) * (dl * 0.9 * np.exp(-d2 / (2 * 120 ** 2)))[..., None]
     fl = flash_level(t)
     bx, by = beam_screen(t, pc, (cx, cy))
     if fl > 0:
@@ -619,15 +748,19 @@ def render_scene(t):
     wx0, wy0 = DOOR_X + dox + WIN_X - x0, DOOR_Y + doy + WIN_Y - y0
     if -WIN_W < wx0 < cw and -WIN_H < wy0 < ch:
         wc = window_content(t)
-        brightness = 0.9 if t < START[4] + 0.2 else 0.25
+        brightness = 0.9 if t < START[FLASH] + 0.2 else 0.25
         wc = wc * brightness + np.array([0.25, 0.02, 0.02]) * rl * 0.35
         mesh = np.where(MESH[..., None], 0.05, 1.0)
         paste(img, wc * mesh, wx0, wy0)
     if rl > 0:
-        d2 = (X - LAMP[0]) ** 2 + (Y - LAMP[1]) ** 2
-        img += np.array([1.0, 0.18, 0.12], np.float32) * (rl * (1.2 * np.exp(-d2 / (2 * 22 ** 2)) + 0.35 * np.exp(-d2 / (2 * 70 ** 2))))[..., None]
-    eyes_on = START[8] + 0.45
-    if t > eyes_on and t < START[9] + 1.0:
+        for (lx_, ly_) in LAMPS:
+            d2 = (X - lx_) ** 2 + (Y - ly_) ** 2
+            img += np.array([1.0, 0.18, 0.12], np.float32) * (rl * (1.2 * np.exp(-d2 / (2 * 22 ** 2)) + 0.35 * np.exp(-d2 / (2 * 70 ** 2))))[..., None]
+    if dl > 0:
+        d2 = ((X - DIAL[0]) / 2.2) ** 2 + (Y - DIAL[1]) ** 2
+        img += np.array([1.0, 0.65, 0.25], np.float32) * (dl * (0.9 * np.exp(-d2 / (2 * 16 ** 2))))[..., None]
+    eyes_on = START[INSIDE] + 0.45
+    if t > eyes_on and t < START[HERE] + 1.0:
         k = t - eyes_on
         lvl = min(1.0, k / 0.35)
         if 1.35 < k < 1.47:
@@ -668,7 +801,7 @@ def post(pil, t):
     a[..., 2] = np.roll(a[..., 2], -1, 1)
     # motion blur / phone smear
     if _prev_frame is not None:
-        mix = 0.55 if t > START[9] + 1.0 else 0.28
+        mix = 0.55 if t > START[HERE] + 1.0 else 0.28
         a = a * (1 - mix) + _prev_frame * mix
     _prev_frame = a.copy()
     # sensor noise
@@ -677,7 +810,7 @@ def post(pil, t):
     noise = np.asarray(Image.fromarray(((noise + 0.5) * 255).clip(0, 255).astype(np.uint8)).resize((RW, RH), Image.BILINEAR), np.float32) / 255 - 0.5
     a = a + noise[..., None] * (0.6 + 0.8 * (1 - a.mean(-1, keepdims=True)))
     # panic glitch: horizontal tearing + exposure spikes
-    if START[9] + 1.0 < t < BLACK_AT:
+    if START[HERE] + 1.0 < t < BLACK_AT:
         for _ in range(6):
             y0 = int(r.integers(0, RH - 60)); hgt = int(r.integers(10, 60))
             a[y0:y0 + hgt] = np.roll(a[y0:y0 + hgt], int(r.integers(-60, 60)), 1)
@@ -768,17 +901,18 @@ def captions(canvas, t):
         is_key = keyw in wd.strip(".,!?'").replace("’", "'") or wd.strip(".,!?") == keyw
         col = RED if is_key else WHITE
         X, Y, alpha, scale = x, top + y, 1.0, 1.0
-        if i == 0:      # words pop in one by one
+        a = ANIM[i]
+        if a == 0:      # words pop in one by one
             p = (k - 0.15 - j * 0.16) / 0.22
             alpha = min(1, max(0, p)); scale = 1.5 - 0.5 * ease_out(p)
             if is_key and k > 1.2:
                 scale *= 1 + 0.06 * math.sin(k * 12)
-        elif i == 1:    # slams down from above, jolts with every impact
+        elif a == 1:    # slams down from above, jolts with every impact
             p = ease_out((k - 0.1) / 0.3)
             Y -= (1 - p) * 260; alpha = min(1, p * 2)
             e = bang_energy(t, 10)
             X += e * 14 * math.sin(t * 80 + j); Y += e * 10 * math.sin(t * 70 + j)
-        elif i == 2:    # typewriter letter by letter
+        elif a == 2:    # typewriter letter by letter
             chars_before = sum(len(b[0]) + 1 for b in boxes[:j])
             shown = int((k - 0.1) * 26) - chars_before
             if shown <= 0:
@@ -786,34 +920,34 @@ def captions(canvas, t):
             wd = wd[:shown]
             e = bang_energy(t, 10)
             X += e * 8 * math.sin(t * 90 + j)
-        elif i == 3:    # slow, quiet fade – key word last
+        elif a == 3:    # slow, quiet fade – key word last
             d0 = 0.15 + j * 0.25 + (0.5 if is_key else 0)
             alpha = smooth((k - d0) / 0.7)
             scale = 1.0 + 0.08 * (1 - smooth((k - d0) / 1.5))
-        elif i == 4:    # flickers on like a faulty bulb
+        elif a == 4:    # flickers on like a faulty bulb
             on = (k > 0.25 and (k > 0.75 or r.random() < 0.55))
             if not on:
                 continue
             if is_key and k > 0.75:
                 scale = 1 + 0.04 * math.sin(k * 8)
-        elif i == 5:    # each word lands when the beam hits something
-            d0 = 0.2 + j * 0.7
+        elif a == 5:    # each word lands when the beam hits something
+            d0 = 0.2 + j * 0.45
             p = (k - d0) / 0.18
             if p <= 0:
                 continue
             alpha = min(1, p); scale = 1.25 - 0.25 * ease_out(p)
-        elif i == 6:    # slides in from the left, locks into place
+        elif a == 6:    # slides in from the left, locks into place
             p = ease_out((k - 0.1 - j * 0.07) / 0.35)
             X -= (1 - p) * 900; alpha = min(1, p * 1.5)
             if is_key and k > 0.9:
                 X += 6 * math.sin((k - 0.9) * 50) * math.exp(-(k - 0.9) * 6)
-        elif i == 7:    # creeping zoom; key word swells
+        elif a == 7:    # creeping zoom; key word swells
             p = ease_out((k - 0.1 - j * 0.1) / 0.4)
             alpha = min(1, p * 1.5)
             if is_key:
                 scale = 0.6 + 0.5 * ease_out((k - 0.8) / 0.8)
                 alpha = min(1, max(0, (k - 0.8) / 0.25))
-        elif i == 8:    # glitch jitter
+        elif a == 8:    # glitch jitter
             p = (k - 0.1 - j * 0.1) / 0.2
             if p <= 0:
                 continue
@@ -821,12 +955,51 @@ def captions(canvas, t):
                 X += r.uniform(-25, 25); Y += r.uniform(-8, 8)
             if r.random() < 0.08:
                 continue
-        elif i == 9:    # violent shake, grows, cut
+        elif a == 9:    # violent shake, grows, cut
             p = ease_out((k - 0.1) / 0.2)
             alpha = min(1, p * 2)
             sh = 4 + (28 if k > 1.15 else 0)
             X += r.uniform(-sh, sh); Y += r.uniform(-sh, sh)
             scale = 0.85 + 0.15 * p + (0.12 if is_key and k > 0.3 else 0)
+        elif a == 10:   # shivers up from below, never quite settles
+            p = ease_out((k - 0.1 - j * 0.12) / 0.4)
+            Y += (1 - p) * 120; alpha = min(1, p * 1.4)
+            X += r.uniform(-3, 3); Y += r.uniform(-3, 3)
+        elif a == 11:   # sinks in from above (we look up)
+            p = ease_out((k - 0.15 - j * 0.15) / 0.6)
+            Y -= (1 - p) * 180; alpha = p
+        elif a == 12:   # one word at a time, hard cuts; key word pulses
+            if k < 0.15 + j * 0.3:
+                continue
+            if is_key:
+                scale = 1.0 + 0.035 * math.sin(k * 10)
+        elif a == 13:   # tuning in: jittery static that settles
+            p = smooth((k - 0.1 - j * 0.12) / 0.6)
+            if p <= 0 or (p < 1 and r.random() < 0.35 * (1 - p)):
+                continue
+            X += (1 - p) * r.uniform(-40, 40)
+        elif a == 14:   # every impact on the door knocks the next word in
+            hits = sum(1 for b in BANGS if START[i] <= b <= t)
+            if j >= hits + 1:
+                continue
+            last = max([b for b in BANGS if b <= t] + [START[i]])
+            if j == hits:
+                q = ease_out((t - last) / 0.15)
+                scale = 1.3 - 0.3 * q
+        elif a == 15:   # appears and slowly sinks, heavy
+            p = smooth((k - 0.1 - j * 0.18) / 0.6)
+            alpha = p; Y += 20 * smooth(k / DUR[i]) - (1 - p) * 30
+        elif a == 16:   # whole line pushes in slowly
+            p = ease_out((k - 0.1) / 0.5)
+            alpha = p; scale = 0.82 + 0.18 * p + 0.03 * smooth(k / DUR[i])
+            X = OW / 2 + (X + f.getlength(wd) / 2 - OW / 2) * scale - f.getlength(wd) / 2
+        elif a == 17:   # whispered: wide tracking that slowly tightens
+            p = ease_out((k - 0.1) / 1.4)
+            alpha = min(1, (k - 0.1) / 0.5) if k > 0.1 else 0
+            cxw = X + f.getlength(wd) / 2
+            X += (cxw - OW / 2) * 0.35 * (1 - p)
+            if is_key:
+                alpha = min(1, max(0, (k - 0.9) / 0.4))
         draw_word(canvas, f, sz, wd, X, Y, col, alpha, scale)
 
 
@@ -856,6 +1029,9 @@ def render_frame(t):
     if t >= BLACK_AT:
         return Image.new("RGB", (OW, OH), BLACK)
     base = post(render_scene(t), t).convert("RGBA")
+    if t < 0.6:   # camera app starting up
+        fade = smooth(t / 0.6)
+        base = Image.blend(Image.new("RGBA", base.size, BLACK + (255,)), base, fade)
     hud(base, t)
     captions(base, t)
     return base.convert("RGB")
@@ -866,9 +1042,8 @@ if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "stills"
     if mode == "stills":
         os.makedirs(os.path.join(ROOT, "build/stills"), exist_ok=True)
-        offs = [float(x) for x in sys.argv[2:]] or [DUR[i] * 0.8 for i in range(10)]
-        for i in range(10):
-            tt = START[i] + (offs[i] if len(offs) == 10 else DUR[i] * 0.8)
+        for i in range(NS):
+            tt = START[i] + DUR[i] * 0.8
             _prev_cam = None; _prev_frame = None
             render_scene(tt - 1 / FPS)  # prime previous camera
             _prev_frame = None
