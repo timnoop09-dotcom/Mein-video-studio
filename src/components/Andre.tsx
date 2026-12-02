@@ -17,12 +17,12 @@ export const ik = (a: P, b: P, l1: number, l2: number, dir: 1 | -1): P => {
  * High-top fade, round face, calm eye, mouth closed.
  * look: pupil offset (-1 = glance back, 0 = forward).
  */
-export const AndreHeadSide: React.FC<{cx: number; cy: number; r: number; look?: number; tilt?: number; smile?: boolean}> = ({cx, cy, r, look = 0, tilt = 0, smile}) => (
+export const AndreHeadSide: React.FC<{cx: number; cy: number; r: number; look?: number; tilt?: number; smile?: boolean; cap?: string}> = ({cx, cy, r, look = 0, tilt = 0, smile, cap}) => (
   <g transform={`rotate(${tilt} ${cx} ${cy + r})`}>
     {/* neck */}
     <rect x={cx - r * 0.35} y={cy + r * 0.6} width={r * 0.6} height={r * 1.3} fill={C.skin} />
     {/* high-top fade: tall flat-topped block, faded sides */}
-    <path d={`M ${cx - r * 0.86} ${cy - r * 0.35} L ${cx - r * 0.78} ${cy - r * 1.55} Q ${cx} ${cy - r * 1.68} ${cx + r * 0.72} ${cy - r * 1.5} L ${cx + r * 0.78} ${cy - r * 0.45} Z`} fill={C.hair} />
+    {!cap && <path d={`M ${cx - r * 0.86} ${cy - r * 0.35} L ${cx - r * 0.78} ${cy - r * 1.55} Q ${cx} ${cy - r * 1.68} ${cx + r * 0.72} ${cy - r * 1.5} L ${cx + r * 0.78} ${cy - r * 0.45} Z`} fill={C.hair} />}
     {/* skull + round face */}
     <circle cx={cx} cy={cy} r={r} fill={C.skin} />
     <ellipse cx={cx + r * 0.25} cy={cy + r * 0.3} rx={r * 0.85} ry={r * 0.72} fill={C.skin} />
@@ -50,24 +50,32 @@ export const AndreHeadSide: React.FC<{cx: number; cy: number; r: number; look?: 
       ? `M ${cx + r * 0.72} ${cy + r * 0.6} Q ${cx + r * 0.85} ${cy + r * 0.66} ${cx + r * 0.98} ${cy + r * 0.55}`
       : `M ${cx + r * 0.74} ${cy + r * 0.62} L ${cx + r * 0.98} ${cy + r * 0.6}`}
       stroke="#2a150e" strokeWidth={r * 0.05} fill="none" strokeLinecap="round" />
+    {cap && (
+      <g>
+        <path d={`M ${cx - r * 1.02} ${cy - r * 0.1} Q ${cx - r * 1.0} ${cy - r * 1.12} ${cx + r * 0.1} ${cy - r * 1.08} Q ${cx + r * 0.85} ${cy - r * 0.95} ${cx + r * 0.9} ${cy - r * 0.35} Z`} fill={cap} />
+        <path d={`M ${cx - r * 0.95} ${cy - r * 0.25} L ${cx - r * 1.5} ${cy - r * 0.05} L ${cx - r * 1.45} ${cy + r * 0.08} L ${cx - r * 0.9} ${cy - r * 0.05} Z`} fill={cap} />
+      </g>
+    )}
     {/* warm rim light */}
     <path d={`M ${cx - r * 0.2} ${cy + r * 0.98} Q ${cx + r * 0.9} ${cy + r * 1.0} ${cx + r * 1.08} ${cy + r * 0.45}`} stroke="#ffb36b" strokeWidth={r * 0.05} fill="none" opacity={0.6} />
   </g>
 );
 
 /** Andre front view (head + shoulders). (cx, cy) = face centre, r = face radius. */
-export const AndreFront: React.FC<{cx: number; cy: number; r: number; smile?: number; eyesDown?: boolean; wide?: number; look?: number; sweat?: number}> = ({cx, cy, r, smile = 0, eyesDown, wide = 0, look = 0, sweat = 0}) => {
+export const AndreFront: React.FC<{cx: number; cy: number; r: number; smile?: number; eyesDown?: boolean; wide?: number; look?: number; sweat?: number; jacket?: string; jacketDark?: string; cap?: string}> = ({cx, cy, r, smile = 0, eyesDown, wide = 0, look = 0, sweat = 0, jacket = C.tan, jacketDark = C.tanDark, cap}) => {
   const k = r / 100;
   const ey = eyesDown ? 4 * k : 0;
   return (
     <g>
-      <path d={`M ${cx - 240 * k} ${cy + 580 * k} Q ${cx - 250 * k} ${cy + 190 * k} ${cx} ${cy + 170 * k} Q ${cx + 250 * k} ${cy + 190 * k} ${cx + 240 * k} ${cy + 580 * k} Z`} fill={C.tan} />
-      <path d={`M ${cx - 70 * k} ${cy + 180 * k} L ${cx} ${cy + 280 * k} L ${cx + 70 * k} ${cy + 180 * k}`} stroke={C.tanDark} strokeWidth={20 * k} fill="none" strokeLinejoin="round" />
+      <path d={`M ${cx - 240 * k} ${cy + 580 * k} Q ${cx - 250 * k} ${cy + 190 * k} ${cx} ${cy + 170 * k} Q ${cx + 250 * k} ${cy + 190 * k} ${cx + 240 * k} ${cy + 580 * k} Z`} fill={jacket} />
+      <path d={`M ${cx - 70 * k} ${cy + 180 * k} L ${cx} ${cy + 280 * k} L ${cx + 70 * k} ${cy + 180 * k}`} stroke={jacketDark} strokeWidth={20 * k} fill="none" strokeLinejoin="round" />
       <rect x={cx - 35 * k} y={cy + 80 * k} width={70 * k} height={110 * k} fill={C.skin} />
-      <path d={`M ${cx - 85 * k} ${cy - 40 * k} L ${cx - 78 * k} ${cy - 185 * k} Q ${cx} ${cy - 205 * k} ${cx + 78 * k} ${cy - 185 * k} L ${cx + 85 * k} ${cy - 40 * k} Z`} fill={C.hair} />
+      {!cap && <path d={`M ${cx - 85 * k} ${cy - 40 * k} L ${cx - 78 * k} ${cy - 185 * k} Q ${cx} ${cy - 205 * k} ${cx + 78 * k} ${cy - 185 * k} L ${cx + 85 * k} ${cy - 40 * k} Z`} fill={C.hair} />}
       <ellipse cx={cx} cy={cy} rx={98 * k} ry={108 * k} fill={C.skin} />
       <ellipse cx={cx + 25 * k} cy={cy - 30 * k} rx={60 * k} ry={50 * k} fill="#ffd2a0" opacity={0.12} />
       <path d={`M ${cx - 94 * k} ${cy - 20 * k} Q ${cx - 90 * k} ${cy - 120 * k} ${cx} ${cy - 125 * k} Q ${cx + 90 * k} ${cy - 120 * k} ${cx + 94 * k} ${cy - 20 * k} L ${cx + 80 * k} ${cy - 40 * k} Q ${cx} ${cy - 90 * k} ${cx - 80 * k} ${cy - 40 * k} Z`} fill={C.hair} opacity={0.8} />
+      {cap && <path d={`M ${cx - 104 * k} ${cy - 30 * k} Q ${cx - 108 * k} ${cy - 140 * k} ${cx} ${cy - 142 * k} Q ${cx + 108 * k} ${cy - 140 * k} ${cx + 104 * k} ${cy - 30 * k} Q ${cx} ${cy - 62 * k} ${cx - 104 * k} ${cy - 30 * k} Z`} fill={cap} />}
+      {cap && <rect x={cx - 22 * k} y={cy - 96 * k} width={44 * k} height={22 * k} rx={8 * k} fill="#00000055" />}
       <ellipse cx={cx - 100 * k} cy={cy + 10 * k} rx={16 * k} ry={26 * k} fill={C.skinLight} />
       <ellipse cx={cx + 100 * k} cy={cy + 10 * k} rx={16 * k} ry={26 * k} fill={C.skinLight} />
       <ellipse cx={cx - 35 * k} cy={cy + 5 * k} rx={15 * k} ry={(8 + 6 * wide) * k} fill="#f3e6d0" />

@@ -22,7 +22,7 @@ export const Caption: React.FC<{s: Sentence; sceneFrom: number}> = ({s, sceneFro
           return (
             <span key={i} style={{
               display: 'inline-block', margin: `0 ${size * 0.13}px`, color: T[w.color],
-              transform: `scale(${1 + 0.14 * Math.sin(Math.PI * k)})`,
+              transform: `scale(${1 + 0.07 * Math.sin(Math.PI * k)})`,
               ...textStroke(size * 0.11), textShadow: `0 ${size * 0.07}px 0 rgba(10,4,8,0.85)`,
             }}>{w.word}</span>
           );

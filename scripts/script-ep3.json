@@ -1,0 +1,22 @@
+{
+  "_format": "One entry per sentence = one scene: [text, pause after (s), speed]. Mark the key word: *yellow* or ~red~.",
+  "_caption": "Rank 3 of 5 – would you cover for your friend? 👀  #everyrank #80s #losangeles #aivideo #crimestory",
+  "music": {
+    "chords": [[40, 52, 55, 59], [36, 48, 52, 55], [45, 52, 57, 60], [47, 54, 59, 63]],
+    "roots": [28, 24, 33, 35],
+    "quiet_clip": 3,
+    "siren": [2, 2],
+    "beeps": null
+  },
+  "intro": [
+    ["Last time... Marcus handed Andre the ~keys~.", 0.35, 0.95],
+    ["Now he's three steps up... rank *three*.", 0, 0.95]
+  ],
+  "clips": [
+    [["Rank three is the *lieutenant*.", 0.35, 0.95], ["Andre doesn't stand on the corner anymore... he *runs* it.", 0.3, 1.0], ["*Five* corner boys answer to him now.", 0, 1.0]],
+    [["One of them is Ray... his *best friend* since second grade.", 0.3, 1.0], ["Every night, Andre collects the *money* from every corner.", 0.3, 1.0], ["And every dollar has to be there... because Marcus ~counts~ too.", 0, 0.95]],
+    [["The lieutenant makes real money... a *car*, new clothes, respect.", 0.3, 1.0], ["But now every mistake on his block is *his* mistake.", 0.3, 0.95], ["If a corner boy gets caught... the police start asking about ~Andre~.", 0, 0.95]],
+    [["Then one night... Ray comes up *short*.", 0.35, 0.92], ["Four hundred dollars... ~gone~.", 0.35, 0.9], ["Marcus doesn't care about *friendship*.", 0.2, 0.95], ["He only cares about the ~count~.", 0, 0.92]],
+    [["Andre pays the four hundred... out of his *own pocket*.", 0.3, 0.95], ["And he tells Ray... it can ~never~ happen again.", 0.3, 0.95], ["The higher you climb... the less you can ~trust~.", 0, 0.9]]
+  ]
+}

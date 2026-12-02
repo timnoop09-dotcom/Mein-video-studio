@@ -19,7 +19,7 @@ export const makeEndCard = (done: number, q1: string, q2: string): React.FC => (
       <div style={{...retro(190), opacity: s, transform: `translateY(${(1 - s) * 80}px)`}}>
         RANK {done + 1}<br />COMING<span style={{display: 'inline-block', width: 130, textAlign: 'left'}}>{dots}</span>
       </div>
-      <div style={{marginTop: 90, fontFamily: FONT, fontSize: 72, color: T.cream, letterSpacing: 2, ...textStroke(7),
+      <div style={{marginTop: 90, width: 900, textAlign: 'center', lineHeight: 1.1, fontFamily: FONT, fontSize: 72, color: T.cream, letterSpacing: 2, ...textStroke(7),
         opacity: interpolate(f, [20, 32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
         {q1} <span style={{color: T.red}}>{q2}</span>
       </div>

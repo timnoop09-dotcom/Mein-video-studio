@@ -1,0 +1,130 @@
+{
+ "intro": {
+  "duration": 4.87,
+  "frames": 175,
+  "sentences": [
+   {
+    "text": "Last time... Marcus handed Andre the ~keys~.",
+    "start": 0.0,
+    "end": 2.526
+   },
+   {
+    "text": "Now he's three steps up... rank *three*.",
+    "start": 2.806,
+    "end": 4.87
+   }
+  ]
+ },
+ "clips": [
+  {
+   "duration": 6.949,
+   "frames": 237,
+   "sentences": [
+    {
+     "text": "Rank three is the *lieutenant*.",
+     "start": 0.0,
+     "end": 1.529
+    },
+    {
+     "text": "Andre doesn't stand on the corner anymore... he *runs* it.",
+     "start": 1.809,
+     "end": 4.713
+    },
+    {
+     "text": "*Five* corner boys answer to him now.",
+     "start": 4.953,
+     "end": 6.949
+    }
+   ]
+  },
+  {
+   "duration": 9.427,
+   "frames": 311,
+   "sentences": [
+    {
+     "text": "One of them is Ray... his *best friend* since second grade.",
+     "start": 0.0,
+     "end": 2.762
+    },
+    {
+     "text": "Every night, Andre collects the *money* from every corner.",
+     "start": 3.002,
+     "end": 5.967
+    },
+    {
+     "text": "And every dollar has to be there... because Marcus ~counts~ too.",
+     "start": 6.207,
+     "end": 9.427
+    }
+   ]
+  },
+  {
+   "duration": 10.418,
+   "frames": 341,
+   "sentences": [
+    {
+     "text": "The lieutenant makes real money... a *car*, new clothes, respect.",
+     "start": 0.0,
+     "end": 3.306
+    },
+    {
+     "text": "But now every mistake on his block is *his* mistake.",
+     "start": 3.546,
+     "end": 6.486
+    },
+    {
+     "text": "If a corner boy gets caught... the police start asking about ~Andre~.",
+     "start": 6.726,
+     "end": 10.418
+    }
+   ]
+  },
+  {
+   "duration": 8.063,
+   "frames": 270,
+   "sentences": [
+    {
+     "text": "Then one night... Ray comes up *short*.",
+     "start": 0.0,
+     "end": 2.049
+    },
+    {
+     "text": "Four hundred dollars... ~gone~.",
+     "start": 2.329,
+     "end": 4.024
+    },
+    {
+     "text": "Marcus doesn't care about *friendship*.",
+     "start": 4.304,
+     "end": 6.252
+    },
+    {
+     "text": "He only cares about the ~count~.",
+     "start": 6.412,
+     "end": 8.063
+    }
+   ]
+  },
+  {
+   "duration": 7.97,
+   "frames": 268,
+   "sentences": [
+    {
+     "text": "Andre pays the four hundred... out of his *own pocket*.",
+     "start": 0.0,
+     "end": 2.861
+    },
+    {
+     "text": "And he tells Ray... it can ~never~ happen again.",
+     "start": 3.101,
+     "end": 5.491
+    },
+    {
+     "text": "The higher you climb... the less you can ~trust~.",
+     "start": 5.731,
+     "end": 7.97
+    }
+   ]
+  }
+ ]
+}

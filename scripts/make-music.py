@@ -111,9 +111,10 @@ for st, amp in ((0.05, 0.45), (CS[1] + 0.05, 0.4), (CS[2] + 0.05, 0.55), (END_T,
     e = min(N, s + L); mix_l[s:e] += v[: e - s]; mix_r[s:e] += v[: e - s]
 
 # --- Pager beeps in clip 5
-BC, BO = CFG.get("beeps", [4, 0.6])
-B0 = 0.0 if BC == "intro" else CS[BC]
-for st in (B0 + BO, B0 + BO + 0.5, B0 + BO + 1.0):
+BEEPS = CFG.get("beeps", [4, 0.6])
+BC, BO = BEEPS if BEEPS else (None, 0)
+B0 = 0.0 if BC in ("intro", None) else CS[BC]
+for st in ((B0 + BO, B0 + BO + 0.5, B0 + BO + 1.0) if BEEPS else ()):
     for j in range(3):
         L = int(0.06 * SR); s = int((st + j * 0.09) * SR); tt = np.arange(L) / SR
         v = np.sign(np.sin(2 * np.pi * 2900 * tt)) * 0.06 * np.minimum(1, (L - np.arange(L)) / 200)

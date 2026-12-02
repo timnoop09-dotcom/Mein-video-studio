@@ -145,7 +145,7 @@ export const SceneBikeDown: React.FC<SceneProps> = ({wf, len}) => {
 };
 
 /** Night street corner, slightly elevated view. light 0..1 = streetlight on. */
-const Corner: React.FC<{light: number; t?: number}> = ({light}) => (
+export const Corner: React.FC<{light: number; t?: number}> = ({light}) => (
   <>
     <NightSky id="skyCo" h={1000} />
     {/* corner store with neon (shapes only) */}

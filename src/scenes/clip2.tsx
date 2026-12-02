@@ -9,7 +9,7 @@ const cl = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as cons
 const io = {...cl, easing: Easing.inOut(Easing.cubic)};
 
 /** Rank title (ep1: "Rank one is the runner.") – five rank bars rise, bar 1 slams on with a runner icon. */
-export const makeRankTitle = (rank: number, keyWord: string, pose: 'run' | 'stand'): React.FC<SceneProps> => ({wf}) => {
+export const makeRankTitle = (rank: number, keyWord: string, pose: 'run' | 'stand' | 'cross'): React.FC<SceneProps> => ({wf}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const lit = f >= wf(keyWord) - 3;
@@ -37,6 +37,8 @@ export const makeRankTitle = (rank: number, keyWord: string, pose: 'run' | 'stan
           <circle cx={0} cy={-110} r={26} fill={OUTLINE} />
           {pose === 'run'
             ? <path d="M 0 -80 L -8 -20 M -8 -20 L -40 20 L -30 60 M -8 -20 L 30 10 L 50 55 M -2 -70 L -40 -40 L -60 -60 M -2 -70 L 35 -55 L 55 -80" stroke={OUTLINE} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            : pose === 'cross'
+            ? <path d="M 0 -80 L 0 -15 M 0 -15 L -26 60 M 0 -15 L 26 60 M -30 -60 L 30 -40 M 30 -60 L -30 -40" stroke={OUTLINE} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />
             : <path d="M 0 -80 L 0 -15 M 0 -15 L -18 60 M 0 -15 L 18 60 M 0 -68 L -30 -30 L -8 -10 M 0 -68 L 30 -30 L 8 -10" stroke={OUTLINE} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />}
         </g>
         <rect x={60} y={1500} width={960} height={10} fill="#6b4060" />
