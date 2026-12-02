@@ -1,0 +1,12 @@
+[
+ {"text": "They found our bunker.", "key": "FOUND"},
+ {"text": "The steel door won't hold forever.", "key": "DOOR"},
+ {"text": "Their hands are hitting the glass.", "key": "GLASS"},
+ {"text": "Then... total silence.", "key": "SILENCE"},
+ {"text": "I switch on my flashlight.", "key": "FLASHLIGHT"},
+ {"text": "Concrete. Water. Supplies.", "key": "SUPPLIES"},
+ {"text": "Every way in is locked.", "key": "LOCKED"},
+ {"text": "But the air vent is open.", "key": "OPEN"},
+ {"text": "Something is inside it.", "key": "INSIDE"},
+ {"text": "It's already here.", "key": "HERE"}
+]
