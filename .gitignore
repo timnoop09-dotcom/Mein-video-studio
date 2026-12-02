@@ -5,3 +5,4 @@ voice/raw*.wav
 out/*
 !out/video.mp4
 voice/kraw/
+out/parts/

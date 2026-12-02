@@ -121,9 +121,8 @@ export const Scene2: React.FC = () => {
         <House3D key={i} x={-14 + i * 8.5} z={-11} color={cols[i % cols.length]} roof={i % 2 ? '#7a4a35' : '#5b4636'} />
       ))}
       {houses.map((i) => <Palm3D key={i} x={-12 + i * 9} z={-2.4} h={10 + (i % 3) * 1.5} lean={(i % 2 ? 1 : -1) * 0.05} />)}
-      <Car3D p={[-3, 0, 3.0]} color="#8b3a2c" />
-      <Car3D p={[9, 0, 3.0]} color="#2f5a7a" />
-      <Car3D p={[20, 0, 3.0]} color="#c9b58a" />
+      <Car3D p={[-2, 0.12, -4.6]} color="#8b3a2c" />
+      <Car3D p={[12, 0.12, -4.6]} ry={Math.PI} color="#2f5a7a" />
       {/* Kinder auf Rädern */}
       {[0, 1].map((i) => {
         const kx = i ? 14 - f / FPS * 3.2 : -10 + f / FPS * 2.6;
