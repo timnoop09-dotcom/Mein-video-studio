@@ -1,0 +1,386 @@
+{
+  "fps": 30,
+  "totalFrames": 2296,
+  "wheel": {
+    "spinStart": 16,
+    "spinEnd": 253,
+    "lockFrame": 262,
+    "turns": 6,
+    "winnerIndex": 6
+  },
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "start": 0,
+      "duration": 98,
+      "highlightFrame": 13,
+      "chunks": [
+        {
+          "text": "Ten things",
+          "start": 0.35,
+          "end": 1.177
+        },
+        {
+          "text": "crawled out of the fog tonight.",
+          "start": 1.357,
+          "end": 2.901
+        }
+      ]
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "start": 98,
+      "duration": 96,
+      "highlightFrame": 60,
+      "chunks": [
+        {
+          "text": "Only one of them...",
+          "start": 0.1,
+          "end": 1.237
+        },
+        {
+          "text": "is hunting you.",
+          "start": 1.687,
+          "end": 2.803
+        }
+      ]
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "start": 194,
+      "duration": 115,
+      "highlightFrame": 68,
+      "chunks": [
+        {
+          "text": "Its name...",
+          "start": 0.15,
+          "end": 0.987
+        },
+        {
+          "text": "is the Echowick.",
+          "start": 1.537,
+          "end": 2.834
+        }
+      ]
+    },
+    {
+      "id": "s03_dock",
+      "visual": "dock",
+      "start": 309,
+      "duration": 84,
+      "highlightFrame": 36,
+      "chunks": [
+        {
+          "text": "You missed the last ferry off Harrow Point.",
+          "start": 0.2,
+          "end": 2.342
+        }
+      ]
+    },
+    {
+      "id": "s04_path",
+      "visual": "path",
+      "start": 393,
+      "duration": 79,
+      "highlightFrame": 38,
+      "chunks": [
+        {
+          "text": "So you take the old lighthouse path home.",
+          "start": 0.15,
+          "end": 2.233
+        }
+      ]
+    },
+    {
+      "id": "s05_ferryman",
+      "visual": "ferryman",
+      "start": 472,
+      "duration": 129,
+      "highlightFrame": 108,
+      "chunks": [
+        {
+          "text": "Earlier,",
+          "start": 0.15,
+          "end": 0.79
+        },
+        {
+          "text": "the old ferryman leaned close... and gave you a rule.",
+          "start": 1.04,
+          "end": 3.915
+        }
+      ]
+    },
+    {
+      "id": "s06_rule1",
+      "visual": "rule1",
+      "start": 601,
+      "duration": 76,
+      "highlightFrame": 33,
+      "chunks": [
+        {
+          "text": "Never blow out a lantern on the path.",
+          "start": 0.1,
+          "end": 2.135
+        }
+      ]
+    },
+    {
+      "id": "s07_rule2",
+      "visual": "rule2",
+      "start": 677,
+      "duration": 110,
+      "highlightFrame": 82,
+      "chunks": [
+        {
+          "text": "And never answer a voice... that sounds like yours.",
+          "start": 0.1,
+          "end": 3.106
+        }
+      ]
+    },
+    {
+      "id": "s08_fog",
+      "visual": "fog",
+      "start": 787,
+      "duration": 91,
+      "highlightFrame": 17,
+      "chunks": [
+        {
+          "text": "Now the fog rolls in... thick off the water.",
+          "start": 0.1,
+          "end": 2.696
+        }
+      ]
+    },
+    {
+      "id": "s09_lanterns",
+      "visual": "lanterns",
+      "start": 878,
+      "duration": 107,
+      "highlightFrame": 85,
+      "chunks": [
+        {
+          "text": "One by one...",
+          "start": 0.1,
+          "end": 1.057
+        },
+        {
+          "text": "the lanterns ahead go dark.",
+          "start": 1.457,
+          "end": 3.125
+        }
+      ]
+    },
+    {
+      "id": "s10_chime",
+      "visual": "chime",
+      "start": 985,
+      "duration": 78,
+      "highlightFrame": 50,
+      "chunks": [
+        {
+          "text": "Behind you... something chimes.",
+          "start": 0.1,
+          "end": 2.059
+        }
+      ]
+    },
+    {
+      "id": "s11_footsteps",
+      "visual": "footsteps",
+      "start": 1063,
+      "duration": 116,
+      "highlightFrame": 89,
+      "chunks": [
+        {
+          "text": "Then footsteps...",
+          "start": 0.1,
+          "end": 1.181
+        },
+        {
+          "text": "matching yours... exactly.",
+          "start": 1.531,
+          "end": 3.467
+        }
+      ]
+    },
+    {
+      "id": "s12_stalker",
+      "visual": "stalker",
+      "start": 1179,
+      "duration": 136,
+      "highlightFrame": 80,
+      "chunks": [
+        {
+          "text": "Between the rocks,",
+          "start": 0.1,
+          "end": 1.113
+        },
+        {
+          "text": "something impossibly tall... is keeping pace.",
+          "start": 1.313,
+          "end": 4.125
+        }
+      ]
+    },
+    {
+      "id": "s13_voice",
+      "visual": "voice",
+      "start": 1315,
+      "duration": 105,
+      "highlightFrame": 77,
+      "chunks": [
+        {
+          "text": "It calls your name...",
+          "start": 0.1,
+          "end": 1.19
+        },
+        {
+          "text": "in your own voice.",
+          "start": 1.64,
+          "end": 2.935
+        }
+      ]
+    },
+    {
+      "id": "s14_silence",
+      "visual": "silence",
+      "start": 1420,
+      "duration": 98,
+      "highlightFrame": 60,
+      "chunks": [
+        {
+          "text": "You bite your tongue.",
+          "start": 0.1,
+          "end": 1.19
+        },
+        {
+          "text": "You do not answer.",
+          "start": 1.54,
+          "end": 2.753
+        }
+      ]
+    },
+    {
+      "id": "s15_cabin",
+      "visual": "cabin",
+      "start": 1518,
+      "duration": 84,
+      "highlightFrame": 29,
+      "chunks": [
+        {
+          "text": "Up ahead... a cabin window is glowing.",
+          "start": 0.1,
+          "end": 2.405
+        }
+      ]
+    },
+    {
+      "id": "s16_run",
+      "visual": "run",
+      "start": 1602,
+      "duration": 78,
+      "highlightFrame": 40,
+      "chunks": [
+        {
+          "text": "You run inside... and slam the door.",
+          "start": 0.05,
+          "end": 2.167
+        }
+      ]
+    },
+    {
+      "id": "s17_fire",
+      "visual": "fire",
+      "start": 1680,
+      "duration": 123,
+      "highlightFrame": 15,
+      "chunks": [
+        {
+          "text": "The ferryman is waiting by the fire...",
+          "start": 0.2,
+          "end": 2.117
+        },
+        {
+          "text": "smiling.",
+          "start": 2.617,
+          "end": 3.553
+        }
+      ]
+    },
+    {
+      "id": "s18_whisper",
+      "visual": "whisper",
+      "start": 1803,
+      "duration": 131,
+      "highlightFrame": 88,
+      "chunks": [
+        {
+          "text": "You made it,",
+          "start": 0.15,
+          "end": 1.069
+        },
+        {
+          "text": "he whispers...",
+          "start": 1.369,
+          "end": 2.252
+        },
+        {
+          "text": "in your voice.",
+          "start": 2.652,
+          "end": 3.812
+        }
+      ]
+    },
+    {
+      "id": "s19_shadow",
+      "visual": "shadow",
+      "start": 1934,
+      "duration": 129,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "And his shadow on the wall...",
+          "start": 0.1,
+          "end": 1.532
+        },
+        {
+          "text": "wears a long, hooked wick.",
+          "start": 1.882,
+          "end": 3.71
+        }
+      ]
+    },
+    {
+      "id": "s20_rule_twist",
+      "visual": "twist",
+      "start": 2063,
+      "duration": 94,
+      "highlightFrame": 30,
+      "chunks": [
+        {
+          "text": "The rule was never meant... to save you.",
+          "start": 0.2,
+          "end": 2.625
+        }
+      ]
+    },
+    {
+      "id": "s21_home",
+      "visual": "home",
+      "start": 2157,
+      "duration": 139,
+      "highlightFrame": 57,
+      "chunks": [
+        {
+          "text": "It was meant... to bring you home.",
+          "start": 0.1,
+          "end": 2.239
+        }
+      ]
+    }
+  ]
+}

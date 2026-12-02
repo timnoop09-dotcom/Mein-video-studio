@@ -1,0 +1,25 @@
+// Render one still per scene (at ~35% and just after the highlight word) for visual QA.
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+import fs from "node:fs";
+import path from "node:path";
+
+const timing = JSON.parse(fs.readFileSync("src/data/timing.json", "utf8"));
+const only = process.argv[2];
+const outDir = "out/stills";
+fs.mkdirSync(outDir, { recursive: true });
+const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+const composition = await selectComposition({ serveUrl, id: "Lanternwake", browserExecutable });
+for (const s of timing.scenes) {
+  if (only && !s.id.includes(only)) continue;
+  const frames = {
+    a: s.start + Math.round(s.duration * 0.3),
+    b: Math.min(s.start + s.duration - 3, s.start + s.highlightFrame + 10),
+  };
+  for (const [k, frame] of Object.entries(frames)) {
+    const output = `${outDir}/${s.id}_${k}.png`;
+    await renderStill({ serveUrl, composition, frame, output, browserExecutable, scale: 0.5, imageFormat: "png" });
+    console.log("still", output, frame);
+  }
+}

@@ -1,0 +1,360 @@
+"""Audio-first step 2: procedural sound design (numpy) + final mix (ffmpeg).
+
+Reads script.json (sfx cues) and timing.json (frame-exact scene starts) and writes
+  public/audio/sfx.wav  -- ambience + SFX bed
+  public/audio/mix.wav  -- voice (EQ, compression, small room) + ducked SFX bed
+"""
+import json
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = json.loads((ROOT / "src/data/script.json").read_text())
+TIMING = json.loads((ROOT / "src/data/timing.json").read_text())
+FPS = TIMING["fps"]
+SR = 48000
+TOTAL = TIMING["totalFrames"] / FPS
+rng = np.random.default_rng(7)
+bed = np.zeros(int((TOTAL + 1) * SR), dtype=np.float64)
+
+
+# ---------------------------------------------------------------- helpers
+def tt(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def noise(d):
+    return rng.standard_normal(int(d * SR))
+
+
+def band(x, lo=None, hi=None):
+    """FFT brick-ish band filter with soft edges."""
+    n = len(x)
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    m = np.ones_like(f)
+    if lo:
+        m *= 1 / (1 + (lo / np.maximum(f, 1)) ** 4)
+    if hi:
+        m *= 1 / (1 + (f / hi) ** 4)
+    return np.fft.irfft(X * m, n)
+
+
+def env(d, a=0.005, r=None, curve=4.0):
+    t = tt(d)
+    e = np.minimum(1, t / max(a, 1e-4))
+    if r is None:
+        r = d
+    e *= np.exp(-curve * np.maximum(0, t - a) / r)
+    return e
+
+
+def fade(x, fi=0.02, fo=0.05):
+    n = len(x)
+    a, b = int(fi * SR), int(fo * SR)
+    if a:
+        x[:a] *= np.linspace(0, 1, a)
+    if b:
+        x[-b:] *= np.linspace(1, 0, b)
+    return x
+
+
+def norm(x, peak=1.0):
+    m = np.max(np.abs(x)) or 1
+    return x / m * peak
+
+
+def put(x, at, gain=1.0):
+    i = int(at * SR)
+    if i < 0:
+        x = x[-i:]
+        i = 0
+    j = min(len(bed), i + len(x))
+    bed[i:j] += x[: j - i] * gain
+
+
+def reverb(x, decay=1.6, mix=0.35):
+    """Cheap convolution reverb with an exponentially decaying noise IR."""
+    ir = noise(decay) * np.exp(-6 * tt(decay) / decay)
+    ir = band(ir, 200, 6000)
+    ir /= np.sqrt(np.sum(ir ** 2))
+    n = len(x) + len(ir)
+    wet = np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)
+    out = np.zeros(n)
+    out[: len(x)] += x * (1 - mix)
+    out += wet * mix
+    return out
+
+
+# ---------------------------------------------------------------- sounds
+def s_tick():
+    d = 0.045
+    t = tt(d)
+    x = np.sin(2 * np.pi * 2600 * t) * np.exp(-t * 140) + 0.6 * noise(d) * np.exp(-t * 400)
+    x += 0.5 * np.sin(2 * np.pi * 900 * t) * np.exp(-t * 90)
+    return norm(x, 0.9)
+
+
+def s_boom(d=3.0):
+    t = tt(d)
+    f = 38 + 40 * np.exp(-t * 6)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 1.6)
+    x += 0.35 * band(noise(d), None, 180) * np.exp(-t * 3)
+    return norm(fade(x, 0.003, 0.3), 1)
+
+
+def s_whoosh(d=0.9):
+    t = tt(d)
+    x = noise(d)
+    e = np.sin(np.pi * t / d) ** 2
+    lo = band(x, 300, 1200) * (1 - t / d) + band(x, 1200, 5000) * (t / d)
+    return norm(lo * e, 0.8)
+
+
+def s_lock():
+    d = 3.2
+    t = tt(d)
+    metal = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k)
+                for f, a, k in [(311, 1, 1.4), (743, .6, 2.2), (1187, .45, 3), (1693, .3, 4.5), (2477, .2, 6)])
+    x = 0.8 * s_boom(d) + 0.5 * metal
+    x += 0.4 * band(noise(d), 2000, 9000) * np.exp(-t * 25)
+    return norm(reverb(x, 2.2, 0.4), 1)
+
+
+def s_heartbeat(beats=3, interval=0.82):
+    out = np.zeros(int((beats * interval + 0.6) * SR))
+    for b in range(beats):
+        for off, g in [(0, 1), (0.17, 0.7)]:
+            d = 0.25
+            t = tt(d)
+            th = np.sin(2 * np.pi * (52 + 30 * np.exp(-t * 30)) * t) * np.exp(-t * 18) * g
+            i = int((b * interval + off) * SR)
+            out[i:i + len(th)] += th
+    return norm(out, 1)
+
+
+def s_waves(d):
+    t = tt(d)
+    x = band(noise(d), 80, 900)
+    lfo = 0.55 + 0.45 * np.sin(2 * np.pi * t / 3.1 - 1.2) ** 2
+    return norm(fade(x * lfo, 0.6, 0.8), 0.7)
+
+
+def s_horn():
+    d = 2.4
+    t = tt(d)
+    x = sum(np.sign(np.sin(2 * np.pi * f * t)) * a for f, a in [(98, 1), (147, 0.6), (196, 0.3)])
+    x = band(x, 60, 700) * np.minimum(1, t / 0.35) * np.minimum(1, (d - t) / 0.7)
+    return norm(reverb(x, 3.0, 0.6), 0.8)
+
+
+def s_step(variant=0):
+    d = 0.16
+    t = tt(d)
+    crunch = band(noise(d), 1200, 5000) * np.exp(-t * (38 if variant == 0 else 22))
+    thud = np.sin(2 * np.pi * (90 if variant == 0 else 62) * t) * np.exp(-t * 35)
+    return norm(crunch * 0.6 + thud, 0.9)
+
+
+def s_rewind():
+    d = 0.7
+    t = tt(d)
+    x = band(noise(d), 600, 7000) * (t / d) ** 2.5
+    return norm(fade(x, 0.01, 0.03), 0.7)
+
+
+def s_stamp():
+    d = 0.6
+    t = tt(d)
+    x = np.sin(2 * np.pi * (70 + 60 * np.exp(-t * 20)) * t) * np.exp(-t * 9)
+    x += 0.4 * band(noise(d), 1500, 6000) * np.exp(-t * 60)
+    return norm(reverb(x, 0.8, 0.25), 1)
+
+
+def s_whisper(d=1.3):
+    t = tt(d)
+    x = band(noise(d), 2200, 7500)
+    syll = np.clip(np.sin(2 * np.pi * 4.2 * t + rng.uniform(0, 3)), 0, 1) ** 1.5
+    x *= syll * np.sin(np.pi * t / d)
+    return norm(reverb(x, 1.8, 0.5), 0.55)
+
+
+def s_wind(d):
+    t = tt(d)
+    x = band(noise(d), 120, 900)
+    lfo = 0.4 + 0.6 * (0.5 + 0.5 * np.sin(2 * np.pi * t / 2.3)) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 0.9 + 1))
+    return norm(fade(x * lfo, 0.8, 0.8), 0.7)
+
+
+def s_snuff():
+    d = 0.5
+    t = tt(d)
+    x = band(noise(d), 900, 4500) * np.exp(-t * 9) * np.minimum(1, t / 0.02)
+    x += 0.3 * np.sin(2 * np.pi * 180 * t) * np.exp(-t * 50)
+    return norm(x, 0.7)
+
+
+def s_chime():
+    d = 4.0
+    t = tt(d)
+    x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k)
+            for f, a, k in [(1046, 1, 1.0), (1052, .7, 1.0), (2887, .45, 1.8), (5651, .2, 3.0), (2093, .3, 1.4)])
+    x *= np.minimum(1, t / 0.004)
+    return norm(reverb(x, 3.5, 0.65), 0.75)
+
+
+def s_drone_swell(d):
+    t = tt(d)
+    x = sum(np.sin(2 * np.pi * f * t + p) for f, p in [(55, 0), (58.3, 1), (110.4, 2), (164.0, .5)])
+    x += 0.4 * band(noise(d), 40, 300)
+    x *= (t / d) ** 1.6
+    return norm(fade(x, 0.1, 0.25), 0.9)
+
+
+def s_warm():
+    d = 2.6
+    t = tt(d)
+    x = sum(np.sin(2 * np.pi * f * t) for f in [220, 277.2, 329.6, 440])
+    x *= np.sin(np.pi * t / d) ** 2
+    return norm(reverb(x, 2.5, 0.5), 0.45)
+
+
+def s_slam():
+    d = 1.6
+    t = tt(d)
+    x = np.sin(2 * np.pi * (50 + 80 * np.exp(-t * 25)) * t) * np.exp(-t * 6)
+    x += 0.7 * band(noise(d), 300, 4000) * np.exp(-t * 30)
+    x += 0.25 * band(noise(d), 3000, 9000) * np.exp(-t * 12)  # rattle
+    return norm(reverb(x, 1.2, 0.3), 1)
+
+
+def s_fire(d):
+    x = band(noise(d), 60, 600) * 0.3
+    for _ in range(int(d * 14)):
+        i = rng.integers(0, int(d * SR) - 3000)
+        pd = rng.uniform(0.004, 0.02)
+        p = band(noise(pd), 1500, 8000) * np.exp(-tt(pd) * 300) * rng.uniform(0.3, 1)
+        x[i:i + len(p)] += p
+    return norm(fade(x, 0.4, 0.6), 0.7)
+
+
+def s_sting():
+    d = 3.4
+    t = tt(d)
+    x = sum(np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * 6.5 * t) * 0.8) for f in [622, 659, 698, 1318])
+    x *= np.minimum(1, t / 0.05) * np.exp(-t * 0.9)
+    x = 0.55 * norm(x) + 0.8 * s_boom(d)
+    return norm(reverb(x, 3, 0.45), 1)
+
+
+def s_drone_end():
+    d = TOTAL - TIMING["scenes"][-1]["start"] / FPS + 0.5
+    t = tt(d)
+    x = sum(np.sin(2 * np.pi * f * t) for f in [41.2, 43.65, 82.4, 123.5])
+    x *= np.minimum(1, t / 0.5) * np.clip((d - t) / 2.5, 0, 1)
+    return norm(x, 0.7)
+
+
+# ---------------------------------------------------------------- wheel ticks
+def wheel_angle(f):
+    """MUST mirror src/lib/wheel.ts"""
+    w = TIMING["wheel"]
+    total = w["turns"] * 360 + (360 - w["winnerIndex"] * 36) % 360
+    if f <= w["spinStart"]:
+        return 0.0
+    p = min(1.0, (f - w["spinStart"]) / (w["spinEnd"] - w["spinStart"]))
+    a = total * (1 - (1 - p) ** 2.6)
+    if f > w["spinEnd"]:
+        dt = (f - w["spinEnd"]) / FPS
+        a += -3.0 * np.exp(-dt * 4.5) * np.sin(dt * 13)
+    return a
+
+
+w = TIMING["wheel"]
+tick = s_tick()
+last_seg = None
+for k in range(int(w["spinStart"] * 20), int((w["spinEnd"] + 6) * 20)):
+    f = k / 20  # sub-frame resolution
+    seg = np.floor((wheel_angle(f) + 18) / 36)
+    if last_seg is not None and seg != last_seg:
+        # softer when the wheel is a blur, louder for the final crawling ticks
+        p = min(1.0, (f - w["spinStart"]) / (w["spinEnd"] - w["spinStart"]))
+        put(tick, f / FPS, 0.10 + 0.3 * p ** 3)
+    last_seg = seg
+
+# ---------------------------------------------------------------- base ambience
+n = len(bed)
+t_all = np.arange(n) / SR
+brown = np.cumsum(rng.standard_normal(n))
+brown = band(brown - np.convolve(brown, np.ones(4800) / 4800, mode="same"), 30, 400)
+brown = norm(brown, 1)
+drone = sum(np.sin(2 * np.pi * f * t_all + p) for f, p in [(41.2, 0), (41.7, 1.3), (82.4, .4)]) / 3
+# dread curve: ambience grows across the story, dips in the cabin (false safety), surges at the twist
+starts = {s["id"]: s["start"] / FPS for s in TIMING["scenes"]}
+curve_pts = [(0, .5), (starts["s03_dock"], .35), (starts["s08_fog"], .55), (starts["s12_stalker"], .9),
+             (starts["s15_cabin"], .45), (starts["s17_fire"], .3), (starts["s19_shadow"], .9),
+             (starts["s21_home"], 1.0), (TOTAL, .2)]
+curve = np.interp(t_all, [p[0] for p in curve_pts], [p[1] for p in curve_pts])
+bed += (0.16 * brown + 0.1 * drone) * curve
+
+# ---------------------------------------------------------------- cue sheet
+MAKERS = {
+    "boom": lambda c: (s_boom(), 0.7), "whoosh": lambda c: (s_whoosh(), 0.45),
+    "lock": lambda c: (s_lock(), 0.85), "heartbeat": lambda c: (s_heartbeat(), 0.75),
+    "waves": lambda c: (s_waves(c.get("dur", 4)), 0.35), "horn": lambda c: (s_horn(), 0.3),
+    "rewind": lambda c: (s_rewind(), 0.4), "stamp": lambda c: (s_stamp(), 0.55),
+    "whisper": lambda c: (s_whisper(), 0.4), "wind": lambda c: (s_wind(c.get("dur", 4)), 0.4),
+    "chime": lambda c: (s_chime(), 0.5), "drone_swell": lambda c: (s_drone_swell(c.get("dur", 4)), 0.4),
+    "warm": lambda c: (s_warm(), 0.35), "slam": lambda c: (s_slam(), 0.9),
+    "fire": lambda c: (s_fire(c.get("dur", 4)), 0.35), "sting": lambda c: (s_sting(), 0.75),
+    "snuff": lambda c: (s_snuff(), 0.6), "drone_end": lambda c: (s_drone_end(), 0.4),
+}
+
+for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):
+    base = tm["start"] / FPS
+    for c in sc.get("sfx", []):
+        at = c["at"]
+        if at == "highlight":
+            off = tm["highlightFrame"] / FPS
+        elif isinstance(at, str) and at.startswith("end-"):
+            off = tm["duration"] / FPS - float(at[4:])
+        else:
+            off = float(at)
+        typ = c["type"]
+        if typ in ("steps", "steps_double", "snuffs"):
+            for i in range(c["count"]):
+                ti = base + off + i * c["interval"]
+                if typ == "snuffs":
+                    put(s_snuff(), ti, 0.55)
+                else:
+                    put(s_step(0), ti, 0.45)
+                    if typ == "steps_double":
+                        put(s_step(1), ti + 0.035, 0.42)
+            continue
+        snd, g = MAKERS[typ](c)
+        put(snd, base + off, g)
+
+bed = np.tanh(bed * 1.2) / 1.2  # soft clip
+sf.write(ROOT / "public/audio/sfx.wav", bed.astype(np.float32), SR)
+
+# ---------------------------------------------------------------- final mix (ffmpeg)
+fc = (
+    "[0:a]aresample=48000,highpass=f=70,"
+    "equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=220:t=q:w=1:g=1.5,"
+    "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,"
+    "aecho=0.8:0.5:38|71:0.16|0.09,volume=1.25,asplit=2[v][vsc];"
+    "[1:a]volume=0.95[b];"
+    "[b][vsc]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=350[bd];"
+    "[v][bd]amix=inputs=2:normalize=0:duration=longest,"
+    "alimiter=limit=0.89,loudnorm=I=-15:TP=-1.5:LRA=11,atrim=0:" + f"{TOTAL:.3f}" + "[out]"
+)
+subprocess.run(
+    ["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / "public/audio/voice.wav"),
+     "-i", str(ROOT / "public/audio/sfx.wav"), "-filter_complex", fc, "-map", "[out]",
+     "-ar", "48000", "-ac", "2", str(ROOT / "public/audio/mix.wav")],
+    check=True,
+)
+print("mix written", TOTAL)
