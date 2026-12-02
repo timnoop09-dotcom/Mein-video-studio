@@ -24,7 +24,7 @@ VO_OFF = [0.4] + [-0.2] * (NS - 1)     # voice start relative to its scene
 
 VO, KEY_IN_VO = [v["dur"] for v in VO], [v["key_t"] for v in VO]    # written by tts.py
 KEY_OFF = [VO_OFF[i] + KEY_IN_VO[i] for i in range(NS)]              # audio-first: key word time in scene
-DUR = [max(2.5, v - 0.3) for v in VO]
+DUR = [max(2.5, v + 0.1) for v in VO]
 DUR[0] = VO[0] + 0.4
 DUR = [max(d, k + 0.8) for d, k in zip(DUR, KEY_OFF)]   # the highlighted word stays on screen
 DUR[HERE] = max(3.9, KEY_OFF[HERE] + 0.8)

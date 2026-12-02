@@ -142,8 +142,8 @@ inputs, filters = ["-i", sfx], []
 for i in range(R.NS):
     inputs += ["-i", os.path.join(ROOT, f"assets/voice/s{i:02d}.wav")]
     d = int(R.VO_START[i] * 1000)
-    filters.append(f"[{i + 1}]aresample=44100,highpass=f=90,lowpass=f=9000,volume=3.2,"
-                   f"aecho=0.9:0.9:35|70:0.15|0.08,adelay={d}|{d}[v{i}]")
+    filters.append(f"[{i + 1}]aresample=44100,highpass=f=70,volume=2.6,"
+                   f"adelay={d}|{d}[v{i}]")
 vmix = "".join(f"[v{i}]" for i in range(R.NS))
 filters.append(f"{vmix}amix=inputs={R.NS}:normalize=0,apad[vo]")
 filters.append("[vo]asplit=2[vo1][vo2]")

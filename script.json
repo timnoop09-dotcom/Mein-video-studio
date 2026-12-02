@@ -237,7 +237,7 @@
    ]
   ],
   "events": {
-   "lights_die": 2.0
+   "lights_die": 1.5
   },
   "visual": "Banging stops, silhouettes withdraw, lights die"
  },
