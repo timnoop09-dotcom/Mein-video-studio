@@ -43,6 +43,9 @@ s3 = R.START[R.SIL]
 lvl[(tt > s3)] = 0.25                                   # sudden silence
 lvl[(tt > R.START[R.FLASH])] = 0.45
 lvl[(tt > R.BLACK_AT)] = 0.0
+lvl[(tt > R.START[R.OUT_])] = 0.35                     # part 2: room tone back, quieter
+lvl[(tt > R.START[R.TALKING])] = 0.5
+lvl[(tt > R.BLACK2)] = 0.0
 out += bed * lvl * 0.5
 
 # --- bangs on the blast door: deep thump + metallic clang + glass rattle
@@ -127,8 +130,63 @@ add(sub * 0.9 + screech + scream, s9)
 pn = int((R.BLACK_AT - (R.PANIC)) * SR)
 handling = lp(rng.normal(0, 1, pn).astype(np.float32), 0.12) * (np.abs(np.sin(np.arange(pn) / SR * 2 * np.pi * 6)) * 0.8 + 0.2)
 add(handling * 0.6, R.PANIC)
-# hard cut to black: nothing after
-out[int(R.BLACK_AT * SR):] = 0
+# hard cut to black: nothing until he wakes up
+out[int(R.BLACK_AT * SR):int(R.START[R.OUT_] * SR)] = 0
+
+# ================================================================ part 2
+P2 = R.START[R.OUT_]
+# waking: tinnitus fading out, a groan of the floor
+n = int(3.5 * SR); t = np.arange(n) / SR
+add(np.sin(2 * np.pi * 5400 * t) * 0.03 * np.exp(-t / 1.4), P2)
+# footsteps on concrete (walking in the tunnel)
+def step(gain, dark=0.12):
+    n = int(0.16 * SR); t = np.arange(n) / SR
+    s_ = lp(rng.normal(0, 1, n).astype(np.float32), dark) * env(n, 0.002, 0.035)
+    s_ += np.sin(2 * np.pi * 70 * t) * env(n, 0.002, 0.04) * 0.6
+    return s_ * gain
+for k, t0 in enumerate(np.arange(R.START[R.TUNNEL] + 0.1, R.START[R.TALKING] - 0.1, 0.5)):
+    add(step(0.35 + 0.08 * (k % 2)), t0 + rng.uniform(-0.02, 0.02))
+# water drips echoing in the tunnel
+for t0 in np.arange(R.START[R.TUNNEL] + 0.4, R.START[R.TALKING], 0.9) + rng.uniform(0, 0.5, 1)[0]:
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f0 = rng.uniform(1300, 1900)
+    drip = np.sin(2 * np.pi * (f0 + 600 * np.exp(-t * 40)) * t) * env(n, 0.001, 0.05)
+    add(drip * 0.12, t0); add(drip * 0.05, t0 + 0.11); add(drip * 0.025, t0 + 0.23)
+# radio static in the radio room (under the woman's voice)
+r0, r1 = R.START[R.TALKING], R.START[R.RUN]
+n = int((r1 - r0) * SR); t = np.arange(n) / SR
+st = lp(rng.normal(0, 1, n).astype(np.float32), 0.5) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.9 * t))
+st *= np.minimum(1, t / 0.3)
+add(st * 0.07, r0)
+# bulb buzz + flicker crackle
+n = int((r1 - r0) * SR); t = np.arange(n) / SR + r0
+buzz = (np.sin(2 * np.pi * 100 * t) * 0.6 + np.sin(2 * np.pi * 200 * t) * 0.3)
+lv = np.array([R.room_lamp(x) for x in t[::441]]).repeat(441)[:n]
+add(buzz * lv * 0.02, r0)
+# breathing behind him: slow, wet, close
+for k, t0 in enumerate(np.arange(R.START[R.BREATH] + 0.5, R.START[R.RUN] - 0.2, 1.25)):
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    br = lp(rng.normal(0, 1, n).astype(np.float32), 0.08 if k % 2 else 0.14)
+    br *= np.sin(np.pi * t / t[-1]) ** 1.5 * (1 + 0.3 * np.sin(2 * np.pi * 31 * t))
+    add(br * (0.35 + 0.08 * k), t0)
+# his heartbeat
+for t0 in np.arange(R.START[R.BREATH] + 0.3, R.START[R.RUN], 0.62):
+    n = int(0.25 * SR); t = np.arange(n) / SR
+    hb = np.sin(2 * np.pi * 52 * t) * env(n, 0.004, 0.06)
+    add(hb * 0.6, t0); add(hb * 0.4, t0 + 0.18)
+# RUN: snarl behind him, fast footsteps, hard hit at the cut
+s_run = R.START[R.RUN]
+n = int(1.6 * SR); t = np.arange(n) / SR
+gr = np.sign(np.sin(2 * np.pi * (70 + 10 * np.sin(2 * np.pi * 6 * t)) * t)) + rng.normal(0, 1, n)
+add(lp(gr.astype(np.float32), 0.06) * env(n, 0.05, 0.9) * 0.6, s_run + 0.05)
+for t0 in np.arange(s_run + 0.15, R.BLACK2, 0.16):
+    add(step(0.55, 0.2), t0)
+pn = int((R.BLACK2 - s_run) * SR)
+handling = lp(rng.normal(0, 1, pn).astype(np.float32), 0.12) * (np.abs(np.sin(np.arange(pn) / SR * 2 * np.pi * 5)) * 0.8 + 0.2)
+add(handling * 0.5, s_run)
+n = int(1.2 * SR); t = np.arange(n) / SR
+add(np.sin(2 * np.pi * (60 * np.exp(-t * 2) + 30) * t) * env(n, 0.002, 0.5) * 1.0, R.BLACK2 - 0.05)
+out[int((R.BLACK2 + 0.02) * SR):] = 0
 
 out = np.tanh(out * 1.1) * 0.85
 os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
@@ -142,7 +200,9 @@ inputs, filters = ["-i", sfx], []
 for i in range(R.NS):
     inputs += ["-i", os.path.join(ROOT, f"assets/voice/s{i:02d}.wav")]
     d = int(R.VO_START[i] * 1000)
-    filters.append(f"[{i + 1}]aresample=44100,highpass=f=70,volume=2.6,"
+    radio = R.SCRIPT[i].get("radio")       # the woman on the radio: small speaker, band-limited
+    eq = "highpass=f=380,lowpass=f=3200,volume=2.2" if radio else "highpass=f=70,volume=2.6"
+    filters.append(f"[{i + 1}]aresample=44100,{eq},"
                    f"adelay={d}|{d}[v{i}]")
 vmix = "".join(f"[v{i}]" for i in range(R.NS))
 filters.append(f"{vmix}amix=inputs={R.NS}:normalize=0,apad[vo]")

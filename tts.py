@@ -21,16 +21,24 @@ rng = np.random.default_rng(1)
 # the [code] marks only set pace and a gentle loudness curve (quiet <-> loud) across the sentence.
 # code -> (speed, loudness)
 STYLE = {
-    "t": (0.92, 0.75), "s": (0.90, 0.70), "u": (0.92, 0.65), "w": (0.93, 0.50), "q": (0.92, 0.38),
-    "r": (0.94, 0.60), "f": (1.02, 0.85), "fw": (0.96, 0.52), "L": (1.04, 1.10), "P": (1.06, 1.20),
+    "t": (0.92, 0.75), "s": (0.89, 0.68), "u": (0.92, 0.62), "w": (0.91, 0.46), "q": (0.88, 0.32),
+    "r": (0.94, 0.60), "f": (1.03, 0.88), "fw": (0.96, 0.50), "L": (1.05, 1.12), "P": (1.08, 1.25),
+    "radio": (0.95, 0.85),
 }
+RADIO_VOICE = "af_heart"     # the woman on the radio (band-limited later in audio.py)
 
 info = []
 for i, line in enumerate(json.load(open(os.path.join(ROOT, "script.json")))):
     parts = [(m.group(1), m.group(2).strip()) for m in re.finditer(r"\[(\w+)\]([^|]+)", line["say"])]
+    if not parts:                          # silent scene (e.g. the end card)
+        sf.write(os.path.join(ROOT, f"assets/voice/s{i:02d}.wav"), np.zeros(int(1.5 * SR), np.float32), SR)
+        info.append({"dur": 1.5, "key_t": 0.5, "silent": True})
+        print(i, "silent", flush=True)
+        continue
     text = " ".join(p for _, p in parts)
+    voice = RADIO_VOICE if line.get("radio") else VOICE
     speed = sum(STYLE[c][0] * len(p) for c, p in parts) / len(text.replace(" ", "")) 
-    y, _ = k.create(text, voice=VOICE, speed=speed, lang="en-us")
+    y, _ = k.create(text, voice=voice, speed=speed, lang="en-us")
     y = y.astype(np.float64)
     env = np.convolve(np.abs(y), np.ones(480) / 480, "same")
     on = np.where(env > 0.05 * env.max())[0]
@@ -50,6 +58,6 @@ for i, line in enumerate(json.load(open(os.path.join(ROOT, "script.json")))):
     frac = (kp + 0.3 * len(key)) / len(text) if kp >= 0 else 0.8
     key_t = (len(pad) + s0 + frac * (s1 - s0)) / SR
     sf.write(os.path.join(ROOT, f"assets/voice/s{i:02d}.wav"), np.clip(y, -1, 1).astype(np.float32), SR)
-    info.append({"dur": round(len(y) / SR, 3), "key_t": round(key_t, 3)})
+    info.append({"dur": round(len(y) / SR, 3), "key_t": round(key_t, 3), "radio": bool(line.get("radio"))})
     print(i, "+".join(c for c, _ in parts), info[-1], flush=True)
 json.dump(info, open(os.path.join(ROOT, "assets/voice/durations.json"), "w"))

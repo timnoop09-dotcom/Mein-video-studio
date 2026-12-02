@@ -433,5 +433,539 @@
    "black": 3.2
   },
   "visual": "Hand bursts out, panic, cut to black"
+ },
+ {
+  "text": "I don't know how long I was out.",
+  "say": "[w]Ugh... I... I don't know|[q]how long I was out.",
+  "key": "OUT",
+  "camera": [
+   [
+    0,
+    2620,
+    1225,
+    1.35,
+    82
+   ],
+   [
+    2.2,
+    2620,
+    1215,
+    1.35,
+    76
+   ]
+  ],
+  "events": {
+   "wake": 0.0
+  },
+  "visual": "Black -> phone camera fades in, lying on the floor, frame rolled 80 degrees, dust and the fallen grate"
+ },
+ {
+  "text": "The vent is empty now.",
+  "say": "[w]The vent...|[q]it's empty now.",
+  "key": "EMPTY",
+  "camera": [
+   [
+    0,
+    2620,
+    1215,
+    1.35,
+    76
+   ],
+   [
+    1.3,
+    2690,
+    560,
+    1.15,
+    0
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 1.4,
+   "label": "AIR VENT: EMPTY",
+   "target": [
+    2690,
+    420
+   ]
+  },
+  "visual": "He sits up, roll back to level, tilt up to the dark, empty vent"
+ },
+ {
+  "text": "But there are tracks in the dust.",
+  "say": "[w]But there are tracks...|[f]in the dust.",
+  "key": "TRACKS",
+  "camera": [
+   [
+    0.2,
+    2690,
+    560,
+    1.15,
+    0
+   ],
+   [
+    1.4,
+    2640,
+    1195,
+    1.3,
+    0
+   ],
+   [
+    2.6,
+    2560,
+    1205,
+    1.34,
+    0
+   ]
+  ],
+  "events": {},
+  "visual": "Tilt down to the floor, pan along the drag tracks and claw marks"
+ },
+ {
+  "text": "They lead straight to the back hatch.",
+  "say": "[f]They lead...|[f]straight to the back hatch.",
+  "key": "HATCH",
+  "camera": [
+   [
+    0.2,
+    2560,
+    1205,
+    1.34,
+    0
+   ],
+   [
+    1.6,
+    2480,
+    930,
+    1.0,
+    0
+   ]
+  ],
+  "events": {},
+  "visual": "Follow the tracks, tilt up to the hatch"
+ },
+ {
+  "text": "The chain is broken. The hatch is open.",
+  "say": "[f]The chain is broken...|[q]and the hatch... it's open.",
+  "key": "BROKEN",
+  "camera": [
+   [
+    0,
+    2480,
+    930,
+    1.0,
+    0
+   ],
+   [
+    1.8,
+    2480,
+    950,
+    1.12,
+    0
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 0.8,
+   "label": "BACK HATCH: OPEN",
+   "target": [
+    2480,
+    880
+   ]
+  },
+  "visual": "Hatch forced open, leaf swung out, broken chain, padlock on the floor"
+ },
+ {
+  "text": "I have no choice. I go in.",
+  "say": "[w]I have no choice...|[r]okay. Okay. I go in.",
+  "key": "CHOICE",
+  "camera": [
+   [
+    0.3,
+    2480,
+    950,
+    1.12,
+    0
+   ],
+   [
+    2.6,
+    2480,
+    880,
+    3.4,
+    0
+   ]
+  ],
+  "events": {},
+  "visual": "Slow dolly into the black opening until it fills the frame"
+ },
+ {
+  "text": "A tunnel I've never seen before.",
+  "say": "[q]A tunnel...|[w]I've never seen this before.",
+  "key": "TUNNEL",
+  "camera": [
+   [
+    0,
+    3650,
+    780,
+    1.0,
+    0
+   ],
+   [
+    2.6,
+    3650,
+    770,
+    1.3,
+    0
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "meter",
+    "t": 0.5,
+    "end": 99,
+    "from": 0,
+    "to": 20,
+    "dur": 2.0,
+    "label": "DISTANCE",
+    "unit": "M"
+   }
+  ],
+  "visual": "Perspective tunnel, ribs converge, walking bob; distance meter starts"
+ },
+ {
+  "text": "Twenty meters. Fifty. Still nothing.",
+  "say": "[w]Twenty meters...|[w]fifty...|[q]still nothing.",
+  "key": "NOTHING",
+  "camera": [
+   [
+    0,
+    3650,
+    770,
+    1.3,
+    0
+   ],
+   [
+    2.6,
+    3650,
+    765,
+    1.9,
+    0
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "meter",
+    "t": 0.0,
+    "end": 99,
+    "from": 20,
+    "to": 50,
+    "dur": 1.6,
+    "label": "DISTANCE",
+    "unit": "M"
+   }
+  ],
+  "visual": "Deeper into the tunnel, meter 20 -> 50"
+ },
+ {
+  "text": "Then I see a light at the end.",
+  "say": "[w]Then...|[f]there's a light. At the end.",
+  "key": "LIGHT",
+  "say_key": "light",
+  "camera": [
+   [
+    0,
+    3650,
+    765,
+    1.9,
+    0
+   ],
+   [
+    2.6,
+    3650,
+    762,
+    2.6,
+    0
+   ]
+  ],
+  "events": {
+   "tunnel_light": 0.5
+  },
+  "overlay": [
+   {
+    "type": "meter",
+    "t": 0.0,
+    "from": 50,
+    "to": 80,
+    "dur": 1.8,
+    "label": "DISTANCE",
+    "unit": "M"
+   }
+  ],
+  "visual": "Warm light flickers on at the vanishing point, meter 50 -> 80"
+ },
+ {
+  "text": "A radio. Someone is talking.",
+  "say": "[q]A radio...|[f]someone's talking.",
+  "key": "TALKING",
+  "say_key": "talking",
+  "camera": [
+   [
+    0,
+    5000,
+    860,
+    1.15,
+    0
+   ],
+   [
+    2.2,
+    5080,
+    880,
+    1.4,
+    0
+   ]
+  ],
+  "events": {
+   "radio_on": 0.0
+  },
+  "visual": "Cut: small room, crate with a radio, hanging bulb, dial glowing"
+ },
+ {
+  "text": "This is the North Bridge safe zone.",
+  "say": "[radio]This is the North Bridge safe zone.",
+  "key": "SAFE",
+  "radio": true,
+  "camera": [
+   [
+    0,
+    5080,
+    880,
+    1.4,
+    0
+   ],
+   [
+    2.6,
+    5120,
+    890,
+    1.62,
+    0
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 0.6,
+   "label": "SIGNAL: FOUND",
+   "target": [
+    5205,
+    902
+   ]
+  },
+  "visual": "Push in on the radio; callout at the glowing dial"
+ },
+ {
+  "text": "We leave at dawn.",
+  "say": "[radio]We leave at dawn. Repeat... we leave at dawn.",
+  "key": "DAWN",
+  "radio": true,
+  "camera": [
+   [
+    0.3,
+    5120,
+    890,
+    1.62,
+    0
+   ],
+   [
+    2.4,
+    4880,
+    700,
+    1.12,
+    0
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "timeline",
+    "t": 0.5,
+    "labels": [
+     "NOW",
+     "DAWN"
+    ],
+    "dur": 1.8
+   }
+  ],
+  "visual": "Pan from radio to the wall map; timeline bar NOW -> DAWN"
+ },
+ {
+  "text": "There are other survivors.",
+  "say": "[w]There are...|[f]other survivors.",
+  "key": "SURVIVORS",
+  "camera": [
+   [
+    0,
+    4880,
+    700,
+    1.12,
+    0
+   ],
+   [
+    1.2,
+    4700,
+    500,
+    1.0,
+    0
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "pin",
+    "t": 0.9,
+    "world": [
+     4490,
+     780
+    ],
+    "label": "YOU",
+    "until": 34
+   },
+   {
+    "type": "pin",
+    "t": 1.5,
+    "world": [
+     4890,
+     470
+    ],
+    "label": "SAFE ZONE",
+    "until": 34
+   }
+  ],
+  "visual": "Wall map; pins drop: YOU, SAFE ZONE"
+ },
+ {
+  "text": "12 kilometers. I can make it.",
+  "say": "[f]Twelve kilometers...|[L]I can make it.",
+  "key": "12",
+  "say_key": "Twelve",
+  "camera": [
+   [
+    0,
+    4700,
+    500,
+    1.0,
+    0
+   ],
+   [
+    2.6,
+    4700,
+    515,
+    1.1,
+    0
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "distance",
+    "t": 0.2,
+    "a": [
+     4490,
+     780
+    ],
+    "b": [
+     4890,
+     470
+    ],
+    "from": 0,
+    "to": 12,
+    "unit": "KM"
+   }
+  ],
+  "visual": "Dashed route YOU -> SAFE ZONE, counter 0 -> 12 KM"
+ },
+ {
+  "text": "Then I hear breathing. Behind me.",
+  "say": "[q]Then I hear...|[q]breathing.|[w]Behind me.",
+  "key": "BREATHING",
+  "camera": [
+   [
+    0,
+    4700,
+    515,
+    1.1,
+    0
+   ],
+   [
+    2.8,
+    4690,
+    540,
+    1.3,
+    0
+   ]
+  ],
+  "events": {
+   "lamp_flicker": 0.4,
+   "shadow": 0.9
+  },
+  "visual": "Bulb flickers; a head-and-shoulders shadow rises over the map"
+ },
+ {
+  "text": "Don't turn around.",
+  "say": "[q]Don't...|[q]don't turn around.",
+  "key": "TURN",
+  "camera": [
+   [
+    0,
+    4690,
+    540,
+    1.3,
+    0
+   ],
+   [
+    2.2,
+    4685,
+    555,
+    1.48,
+    0
+   ]
+  ],
+  "events": {
+   "shadow_grow": 0.8
+  },
+  "visual": "Frozen, the shadow grows over the whole map"
+ },
+ {
+  "text": "Run.",
+  "say": "[P]Run!",
+  "key": "RUN",
+  "camera": [
+   [
+    0,
+    3650,
+    770,
+    1.15,
+    0
+   ],
+   [
+    1.7,
+    3650,
+    765,
+    2.3,
+    0
+   ]
+  ],
+  "events": {
+   "run": 0.0,
+   "black2": 1.7
+  },
+  "visual": "Whip cut back into the dark tunnel, running shake, cut to black"
+ },
+ {
+  "text": "To be continued.",
+  "say": "",
+  "key": "CONTINUED",
+  "camera": [],
+  "events": {},
+  "visual": "Black, only the sentence"
  }
 ]
