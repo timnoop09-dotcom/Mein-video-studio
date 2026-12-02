@@ -19,7 +19,7 @@ Remotion project for narrative 2D motion-graphics shorts (1080×1920, 30 fps).
 | 26.0–28.6 | "Now." | Over-the-shoulder walk down the wet street toward the three | Walking bob, push-in |
 | 28.6–31.4 | "Every shadow…" | Two black SUVs slide in, headlights throw his shadow forward. NO MERCY. | Wide side shot, slow pan |
 | 31.4–35.0 | "…belongs to me." | The three freeze, back away, their glow dies; counter STREETS CONTROLLED 100% | Reverse angle, push-in |
-| 35.0–42.0 | "In this town… expect me." | Extreme close-up of the helm, red searchlights, smirk, eyes flare, final hit, fade to black. ...EXPECT ME. | Slow zoom out |
+| 35.0–42.0 | "Everybody in this town… except me." | Extreme close-up of the helm, red searchlights, smirk, eyes flare on "except", final hit, fade to black. ...EXCEPT ME. | Slow zoom out |
 
 ### Structure
 

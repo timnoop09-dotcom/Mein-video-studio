@@ -101,18 +101,18 @@
     ]
   },
   "l7": {
-    "start": 36.2,
-    "duration": 2.989,
+    "start": 35.6,
+    "duration": 3.583,
     "phrases": [
       {
-        "text": "In this town...",
+        "text": "Everybody in this town...",
         "t0": 0.0,
-        "t1": 1.158
+        "t1": 1.802
       },
       {
-        "text": "expect me.",
-        "t0": 1.578,
-        "t1": 2.689
+        "text": "except me.",
+        "t0": 2.222,
+        "t1": 3.283
       }
     ]
   }

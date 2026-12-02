@@ -13,7 +13,7 @@ const S = 5.2;
 const FEET = 2620;
 const HEAD_C = FEET - 244 * S;
 
-/** 35–42s: "In this town… expect me." Extreme close-up, eyes flare, zoom out, black. */
+/** 35–42s: "Everybody in this town… except me." Extreme close-up, eyes flare, zoom out, black. */
 export const S5Warning: React.FC<{t: number}> = ({t}) => {
   const keys = [
     {t: 35, x: 540, y: HEAD_C + 20, zoom: 1.3, rot: -1.5},
