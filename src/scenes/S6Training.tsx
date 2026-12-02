@@ -5,7 +5,6 @@ import {Skyline, Sky, Fog} from '../components/City';
 import {BlockyAvatar} from '../components/BlockyAvatar';
 import {Rain} from '../components/Effects';
 import {clamp01} from '../lib/anim';
-import {EV} from '../data/scenes';
 import {C} from '../theme';
 
 const ROOF = 1450;
@@ -22,9 +21,8 @@ const punchExt = (t: number, p: number) => {
   return 1 - clamp01((d - 0.05) / 0.25); // retract
 };
 
-/** 38.85–42s: "I'm training hard." Rooftop, heavy bag, every punch on the beat. */
-export const S6Training: React.FC<{t: number}> = ({t}) => {
-  const punches: number[] = EV.punches;
+/** "I'm training hard." Rooftop, heavy bag, every punch on the beat. */
+export const Training: React.FC<{t: number; from: number; punches: number[]}> = ({t, from, punches}) => {
   const last = punches[punches.length - 1];
   const ext = Math.max(...punches.map((p) => punchExt(t, p)));
   const swing = punches.reduce((a, p, i) => {
@@ -35,10 +33,10 @@ export const S6Training: React.FC<{t: number}> = ({t}) => {
   }, 0);
   const hitShake = punches.reduce((a, p, i) => a + Math.max(0, 1 - Math.abs(t - p - 0.02) * 9) * (i === punches.length - 1 ? 30 : 10), 0);
   const keys = [
-    {t: 38.85, x: 640, y: 1150, zoom: 1.0, rot: -2},
+    {t: from, x: 640, y: 1150, zoom: 1.0, rot: -2},
     {t: last - 0.08, x: 650, y: 1140, zoom: 1.1, rot: 0},
     {t: last + 0.15, x: 680, y: 1120, zoom: 1.28, rot: 2.5},
-    {t: 42, x: 680, y: 1120, zoom: 1.34, rot: 2.5},
+    {t: last + 1, x: 680, y: 1120, zoom: 1.34, rot: 2.5},
   ];
   const bagFlash = Math.max(0, 1 - Math.abs(t - last) * 5);
 

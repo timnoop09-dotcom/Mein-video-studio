@@ -5,7 +5,7 @@ import {Skyline, Sky, WetStreet, Fog} from '../components/City';
 import {BlockyAvatar} from '../components/BlockyAvatar';
 import {Embers, Lightning, Rain} from '../components/Effects';
 import {pop, prog} from '../lib/anim';
-import {EV, LINES} from '../data/scenes';
+import {EV, storyLine} from '../data/scenes';
 import {C} from '../theme';
 
 const FEET = 1460;
@@ -29,7 +29,7 @@ export const Searchlights: React.FC<{t: number; baseY: number; intensity: number
 
 /** 21–26s: "You just woke him up." – slow-motion low-angle reveal. */
 export const S3Reveal: React.FC<{t: number}> = ({t}) => {
-  const woke = LINES.find((l) => l.id === 'l5')!.phrases[1].t0; // the word "woke"
+  const woke = storyLine('l5').phrases[1].t0; // the word "woke"
   const R = EV.revealEnd;
   const helmY = FEET - 250 * S;
   const keys = [

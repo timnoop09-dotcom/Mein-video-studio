@@ -18,12 +18,12 @@ export const S5Warning: React.FC<{t: number}> = ({t}) => {
   const keys = [
     {t: 35, x: 540, y: HEAD_C + 20, zoom: 1.3, rot: -1.5},
     {t: EV.eyesFlare, x: 540, y: HEAD_C + 40, zoom: 1.16, rot: 0},
-    {t: 38.85, x: 540, y: HEAD_C + 120, zoom: 1.02, rot: 1},
+    {t: 38, x: 540, y: HEAD_C + 160, zoom: 0.95, rot: 1},
   ];
   const flare = pop(t, EV.eyesFlare, 0.7);
   const hit = Math.max(0, 1 - Math.abs(t - EV.finalHit) * 4);
   const lights = prog(t, 35, 36.4);
-  const smirk = t > 36.9;
+  const smirk = t > EV.eyesFlare + 0.2;
   const glow = 0.75 + 0.25 * Math.sin(t * 3) + flare * 0.6;
   return (
     <AbsoluteFill style={{background: C.dark}}>

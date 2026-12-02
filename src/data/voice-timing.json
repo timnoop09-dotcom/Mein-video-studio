@@ -1,4 +1,31 @@
 {
+  "l7": {
+    "start": 0.35,
+    "duration": 3.639,
+    "phrases": [
+      {
+        "text": "Everybody in this town is sleeping...",
+        "t0": 0.05,
+        "t1": 2.11
+      },
+      {
+        "text": "except me.",
+        "t0": 2.64,
+        "t1": 3.469
+      }
+    ]
+  },
+  "l8": {
+    "start": 4.15,
+    "duration": 1.52,
+    "phrases": [
+      {
+        "text": "I'm training hard.",
+        "t0": 0.05,
+        "t1": 1.35
+      }
+    ]
+  },
   "l1": {
     "start": 1.2,
     "duration": 3.853,
@@ -92,33 +119,6 @@
         "text": "belongs to me.",
         "t0": 1.538,
         "t1": 2.672
-      }
-    ]
-  },
-  "l7": {
-    "start": 35.0,
-    "duration": 3.639,
-    "phrases": [
-      {
-        "text": "Everybody in this town is sleeping...",
-        "t0": 0.05,
-        "t1": 2.11
-      },
-      {
-        "text": "except me.",
-        "t0": 2.64,
-        "t1": 3.469
-      }
-    ]
-  },
-  "l8": {
-    "start": 39.0,
-    "duration": 1.52,
-    "phrases": [
-      {
-        "text": "I'm training hard.",
-        "t0": 0.05,
-        "t1": 1.35
       }
     ]
   }

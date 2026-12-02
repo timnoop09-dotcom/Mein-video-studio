@@ -37,12 +37,13 @@ def t_arr(sec: float) -> np.ndarray:
 def place(buf: np.ndarray, sound: np.ndarray, at: float, gain: float = 1.0, pan: float = 0.0) -> None:
     """Add a mono or stereo sound into the stereo buffer at time `at`."""
     i = int(at * SR)
-    if i >= N or i + len(sound) <= 0:
+    n = len(buf)
+    if i >= n or i + len(sound) <= 0:
         return
     if sound.ndim == 1:
         l, r = np.sqrt(0.5 * (1 - pan)), np.sqrt(0.5 * (1 + pan))
         sound = np.stack([sound * l, sound * r], axis=1) * np.sqrt(2)
-    j = min(N, i + len(sound))
+    j = min(n, i + len(sound))
     buf[i:j] += sound[: j - i] * gain
 
 
@@ -269,13 +270,6 @@ place(sfx, impact(), EV["revealEnd"], 0.45)
 
 # Outro: pad + one last 808 and the final hit, then sudden silence.
 place(music, bass808(note("D1") * 2, 3.5), 35.0, 0.6)
-# Training: every punch lands on a kick + body hit, hats drive it to the final blow.
-for i, at in enumerate(EV["punches"]):
-    place(drums, kick(), at, 0.85)
-    place(sfx, thud(), at + 0.01, 0.9, pan=0.3)
-    place(drums, clap(), at + 0.02, 0.25)
-for k in range(int((EV["finalHit"] - EV["punches"][0]) / (STEP * 2))):
-    place(drums, hat(), EV["punches"][0] + k * STEP * 2, 0.3, pan=0.2)
 place(sfx, impact(), EV["finalHit"], 0.9)
 place(music, bass808(note("D1") * 2, 0.9), EV["finalHit"], 0.8)
 
@@ -302,7 +296,7 @@ place(sfx, thud() * 0.7, EV["suvArrive"] + 0.6, 0.6, pan=-0.4)  # door
 
 # ---------------------------------------------------------------- voice + ducking
 voice = np.zeros((N, 2))
-for line in SCRIPT["lines"]:
+for line in [x for x in SCRIPT["lines"] if x.get("part") != "hook"]:
     v, sr = sf.read(ROOT / f"public/audio/vo/{line['id']}.wav")
     assert sr == SR, sr
     place(voice, v, line["start"], 1.0)
@@ -320,8 +314,57 @@ mix = bed * 0.55 + reverb(voice, 1.6, 0.12) * 1.25
 cut = np.clip((EV["silence"] + 0.7 - tt) / 0.6, 0, 1)
 mix *= cut[:, None]
 
+story_mix = mix
+
+# ================================================================ HOOK (cold open, played first)
+HK = SCRIPT["hook"]
+HD = HK["duration"]
+NH = int(SR * HD)
+th = np.arange(NH) / SR
+h_music = np.zeros((NH, 2))
+h_drums = np.zeros((NH, 2))
+h_sfx = np.zeros((NH, 2))
+
+# dark Dm pad + sub drone under "everybody in this town is sleeping"
+pad = np.zeros((NH, 2))
+for n in ["D3", "F3", "A3", "D4"]:
+    for d, side in ((-7, 0), (7, 1)):
+        pad[:, side] += saw(note(n) * 2 ** (d / 1200), th + rng.random()) * 0.25
+pad = lp(pad, 650, 4) * (np.minimum(1, th / 0.4) * np.clip((HK["whoosh"] + 0.2 - th) / 0.4, 0, 1))[:, None]
+h_music += pad * 0.22
+sub = np.sin(2 * np.pi * note("D2") * th) * np.clip((HK["punches"][0] - th) / 0.3, 0, 1) * np.minimum(1, th / 0.3)
+place(h_music, sub * 0.2, 0)
+for at in (0.4, 1.4, 2.4):  # heartbeat
+    place(h_drums, kick(), at, 0.45)
+    place(h_drums, kick(), at + 0.22, 0.3)
+place(h_sfx, impact(), HK["eyesFlare"], 0.55)  # "except me"
+place(h_music, bass808(note("D2"), 1.0), HK["eyesFlare"], 0.6)
+# training: every punch on a kick + body hit + 808, hats drive it
+for i, at in enumerate(HK["punches"]):
+    place(h_drums, kick(), at, 0.9)
+    place(h_sfx, thud(), at + 0.01, 0.95, pan=0.3)
+    place(h_drums, clap(), at + 0.02, 0.25)
+    place(h_music, bass808(note("D2") * (1.5 if i % 2 else 1), 0.38), at, 0.6)
+for k in range(int((HK["punches"][-1] - HK["punches"][0]) / (STEP * 2)) + 1):
+    place(h_drums, hat(), HK["punches"][0] + k * STEP * 2, 0.3, pan=0.2)
+place(h_sfx, impact(), HK["punches"][-1], 0.95)
+place(h_music, bass808(note("D1") * 2, 0.6), HK["punches"][-1], 0.8)
+place(h_sfx, riser(HD - HK["whoosh"]), HK["whoosh"], 0.5)  # whoosh into the flashback
+
+h_rain = bp(rng.standard_normal((NH, 2)), 900, 9000) * 0.06 * np.minimum(1, th / 0.3)[:, None]
+
+h_voice = np.zeros((NH, 2))
+for line in [x for x in SCRIPT["lines"] if x.get("part") == "hook"]:
+    v, sr = sf.read(ROOT / f"public/audio/vo/{line['id']}.wav")
+    place(h_voice, v, line["start"], 1.0)
+h_env = np.clip(lp(np.abs(h_voice).max(axis=1), 6, 1) / (np.abs(h_voice).max() + 1e-9) * 2.5, 0, 1)
+h_bed = (reverb(h_music, 2.2, 0.3) + h_drums + reverb(h_sfx, 1.4, 0.2) + h_rain) * (1 - 0.5 * h_env)[:, None]
+hook_mix = h_bed * 0.55 + reverb(h_voice, 1.6, 0.12) * 1.25
+hook_mix *= np.clip((HD - th) / 0.08, 0, 1)[:, None]  # hard cut into the flashback
+
+mix = np.concatenate([hook_mix, story_mix])
 mix = np.tanh(mix * 1.1)
 mix *= 0.89 / np.abs(mix).max()
 out = ROOT / "public/audio/soundtrack.wav"
 sf.write(out, mix.astype(np.float32), SR, subtype="PCM_16")
-print(f"wrote {out} ({DUR}s)")
+print(f"wrote {out} ({HD + DUR}s = hook {HD}s + story {DUR}s)")

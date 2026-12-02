@@ -86,7 +86,7 @@ export const S1Outcast: React.FC<{t: number}> = ({t}) => {
         </Layer>
       </CameraRig>
       <Rain t={t} count={zoom > 3 ? 70 : 150} len={zoom > 3 ? 140 : 70} thick={zoom > 3 ? 4 : 2} opacity={0.4} splashY={1300} />
-      <TimelineHeader t={t} start={0.3} end={2.95} place="DOWNTOWN" time="23:47" y={600} />
+      <TimelineHeader t={t} start={0.3} end={2.95} place="1 YEAR EARLIER" time="DOWNTOWN" y={600} />
       <CalloutLabel t={t} start={3.65} end={6.25} x={610} y={1470} tx={575} ty={1000} label="OUTFIT VALUE">
         <AnimatedCounter t={t} start={3.7} dur={0.4} from={0} to={0} prefix="$" />
       </CalloutLabel>
