@@ -17,31 +17,15 @@ from components import BG, TEXT, ACCENT, font, layout, draw_word, callout_label,
 SCRIPT = json.load(open(os.path.join(ROOT, "script.json")))
 VO = json.load(open(os.path.join(ROOT, "assets/voice/durations.json")))
 NS = len(SCRIPT)
-(OUTBREAK, DEAD, BUNKER, RADIO, OUTSIDE, FOUND, DOOR_S, GLASS, SIL, FLASH, SUP, LOCK,
- SCRATCH, ABOVE, OPEN_S, NEVER, INSIDE, HERE) = range(18)
+(FEVER, RISE, OUTBREAK, CITY, BUNKER, RADIO, OUTSIDE, FOUND, DOOR_S, GLASS, SIL, FLASH, SUP, LOCK,
+ SCRATCH, ABOVE, OPEN_S, NEVER, INSIDE, HERE) = range(20)
 VO_OFF = [0.4] + [-0.2] * (NS - 1)     # voice start relative to its scene
 
 
-def key_offsets():
-    """Audio-first: when is the key word spoken? (speech span from the wav, position by characters)"""
-    import soundfile as sf
-    out = []
-    for i, sc in enumerate(SCRIPT):
-        y, sr = sf.read(os.path.join(ROOT, f"assets/voice/s{i:02d}.wav"))
-        env = np.convolve(np.abs(y), np.ones(480) / 480, "same")
-        on = np.where(env > 0.12 * env.max())[0]
-        s0, s1 = on[0] / sr, on[-1] / sr
-        say = sc["say"].lower()
-        kw = sc.get("say_key", sc["key"]).lower()
-        pos = say.find(kw)
-        frac = (pos + 0.25 * len(kw)) / len(say) if pos >= 0 else 0.8
-        out.append(VO_OFF[i] + s0 + frac * (s1 - s0))
-    return out
-
-
-KEY_OFF = key_offsets()
+VO, KEY_IN_VO = [v["dur"] for v in VO], [v["key_t"] for v in VO]    # written by tts.py
+KEY_OFF = [VO_OFF[i] + KEY_IN_VO[i] for i in range(NS)]              # audio-first: key word time in scene
 DUR = [max(2.5, v - 0.3) for v in VO]
-DUR[OUTBREAK] = VO[0] + 0.4
+DUR[0] = VO[0] + 0.4
 DUR = [max(d, k + 0.8) for d, k in zip(DUR, KEY_OFF)]   # the highlighted word stays on screen
 DUR[HERE] = max(3.9, KEY_OFF[HERE] + 0.8)
 START = np.concatenate([[0], np.cumsum(DUR)])[:-1].tolist()
@@ -61,7 +45,7 @@ def ev(name):
 BLACK_AT = ev("black")            # final cut to black
 PANIC = ev("panic")
 # caption animation per scene (each sentence gets its own)
-ANIM = [2, 15, 16, 13, 17, 0, 1, 14, 3, 4, 5, 6, 10, 11, 7, 12, 8, 9]
+ANIM = [18, 19, 2, 15, 16, 13, 17, 0, 1, 14, 3, 4, 5, 6, 10, 11, 7, 12, 8, 9]
 
 rng = np.random.default_rng(7)
 
@@ -106,7 +90,7 @@ LAMP = (300, 322)
 VENT = (1690, 420)                                     # centre of vent opening
 VENT_W, VENT_H = 230, 140
 OX = 1000                                              # intro area (cot, radio, tally wall) left of the door
-LAMP2 = (560, 470)
+LAMP2 = (650, 455)
 DIAL = (800, 812)
 
 
@@ -126,6 +110,18 @@ def draw_intro(img):
             else:
                 d.line([(gx - 8, gy + 62), (gx + 64, gy + 14)], fill=(205, 198, 186), width=5)
             n += 1
+    # newspaper clippings: what happened
+    for (px, py, ang, head, sub) in [(110, 318, -3, "FEVER", "SPREADS"), (335, 330, 2.5, "THE DEAD", "WALK")]:
+        paper = Image.new("RGBA", (200, 190), (214, 208, 192, 255))
+        pd = ImageDraw.Draw(paper)
+        pd.text((12, 8), head, font=font(38), fill=(28, 28, 30))
+        pd.text((12, 52), sub, font=font(38), fill=(28, 28, 30))
+        pd.rectangle([12, 102, 92, 172], fill=(90, 90, 92))
+        for ly in range(104, 176, 12):
+            pd.rectangle([102, ly, 188, ly + 5], fill=(150, 146, 136))
+        pd.rectangle([80, 0, 120, 10], fill=(200, 196, 160))
+        paper = paper.rotate(ang, expand=True, resample=Image.BICUBIC)
+        img.paste(paper, (px, py), paper)
     # photo taped to the wall
     d.rectangle([660, 560, 760, 690], fill=(190, 185, 170))
     d.rectangle([670, 570, 750, 650], fill=(70, 75, 80))
@@ -956,6 +952,14 @@ def captions(canvas, t):
             alpha = smooth((k - 0.1) / 0.5)
             cxw = X + f.getlength(wd) / 2
             X += (cxw - OW / 2) * 0.35 * (1 - p)
+        elif a == 18:   # settles from slightly large, like focus pulling in
+            p = ease_out((k - 0.3 - j * 0.08) / 0.8)
+            alpha = smooth(p * 1.5); scale = 1.18 - 0.18 * p
+        elif a == 19:   # words appear from the centre outwards
+            cxw = x + f.getlength(wd) / 2
+            d0 = 0.15 + abs(cxw - OW / 2) / OW * 0.9 + y / 400
+            p = ease_out((k - d0) / 0.45)
+            alpha = smooth(p * 1.5); X += (cxw - OW / 2) * -0.15 * (1 - p)
         if is_key:
             scale *= 1 + 0.08 * kbump
         draw_word(canvas, f, sz, wd, X, Y, col, alpha, scale, reveal)

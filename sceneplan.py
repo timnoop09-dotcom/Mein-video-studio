@@ -7,7 +7,7 @@ ANIM_NAMES = {0: "spring pop per word", 1: "drop-in, jolts on impacts", 2: "soft
               4: "lines rise softly", 5: "word lands with each beam hit", 6: "slide in from left", 7: "creeping zoom, key word swells",
               8: "drift in from alternating sides", 9: "damped spring shake", 10: "rise from below, soft tremble",
               11: "sink in from above", 12: "one word at a time, fade-up", 13: "spring open (signal tuning in)",
-              14: "each impact knocks in a word", 15: "appear and slowly sink", 16: "whole line pushes in", 17: "wide tracking tightens"}
+              14: "each impact knocks in a word", 15: "appear and slowly sink", 16: "whole line pushes in", 17: "wide tracking tightens", 18: "settles from slightly large", 19: "words appear from the centre outwards"}
 lines, _ = R.pacing_report()
 out = ["# Scene plan – Bunker", "",
        f"1080×1920 · 30 fps · {R.TOTAL:.1f} s · font Inter · colours #0B0F17 / #F8FAFC / #F59E0B", "",
