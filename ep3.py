@@ -5,7 +5,7 @@ daylight camp, sunset, sirens, fire, a lab with a glowing monitor, mountains at 
 Storyboard and timing live in ep3/script.json + ep3/voice/durations.json (written by tts.py).
 
 Usage:
-    python3 ep3.py stills [n,n] | pacing | at T | video
+    python3 ep3.py stills [n,n] | pacing | at T | video | parallel (4 processes)
 """
 import hashlib, inspect, json, math, os, subprocess, sys
 import numpy as np
@@ -1328,6 +1328,35 @@ if __name__ == "__main__":
     elif mode == "at":
         tt = float(sys.argv[2])
         render_frame(tt).save(os.path.join(outdir, f"t_{tt:.2f}.jpg"), quality=88)
+    elif mode == "chunk":                     # python3 ep3.py chunk F0 F1 OUT  (parallel rendering)
+        f0, f1, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
+                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                              "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+        for fi in range(f0, f1):
+            p.stdin.write(render_frame(fi / FPS).tobytes())
+            if fi % 60 == 0:
+                print(f"frame {fi}/{f1}", file=sys.stderr)
+        p.stdin.close(); p.wait()
+        print("done", out, file=sys.stderr)
+    elif mode == "parallel":                  # split at scene cuts, render 4 chunks at once, concatenate
+        n = int(round(TOTAL * FPS))
+        cuts = [0]
+        for q in (0.25, 0.5, 0.75):
+            cuts.append(min((int(round(s0 * FPS)) for s0 in START), key=lambda f: abs(f - n * q)))
+        cuts.append(n)
+        procs, parts = [], []
+        for c in range(4):
+            part = os.path.join(ROOT, f"build/ep3_part{c}.mp4"); parts.append(part)
+            procs.append(subprocess.Popen([sys.executable, __file__, "chunk", str(cuts[c]), str(cuts[c + 1]), part],
+                                          stderr=open(os.path.join(ROOT, f"build/ep3_part{c}.log"), "w")))
+        for p in procs:
+            p.wait()
+        lst = os.path.join(ROOT, "build/ep3_parts.txt")
+        open(lst, "w").write("".join(f"file '{p_}'\n" for p_ in parts))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
+                        os.path.join(ROOT, "build/ep3_noaudio.mp4")], check=True)
+        print("done parallel", cuts, file=sys.stderr)
     else:
         n = int(round(TOTAL * FPS))
         out = os.path.join(ROOT, "build/ep3_noaudio.mp4")
