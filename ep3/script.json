@@ -1,0 +1,800 @@
+[
+ {
+  "id": "CAGE",
+  "set": "cell",
+  "text": "They lock me in a steel container.",
+  "key": "CONTAINER",
+  "say": "[w]They lock me...|[t]in a steel container.",
+  "camera": [
+   [
+    0,
+    700,
+    900,
+    0.62
+   ],
+   [
+    2.6,
+    720,
+    880,
+    0.72
+   ]
+  ],
+  "events": {
+   "slam": 0.5
+  },
+  "shake": 0.6,
+  "visual": "Container interior, the door slams shut, only a crack of daylight remains"
+ },
+ {
+  "id": "CLOCK",
+  "set": "cell",
+  "text": "Twenty-four hours. If I turn, they shoot.",
+  "key": "SHOOT",
+  "say": "[s]Twenty-four hours.|[q]If I turn...|[u]they shoot.",
+  "camera": [
+   [
+    0,
+    520,
+    980,
+    0.8
+   ],
+   [
+    2.6,
+    480,
+    940,
+    0.92
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 0.3,
+   "type": "counter",
+   "from": 0,
+   "to": 24,
+   "label": "HOURS OF QUARANTINE",
+   "target": [
+    200,
+    920
+   ]
+  },
+  "shake": 0.4,
+  "visual": "Stencilled Q-07 on the teal wall, counter 0 -> 24"
+ },
+ {
+  "id": "CRACK",
+  "set": "camp",
+  "text": "Through a crack in the wall, I watch the camp.",
+  "key": "CAMP",
+  "say": "[q]Through a crack in the wall...|[t]I watch the camp.",
+  "camera": [
+   [
+    0,
+    1450,
+    880,
+    0.85
+   ],
+   [
+    2.8,
+    1560,
+    860,
+    0.98
+   ]
+  ],
+  "events": {},
+  "slit": 1,
+  "shake": 0.3,
+  "visual": "View through a narrow crack: colourful tents in bright daylight"
+ },
+ {
+  "id": "KIDS",
+  "set": "camp",
+  "text": "Tents. Kids playing. Laundry in the wind.",
+  "key": "KIDS",
+  "say": "[t]Tents.|[s]Kids playing.|[q]Laundry in the wind.",
+  "camera": [
+   [
+    0,
+    1300,
+    1010,
+    1.0
+   ],
+   [
+    2.6,
+    1180,
+    990,
+    1.12
+   ]
+  ],
+  "events": {},
+  "shake": 0.4,
+  "visual": "Kids in red/yellow/blue chase a ball, laundry lines flap"
+ },
+ {
+  "id": "OLD",
+  "set": "camp",
+  "text": "For a moment, it feels like the old world.",
+  "key": "OLD",
+  "say": "[q]For a moment...|[w]it feels like the old world.",
+  "camera": [
+   [
+    0,
+    1600,
+    880,
+    0.85
+   ],
+   [
+    3.0,
+    1750,
+    870,
+    0.58
+   ]
+  ],
+  "events": {},
+  "shake": 0.3,
+  "visual": "Slow pull-out over the whole camp, green hills, blue sky, birds"
+ },
+ {
+  "id": "HOUR6",
+  "set": "arm",
+  "text": "Hour six. My arm is burning.",
+  "key": "BURNING",
+  "say": "[s]Hour six.|[f]My arm is burning.",
+  "camera": [
+   [
+    0,
+    800,
+    1100,
+    0.9
+   ],
+   [
+    2.6,
+    830,
+    1140,
+    1.15
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "t": 0.2,
+    "type": "timeline",
+    "labels": [
+     "HOUR 0",
+     "HOUR 24"
+    ],
+    "from": 0.0,
+    "to": 0.25,
+    "dur": 1.4
+   }
+  ],
+  "shake": 0.6,
+  "visual": "Close-up on the bitten arm, purple veins crawl outwards"
+ },
+ {
+  "id": "BLOOD",
+  "set": "lab",
+  "text": "A doctor comes in and takes my blood.",
+  "key": "BLOOD",
+  "say": "[t]A doctor comes in...|[s]and takes my blood.",
+  "camera": [
+   [
+    0,
+    700,
+    600,
+    0.85
+   ],
+   [
+    2.6,
+    740,
+    620,
+    0.95
+   ]
+  ],
+  "events": {
+   "syringe": 0.9
+  },
+  "shake": 0.4,
+  "visual": "Medical tent, doctor in white coat, a vial fills red"
+ },
+ {
+  "id": "SCREEN",
+  "set": "lab",
+  "text": "She stares at the screen. Then at me.",
+  "key": "SCREEN",
+  "say": "[s]She stares at the screen.|[w]Then at me.",
+  "camera": [
+   [
+    0,
+    880,
+    920,
+    0.85
+   ],
+   [
+    2.6,
+    1010,
+    840,
+    1.3
+   ]
+  ],
+  "events": {
+   "scan": 0.3
+  },
+  "shake": 0.35,
+  "visual": "Monitor: scan bars and a waveform; push in"
+ },
+ {
+  "id": "SUNSET",
+  "set": "camp",
+  "text": "Hour twelve. The sun goes down.",
+  "key": "SUN",
+  "say": "[s]Hour twelve.|[q]The sun goes down.",
+  "camera": [
+   [
+    0,
+    2000,
+    820,
+    0.7
+   ],
+   [
+    2.6,
+    2080,
+    850,
+    0.62
+   ]
+  ],
+  "events": {
+   "sundown": 0.0
+  },
+  "overlay": [
+   {
+    "t": 0.2,
+    "type": "timeline",
+    "labels": [
+     "HOUR 0",
+     "HOUR 24"
+    ],
+    "from": 0.25,
+    "to": 0.5,
+    "dur": 1.4
+   }
+  ],
+  "shake": 0.3,
+  "visual": "Orange-pink sunset over the tents, the sun sinks behind the hills"
+ },
+ {
+  "id": "DOGDOOR",
+  "set": "camp",
+  "text": "The dog sleeps outside my door.",
+  "key": "DOG",
+  "say": "[q]The dog sleeps...|[w]outside my door.",
+  "camera": [
+   [
+    0,
+    640,
+    990,
+    0.95
+   ],
+   [
+    2.6,
+    600,
+    1010,
+    1.1
+   ]
+  ],
+  "events": {},
+  "shake": 0.3,
+  "visual": "Dusk at the white quarantine container, the dog curled up in front of the door"
+ },
+ {
+  "id": "SIREN",
+  "set": "camp",
+  "text": "Then the sirens start.",
+  "key": "SIRENS",
+  "say": "[w]Then...|[L]the sirens start.",
+  "camera": [
+   [
+    0,
+    2400,
+    640,
+    0.8
+   ],
+   [
+    2.4,
+    2330,
+    620,
+    0.92
+   ]
+  ],
+  "events": {
+   "siren": 0.7
+  },
+  "shake": 0.8,
+  "visual": "Night camp, red and blue beacons spin, searchlights sweep"
+ },
+ {
+  "id": "FENCE",
+  "set": "camp",
+  "text": "Something broke through the east fence.",
+  "key": "EAST",
+  "say": "[f]Something broke through...|[L]the east fence.",
+  "camera": [
+   [
+    0,
+    3480,
+    980,
+    0.8
+   ],
+   [
+    2.6,
+    3620,
+    1000,
+    0.95
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 1.2,
+   "label": "EAST FENCE",
+   "target": [
+    3720,
+    930
+   ]
+  },
+  "actors": [
+   {
+    "type": "walkers",
+    "t": 0.0,
+    "until": "SHOTS",
+    "seed": 31,
+    "n": 16,
+    "x": [
+     3700,
+     4300
+    ],
+    "y": [
+     960,
+     1220
+    ],
+    "advance": -70
+   }
+  ],
+  "shake": 0.9,
+  "visual": "Torn chain-link fence, silhouettes pour through under the searchlight"
+ },
+ {
+  "id": "SHOTS",
+  "set": "cell",
+  "text": "Gunfire. Screaming. Then... silence.",
+  "key": "SILENCE",
+  "say": "[L]Gunfire.|[P]Screaming.|[w]Then...|[q]silence.",
+  "camera": [
+   [
+    0,
+    700,
+    900,
+    0.66
+   ],
+   [
+    2.8,
+    690,
+    920,
+    0.78
+   ]
+  ],
+  "events": {
+   "quiet": 1.7
+  },
+  "shake": 1.0,
+  "visual": "Dark container, orange muzzle flashes through the crack, then stillness"
+ },
+ {
+  "id": "UNLOCK",
+  "set": "cell",
+  "text": "My door is open.",
+  "key": "OPEN",
+  "say": "[w]My door...|[q]is open.",
+  "camera": [
+   [
+    0,
+    900,
+    900,
+    0.72
+   ],
+   [
+    2.6,
+    1060,
+    880,
+    0.95
+   ]
+  ],
+  "events": {
+   "door": 0.6
+  },
+  "shake": 0.5,
+  "visual": "The door creaks open, orange firelight floods in"
+ },
+ {
+  "id": "BURNING",
+  "set": "camp",
+  "text": "Hour eighteen. The camp is on fire.",
+  "key": "FIRE",
+  "say": "[s]Hour eighteen.|[f]The camp is on fire.",
+  "camera": [
+   [
+    0,
+    1500,
+    860,
+    0.72
+   ],
+   [
+    2.6,
+    1400,
+    900,
+    0.84
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "t": 0.2,
+    "type": "timeline",
+    "labels": [
+     "HOUR 0",
+     "HOUR 24"
+    ],
+    "from": 0.5,
+    "to": 0.75,
+    "dur": 1.4
+   }
+  ],
+  "shake": 0.6,
+  "visual": "Tents burning orange, smoke columns, embers"
+ },
+ {
+  "id": "NOBODY",
+  "set": "camp",
+  "text": "Nobody is left to shoot me.",
+  "key": "NOBODY",
+  "say": "[w]Nobody is left...|[q]to shoot me.",
+  "camera": [
+   [
+    0,
+    1150,
+    1060,
+    0.95
+   ],
+   [
+    2.6,
+    1230,
+    1050,
+    1.06
+   ]
+  ],
+  "events": {},
+  "actors": [
+   {
+    "type": "walkers",
+    "t": 0.0,
+    "seed": 44,
+    "n": 7,
+    "x": [
+     900,
+     1700
+    ],
+    "y": [
+     1050,
+     1250
+    ]
+   }
+  ],
+  "shake": 0.5,
+  "visual": "Silhouettes wander between burning tents, the dog presses against my leg"
+ },
+ {
+  "id": "LABFIND",
+  "set": "lab",
+  "text": "I find the doctor hiding in her lab.",
+  "key": "DOCTOR",
+  "say": "[q]I find the doctor...|[w]hiding in her lab.",
+  "camera": [
+   [
+    0,
+    800,
+    820,
+    0.8
+   ],
+   [
+    2.6,
+    1200,
+    800,
+    0.95
+   ]
+  ],
+  "events": {},
+  "flash": 1,
+  "shake": 0.6,
+  "visual": "Dark tent, flashlight finds the doctor crouching behind the table"
+ },
+ {
+  "id": "SHAKE",
+  "set": "lab",
+  "text": "She's alive. Her hands are shaking.",
+  "key": "ALIVE",
+  "say": "[t]She's alive.|[q]Her hands are shaking.",
+  "camera": [
+   [
+    0,
+    800,
+    610,
+    1.0
+   ],
+   [
+    2.6,
+    820,
+    600,
+    1.12
+   ]
+  ],
+  "events": {},
+  "flash": 1,
+  "shake": 0.5,
+  "visual": "Close: her trembling hands, the monitor glow on her face"
+ },
+ {
+  "id": "FIGHTS",
+  "set": "lab",
+  "text": "\"Your blood... it's fighting the virus.\"",
+  "key": "FIGHTING",
+  "say": "[q]Your blood...|[t]it's fighting the virus.",
+  "camera": [
+   [
+    0,
+    1010,
+    840,
+    1.2
+   ],
+   [
+    2.6,
+    1010,
+    840,
+    1.45
+   ]
+  ],
+  "events": {
+   "curve": 0.3
+  },
+  "voice": "af_heart",
+  "shake": 0.3,
+  "visual": "Monitor: green curve climbs over the red one"
+ },
+ {
+  "id": "IMMUNE",
+  "set": "lab",
+  "text": "\"You might be immune.\"",
+  "key": "IMMUNE",
+  "say": "[w]You might be...|[s]immune.",
+  "camera": [
+   [
+    0,
+    1010,
+    830,
+    1.45
+   ],
+   [
+    2.4,
+    960,
+    880,
+    0.95
+   ]
+  ],
+  "events": {
+   "word": 0.6
+  },
+  "voice": "af_heart",
+  "shake": 0.3,
+  "visual": "IMMUNE? appears on the screen, pull back to her face"
+ },
+ {
+  "id": "HOUR24",
+  "set": "arm",
+  "text": "Hour twenty-four. I'm still me.",
+  "key": "STILL",
+  "say": "[s]Hour twenty-four.|[t]I'm still me.",
+  "camera": [
+   [
+    0,
+    830,
+    1140,
+    1.15
+   ],
+   [
+    2.6,
+    770,
+    1060,
+    0.88
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "t": 0.2,
+    "type": "timeline",
+    "labels": [
+     "HOUR 0",
+     "HOUR 24"
+    ],
+    "from": 0.75,
+    "to": 1.0,
+    "dur": 1.4
+   }
+  ],
+  "shake": 0.3,
+  "visual": "Golden morning light on the arm, the veins fade"
+ },
+ {
+  "id": "ONLY",
+  "set": "camp",
+  "text": "Immune. Maybe the only one.",
+  "key": "ONLY",
+  "say": "[t]Immune.|[q]Maybe the only one.",
+  "camera": [
+   [
+    0,
+    1750,
+    880,
+    0.6
+   ],
+   [
+    2.8,
+    1650,
+    870,
+    0.7
+   ]
+  ],
+  "events": {},
+  "shake": 0.3,
+  "visual": "Smoking ruins of the camp at a pink dawn, wide"
+ },
+ {
+  "id": "COOLER",
+  "set": "lab",
+  "text": "She packs my blood into a cooler.",
+  "key": "COOLER",
+  "say": "[t]She packs my blood|[s]into a cooler.",
+  "camera": [
+   [
+    0,
+    1200,
+    1010,
+    0.95
+   ],
+   [
+    2.6,
+    1240,
+    1020,
+    1.15
+   ]
+  ],
+  "events": {
+   "pack": 0.5
+  },
+  "shake": 0.35,
+  "visual": "Red vials go into a blue-white cooler, lid shuts"
+ },
+ {
+  "id": "MOUNT",
+  "set": "road",
+  "text": "A lab in the mountains. Two hundred kilometers.",
+  "key": "MOUNTAINS",
+  "say": "[t]A lab in the mountains.|[s]Two hundred kilometers.",
+  "camera": [
+   [
+    0,
+    2500,
+    760,
+    0.62
+   ],
+   [
+    2.8,
+    2620,
+    740,
+    0.7
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "t": 0.4,
+    "type": "minimap",
+    "from": 0.0,
+    "to": 0.03,
+    "km": 200,
+    "labels": [
+     "CAMP",
+     "MOUNTAIN LAB"
+    ]
+   }
+  ],
+  "shake": 0.3,
+  "visual": "Layered purple and blue mountains at sunrise, golden fields; route map"
+ },
+ {
+  "id": "TRUCK",
+  "set": "road",
+  "text": "We take a truck. The dog jumps in.",
+  "key": "TRUCK",
+  "say": "[t]We take a truck.|[s]The dog jumps in.",
+  "camera": [
+   [
+    0,
+    1250,
+    1060,
+    1.0
+   ],
+   [
+    2.6,
+    1300,
+    1040,
+    1.12
+   ]
+  ],
+  "events": {
+   "jump": 1.2
+  },
+  "shake": 0.4,
+  "visual": "Red pickup at the roadside, the dog leaps into the bed"
+ },
+ {
+  "id": "FOLLOW",
+  "set": "road",
+  "text": "Behind us, the horde follows the engine.",
+  "key": "HORDE",
+  "say": "[w]Behind us...|[f]the horde follows the engine.",
+  "camera": [
+   [
+    0,
+    1400,
+    1000,
+    0.8
+   ],
+   [
+    2.9,
+    1900,
+    960,
+    0.66
+   ]
+  ],
+  "events": {
+   "drive": 0.0
+  },
+  "actors": [
+   {
+    "type": "walkers",
+    "t": 0.0,
+    "seed": 57,
+    "n": 18,
+    "x": [
+     -300,
+     700
+    ],
+    "y": [
+     1150,
+     1500
+    ],
+    "advance": 60
+   }
+  ],
+  "shake": 0.7,
+  "visual": "The truck pulls away into the sunrise, the horde stumbles after it"
+ },
+ {
+  "id": "END",
+  "set": "black",
+  "text": "To be continued.",
+  "key": "CONTINUED",
+  "say": "",
+  "camera": [],
+  "events": {},
+  "visual": "Black end card"
+ }
+]
