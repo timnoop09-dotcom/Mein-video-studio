@@ -2,7 +2,6 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Scene, SCENES } from "../scenes";
 import { Headline } from "../components/Headline";
-import { TimelineHeader } from "../components/TimelineHeader";
 import { useCam } from "../components/CameraRig";
 import { C, FONT, STAGE, bgA, fgA, prog } from "../theme";
 
@@ -20,7 +19,6 @@ export const Shell: React.FC<{ scene: Scene; stage: React.ReactNode; hud?: React
       </div>
       <div style={{ opacity: fadeIn * fadeOut }}>{hud}</div>
       <Headline text={scene.text} highlight={scene.highlight} hlFrame={scene.hl} dur={scene.dur} />
-      <TimelineHeader label={scene.location} index={scene.index} total={SCENES.length} />
     </AbsoluteFill>
   );
 };

@@ -1,75 +1,82 @@
 {
- "total": 66.808,
+ "total": 70.314,
  "scenes": [
   {
+   "id": "cold",
+   "start": 0.25,
+   "speechEnd": 3.406,
+   "highlightAt": 0.857,
+   "end": 4.306
+  },
+  {
    "id": "hook",
-   "start": 0.8,
-   "speechEnd": 5.856,
-   "highlightAt": 5.43,
-   "end": 7.156
+   "start": 4.306,
+   "speechEnd": 9.362,
+   "highlightAt": 8.935,
+   "end": 10.662
   },
   {
    "id": "clock",
-   "start": 7.156,
-   "speechEnd": 13.042,
-   "highlightAt": 7.357,
-   "end": 13.942
+   "start": 10.662,
+   "speechEnd": 16.548,
+   "highlightAt": 10.862,
+   "end": 17.448
   },
   {
    "id": "strangers",
-   "start": 13.942,
-   "speechEnd": 20.052,
-   "highlightAt": 13.942,
-   "end": 20.952
+   "start": 17.448,
+   "speechEnd": 23.557,
+   "highlightAt": 17.448,
+   "end": 24.457
   },
   {
    "id": "flicker",
-   "start": 20.952,
-   "speechEnd": 25.997,
-   "highlightAt": 22.471,
-   "end": 27.597
+   "start": 24.457,
+   "speechEnd": 29.503,
+   "highlightAt": 25.976,
+   "end": 31.103
   },
   {
    "id": "empty",
-   "start": 27.597,
-   "speechEnd": 31.033,
-   "highlightAt": 30.551,
-   "end": 32.733
+   "start": 31.103,
+   "speechEnd": 34.539,
+   "highlightAt": 34.057,
+   "end": 36.239
   },
   {
    "id": "newspaper",
-   "start": 32.733,
-   "speechEnd": 38.421,
-   "highlightAt": 35.414,
-   "end": 39.421
+   "start": 36.239,
+   "speechEnd": 41.927,
+   "highlightAt": 38.919,
+   "end": 42.927
   },
   {
    "id": "detail",
-   "start": 39.421,
-   "speechEnd": 45.632,
-   "highlightAt": 44.029,
-   "end": 46.432
+   "start": 42.927,
+   "speechEnd": 49.138,
+   "highlightAt": 47.535,
+   "end": 49.938
   },
   {
    "id": "signal",
-   "start": 46.432,
-   "speechEnd": 51.207,
-   "highlightAt": 49.071,
-   "end": 52.307
+   "start": 49.938,
+   "speechEnd": 54.713,
+   "highlightAt": 52.577,
+   "end": 55.813
   },
   {
    "id": "alone",
-   "start": 52.307,
-   "speechEnd": 55.811,
-   "highlightAt": 52.922,
-   "end": 57.611
+   "start": 55.813,
+   "speechEnd": 59.317,
+   "highlightAt": 56.427,
+   "end": 61.117
   },
   {
    "id": "twist",
-   "start": 57.611,
-   "speechEnd": 63.608,
-   "highlightAt": 62.779,
-   "end": 66.808
+   "start": 61.117,
+   "speechEnd": 67.114,
+   "highlightAt": 66.284,
+   "end": 70.314
   }
  ]
 }

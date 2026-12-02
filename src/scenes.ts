@@ -43,11 +43,14 @@ export const PLATFORM_PEOPLE: PersonSpec[] = [
   { x: 790, y: 790, size: 355, pose: "phone", bag: "backpack", facing: -1, tone: 0.23 },
   { x: 960, y: 790, size: 360, pose: "read", coat: true, tone: 0.23, tag: "newspaper" },
 ];
-export const YOU_ON_PLATFORM: PersonSpec = { x: 420, y: 790, size: 370, pose: "stand", tone: 0.42 };
-export const YOU_IN_CORRIDOR: PersonSpec = { x: 540, y: 1000, size: 400, pose: "stand", tone: 0.42 };
+export const YOU_COLORS = { skin: "#C68A62", hair: "#1C1410", top: "#C49A3A", pants: "#22283A" };
+export const YOU_ON_PLATFORM: PersonSpec = { x: 420, y: 790, size: 370, pose: "stand", tone: 0.42, colors: YOU_COLORS };
+export const YOU_IN_CORRIDOR: PersonSpec = { x: 540, y: 1000, size: 400, pose: "stand", tone: 0.42, colors: YOU_COLORS };
 export const SHADOW = { far: { x: 540, y: 560, size: 120 }, near: { x: 606, y: 975, size: 570 } };
 
 const boards: Record<string, Board> = {
+  cold: { location: "CCTV · LAST RECORDING", beats: { flare: 1.3 },
+    camera: [{ t: 0, x: 556, y: 700, s: 1.35 }, { t: 0.1, x: 566, y: 690, s: 1.55, d: 3.6 }] },
   hook: { location: "LINE 9 · LAST TRAIN · CAR 3", beats: { blink: 2.0, counter: 0.6 },
     camera: [{ t: 0, x: 540, y: 600, s: 0.95 }, { t: 0.2, x: 560, y: 615, s: 1.08, d: 6.5 }] },
   clock: { location: "LINE 9 · DEEP LEVEL STATION", beats: { section: 2.3, depth: 3.4, pin: 5.0 },

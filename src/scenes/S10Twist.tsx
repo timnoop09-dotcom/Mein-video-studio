@@ -3,7 +3,6 @@ import { useCurrentFrame, AbsoluteFill, random } from "remotion";
 import { Scene, sec, YOU_IN_CORRIDOR, SHADOW } from "../scenes";
 import { YouLabel } from "./Shell";
 import { Headline } from "../components/Headline";
-import { TimelineHeader } from "../components/TimelineHeader";
 import { CameraRig } from "../components/CameraRig";
 import { Corridor } from "../components/art/Corridor";
 import { ShadowFigure } from "../components/art/ShadowFigure";
@@ -48,18 +47,17 @@ export const S10Twist: React.FC<{ scene: Scene }> = ({ scene }) => {
         {/* CCTV chrome */}
         <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(9,10,15,0.35) 0px, rgba(9,10,15,0.35) 2px, transparent 2px, transparent 5px)" }} />
         <div style={{ position: "absolute", left: 0, right: 0, top: barY, height: 60, background: fgA(0.035) }} />
-        <div style={{ position: "absolute", top: 26, left: 30, ...font, fontSize: 24, color: fgA(0.85) }}>CAM 04 · SERVICE CORRIDOR</div>
-        <div style={{ position: "absolute", top: 26, right: 30, ...font, fontSize: 24, color: C.red, display: "flex", alignItems: "center", gap: 10 }}>
+        <div style={{ position: "absolute", top: 26, left: 30, ...font, fontSize: 24, background: "rgba(9,10,15,0.75)", padding: "4px 10px", borderRadius: 4, color: fgA(0.85) }}>CAM 04 · SERVICE CORRIDOR</div>
+        <div style={{ position: "absolute", top: 26, right: 30, ...font, fontSize: 24, background: "rgba(9,10,15,0.75)", padding: "4px 10px", borderRadius: 4, color: C.red, display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ width: 16, height: 16, borderRadius: 8, background: C.red, opacity: rec ? 1 : 0.2 }} /> REC
         </div>
-        <div style={{ position: "absolute", bottom: 26, left: 30, ...font, fontSize: 24, color: fgA(0.85), fontVariantNumeric: "tabular-nums" }}>02:47:00 AM</div>
-        <div style={{ position: "absolute", bottom: 26, right: 30, ...font, fontSize: 24, color: objects === 2 ? C.red : fgA(0.85) }}>OBJECTS: {objects}</div>
+        <div style={{ position: "absolute", bottom: 26, left: 30, ...font, fontSize: 24, background: "rgba(9,10,15,0.75)", padding: "4px 10px", borderRadius: 4, color: fgA(0.85), fontVariantNumeric: "tabular-nums" }}>02:47:00 AM</div>
+        <div style={{ position: "absolute", bottom: 26, right: 30, ...font, fontSize: 24, background: "rgba(9,10,15,0.75)", padding: "4px 10px", borderRadius: 4, color: objects === 2 ? C.red : fgA(0.85) }}>OBJECTS: {objects}</div>
         {[[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y], i) => (
           <div key={i} style={{ position: "absolute", [x ? "right" : "left"]: 12, [y ? "bottom" : "top"]: 12, width: 40, height: 40, [`border${y ? "Bottom" : "Top"}`]: `4px solid ${fgA(0.6)}`, [`border${x ? "Right" : "Left"}`]: `4px solid ${fgA(0.6)}` } as React.CSSProperties} />
         ))}
       </div>
       <Headline text={scene.text} highlight={scene.highlight} hlFrame={scene.hl} dur={scene.dur + 999} />
-      <TimelineHeader label={scene.location} index={scene.index} total={SCENES.length} />
       {cut && (
         <AbsoluteFill style={{ background: C.bg, alignItems: "center", justifyContent: "center" }}>
           <div style={{ ...font, fontSize: 30, color: C.red, opacity: prog(frame, sec(b.cut) + 10, 12) * (Math.floor(frame / 15) % 2 === 0 ? 1 : 0.35), display: "flex", alignItems: "center", gap: 14 }}>

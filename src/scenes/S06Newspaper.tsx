@@ -7,7 +7,7 @@ import { tone } from "../components/art/tone";
 import { Bench, CoffeeCup, DrapedCoat, Handbag, Lamp } from "../components/art/Props";
 import { InfoPanel } from "../components/InfoPanel";
 import { AnimatedCounter } from "../components/AnimatedCounter";
-import { C, FONT, fgA, prog, lerp, easeInOut, bgA } from "../theme";
+import { C, FONT, fgA, prog, lerp, easeInOut, bgA, PAL } from "../theme";
 
 const ROWS = ["NO FOOTSTEPS", "NO DOORS", "NO SCREAMS"];
 
@@ -26,13 +26,14 @@ export const S06Newspaper: React.FC<{ scene: Scene }> = ({ scene }) => {
   const stage = (
     <CameraRig keys={scene.camera}>
       {/* wall, floor, bench with what was left on it */}
-      <rect x={-600} y={-400} width={2300} height={1100} fill={tone(0.065)} />
-      <g stroke={fgA(0.035)} strokeWidth={2}>
+      <rect x={-600} y={-400} width={2300} height={1100} fill={PAL.teal} />
+      <rect x={-600} y={300} width={2300} height={40} fill={PAL.maroon} />
+      <g stroke={PAL.tealDark} strokeWidth={4}>
         {Array.from({ length: 30 }).map((_, i) => <line key={`v${i}`} x1={-600 + i * 80} x2={-600 + i * 80} y1={-400} y2={700} />)}
         {Array.from({ length: 14 }).map((_, i) => <line key={`h${i}`} x1={-600} x2={1700} y1={-400 + i * 80} y2={-400 + i * 80} />)}
       </g>
-      <rect x={-600} y={700} width={2300} height={800} fill={tone(0.1)} />
-      {[760, 840, 940, 1060].map((y) => <line key={y} x1={-600} x2={1700} y1={y} y2={y} stroke={fgA(0.035)} strokeWidth={2} />)}
+      <rect x={-600} y={700} width={2300} height={800} fill={PAL.floor} />
+      {[760, 840, 940, 1060].map((y) => <line key={y} x1={-600} x2={1700} y1={y} y2={y} stroke={PAL.floorDark} strokeWidth={3} />)}
       <Lamp x={540} y={-120} w={360} on={1} drop={1150} />
       <Bench x={140} y={980} w={800} seat={230} t={0.2} />
       <DrapedCoat x={330} y={750} s={2.6} />
@@ -43,16 +44,16 @@ export const S06Newspaper: React.FC<{ scene: Scene }> = ({ scene }) => {
       {ripple > 0 && ripple < 1 && <ellipse cx={px} cy={1015} rx={180 + ripple * 260} ry={36 + ripple * 56} fill="none" stroke={fgA(0.5 * (1 - ripple))} strokeWidth={3} />}
       {/* newspaper silhouette */}
       <g transform={`translate(${px} ${py}) rotate(${rot}) scale(${sq * 1.7} 1.7)`} opacity={prog(frame, fallStart - 6, 10)}>
-        <rect x={-95} y={-65} width={190} height={130} fill={C.bg} stroke={C.fg} strokeWidth={3} rx={2} />
-        <rect x={-80} y={-52} width={160} height={18} fill={fgA(0.85)} />
-        {[0, 1, 2].map((c) => [0, 1, 2, 3, 4].map((r) => <rect key={`${c}${r}`} x={-80 + c * 56} y={-24 + r * 16} width={46} height={6} fill={fgA(0.35)} />))}
-        <line x1={0} x2={0} y1={-65} y2={65} stroke={fgA(0.4)} strokeWidth={2} />
+        <rect x={-95} y={-65} width={190} height={130} fill={PAL.cream} stroke="#8A8172" strokeWidth={2} rx={2} />
+        <rect x={-80} y={-52} width={160} height={18} fill="#2A2520" />
+        {[0, 1, 2].map((c) => [0, 1, 2, 3, 4].map((r) => <rect key={`${c}${r}`} x={-80 + c * 56} y={-24 + r * 16} width={46} height={6} fill="#8A8172" />))}
+        <line x1={0} x2={0} y1={-65} y2={65} stroke="#B8AE9C" strokeWidth={2} />
       </g>
     </CameraRig>
   );
   const hud = (
     <>
-      <div style={{ position: "absolute", top: 690, left: 70, right: 70, fontFamily: FONT }}>
+      <div style={{ position: "absolute", top: 676, left: 50, right: 50, fontFamily: FONT, background: bgA(0.8), borderRadius: 8, padding: "4px 20px" }}>
         {ROWS.map((r, i) => {
           const at = sec([b.a, b.b, b.c][i]);
           const a = prog(frame, at, 12);

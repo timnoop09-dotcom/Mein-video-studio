@@ -3,7 +3,7 @@ import { useCurrentFrame } from "remotion";
 import { prog, fgA, C, easeInOut } from "../theme";
 
 /** Live oscilloscope line that flattens to silence at `dieAt`. */
-export const SignalWave: React.FC<{ x: number; y: number; w: number; amp: number; freq: number; seed: number; dieAt: number }> = ({ x, y, w, amp, freq, seed, dieAt }) => {
+export const SignalWave: React.FC<{ x: number; y: number; w: number; amp: number; freq: number; seed: number; dieAt: number; color?: string }> = ({ x, y, w, amp, freq, seed, dieAt, color = C.fg }) => {
   const frame = useCurrentFrame();
   const life = 1 - prog(frame, dieAt, 10, easeInOut);
   const pts: string[] = [];
@@ -17,7 +17,7 @@ export const SignalWave: React.FC<{ x: number; y: number; w: number; amp: number
   return (
     <g>
       <line x1={x} x2={x + w} y1={y} y2={y} stroke={fgA(0.12)} strokeWidth={1.5} strokeDasharray="3 7" />
-      <polyline points={pts.join(" ")} fill="none" stroke={life < 0.02 ? C.red : C.fg} strokeWidth={life < 0.02 ? 3 : 3.5} strokeLinejoin="round" opacity={life < 0.02 ? 0.85 : 0.95} />
+      <polyline points={pts.join(" ")} fill="none" stroke={life < 0.02 ? C.red : color} strokeWidth={life < 0.02 ? 3 : 3.5} strokeLinejoin="round" opacity={life < 0.02 ? 0.85 : 0.95} />
     </g>
   );
 };

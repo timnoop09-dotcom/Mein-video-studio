@@ -22,7 +22,7 @@ export const S05Empty: React.FC<{ scene: Scene }> = ({ scene }) => {
       <CameraRig keys={scene.camera}>
         <PlatformBG lights={0.8} />
         {/* afterimages of the crowd, fading */}
-        {ghost > 0.001 && PLATFORM_PEOPLE.map((p, i) => <Person key={i} {...p} tone={0.5} opacity={ghost} />)}
+        {ghost > 0.001 && PLATFORM_PEOPLE.map((p, i) => <Person key={i} {...p} ghost opacity={ghost} />)}
         {/* left behind */}
         <DroppedPhone x={-250} y={702} s={1.4} glow={0.7 + 0.3 * Math.sin(frame / 8)} />
         <Handbag x={30} y={702} s={1.5} />

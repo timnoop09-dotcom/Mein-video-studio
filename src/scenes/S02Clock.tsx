@@ -6,7 +6,7 @@ import { CameraRig, useCam } from "../components/CameraRig";
 import { MapPin } from "../components/MapPin";
 import { Person } from "../components/art/Person";
 import { AnimatedCounter } from "../components/AnimatedCounter";
-import { C, FONT, STAGE, fgA, prog, easeInOut, bgA } from "../theme";
+import { C, FONT, STAGE, fgA, prog, easeInOut, bgA, PAL } from "../theme";
 
 const DepthLabel: React.FC<{ y: number; start: number }> = ({ y, start }) => {
   const { s } = useCam();
@@ -38,8 +38,17 @@ export const S02Clock: React.FC<{ scene: Scene }> = ({ scene }) => {
         <g opacity={sectionIn}>
           {/* skyline silhouettes */}
           {[[40, 120], [150, 70], [230, 150], [380, 95], [640, 130], [760, 60], [850, 170], [980, 100]].map(([x, h], i) => (
-            <rect key={i} x={x} y={200 - h} width={i % 2 ? 90 : 120} height={h} fill={fgA(0.1)} />
+            <g key={i}>
+              <rect x={x} y={200 - h} width={i % 2 ? 90 : 120} height={h} fill="#1E2740" />
+              {Array.from({ length: Math.floor(h / 30) }).map((_, j) => [0, 1, 2].map((c) => (
+                <rect key={`${j}${c}`} x={x + 14 + c * (i % 2 ? 24 : 34)} y={200 - h + 12 + j * 30} width={12} height={14} fill={(i * 7 + j * 3 + c) % 4 === 0 ? PAL.amber : "#2A3550"} />
+              )))}
+            </g>
           ))}
+          <rect x={-200} y={200} width={1500} height={760} fill="#3A2E26" />
+          <rect x={-200} y={420} width={1500} height={540} fill="#2E2520" />
+          <rect x={-200} y={700} width={1500} height={260} fill="#251E1A" />
+          <rect x={470} y={200} width={140} height={680} fill="#555B68" />
           <line x1={-200} x2={1300} y1={200} y2={200} stroke={fgA(0.7)} strokeWidth={3} />
           <text x={640} y={238} fontFamily={FONT} fontWeight={600} fontSize={20} letterSpacing={5} fill={fgA(0.5)}>STREET LEVEL</text>
           {/* ground hatch */}
@@ -49,12 +58,12 @@ export const S02Clock: React.FC<{ scene: Scene }> = ({ scene }) => {
           {/* shaft + escalator */}
           <path d="M470 200 L470 880 M610 200 L610 880" stroke={fgA(0.55)} strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(frame, sec(b.section) + 10, 30)} />
           {Array.from({ length: 10 }).map((_, i) => (
-            <line key={i} x1={485} x2={595} y1={240 + i * 64} y2={280 + i * 64} stroke={fgA(0.18)} strokeWidth={2} opacity={prog(frame, sec(b.section) + 16 + i * 2, 8)} />
+            <line key={i} x1={485} x2={595} y1={240 + i * 64} y2={280 + i * 64} stroke="#8A909C" strokeWidth={3} opacity={prog(frame, sec(b.section) + 16 + i * 2, 8)} />
           ))}
           {/* platform level */}
-          <rect x={240} y={880} width={600} height={50} fill={fgA(0.12)} stroke={fgA(0.6)} strokeWidth={3} />
+          <rect x={240} y={880} width={600} height={50} fill={PAL.floor} stroke={PAL.yellow} strokeWidth={4} />
           {[200, 880].map((x) => (
-            <circle key={x} cx={x} cy={880} r={82} fill="none" stroke={fgA(0.45)} strokeWidth={3} />
+            <circle key={x} cx={x} cy={880} r={82} fill="#0D0E12" stroke={PAL.brickLight} strokeWidth={8} />
           ))}
           <text x={540} y={970} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={20} letterSpacing={5} fill={fgA(0.5)}>DEEP LEVEL · LAST TRAIN 02:58</text>
           {/* depth line */}

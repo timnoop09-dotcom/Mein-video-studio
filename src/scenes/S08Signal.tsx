@@ -28,7 +28,7 @@ export const S08Signal: React.FC<{ scene: Scene }> = ({ scene }) => {
           <g key={r.label} opacity={prog(frame, i * 4, 12) * (1 - prog(frame, sec(3.4), 16))}>
             <text x={90} y={r.y - 22} fontFamily={FONT} fontWeight={800} fontSize={24} letterSpacing={3} fill={fgA(0.85)}>{r.label}</text>
             <text x={990} y={r.y - 22} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={22} letterSpacing={3} fill={dead ? C.red : fgA(0.6)}>{dead ? "SILENT" : "LIVE"}</text>
-            <SignalWave x={90} y={r.y + 26} w={900} amp={30} freq={2 + i * 0.8} seed={i * 2.3} dieAt={r.die} />
+            <SignalWave x={90} y={r.y + 26} w={900} amp={30} freq={2 + i * 0.8} seed={i * 2.3} dieAt={r.die} color={["#FFC870", "#8FD0FF", "#3DDC84"][i]} />
           </g>
         );
       })}

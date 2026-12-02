@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { SCENES } from "./scenes";
 import { C } from "./theme";
 import { Overlay } from "./components/Overlay";
-import { ProgressTimeline } from "./components/ProgressTimeline";
+import { S00Cold } from "./scenes/S00Cold";
 import { S01Hook } from "./scenes/S01Hook";
 import { S02Clock } from "./scenes/S02Clock";
 import { S03Strangers } from "./scenes/S03Strangers";
@@ -16,7 +16,7 @@ import { S09Alone } from "./scenes/S09Alone";
 import { S10Twist } from "./scenes/S10Twist";
 
 const MAP: Record<string, React.FC<{ scene: (typeof SCENES)[number] }>> = {
-  hook: S01Hook, clock: S02Clock, strangers: S03Strangers, flicker: S04Flicker, empty: S05Empty,
+  cold: S00Cold, hook: S01Hook, clock: S02Clock, strangers: S03Strangers, flicker: S04Flicker, empty: S05Empty,
   newspaper: S06Newspaper, detail: S07Detail, signal: S08Signal, alone: S09Alone, twist: S10Twist,
 };
 
@@ -32,6 +32,5 @@ export const Main: React.FC = () => (
       );
     })}
     <Overlay />
-    <ProgressTimeline />
   </AbsoluteFill>
 );

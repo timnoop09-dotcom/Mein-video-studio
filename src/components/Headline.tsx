@@ -14,7 +14,7 @@ export const Headline: React.FC<{ text: string; highlight: string; hlFrame: numb
   const hlP = spring({ frame: frame - hlFrame, fps, config: { damping: 18, stiffness: 140 } });
 
   return (
-    <div style={{ position: "absolute", top: 150, left: 70, right: 70, opacity: out }}>
+    <div style={{ position: "absolute", top: 120, left: 70, right: 70, opacity: out }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.14, letterSpacing: "-0.02em", color: C.fg, textShadow: "0 2px 18px rgba(9,10,15,0.9)" }}>
         {words.map((w, i) => {
           const p = prog(frame, 2 + i * 1.6, 12);
