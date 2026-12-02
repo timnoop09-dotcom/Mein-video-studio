@@ -120,6 +120,30 @@ for st in ((B0 + BO, B0 + BO + 0.5, B0 + BO + 1.0) if BEEPS else ()):
         v = np.sign(np.sin(2 * np.pi * 2900 * tt)) * 0.06 * np.minimum(1, (L - np.arange(L)) / 200)
         e = min(N, s + L); mix_l[s:e] += v[: e - s]; mix_r[s:e] += v[: e - s]
 
+# --- Gunshots: [clip, sentence, [offsets in s]] or [clip, sentence, "word"] (word time estimated like the captions)
+import re as _re
+def word_t(ci, si, word):
+    sen = _T["clips"][ci]["sentences"][si]
+    words = [w for w in _re.sub(r"[*~]", "", sen["text"]).split() if w]
+    wt = lambda w: len(_re.sub(r"[^a-z0-9]", "", w.lower())) + 2 + (8 if "..." in w else 0) + (3 if _re.search(r"[,.]$", w) else 0)
+    total = sum(wt(w) for w in words); acc = 0
+    for w in words:
+        if _re.sub(r"[^a-z0-9']", "", w.lower()) == word:
+            return sent_t(ci, si)[0] + (sen["end"] - sen["start"]) * acc / total
+        acc += wt(w)
+    raise ValueError(word)
+def gunshot(st, amp):
+    L = int(0.9 * SR); s0 = int(st * SR); tt = np.arange(L) / SR
+    crack = rng.standard_normal(L) * np.exp(-tt * 55)
+    body = np.sin(2 * np.pi * np.cumsum(90 * np.exp(-tt * 9) + 40) / SR) * np.exp(-tt * 10)
+    tail = lp_fast(rng.standard_normal(L), 700, 1) * np.exp(-tt * 4) * 0.6
+    v = (crack * 0.7 + body + tail) * amp
+    e = min(N, s0 + L); mix_l[s0:e] += v[: e - s0]; mix_r[s0:e] += v[: e - s0] * 0.9
+for ci, si, what in CFG.get("shots", []):
+    times = [sent_t(ci, si)[0] + o for o in what] if isinstance(what, list) else [word_t(ci, si, what)]
+    for k, st in enumerate(times):
+        gunshot(st, 0.32 if isinstance(what, list) else 0.5)
+
 # --- Vinyl crackle bed
 crack = np.zeros(N); idx = rng.integers(0, N, 900)
 crack[idx] = rng.uniform(-0.25, 0.25, len(idx))

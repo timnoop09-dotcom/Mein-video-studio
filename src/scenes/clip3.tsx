@@ -232,7 +232,7 @@ const Waistband: React.FC<SceneProps> = ({wf, len}) => {
 };
 
 /** Compact pistol, side profile, muzzle to the right. Origin = top of the grip. */
-const Pistol: React.FC<{shine: number}> = ({shine}) => (
+export const Pistol: React.FC<{shine: number}> = ({shine}) => (
   <g>
     <defs>
       <linearGradient id="slide" x1="0" y1="0" x2="0" y2="1">

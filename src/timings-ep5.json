@@ -1,0 +1,130 @@
+{
+ "intro": {
+  "duration": 5.631,
+  "frames": 197,
+  "sentences": [
+   {
+    "text": "Last time... Andre heard that Ray was talking to the ~police~.",
+    "start": 0.0,
+    "end": 3.215
+   },
+   {
+    "text": "Now he reaches the top... rank *five*.",
+    "start": 3.495,
+    "end": 5.631
+   }
+  ]
+ },
+ "clips": [
+  {
+   "duration": 8.102,
+   "frames": 272,
+   "sentences": [
+    {
+     "text": "Rank five is the *boss*.",
+     "start": 0.0,
+     "end": 1.43
+    },
+    {
+     "text": "Andre controls every corner, every runner... every *dollar*.",
+     "start": 1.71,
+     "end": 4.986
+    },
+    {
+     "text": "And nobody climbs this high without making ~enemies~.",
+     "start": 5.226,
+     "end": 8.102
+    }
+   ]
+  },
+  {
+   "duration": 8.36,
+   "frames": 279,
+   "sentences": [
+    {
+     "text": "One night, Andre asks Ray to meet him at the old *schoolyard*.",
+     "start": 0.0,
+     "end": 3.157
+    },
+    {
+     "text": "The same place where they met in *second grade*.",
+     "start": 3.397,
+     "end": 5.824
+    },
+    {
+     "text": "Ray shows up... but somebody ~followed~ him.",
+     "start": 6.064,
+     "end": 8.36
+    }
+   ]
+  },
+  {
+   "duration": 7.654,
+   "frames": 258,
+   "sentences": [
+    {
+     "text": "Headlights flood the yard... and somebody ~shouts~.",
+     "start": 0.0,
+     "end": 2.413
+    },
+    {
+     "text": "Then the shooting ~starts~.",
+     "start": 2.653,
+     "end": 3.958
+    },
+    {
+     "text": "In the chaos, Andre pulls the trigger... and Ray goes ~down~.",
+     "start": 4.278,
+     "end": 7.654
+    }
+   ]
+  },
+  {
+   "duration": 9.425,
+   "frames": 311,
+   "sentences": [
+    {
+     "text": "Andre kneels next to Ray... but it's too ~late~.",
+     "start": 0.0,
+     "end": 2.726
+    },
+    {
+     "text": "The pistol he carried since he was seventeen... just took his *best friend*.",
+     "start": 3.006,
+     "end": 6.779
+    },
+    {
+     "text": "Sirens in the distance... and Andre ~runs~.",
+     "start": 7.059,
+     "end": 9.425
+    }
+   ]
+  },
+  {
+   "duration": 10.363,
+   "frames": 339,
+   "sentences": [
+    {
+     "text": "Weeks later he finds out... the rumor about Ray was a ~lie~.",
+     "start": 0.0,
+     "end": 3.223
+    },
+    {
+     "text": "Andre made it to the *top*... and he's completely alone.",
+     "start": 3.503,
+     "end": 6.437
+    },
+    {
+     "text": "Every rank costs something.",
+     "start": 6.717,
+     "end": 8.201
+    },
+    {
+     "text": "The last one cost him ~everything~.",
+     "start": 8.441,
+     "end": 10.363
+    }
+   ]
+  }
+ ]
+}
