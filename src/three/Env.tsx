@@ -134,11 +134,21 @@ export const Palm3D: React.FC<{x: number; z: number; h?: number; lean?: number}>
 );
 
 /** Boxiges Auto der 70er/80er (Länge entlang x) */
+const Paint: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string}> = ({p, s, c}) => (
+  <mesh position={p} castShadow receiveShadow>
+    <boxGeometry args={s} />
+    <meshPhysicalMaterial color={c} roughness={0.35} metalness={0.4} clearcoat={1} clearcoatRoughness={0.08} />
+  </mesh>
+);
+
 export const Car3D: React.FC<{p: [number, number, number]; ry?: number; color: string}> = ({p, ry = 0, color}) => (
   <group position={p} rotation={[0, ry, 0]}>
-    <Box p={[0, 0.55, 0]} s={[4.8, 0.6, 1.85]} c={color} r={0.35} m={0.3} />
-    <Box p={[-0.2, 1.1, 0]} s={[2.4, 0.55, 1.7]} c={color} r={0.35} m={0.3} />
-    <Box p={[-0.2, 1.1, 0]} s={[2.2, 0.45, 1.72]} c="#1c232a" r={0.1} m={0.5} />
+    <Paint p={[0, 0.55, 0]} s={[4.8, 0.6, 1.85]} c={color} />
+    <Paint p={[-0.2, 1.1, 0]} s={[2.4, 0.55, 1.7]} c={color} />
+    <mesh position={[-0.2, 1.1, 0]}>
+      <boxGeometry args={[2.2, 0.45, 1.72]} />
+      <meshPhysicalMaterial color="#1c232a" roughness={0.05} metalness={0.2} clearcoat={1} />
+    </mesh>
     <Box p={[0, 0.5, 0]} s={[4.9, 0.12, 1.9]} c="#c9c6bd" r={0.2} m={0.9} />
     {[[-1.5, 0.92], [1.5, 0.92], [-1.5, -0.92], [1.5, -0.92]].map(([wx, wz], i) => (
       <mesh key={i} position={[wx, 0.34, wz]} rotation={[Math.PI / 2, 0, 0]} castShadow>

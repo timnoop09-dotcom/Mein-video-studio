@@ -1,4 +1,6 @@
-import React from 'react';
+import React, {useMemo} from 'react';
+import {useThree} from '@react-three/fiber';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {ThreeCanvas} from '@remotion/three';
 import {useCurrentFrame, random} from 'remotion';
 import * as THREE from 'three';
@@ -29,12 +31,27 @@ const shotCam = (p: number, c: CamSpec) => {
   return {pos, look, fov, focus: dist(pos, c.focus ?? look)};
 };
 
-const Stage: React.FC<{children: React.ReactNode; bg: string; fog?: [string, number, number]; exposure?: number; focus?: number; range?: number; bokeh?: number; bloom?: number}> = ({
-  children, bg, fog, exposure = 1, focus, range = 2, bokeh = 3, bloom = 0.6,
+/** Umgebungslicht (vorgerechneter Raum) für natürliche Reflexionen auf Haut, Lack, Marmor */
+const EnvLight: React.FC<{intensity: number}> = ({intensity}) => {
+  const {gl, scene} = useThree();
+  const env = useMemo(() => {
+    const pm = new THREE.PMREMGenerator(gl);
+    const t = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    pm.dispose();
+    return t;
+  }, [gl]);
+  scene.environment = env;
+  scene.environmentIntensity = intensity;
+  return null;
+};
+
+const Stage: React.FC<{children: React.ReactNode; bg: string; fog?: [string, number, number]; exposure?: number; focus?: number; range?: number; bokeh?: number; bloom?: number; env?: number}> = ({
+  children, bg, fog, exposure = 1, focus, range = 2, bokeh = 3, bloom = 0.6, env = 0.3,
 }) => (
   <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: exposure, preserveDrawingBuffer: true}} style={{background: bg}}>
     <color attach="background" args={[bg]} />
     {fog && <fog attach="fog" args={fog} />}
+    <EnvLight intensity={env} />
     {children}
     <EffectComposer multisampling={0}>
       <N8AO aoRadius={0.6} intensity={2.2} distanceFalloff={0.6} quality="low" halfRes />
@@ -123,20 +140,20 @@ export const Street1: React.FC<ShotProps> = ({shot, dur}) => {
 
 export const Street8: React.FC<ShotProps> = ({shot, dur}) => {
   const {f, p} = useShot(dur);
-  const close = shot === 'became';
-  // Leon: kommt (same), übergibt + geht (father)
-  const leonX = shot === 'same' ? lerp(p, [0, 0.85], [4.6, 0.85]) : lin(p, [0.55, 1], [0.85, 2.6]);
-  const leaving = shot === 'father' && p > 0.55;
-  const lArm = shot === 'father' ? lerp(p, [0.05, 0.2, 0.4, 0.55], [6, 50, 50, 6]) : 6;
-  const fArm = shot === 'father' ? lerp(p, [0.15, 0.3, 0.5, 0.7], [6, 48, 48, 30]) : 6;
-  const hasBill = shot === 'became' || (shot === 'father' && p > 0.35);
-  const turn = close ? lerp(p, [0, 0.4], [90, 8]) : 90;
+  const close = shot === 'outro';
+  // „same“: Leon kommt, gibt ihm einen Schein und geht wieder
+  const leonX = lerp(p, [0, 0.35], [4.6, 0.85]) + lin(p, [0.72, 1], [0, 2.2]);
+  const leaving = p > 0.72;
+  const arriving = p < 0.35;
+  const lArm = lerp(p, [0.35, 0.45, 0.62, 0.72], [6, 50, 50, 6]);
+  const fArm = lerp(p, [0.42, 0.52, 0.68, 0.8], [6, 48, 48, 30]);
+  const hasBill = close || p > 0.55;
+  const turn = close ? lerp(p, [0.05, 0.45], [90, 8]) : 90;
   const c = shotCam(p, ({
-    same: {from: [1.1, 1.6, 6.2], to: [0.9, 1.55, 5.2], look: [0.8, 1.3, 0.2], fov: 44},
-    father: {from: [1.9, 1.8, 1.6], to: [1.7, 1.8, 1.4], look: [0.1, 1.6, 0.2], fov: 34},
-    became: {from: [0.08, 1.88, 1.9], to: [0, 1.88, 1.05], look: [0, 1.86, 0.2], fov: 28},
+    same: {from: [1.3, 1.62, 6.0], to: [0.9, 1.58, 4.4], look: [0.8, 1.35, 0.2], look2: [0.5, 1.45, 0.2], fov: 42},
+    outro: {from: [0.08, 1.88, 1.9], to: [0, 1.88, 1.0], look: [0, 1.86, 0.2], fov: 28},
   } as Record<string, CamSpec>)[shot]);
-  const tear = close ? lin(p, [0.45, 0.95], [0, 1]) : 0;
+  const tear = close ? lin(p, [0.45, 0.9], [0, 1]) : 0;
   return (
     <Stage bg="#a9aaa8" fog={['#a9aaa8', 14, 55]} exposure={close ? 1.05 : 0.95} focus={c.focus} range={close ? 0.5 : 1.6} bokeh={close ? 5 : 3}>
       <Cam pos={c.pos} look={c.look} fov={c.fov} />
@@ -145,7 +162,7 @@ export const Street8: React.FC<ShotProps> = ({shot, dur}) => {
       <RunDownStreet3D />
       <group position={[0, 0.14, 0.2]}>
         <Person3D look={L_END} position={[0, STAND_Y, 0]} ry={turn}
-          pose={{lean: 4, headX: close ? lerp(p, [0, 0.4], [22, 2]) : hasBill ? 22 : 8, armR: close ? 30 : fArm, foreR: hasBill ? 45 : 10, itemR: hasBill ? <Bill3D /> : undefined}} />
+          pose={{lean: 4, headX: close ? lerp(p, [0.05, 0.45], [22, 2]) : hasBill ? 22 : 8, armR: close ? 30 : fArm, foreR: hasBill ? 45 : 10, itemR: hasBill ? <Bill3D /> : undefined}} />
         {close && (
           <mesh position={[0.05, 1.71 - tear * 0.09, 0.13]} scale={[0.6, 1 + tear * 0.6, 0.6]}>
             <sphereGeometry args={[0.006, 10, 8]} />
@@ -154,7 +171,7 @@ export const Street8: React.FC<ShotProps> = ({shot, dur}) => {
         )}
         {!close && (
           <Person3D look={L_LEON} position={[leonX, STAND_Y, 0]} ry={leaving ? 90 : -90}
-            pose={leaving ? walk3D(f / 5) : {...(shot === 'same' && p < 0.85 ? walk3D(f / 5) : {}), armR: lArm, foreR: 10, itemR: shot === 'same' || (shot === 'father' && p < 0.35) ? <Bill3D /> : undefined}} />
+            pose={leaving || arriving ? walk3D(f / 5) : {armR: lArm, foreR: 10, itemR: p < 0.55 ? <Bill3D /> : undefined}} />
         )}
       </group>
     </Stage>
@@ -296,7 +313,7 @@ export const Crew: React.FC<ShotProps> = ({shot, dur}) => {
     corner: {from: [-2.8, 1.55, 5.4], to: [-1.8, 1.5, 4.6], look: [-0.4, 1.2, -0.3], fov: 42},
   } as Record<string, CamSpec>)[shot]);
   return (
-    <Stage bg="#3a2a4a" fog={['#4a3048', 12, 60]} exposure={1.15} focus={c.focus} range={shot === 'leon' || shot === 'kevin' ? 0.6 : 2.2} bokeh={3.5} bloom={1.2}>
+    <Stage env={0.15} bg="#3a2a4a" fog={['#4a3048', 12, 60]} exposure={1.15} focus={c.focus} range={shot === 'leon' || shot === 'kevin' ? 0.6 : 2.2} bokeh={3.5} bloom={1.2}>
       <Cam pos={c.pos} look={c.look} fov={c.fov} />
       <Sky stops={[[0, '#1e1838'], [0.4, '#6a3a5a'], [0.49, '#e07a4a'], [0.52, '#3a2a30'], [1, '#141014']]} />
       <hemisphereLight args={['#8a6a9a', '#2a1a1a', 0.6]} />
@@ -357,7 +374,7 @@ export const Agent: React.FC<ShotProps> = ({shot, dur}) => {
     supply: {from: [-0.7, 1.35, 2.5], to: [0.1, 1.3, 2.0], look: [0, 1.1, 0], fov: 40},
   } as Record<string, CamSpec>)[shot]);
   return (
-    <Stage bg="#030304" fog={['#030304', 6, 26]} exposure={shot === 'met' ? 0.8 : 1.1} focus={c.focus} range={1.0} bokeh={3.5} bloom={0.5}>
+    <Stage env={0.08} bg="#030304" fog={['#030304', 6, 26]} exposure={shot === 'met' ? 0.8 : 1.1} focus={c.focus} range={1.0} bokeh={3.5} bloom={0.5}>
       <Cam pos={c.pos} look={c.look} fov={c.fov} />
       <hemisphereLight args={['#3a4a6a', '#000000', 0.15]} />
       <spotLight position={[0, 2.95, 0]} angle={0.75} penumbra={0.5} intensity={(shot === 'met' ? 20 : 38) * flick} distance={12} decay={1.6} color="#f5e3b0" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} />
@@ -390,7 +407,7 @@ export const Money: React.FC<ShotProps> = ({shot, dur}) => {
     millions: {from: [0.35, 1.9, 1.3], to: [0.12, 1.82, 0.05], look: [0, 1.66, -1.05], fov: 34},
   } as Record<string, CamSpec>)[shot]);
   return (
-    <Stage bg="#0a0806" fog={['#0a0806', 5, 16]} exposure={1.2} focus={c.focus} range={0.9} bokeh={3.5} bloom={1}>
+    <Stage env={0.1} bg="#0a0806" fog={['#0a0806', 5, 16]} exposure={1.2} focus={c.focus} range={0.9} bokeh={3.5} bloom={1}>
       <Cam pos={c.pos} look={c.look} fov={c.fov} />
       <hemisphereLight args={['#5a4a3a', '#0a0806', 0.25]} />
       <spotLight position={[0, 2.5, 0]} angle={0.85} penumbra={0.6} intensity={24} distance={8} decay={1.5} color="#ffd9a0" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} />
@@ -451,7 +468,7 @@ export const Night: React.FC<ShotProps> = ({shot, dur}) => {
     apart: {from: [6.8, 1.9, 3.2], to: [1.75, 1.38, 0.4], look: [-1, 1.0, 0.6], look2: [0, 1.38, 0.4], fov: 38, fov2: 32},
   } as Record<string, CamSpec>)[shot]);
   return (
-    <Stage bg="#05070f" fog={['#0a0f1e', 8, 45]} exposure={1.25} focus={c.focus} range={shot === 'apart' ? 1.2 : 6} bokeh={4} bloom={1.4}>
+    <Stage env={0.1} bg="#05070f" fog={['#0a0f1e', 8, 45]} exposure={1.25} focus={c.focus} range={shot === 'apart' ? 1.2 : 6} bokeh={4} bloom={1.4}>
       <Cam pos={c.pos} look={c.look} fov={c.fov} />
       <Sky stops={[[0, '#03050c'], [0.48, '#1a2236'], [0.5, '#141a28'], [1, '#05070c']]} />
       <hemisphereLight args={['#3b4f86', '#0a0a10', shot === 'empire' ? 0.9 : 0.35]} />
@@ -581,7 +598,7 @@ export const Mansion: React.FC<ShotProps> = ({shot, dur}) => {
     loved: {from: [0.9, 1.45, 2.6], to: [0.4, 2.4, 7.2], look: [0, 1.2, 0], look2: [0, 0.9, -1], fov: 36, fov2: 42, focus: [0, 1.0, 0]},
   } as Record<string, CamSpec>)[shot]);
   return (
-    <Stage bg={calm ? '#c8b89a' : '#04060c'} fog={calm ? ['#e8d8b8', 14, 40] : ['#04060c', 12, 40]} exposure={calm ? 1.0 : 1.15} focus={c.focus} range={2} bokeh={2.5} bloom={calm ? 0.8 : 1.3}>
+    <Stage env={calm ? 0.5 : 0.12} bg={calm ? '#c8b89a' : '#04060c'} fog={calm ? ['#e8d8b8', 14, 40] : ['#04060c', 12, 40]} exposure={calm ? 1.0 : 1.15} focus={c.focus} range={2} bokeh={2.5} bloom={calm ? 0.8 : 1.3}>
       <Cam pos={c.pos} look={c.look} fov={c.fov} />
       {calm ? (
         <>

@@ -47,8 +47,7 @@ SHOTS = [
     ('mansion', 'family', 'The family.', 'family', 'r'),
     ('mansion', 'loved', 'The people he loved.', 'loved', 'r'),
     ('street8', 'same', 'In the end, he was back on the same street.', 'same street', 'r'),
-    ('street8', 'father', 'He never wanted to become his father.', 'his father', 'r'),
-    ('street8', 'became', "That's exactly what he became.", 'became', 'r'),
+    ('street8', 'outro', '', '', 'r'),  # stille Schlussnahaufnahme ohne Text
 ]
 
 def dur(path):
@@ -67,6 +66,8 @@ if len(sys.argv) >= 3:
     style = 0.65 * k.get_voice_style('am_michael') + 0.35 * k.get_voice_style('am_fenrir')
     for i, s in enumerate(SHOTS):
         text = s[5] if len(s) > 5 else s[2]
+        if not text:
+            continue
         audio, sr = k.create(text, voice=style, speed=0.92, lang='en-us')
         raw = f'public/audio/tmp/s{i:02d}.wav'
         sf.write(raw, audio, sr)
@@ -75,14 +76,15 @@ if len(sys.argv) >= 3:
 
 # ---------- Zeitleiste ----------
 timeline, t = [], 0.0
+OUTRO = 3.2
 for i, s in enumerate(SHOTS):
-    a = dur(f'public/vo/s{i:02d}.wav')
-    d = max(MIN_DUR, LEAD + a + GAP)
+    silent = not s[2]
+    a = 0.0 if silent else dur(f'public/vo/s{i:02d}.wav')
+    d = OUTRO if silent else max(MIN_DUR, LEAD + a + GAP)
     frames = round(d * FPS)
     timeline.append({'scene': s[0], 'shot': s[1], 'text': s[2], 'key': s[3], 'color': s[4],
-                     'start': round(t * FPS), 'frames': frames, 'audio': f'vo/s{i:02d}.wav', 'voLen': round(a, 3)})
+                     'start': round(t * FPS), 'frames': frames, 'audio': None if silent else f'vo/s{i:02d}.wav', 'voLen': round(a, 3)})
     t += frames / FPS
-timeline[-1]['frames'] += 36  # Ausklang am Ende
 total_frames = sum(x['frames'] for x in timeline)
 json.dump({'fps': FPS, 'lead': LEAD, 'totalFrames': total_frames, 'shots': timeline}, open('src/timeline.json', 'w'), indent=1)
 print('Gesamt:', total_frames / FPS, 's,', len(timeline), 'Einstellungen')
@@ -121,12 +123,13 @@ ff('-f', 'concat', '-safe', '0', '-i', 'public/audio/tmp/list.txt', '-af', 'volu
 # ---------- Mix ----------
 total = total_frames / FPS
 inputs, filt, labels = ['-i', 'public/audio/tmp/ambient.wav'], '', ''
-for i, s in enumerate(timeline):
+voiced = [s for s in timeline if s['audio']]
+for i, s in enumerate(voiced):
     ms = int((s['start'] / FPS + LEAD) * 1000)
     inputs += ['-i', f"public/{s['audio']}"]
     filt += f'[{i + 1}:a]adelay={ms}|{ms},aformat=channel_layouts=stereo[v{i}];'
     labels += f'[v{i}]'
-n = len(timeline)
+n = len(voiced)
 filt += f'{labels}amix={n}:normalize=0,apad=whole_dur={total}[vo];[vo]asplit[vo1][vo2];[0:a][vo2]sidechaincompress=threshold=0.05:ratio=4:release=400[amb];[amb][vo1]amix=2:normalize=0,alimiter=limit=0.9,atrim=0:{total}'
 ff(*inputs, '-filter_complex', filt, '-ar', '44100', '-ac', '2', 'public/audio/mix.wav')
 print('Mix:', dur('public/audio/mix.wav'), 's')

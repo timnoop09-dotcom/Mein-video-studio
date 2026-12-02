@@ -29,6 +29,7 @@ type Shot = (typeof timeline.shots)[number];
 /** Satz groß oben, Schlüsselwort farbig */
 export const Headline: React.FC<{shot: Shot}> = ({shot}) => {
   const f = useCurrentFrame();
+  if (!shot.text) return null;
   const pop = interpolate(f, [0, 7], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
   const keyPop = interpolate(f, [4, 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2))});
   const fadeOut = interpolate(f, [shot.frames - 4, shot.frames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -53,7 +54,7 @@ export const Headline: React.FC<{shot: Shot}> = ({shot}) => {
         }}
       >
         {before}
-        {key && <span style={{color, display: 'inline-block', transform: `scale(${1 + 0.12 * keyPop - 0.12 * Math.max(0, keyPop - 1)})`}}>{key}</span>}
+        {key && <span style={{color, display: 'inline-block', marginLeft: before.endsWith('\u00A0') ? '0.22em' : 0, marginRight: after.startsWith('\u00A0') ? '0.22em' : 0, transform: `scale(${1 + 0.12 * keyPop - 0.12 * Math.max(0, keyPop - 1)})`}}>{key}</span>}
         {after}
       </div>
     </AbsoluteFill>

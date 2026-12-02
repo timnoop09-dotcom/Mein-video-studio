@@ -21,8 +21,16 @@ export type Pose3D = {
 export const STAND_Y = 0.97;
 const TH = 0.44, SH = 0.44, UA = 0.29, FA = 0.27, TORSO = 0.52;
 
-const mat = (c: string, r = 0.8, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => (
-  <meshStandardMaterial color={c} roughness={r} {...extra} />
+/** Stoff/Haar bekommt eine feine Struktur, glatte Flächen nicht */
+const mat = (c: string, r = 0.8, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+  r >= 0.8 && !extra.metalness ? (
+    <meshStandardMaterial color={c} roughness={r} {...extra} />
+  ) : (
+    <meshStandardMaterial color={c} roughness={r} {...extra} />
+  );
+/** Haut: physikalisches Material mit leichtem Schimmer (Sheen) */
+const skin = (c: string) => (
+  <meshPhysicalMaterial color={c} roughness={0.46} sheen={0.5} sheenColor="#ff9f7a" sheenRoughness={0.55} clearcoat={0.06} clearcoatRoughness={0.6} />
 );
 
 const Capsule: React.FC<{r: number; l: number; color: string; rough?: number; sx?: number; sz?: number}> = ({r, l, color, rough = 0.85, sx = 1, sz = 1}) => (
@@ -73,21 +81,21 @@ const Head: React.FC<{look: Look3D}> = ({look}) => {
       {/* Schädel */}
       <mesh scale={[0.92, 1.08, 1]} castShadow receiveShadow>
         <sphereGeometry args={[0.112, 32, 24]} />
-        {mat(s, 0.55)}
+        {skin(s)}
       </mesh>
       {/* Kiefer / Kinn */}
       <mesh position={[0, -0.06, 0.025]} scale={[0.78, 0.7, 0.85]} castShadow>
         <sphereGeometry args={[0.1, 24, 16]} />
-        {mat(s, 0.55)}
+        {skin(s)}
       </mesh>
       {/* Nase */}
       <mesh position={[0, -0.01, 0.104]} rotation={[-0.25, 0, 0]} scale={[0.75, 1.5, 0.85]} castShadow>
         <sphereGeometry args={[0.019, 16, 12]} />
-        {mat(s, 0.5)}
+        {skin(s)}
       </mesh>
       <mesh position={[0, -0.03, 0.107]} scale={[1.4, 0.8, 1]}>
         <sphereGeometry args={[0.016, 12, 8]} />
-        {mat(s, 0.5)}
+        {skin(s)}
       </mesh>
       {/* Augen */}
       {[-1, 1].map((k) => (
@@ -107,7 +115,7 @@ const Head: React.FC<{look: Look3D}> = ({look}) => {
           {/* Lid */}
           <mesh position={[0, 0.012, -0.002]} rotation={[0.4, 0, 0]} scale={[1.3, 0.3, 0.6]}>
             <sphereGeometry args={[0.017, 14, 8]} />
-            {mat(s, 0.6)}
+            {skin(s)}
           </mesh>
           {/* Augenbraue */}
           <mesh position={[0, 0.027, 0.006]} rotation={[0, 0, k * -0.12]}>
@@ -149,7 +157,7 @@ const Head: React.FC<{look: Look3D}> = ({look}) => {
       {[-1, 1].map((k) => (
         <mesh key={k} position={[k * 0.1, 0, 0]} scale={[0.4, 1, 0.7]} castShadow>
           <sphereGeometry args={[0.03, 12, 10]} />
-          {mat(s, 0.6)}
+          {skin(s)}
         </mesh>
       ))}
       {/* Haare */}
@@ -204,10 +212,22 @@ export const Person3D: React.FC<{look: Look3D; pose: Pose3D; position: [number, 
     armL = 0, foreL = 10, armR = 0, foreR = 10, spreadL = 6, spreadR = 6,
   } = pose;
   const hand = (
-    <mesh castShadow>
-      <sphereGeometry args={[0.045, 14, 10]} />
-      {mat(look.skin, 0.6)}
-    </mesh>
+    <group>
+      <mesh castShadow position={[0, -0.01, 0]} scale={[1, 1.15, 0.55]}>
+        <sphereGeometry args={[0.042, 14, 10]} />
+        {skin(look.skin)}
+      </mesh>
+      {[-0.022, -0.007, 0.008, 0.022].map((x, i) => (
+        <mesh key={i} position={[x, -0.062 + Math.abs(x) * 0.25, 0.004]} rotation={[0.25, 0, 0]} castShadow>
+          <capsuleGeometry args={[0.0085, 0.035 - Math.abs(x) * 0.25, 4, 8]} />
+          {skin(look.skin)}
+        </mesh>
+      ))}
+      <mesh position={[0.03, -0.02, 0.018]} rotation={[0.5, 0, -0.6]} castShadow>
+        <capsuleGeometry args={[0.009, 0.03, 4, 8]} />
+        {skin(look.skin)}
+      </mesh>
+    </group>
   );
   const sleeveCuff = look.suit ? look.shirt : undefined;
   return (
@@ -264,7 +284,7 @@ export const Person3D: React.FC<{look: Look3D; pose: Pose3D; position: [number, 
         {/* Hals + Kopf */}
         <mesh position={[0, TORSO + 0.06, 0]} castShadow>
           <cylinderGeometry args={[0.048, 0.055, 0.12, 14]} />
-          {mat(look.skin, 0.6)}
+          {skin(look.skin)}
         </mesh>
         {look.suit && (
           <mesh position={[0, TORSO + 0.01, 0.02]} rotation={[0.2, 0, 0]}>

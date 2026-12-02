@@ -1,7 +1,7 @@
 {
  "fps": 30,
  "lead": 0.12,
- "totalFrames": 2179,
+ "totalFrames": 2100,
  "shots": [
   {
    "scene": "street1",
@@ -346,25 +346,14 @@
   },
   {
    "scene": "street8",
-   "shot": "father",
-   "text": "He never wanted to become his father.",
-   "key": "his father",
+   "shot": "outro",
+   "text": "",
+   "key": "",
    "color": "r",
    "start": 2004,
-   "frames": 74,
-   "audio": "vo/s31.wav",
-   "voLen": 1.966
-  },
-  {
-   "scene": "street8",
-   "shot": "became",
-   "text": "That's exactly what he became.",
-   "key": "became",
-   "color": "r",
-   "start": 2078,
-   "frames": 101,
-   "audio": "vo/s32.wav",
-   "voLen": 1.678
+   "frames": 96,
+   "audio": null,
+   "voLen": 0.0
   }
  ]
 }
