@@ -3,7 +3,7 @@
 2. Misst die Längen und schreibt src/timeline.json
 3. Erzeugt Ambient-Sound pro Szenen-Abschnitt und mischt alles nach public/audio/mix.wav
 
-Aufruf: python3 scripts/build_timeline.py [kokoro.onnx voices.bin]
+Aufruf: python3 scripts/build_timeline.py [kokoro.onnx voices.bin [nur-diese-Indizes, z.B. 0,5]]
 """
 import json, os, subprocess, sys
 
@@ -16,7 +16,7 @@ MIN_DUR = 1.4
 
 # (Szene, Einstellung, Text, Schlüsselwort, Farbe g=gold r=rot, TTS-Text optional)
 SHOTS = [
-    ('street1', 'intro', 'This is Franklin Saint.', 'Franklin Saint', 'g'),
+    ('street1', 'intro', 'This is the story of Franklin Saint.', 'Franklin Saint', 'g'),
     ('street1', 'everything', 'He had everything.', 'everything', 'g'),
     ('street1', 'lost', 'And he lost it all.', 'lost', 'r'),
     ('summer', 'la', 'Los Angeles, summer of 1983.', '1983', 'g', 'Los Angeles, summer of nineteen eighty-three.'),
@@ -64,9 +64,10 @@ if len(sys.argv) >= 3:
     from kokoro_onnx import Kokoro
     k = Kokoro(sys.argv[1], sys.argv[2])
     style = 0.65 * k.get_voice_style('am_michael') + 0.35 * k.get_voice_style('am_fenrir')
+    only = {int(x) for x in sys.argv[3].split(',')} if len(sys.argv) >= 4 else None
     for i, s in enumerate(SHOTS):
         text = s[5] if len(s) > 5 else s[2]
-        if not text:
+        if not text or (only is not None and i not in only):
             continue
         audio, sr = k.create(text, voice=style, speed=0.92, lang='en-us')
         raw = f'public/audio/tmp/s{i:02d}.wav'

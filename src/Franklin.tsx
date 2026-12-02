@@ -34,12 +34,15 @@ export const Headline: React.FC<{shot: Shot}> = ({shot}) => {
   const keyPop = interpolate(f, [4, 12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2))});
   const fadeOut = interpolate(f, [shot.frames - 4, shot.frames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const color = shot.color === 'r' ? RED : GOLD;
+  // Satz in Wörter zerlegen; Wörter des Schlüsselbegriffs werden farbig
   const i = shot.text.indexOf(shot.key);
-  // Leerzeichen am Rand des farbigen Worts als geschützte Leerzeichen, sonst verschwinden sie neben dem inline-block
-  const nb = (x: string) => x.replace(/^ /, '\u00A0').replace(/ $/, '\u00A0');
-  const before = nb(i >= 0 ? shot.text.slice(0, i) : shot.text);
-  const key = i >= 0 ? shot.key : '';
-  const after = nb(i >= 0 ? shot.text.slice(i + shot.key.length) : '');
+  const keyStart = i, keyEnd = i >= 0 ? i + shot.key.length : -1;
+  const words: {w: string; key: boolean}[] = [];
+  let pos = 0;
+  for (const w of shot.text.split(' ')) {
+    words.push({w, key: i >= 0 && pos >= keyStart && pos < keyEnd});
+    pos += w.length + 1;
+  }
   const len = shot.text.length;
   const size = len < 14 ? 118 : len < 26 ? 96 : len < 40 ? 84 : 74;
   const stroke: React.CSSProperties = {WebkitTextStroke: `${Math.round(size * 0.16)}px #000`, paintOrder: 'stroke fill'};
@@ -47,15 +50,15 @@ export const Headline: React.FC<{shot: Shot}> = ({shot}) => {
     <AbsoluteFill style={{alignItems: 'center', paddingTop: 250}}>
       <div
         style={{
-          width: 960, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.1, letterSpacing: 0, wordSpacing: '0.22em',
+          width: 960, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.1, letterSpacing: 0,
           color: WHITE, textTransform: 'uppercase', ...stroke,
           textShadow: '0 6px 24px rgba(0,0,0,0.55)',
           transform: `scale(${0.8 + 0.2 * pop}) translateY(${(1 - pop) * -30}px)`, opacity: Math.min(pop * 1.5, 1) * fadeOut,
         }}
       >
-        {before}
-        {key && <span style={{color, display: 'inline-block', marginLeft: before.endsWith('\u00A0') ? '0.22em' : 0, marginRight: after.startsWith('\u00A0') ? '0.22em' : 0, transform: `scale(${1 + 0.12 * keyPop - 0.12 * Math.max(0, keyPop - 1)})`}}>{key}</span>}
-        {after}
+        {words.map((x, k) => (
+          <span key={k} style={{display: 'inline-block', marginRight: k < words.length - 1 ? '0.42em' : 0, ...(x.key ? {color, fontSize: `${1 + 0.12 * Math.min(1, keyPop)}em`} : {})}}>{x.w}</span>
+        ))}
       </div>
     </AbsoluteFill>
   );
@@ -65,6 +68,8 @@ export const Franklin: React.FC = () => {
   const f = useCurrentFrame();
   const total = timeline.totalFrames;
   const endFade = interpolate(f, [total - 24, total - 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // Einblende am Anfang aus dem Schwarz
+  const startFade = interpolate(f, [0, 24], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Audio src={staticFile('audio/mix.wav')} />
@@ -80,7 +85,7 @@ export const Franklin: React.FC = () => {
           </Sequence>
         );
       })}
-      <AbsoluteFill style={{background: '#000', opacity: endFade}} />
+      <AbsoluteFill style={{background: '#000', opacity: Math.max(endFade, startFade)}} />
     </AbsoluteFill>
   );
 };

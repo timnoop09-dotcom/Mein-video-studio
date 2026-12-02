@@ -1,18 +1,18 @@
 {
  "fps": 30,
  "lead": 0.12,
- "totalFrames": 2100,
+ "totalFrames": 2120,
  "shots": [
   {
    "scene": "street1",
    "shot": "intro",
-   "text": "This is Franklin Saint.",
+   "text": "This is the story of Franklin Saint.",
    "key": "Franklin Saint",
    "color": "g",
    "start": 0,
-   "frames": 54,
+   "frames": 74,
    "audio": "vo/s00.wav",
-   "voLen": 1.292
+   "voLen": 1.967
   },
   {
    "scene": "street1",
@@ -20,7 +20,7 @@
    "text": "He had everything.",
    "key": "everything",
    "color": "g",
-   "start": 54,
+   "start": 74,
    "frames": 47,
    "audio": "vo/s01.wav",
    "voLen": 1.081
@@ -31,7 +31,7 @@
    "text": "And he lost it all.",
    "key": "lost",
    "color": "r",
-   "start": 101,
+   "start": 121,
    "frames": 47,
    "audio": "vo/s02.wav",
    "voLen": 1.069
@@ -42,7 +42,7 @@
    "text": "Los Angeles, summer of 1983.",
    "key": "1983",
    "color": "g",
-   "start": 148,
+   "start": 168,
    "frames": 101,
    "audio": "vo/s03.wav",
    "voLen": 2.865
@@ -53,7 +53,7 @@
    "text": "A kid from South Central, smarter than everyone else.",
    "key": "smarter",
    "color": "g",
-   "start": 249,
+   "start": 269,
    "frames": 110,
    "audio": "vo/s04.wav",
    "voLen": 3.163
@@ -64,7 +64,7 @@
    "text": "Everybody said he had a big future ahead of him.",
    "key": "big future",
    "color": "g",
-   "start": 359,
+   "start": 379,
    "frames": 93,
    "audio": "vo/s05.wav",
    "voLen": 2.597
@@ -75,7 +75,7 @@
    "text": "But Franklin didn't want to wait.",
    "key": "wait",
    "color": "r",
-   "start": 452,
+   "start": 472,
    "frames": 67,
    "audio": "vo/s06.wav",
    "voLen": 1.736
@@ -86,7 +86,7 @@
    "text": "He wanted money.",
    "key": "money",
    "color": "g",
-   "start": 519,
+   "start": 539,
    "frames": 44,
    "audio": "vo/s07.wav",
    "voLen": 0.972
@@ -97,7 +97,7 @@
    "text": "And he was sure he was smarter than the system.",
    "key": "the system",
    "color": "r",
-   "start": 563,
+   "start": 583,
    "frames": 83,
    "audio": "vo/s08.wav",
    "voLen": 2.255
@@ -108,7 +108,7 @@
    "text": "He built a crew.",
    "key": "crew",
    "color": "g",
-   "start": 646,
+   "start": 666,
    "frames": 46,
    "audio": "vo/s09.wav",
    "voLen": 1.027
@@ -119,7 +119,7 @@
    "text": "Leon.",
    "key": "Leon",
    "color": "g",
-   "start": 692,
+   "start": 712,
    "frames": 42,
    "audio": "vo/s10.wav",
    "voLen": 0.598
@@ -130,7 +130,7 @@
    "text": "Kevin.",
    "key": "Kevin",
    "color": "g",
-   "start": 734,
+   "start": 754,
    "frames": 42,
    "audio": "vo/s11.wav",
    "voLen": 0.552
@@ -141,7 +141,7 @@
    "text": "Boys from his own block.",
    "key": "own block",
    "color": "g",
-   "start": 776,
+   "start": 796,
    "frames": 57,
    "audio": "vo/s12.wav",
    "voLen": 1.41
@@ -152,7 +152,7 @@
    "text": "Day and night, they worked every corner.",
    "key": "every corner",
    "color": "r",
-   "start": 833,
+   "start": 853,
    "frames": 78,
    "audio": "vo/s13.wav",
    "voLen": 2.086
@@ -163,7 +163,7 @@
    "text": "Then he met a man from the government.",
    "key": "government",
    "color": "r",
-   "start": 911,
+   "start": 931,
    "frames": 71,
    "audio": "vo/s14.wav",
    "voLen": 1.868
@@ -174,7 +174,7 @@
    "text": "An agent with an endless supply.",
    "key": "endless supply",
    "color": "r",
-   "start": 982,
+   "start": 1002,
    "frames": 73,
    "audio": "vo/s15.wav",
    "voLen": 1.944
@@ -185,7 +185,7 @@
    "text": "The money came in faster than they could count it.",
    "key": "faster",
    "color": "g",
-   "start": 1055,
+   "start": 1075,
    "frames": 89,
    "audio": "vo/s16.wav",
    "voLen": 2.477
@@ -196,7 +196,7 @@
    "text": "Duffel bags full of cash.",
    "key": "cash",
    "color": "g",
-   "start": 1144,
+   "start": 1164,
    "frames": 61,
    "audio": "vo/s17.wav",
    "voLen": 1.534
@@ -207,7 +207,7 @@
    "text": "Before he turned twenty-five, Franklin was worth millions.",
    "key": "millions",
    "color": "g",
-   "start": 1205,
+   "start": 1225,
    "frames": 113,
    "audio": "vo/s18.wav",
    "voLen": 3.25
@@ -218,7 +218,7 @@
    "text": "His empire grew.",
    "key": "empire",
    "color": "g",
-   "start": 1318,
+   "start": 1338,
    "frames": 47,
    "audio": "vo/s19.wav",
    "voLen": 1.076
@@ -229,7 +229,7 @@
    "text": "And with every dollar, his neighborhood fell apart a little more.",
    "key": "fell apart",
    "color": "r",
-   "start": 1365,
+   "start": 1385,
    "frames": 124,
    "audio": "vo/s20.wav",
    "voLen": 3.632
@@ -240,7 +240,7 @@
    "text": "Houses.",
    "key": "Houses",
    "color": "g",
-   "start": 1489,
+   "start": 1509,
    "frames": 42,
    "audio": "vo/s21.wav",
    "voLen": 0.673
@@ -251,7 +251,7 @@
    "text": "Cars.",
    "key": "Cars",
    "color": "g",
-   "start": 1531,
+   "start": 1551,
    "frames": 42,
    "audio": "vo/s22.wav",
    "voLen": 0.605
@@ -262,7 +262,7 @@
    "text": "A private jet.",
    "key": "private jet",
    "color": "g",
-   "start": 1573,
+   "start": 1593,
    "frames": 43,
    "audio": "vo/s23.wav",
    "voLen": 0.939
@@ -273,7 +273,7 @@
    "text": "Franklin was the king.",
    "key": "king",
    "color": "g",
-   "start": 1616,
+   "start": 1636,
    "frames": 52,
    "audio": "vo/s24.wav",
    "voLen": 1.234
@@ -284,7 +284,7 @@
    "text": "But a king has no friends.",
    "key": "no friends",
    "color": "r",
-   "start": 1668,
+   "start": 1688,
    "frames": 60,
    "audio": "vo/s25.wav",
    "voLen": 1.495
@@ -295,7 +295,7 @@
    "text": "Then the game took it all back.",
    "key": "took it all back",
    "color": "r",
-   "start": 1728,
+   "start": 1748,
    "frames": 62,
    "audio": "vo/s26.wav",
    "voLen": 1.567
@@ -306,7 +306,7 @@
    "text": "The money.",
    "key": "money",
    "color": "r",
-   "start": 1790,
+   "start": 1810,
    "frames": 42,
    "audio": "vo/s27.wav",
    "voLen": 0.613
@@ -317,7 +317,7 @@
    "text": "The family.",
    "key": "family",
    "color": "r",
-   "start": 1832,
+   "start": 1852,
    "frames": 42,
    "audio": "vo/s28.wav",
    "voLen": 0.748
@@ -328,7 +328,7 @@
    "text": "The people he loved.",
    "key": "loved",
    "color": "r",
-   "start": 1874,
+   "start": 1894,
    "frames": 49,
    "audio": "vo/s29.wav",
    "voLen": 1.135
@@ -339,7 +339,7 @@
    "text": "In the end, he was back on the same street.",
    "key": "same street",
    "color": "r",
-   "start": 1923,
+   "start": 1943,
    "frames": 81,
    "audio": "vo/s30.wav",
    "voLen": 2.198
@@ -350,7 +350,7 @@
    "text": "",
    "key": "",
    "color": "r",
-   "start": 2004,
+   "start": 2024,
    "frames": 96,
    "audio": null,
    "voLen": 0.0
