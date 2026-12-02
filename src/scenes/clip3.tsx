@@ -194,9 +194,9 @@ export const SceneFence: React.FC<SceneProps> = ({wf, len}) => {
 };
 
 /** 3.4 "That's why he carries a small pistol... just in case." – jacket lifts, grip in the waistband, jacket drops back. */
-export const ScenePistol: React.FC<SceneProps> = ({wf, len}) => {
+const Waistband: React.FC<SceneProps> = ({wf, len}) => {
   const f = useCurrentFrame();
-  const lift = interpolate(f, [wf('small') - 8, wf('pistol') + 4, wf('just') + 2, wf('case') + 6], [0, 1, 1, 0], {...cl, easing: Easing.inOut(Easing.cubic)});
+  const lift = interpolate(f, [wf('small') - 8, wf('pistol') + 4], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
   const push = interpolate(f, [0, len], [1, 1.12]);
   const breathe = Math.sin(f / 9) * 4;
   return (
@@ -227,6 +227,70 @@ export const ScenePistol: React.FC<SceneProps> = ({wf, len}) => {
         </g>
       </svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 65% 62%, rgba(0,0,0,0) 25%, rgba(10,4,8,0.55) 75%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+/** Compact pistol, side profile, muzzle to the right. Origin = top of the grip. */
+const Pistol: React.FC<{shine: number}> = ({shine}) => (
+  <g>
+    <defs>
+      <linearGradient id="slide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#5a5a62" /><stop offset="0.35" stopColor="#34343a" /><stop offset="1" stopColor="#1e1e22" />
+      </linearGradient>
+      <clipPath id="gunClip">
+        <path d="M -170 -70 L 175 -70 L 180 -8 L 60 -8 L 60 0 Q 60 70 0 72 Q -40 70 -40 20 L -60 20 L -85 170 L -185 170 L -150 -8 L -170 -10 Z" />
+      </clipPath>
+    </defs>
+    {/* grip */}
+    <path d="M -150 -8 L -50 -8 L -85 170 L -185 170 Z" fill="#232327" />
+    {Array.from({length: 7}, (_, i) => <path key={i} d={`M ${-150 - i * 4.5} ${12 + i * 22} L ${-62 - i * 4.5} ${12 + i * 22}`} stroke="#141417" strokeWidth={9} strokeLinecap="round" />)}
+    {/* frame + trigger guard */}
+    <path d="M -60 -8 L 175 -8 L 175 18 L 40 18 Q 50 70 0 72 Q -45 70 -40 18 L -60 18 Z" fill="#2a2a2f" />
+    <path d="M -22 18 Q -24 52 2 54 Q 26 52 24 18 Z" fill="#0e0e10" />
+    <path d="M 0 22 Q -6 36 2 46" stroke="#4a4a52" strokeWidth={7} fill="none" strokeLinecap="round" />
+    {/* slide */}
+    <rect x={-170} y={-70} width={350} height={64} rx={10} fill="url(#slide)" />
+    {Array.from({length: 6}, (_, i) => <rect key={i} x={-158 + i * 12} y={-62} width={5} height={48} rx={2} fill="#1a1a1e" />)}
+    <rect x={10} y={-62} width={70} height={20} rx={4} fill="#151518" />
+    <rect x={160} y={-82} width={10} height={14} rx={2} fill="#2a2a2f" />
+    <rect x={-160} y={-82} width={18} height={14} rx={2} fill="#2a2a2f" />
+    <circle cx={180} cy={-40} r={9} fill="#0b0b0d" />
+    {/* moving light streak across the metal */}
+    <g clipPath="url(#gunClip)">
+      <polygon points={`${-260 + shine * 520},-90 ${-210 + shine * 520},-90 ${-290 + shine * 520},190 ${-340 + shine * 520},190`} fill="#ffffff" opacity={0.28} />
+    </g>
+  </g>
+);
+
+/** 3.4 "That's why he carries a small pistol... just in case." – waistband reveal, then the pistol in his open hand. */
+export const ScenePistol: React.FC<SceneProps> = (props) => {
+  const f = useCurrentFrame();
+  const cut = props.wf('just') - 3;
+  if (f < cut) return <Waistband {...props} />;
+  const g = f - cut;
+  const shine = interpolate(g, [4, 34], [0, 1], cl);
+  const push = interpolate(g, [0, props.len - cut], [1.0, 1.1]);
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 58%, #4a3030 0%, #1a0c10 65%, #080406 100%)'}}>
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g transform={`translate(540 1150) scale(${push}) translate(-540 -1150)`}>
+          {/* sleeve + open palm */}
+          <path d="M -100 1700 Q 150 1500 330 1420" stroke={C.tan} strokeWidth={230} fill="none" strokeLinecap="round" />
+          <ellipse cx={560} cy={1290} rx={330} ry={150} fill={C.skin} />
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={780 + i * 8} y={1150 + i * 62} width={190 - i * 22} height={58} rx={29} fill={C.skin} transform={`rotate(${-8 + i * 6} 780 ${1180 + i * 62})`} />
+          ))}
+          <ellipse cx={560} cy={1240} rx={240} ry={80} fill={C.skinLight} opacity={0.5} />
+          {/* the pistol resting across the palm */}
+          <g transform="translate(560 1120) rotate(-6) scale(1.6)">
+            <ellipse cx={0} cy={110} rx={200} ry={20} fill="#000" opacity={0.35} />
+            <Pistol shine={shine} />
+          </g>
+          {/* thumb over the grip */}
+          <path d="M 300 1300 Q 300 1180 380 1160" stroke={C.skin} strokeWidth={70} fill="none" strokeLinecap="round" />
+        </g>
+      </svg>
     </AbsoluteFill>
   );
 };
