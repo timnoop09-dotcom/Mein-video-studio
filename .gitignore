@@ -1,0 +1,6 @@
+node_modules/
+public/audio/tmp/
+voice/*.onnx
+voice/raw*.wav
+out/*
+!out/video.mp4
