@@ -1,0 +1,125 @@
+{
+ "intro": {
+  "duration": 4.634,
+  "frames": 168,
+  "sentences": [
+   {
+    "text": "Last time... Andre paid for his friend's ~mistake~.",
+    "start": 0.0,
+    "end": 2.689
+   },
+   {
+    "text": "Now he climbs to rank *four*.",
+    "start": 2.969,
+    "end": 4.634
+   }
+  ]
+ },
+ "clips": [
+  {
+   "duration": 6.672,
+   "frames": 229,
+   "sentences": [
+    {
+     "text": "One night, the police ~raid~ Marcus's house.",
+     "start": 0.0,
+     "end": 2.349
+    },
+    {
+     "text": "Marcus goes away for *ten years*.",
+     "start": 2.589,
+     "end": 4.551
+    },
+    {
+     "text": "And somebody has to take his *place*.",
+     "start": 4.791,
+     "end": 6.672
+    }
+   ]
+  },
+  {
+   "duration": 7.078,
+   "frames": 241,
+   "sentences": [
+    {
+     "text": "Rank four is the *connect*.",
+     "start": 0.0,
+     "end": 1.419
+    },
+    {
+     "text": "He doesn't touch the street anymore... he deals with the people *above* it.",
+     "start": 1.7,
+     "end": 4.935
+    },
+    {
+     "text": "Fewer people... and *much* bigger money.",
+     "start": 5.175,
+     "end": 7.078
+    }
+   ]
+  },
+  {
+   "duration": 8.967,
+   "frames": 298,
+   "sentences": [
+    {
+     "text": "Andre meets the supplier in a quiet *warehouse* by the harbor.",
+     "start": 0.0,
+     "end": 3.248
+    },
+    {
+     "text": "The man barely speaks... he just watches Andre's *hands*.",
+     "start": 3.488,
+     "end": 6.492
+    },
+    {
+     "text": "One wrong word in here... and you ~disappear~.",
+     "start": 6.732,
+     "end": 8.967
+    }
+   ]
+  },
+  {
+   "duration": 6.333,
+   "frames": 218,
+   "sentences": [
+    {
+     "text": "Andre buys a house for his *mom*.",
+     "start": 0.0,
+     "end": 1.815
+    },
+    {
+     "text": "She never asks where the money comes from.",
+     "start": 2.055,
+     "end": 4.155
+    },
+    {
+     "text": "But she ~stops~ looking him in the eye.",
+     "start": 4.395,
+     "end": 6.333
+    }
+   ]
+  },
+  {
+   "duration": 9.058,
+   "frames": 300,
+   "sentences": [
+    {
+     "text": "Then he hears a rumor... Ray has been talking to the ~police~.",
+     "start": 0.0,
+     "end": 3.066
+    },
+    {
+     "text": "And Andre has to decide what kind of *man* he is.",
+     "start": 3.346,
+     "end": 6.131
+    },
+    {
+     "text": "One step from the top... with ~everything~ to lose.",
+     "start": 6.371,
+     "end": 9.058
+    }
+   ]
+  }
+ ]
+}

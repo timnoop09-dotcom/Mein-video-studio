@@ -5,7 +5,7 @@ import {SceneProps} from '../lib';
 
 const W = 640, D = 190, STEP_H = 120;
 const LABELS = ['RANK 1 · THE RUNNER', 'RANK 2 · ???', 'RANK 3 · ???', 'RANK 4 · ???', 'RANK 5 · THE BOSS'];
-const NAMES = ['THE RUNNER', 'THE CORNER BOY', 'THE LIEUTENANT', '???', 'THE BOSS'];
+const NAMES = ['THE RUNNER', 'THE CORNER BOY', 'THE LIEUTENANT', 'THE CONNECT', 'THE BOSS'];
 /** labels with ranks 1..known named, the rest '???' (boss always named) */
 const labelsFor = (known: number) => NAMES.map((n, i) => `RANK ${i + 1} · ${i < known || i === 4 ? n : '???'}`);
 const cl = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
@@ -91,3 +91,17 @@ export const makeIntroClimb = (rank: number, climbWord: string, rankWord: string
   );
 };
 export const IntroClimb = makeIntroClimb(2, 'climbs', 'two');
+
+/** Ep4 finale: "One step from the top... with everything to lose." – camera on step 4, the boss step glows red above, then the stairs shake. */
+export const SceneStairsTop: React.FC<SceneProps> = ({wf, len}) => {
+  const f = useCurrentFrame();
+  const top = interpolate(f, [wf('top') - 4, wf('top') + 8], [0, 1], cl);
+  const quake = f > wf('everything') - 2 ? Math.sin(f * 2.7) * 14 * interpolate(f, [wf('everything'), len], [1, 0.4], cl) : 0;
+  return (
+    <AbsoluteFill style={{transform: `translate(${quake}px, ${quake * 0.4}px)`}}>
+      <Stage camY={interpolate(f, [0, len], [230, 300])} rotY={interpolate(f, [0, len], [-18, -10])} zoom={1.05}
+        rises={[1, 1, 1, 1, 1]} glows={[0, 0, 0, 1, top]} labels={labelsFor(4)} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(255,77,77,0.35), rgba(0,0,0,0) 55%)', opacity: top}} />
+    </AbsoluteFill>
+  );
+};

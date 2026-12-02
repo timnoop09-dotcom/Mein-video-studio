@@ -1,0 +1,22 @@
+{
+  "_format": "One entry per sentence = one scene: [text, pause after (s), speed]. Mark the key word: *yellow* or ~red~.",
+  "_caption": "Rank 4 of 5 – would you trust Ray? 👀  #everyrank #80s #losangeles #aivideo #crimestory",
+  "music": {
+    "chords": [[43, 55, 58, 62], [39, 51, 55, 58], [36, 48, 51, 55], [38, 50, 54, 57]],
+    "roots": [31, 27, 24, 26],
+    "quiet_clip": 2,
+    "siren": [0, 0],
+    "beeps": null
+  },
+  "intro": [
+    ["Last time... Andre paid for his friend's ~mistake~.", 0.35, 0.95],
+    ["Now he climbs to rank *four*.", 0, 0.95]
+  ],
+  "clips": [
+    [["One night, the police ~raid~ Marcus's house.", 0.3, 0.95], ["Marcus goes away for *ten years*.", 0.3, 0.92], ["And somebody has to take his *place*.", 0, 0.95]],
+    [["Rank four is the *connect*.", 0.35, 0.95], ["He doesn't touch the street anymore... he deals with the people *above* it.", 0.3, 1.0], ["Fewer people... and *much* bigger money.", 0, 0.95]],
+    [["Andre meets the supplier in a quiet *warehouse* by the harbor.", 0.3, 1.0], ["The man barely speaks... he just watches Andre's *hands*.", 0.3, 0.95], ["One wrong word in here... and you ~disappear~.", 0, 0.92]],
+    [["Andre buys a house for his *mom*.", 0.3, 0.95], ["She never asks where the money comes from.", 0.3, 0.95], ["But she ~stops~ looking him in the eye.", 0, 0.9]],
+    [["Then he hears a rumor... Ray has been talking to the ~police~.", 0.35, 0.95], ["And Andre has to decide what kind of *man* he is.", 0.3, 0.95], ["One step from the top... with ~everything~ to lose.", 0, 0.9]]
+  ]
+}
