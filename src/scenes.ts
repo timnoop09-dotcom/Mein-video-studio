@@ -1,8 +1,8 @@
 export const FPS = 30;
 // Szenenlängen (s) – identisch mit scripts/make_audio.sh
-export const DURATIONS = [6, 10, 7, 7, 6.5, 8, 8, 7.5];
+export const DURATIONS = [6, 11, 7, 6, 6.5, 8, 7, 8.5];
 // gemessene Voice-over-Längen (s), VO startet 0.4 s nach Szenenbeginn
-export const VO_LEN = [3.77, 8.83, 5.34, 3.93, 4.60, 6.09, 4.98, 5.92];
+export const VO_LEN = [4.73, 10.13, 6.2, 4.54, 5.46, 7.19, 5.79, 7.01];
 export const VO_OFFSET = 0.4;
 export const LINES = [
   "This is Franklin Saint. He had everything. And he lost it all.",

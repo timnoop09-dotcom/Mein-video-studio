@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 A=public/audio; mkdir -p $A/tmp
 SR=44100
-D=(6 10 7 7 6.5 8 8 7.5)   # Szenenlängen in Sekunden (Summe 60) – identisch zu src/scenes.ts
+D=(6 11 7 6 6.5 8 7 8.5)   # Szenenlängen in Sekunden (Summe 60) – identisch zu src/scenes.ts
 gen() { ffmpeg -y -v error -filter_complex "$2" -t "$3" -ar $SR -ac 2 "$A/tmp/amb$1.wav"; }
 
 # 1 Straße: entfernter Verkehr + vereinzelte Hundebellen (kurze tiefe Impulse)

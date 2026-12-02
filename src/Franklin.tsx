@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import {FilmLook, Weave} from './lib';
-import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8} from './scenes/Scenes';
+import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8} from './three/Scenes3D';
 import {DURATIONS, STARTS, FPS, LINES, VO_LEN, VO_OFFSET, TOTAL_FRAMES} from './scenes';
 
 const SCENES = [Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8];
