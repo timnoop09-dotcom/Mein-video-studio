@@ -1,0 +1,30 @@
+Du erstellst ein hochwertiges, erzählerisches 2D-Motion-Graphics- und Dokumentar-Video im Stil professioneller YouTube-Dokumentationen (wie Fern, LEMMiNO oder Vox).
+
+Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Architektur:
+
+### Die 5 Grundregeln
+1. **Jeder Satz eine eigene Szene:** Jeder Satz im Skript bekommt eine eigene Szene mit eigener, passender Animation.
+2. **Hohes visuelles Tempo:** Alle **2–3 Sekunden** passiert etwas Neues (sanfter Kamera-Zoom, Kameraschwenk, neue 2D-Elemente/Figurenbewegungen, Fokus-Wechsel oder Szenenübergang) – niemals ein statisches Bild.
+3. **Klarer Text-Fokus oben:** Der aktuelle Satz steht **groß und kontrastreich oben**, und das **wichtigste Wort ist in der Akzentfarbe hervorgehoben**. Keine doppelten Untertitel unten, wenn der Satz bereits oben steht.
+4. **Eine Schrift, drei Farben:** Nutze im gesamten Video konsequent **nur eine Schriftart** (`Inter`) und **maximal drei Farben** (dunkler Hintergrund, heller Haupttext und eine kräftige Akzentfarbe für das wichtigste Wort und Highlights).
+5. **Visuelle Selbstkontrolle vor dem Final-Render:** Erstelle von jeder Szene mindestens ein Standbild (Screenshot/Frame), prüfe selbst kritisch, ob jeder Text scharf lesbar ist, nichts überlappt oder abgeschnitten wird, und korrigiere alle Fehler, bevor du das finale Video renderst.
+
+---
+
+### 1. Visueller Stil (2D-Szenen mit echten Personen – kein 3D)
+- **Stilisierte 2D-Charaktere & echte Szenen:** Nutze nicht nur abstrakte Karten, Diagramme oder Punkte! Zeichne in den meisten Szenen detaillierte **2D-Personen, ausdrucksstarke Silhouetten mit klarer Körpersprache, Gesichts-Umrisse, Hände, Menschenmengen und atmosphärische Schauplätze** (wie in modernen YouTube-Dokumentationen von Fern oder Vox).
+- **Kein billiges 3D:** Baue kein Low-Poly-3D und keine 3D-Charaktermodelle – nutze ausschließlich gestochen scharfe 2D-Vektorgrafiken/SVGs mit Lichtkanten, Schatten und Tiefenwirkung.
+- **Ergänzende Infografik-Elemente:** Nutze bei passenden Szenen Zeitstempel, Ortsangaben, Timeline-Balken, animierte Zähler (`AnimatedCounter`) oder Callout-Boxen mit Führungslinien als Ergänzung zu den 2D-Szenen.
+- **Tiefenwirkung in 2D:** Hebe das Hauptmotiv (z. B. die Hauptfigur) durch Abdunkeln/Unschärfe des Hintergrunds und einen klaren Fokus-Rahmen oder sanften Lichtschein hervor.
+
+### 2. Animation, Timing & Audio-Synchronisation
+- **Sanftes Easing:** Nutze niemals lineare, abgehackte Bewegungen, sondern weiche `ease-out` / `cubic-bezier`-Kurven und organische Spring-Animationen (z. B. leichte Atem-/Kopfbewegungen bei Figuren, Kamerafahrten, Lichtflackern).
+- **Menschliche, emotionale Stimme:** Nutze immer die natürlichste, ausdrucksstärkste verfügbare TTS-Stimme mit echten Pausen, Betonungen und passender Emotion – niemals monoton oder roboterhaft.
+- **Audio-First-Timing:** Richte die Dauer jeder Szene exakt an den Satzpausen und Betonungen des Voiceovers aus. Wichtige Highlights erscheinen genau auf das Wort des Sprechers.
+
+### 3. Code-Architektur & Pflicht-Workflow
+- **Saubere Trennung:** Trenne Storyboard/Timing (`scenes.ts` / `script.json`) strikt von den visuellen Komponenten (`CameraRig`, `CalloutLabel`, `TimelineHeader`, `AnimatedCounter`, `MapPin`).
+- **Ablauf bei jedem Video:**
+  1. Erstelle zuerst einen **Szenenplan** (Satz → Zeitstempel → konkrete 2D-Szene mit Personen/Handlung → Kamerabewegung) und prüfe auf Abwechslung.
+  2. Implementiere sauberen, modularen Code im bestehenden Repo-Setup.
+  3. Rendere **Standbilder jeder Szene**, prüfe Lesbarkeit, Abstände und Kontraste und führe mindestens einen **Polish-Durchlauf** durch, bevor du das finale Video ausgibst.
