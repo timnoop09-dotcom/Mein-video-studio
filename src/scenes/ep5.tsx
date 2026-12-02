@@ -388,27 +388,122 @@ export const SceneLie: React.FC<SceneProps> = ({wf, len}) => {
   );
 };
 
-/** E5 5.2 "Andre made it to the top... and he's completely alone." – five rank bars, his figure on the top one; the rest fade out. */
-export const SceneTopAlone: React.FC<SceneProps> = ({wf, len}) => {
+const Car: React.FC<{color: string; sport?: boolean}> = ({color, sport}) => (
+  <g>
+    <path d={sport ? 'M -230 0 L -215 -55 L -80 -70 L -20 -115 L 130 -115 L 180 -65 L 235 -55 L 240 0 Z' : 'M -240 0 L -230 -60 L -150 -70 L -100 -125 L 110 -125 L 160 -70 L 235 -62 L 245 0 Z'} fill={color} />
+    <path d={sport ? 'M -10 -105 L 120 -105 L 165 -70 L -60 -70 Z' : 'M -90 -115 L 100 -115 L 145 -72 L -135 -72 Z'} fill="#141018" />
+    <rect x={-245} y={-22} width={490} height={22} fill="#1a0a0e" />
+    <rect x={-245} y={-40} width={490} height={6} fill="#e8e0d0" opacity={0.7} />
+    {[-150, 150].map((x) => <g key={x}><circle cx={x} cy={8} r={38} fill="#0b0a0c" /><circle cx={x} cy={8} r={22} fill="#d8d0c2" /></g>)}
+  </g>
+);
+
+const Sparkle: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M 0 -30 L 6 -6 L 30 0 L 6 6 L 0 30 L -6 6 L -30 0 L -6 -6 Z" fill="#fff6c0" /></g>
+);
+
+/** E5 5.2 "A mansion... gold chains... five cars in the driveway." – the mansion lights up, Andre dripping in gold, five cars roll in. */
+export const SceneMansion: React.FC<SceneProps> = ({wf, len}) => {
   const f = useCurrentFrame();
-  const top = interpolate(f, [wf('top') - 4, wf('top') + 8], [0, 1], cl);
-  const alone = interpolate(f, [wf('alone') - 8, wf('alone') + 10], [0, 1], cl);
-  const zoom = interpolate(f, [0, len], [1, 0.8], io);
+  const {fps} = useVideoConfig();
+  const lights = interpolate(f, [wf('mansion') - 6, wf('mansion') + 6], [0, 1], cl);
+  const gold = interpolate(f, [wf('gold') - 4, wf('chains') + 4], [0, 1], cl);
+  const push = interpolate(f, [0, len], [1, 1.06]);
+  const cars = ['#c8202e', '#e8e0d0', '#141018', '#d8a83a', '#2a4a8a'];
   return (
-    <AbsoluteFill style={{background: '#06030a'}}>
+    <AbsoluteFill style={{background: 'linear-gradient(#2a1838, #c25a74 55%, #1a1218 55%)'}}>
       <svg width="1080" height="1920" viewBox="0 0 1080 1920">
-        <g transform={`translate(540 1200) scale(${zoom}) translate(-540 -1200)`}>
-          {[0, 1, 2, 3, 4].map((i) => {
-            const h = 180 + i * 140, x = 130 + i * 170;
-            const boss = i === 4;
-            return <rect key={i} x={x} y={1500 - h} width={140} height={h} rx={10} fill={boss ? T.yellow : C.yellow} opacity={boss ? 0.6 + 0.4 * top : 0.85 * (1 - alone) + 0.08} />;
+        <g transform={`translate(540 1300) scale(${push}) translate(-540 -1300)`}>
+          {/* mansion */}
+          <rect x={80} y={700} width={920} height={360} fill="#efe6d6" />
+          <polygon points="40,700 540,520 1040,700" fill="#d8c8b0" />
+          <rect x={380} y={640} width={320} height={420} fill="#f6efe2" />
+          <polygon points="360,640 540,560 720,640" fill="#e8dcc8" />
+          {[400, 470, 540, 610, 680].map((x) => <rect key={x} x={x - 12} y={660} width={24} height={400} fill="#fffaf0" stroke="#d8c8b0" strokeWidth={3} />)}
+          {[150, 260, 780, 890].map((x) => [760, 900].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width={70} height={100} fill="#ffcf7a" opacity={0.25 + 0.65 * lights} />))}
+          <rect x={500} y={900} width={80} height={160} fill="#8a5a3a" />
+          {[40, 1040].map((x) => <g key={x}><rect x={x - 10} y={500} width={20} height={560} fill="#2a1428" /><circle cx={x} cy={500} r={90} fill="#2a1428" /></g>)}
+          {/* driveway + five cars rolling in */}
+          <rect x={0} y={1060} width={1080} height={860} fill="#2a2228" />
+          {cars.map((c, i) => {
+            const pop = spring({frame: f - (wf('five') - 4) - i * 5, fps, config: {damping: 14}});
+            const row = i < 3 ? 0 : 1;
+            const x = row === 0 ? 430 + i * 300 : 560 + (i - 3) * 330;
+            const y = row === 0 ? 1190 : 1360;
+            return (
+              <g key={i} transform={`translate(${x + (1 - pop) * 900} ${y}) scale(0.62)`} opacity={pop}>
+                <Car color={c} sport={i % 2 === 0} />
+              </g>
+            );
           })}
-          {/* the figures who were with him on the way up, gone */}
-          {[0, 1, 2].map((i) => <g key={i} opacity={1 - alone}><Figure x={205 + i * 170} y={1500 - (180 + i * 140)} s={0.22} look={0} cap={i === 2 ? RAY.cap : undefined} jacket={i === 2 ? RAY.jacket : '#4a4a58'} /></g>)}
-          <Figure x={885} y={760} s={0.3} look={0} chain />
-          <ellipse cx={885} cy={600} rx={200} ry={260} fill={T.yellow} opacity={0.12 * top} />
+          {/* Andre up front, gold chain + watch */}
+          <g transform="translate(130 1840) scale(1.1)">
+            <Figure x={0} y={0} s={1} look={0.5} />
+            <path d="M -10 -470 Q 30 -400 75 -470" stroke={T.yellow} strokeWidth={14} fill="none" strokeDasharray="12 5" opacity={gold} />
+            <path d="M -20 -480 Q 30 -380 85 -480" stroke={T.yellow} strokeWidth={10} fill="none" strokeDasharray="10 5" opacity={gold} />
+            <rect x={45} y={-310} width={34} height={26} rx={6} fill={T.yellow} opacity={gold} />
+            {gold > 0.5 && <Sparkle x={40} y={-420} s={0.8 + 0.4 * Math.abs(Math.sin(f / 4))} />}
+            {gold > 0.5 && <Sparkle x={62} y={-300} s={0.5 + 0.3 * Math.abs(Math.sin(f / 3))} />}
+          </g>
         </g>
       </svg>
+    </AbsoluteFill>
+  );
+};
+
+/** E5 5.3 "Andre made it to the top... and he's completely alone." – endless dinner table full of cash and gold, every chair empty but his. */
+export const SceneTopAlone: React.FC<SceneProps> = ({wf, len}) => {
+  const f = useCurrentFrame();
+  const chandelier = interpolate(f, [wf('top') - 4, wf('top') + 8], [0.3, 1], cl);
+  const back = interpolate(f, [wf('completely') - 6, len], [1.55, 0.95], io);
+  return (
+    <AbsoluteFill style={{background: '#0e0810'}}>
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g transform={`translate(540 1150) scale(${back}) translate(-540 -1150)`}>
+          {/* room */}
+          <rect x={-400} y={300} width={1880} height={900} fill="#2a1a22" />
+          {Array.from({length: 9}, (_, i) => <rect key={i} x={-380 + i * 220} y={340} width={120} height={500} fill="#3a2430" stroke="#d8a83a" strokeWidth={4} opacity={0.8} />)}
+          <rect x={-400} y={1200} width={1880} height={900} fill="#3a2418" />
+          {/* chandelier */}
+          <line x1={540} y1={300} x2={540} y2={520} stroke="#d8a83a" strokeWidth={6} />
+          <path d="M 420 560 Q 540 470 660 560" stroke="#d8a83a" strokeWidth={10} fill="none" />
+          {[420, 480, 540, 600, 660].map((x) => <circle key={x} cx={x} cy={575} r={12} fill="#fff6d0" opacity={chandelier} />)}
+          <ellipse cx={540} cy={600} rx={420} ry={260} fill="#ffcf86" opacity={0.18 * chandelier} />
+          {/* long table in perspective */}
+          <polygon points="420,1000 660,1000 1060,1700 20,1700" fill="#5a2a1e" />
+          <polygon points="430,1000 650,1000 1030,1680 50,1680" fill="#e8dcc8" opacity={0.9} />
+          {/* cash stacks + gold on the table */}
+          {Array.from({length: 7}, (_, i) => {
+            const t = i / 6, y = 1040 + t * 560, sx = 0.35 + t * 0.75;
+            return (
+              <g key={i}>
+                <g transform={`translate(${540 - (140 + t * 300)} ${y}) scale(${sx})`}>{[0, 1, 2, 3].map((j) => <rect key={j} x={-55} y={-j * 14} width={110} height={40} fill="#86a873" stroke="#4f6b45" strokeWidth={3} />)}</g>
+                <g transform={`translate(${540 + (140 + t * 300)} ${y}) scale(${sx})`}><circle r={30} fill="#d8a83a" stroke="#a87a1a" strokeWidth={5} /><circle r={14} fill="none" stroke="#a87a1a" strokeWidth={4} /></g>
+              </g>
+            );
+          })}
+          {/* empty chairs along both sides */}
+          {Array.from({length: 6}, (_, i) => {
+            const t = (i + 0.5) / 6, y = 1030 + t * 600, sc = 0.4 + t * 0.8, dx = 170 + t * 380;
+            return [-1, 1].map((side) => (
+              <g key={`${i}${side}`} transform={`translate(${540 + side * dx} ${y}) scale(${sc})`}>
+                <rect x={-50} y={-200} width={100} height={200} rx={14} fill="#4a1a24" stroke="#d8a83a" strokeWidth={4} />
+              </g>
+            ));
+          })}
+          {/* Andre alone at the far end */}
+          <g transform="translate(540 1000) scale(0.42)">
+            <rect x={-90} y={-420} width={180} height={300} rx={20} fill="#6a1a24" stroke="#d8a83a" strokeWidth={8} />
+            <path d="M -80 0 Q -90 -260 0 -280 Q 90 -260 80 0 Z" fill={C.tan} />
+            <path d="M -40 -250 Q 0 -200 40 -250" stroke={T.yellow} strokeWidth={10} fill="none" />
+            <ellipse cx={0} cy={-330} rx={62} ry={70} fill={C.skin} />
+            <path d="M -64 -350 L -58 -470 Q 0 -486 58 -470 L 64 -350 Z" fill={C.hair} />
+            <ellipse cx={-22} cy={-328} rx={9} ry={4} fill="#f3e6d0" /><ellipse cx={22} cy={-328} rx={9} ry={4} fill="#f3e6d0" />
+            <circle cx={-22} cy={-326} r={4} fill="#1a0e0a" /><circle cx={22} cy={-326} r={4} fill="#1a0e0a" />
+          </g>
+        </g>
+      </svg>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%)'}} />
     </AbsoluteFill>
   );
 };

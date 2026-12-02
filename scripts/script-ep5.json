@@ -2,22 +2,172 @@
   "_format": "One entry per sentence = one scene: [text, pause after (s), speed]. Mark the key word: *yellow* or ~red~.",
   "_caption": "Rank 5 of 5 – was it worth it? 👀  #everyrank #80s #losangeles #aivideo #crimestory",
   "music": {
-    "chords": [[45, 57, 60, 64], [41, 53, 57, 60], [36, 48, 52, 55], [40, 52, 56, 59]],
-    "roots": [33, 29, 24, 28],
+    "chords": [
+      [
+        45,
+        57,
+        60,
+        64
+      ],
+      [
+        41,
+        53,
+        57,
+        60
+      ],
+      [
+        36,
+        48,
+        52,
+        55
+      ],
+      [
+        40,
+        52,
+        56,
+        59
+      ]
+    ],
+    "roots": [
+      33,
+      29,
+      24,
+      28
+    ],
     "quiet_clip": 2,
-    "siren": [3, 2],
+    "siren": [
+      3,
+      2
+    ],
     "beeps": null,
-    "shots": [[2, 1, [0.15, 0.35, 0.5, 0.75, 0.9, 1.15, 1.3]], [2, 2, "trigger"]]
+    "shots": [
+      [
+        2,
+        1,
+        [
+          0.15,
+          0.35,
+          0.5,
+          0.75,
+          0.9,
+          1.15,
+          1.3
+        ]
+      ],
+      [
+        2,
+        2,
+        "trigger"
+      ]
+    ]
   },
   "intro": [
-    ["Last time... Andre heard that Ray was talking to the ~police~.", 0.35, 0.95],
-    ["Now he reaches the top... rank *five*.", 0, 0.92]
+    [
+      "Last time... Andre heard that Ray was talking to the ~police~.",
+      0.35,
+      0.95
+    ],
+    [
+      "Now he reaches the top... rank *five*.",
+      0,
+      0.92
+    ]
   ],
   "clips": [
-    [["Rank five is the *boss*.", 0.35, 0.92], ["Andre controls every corner, every runner... every *dollar*.", 0.3, 1.0], ["And nobody climbs this high without making ~enemies~.", 0, 0.95]],
-    [["One night, Andre asks Ray to meet him at the old *schoolyard*.", 0.3, 1.0], ["The same place where they met in *second grade*.", 0.3, 0.95], ["Ray shows up... but somebody ~followed~ him.", 0, 0.92]],
-    [["Headlights flood the yard... and somebody ~shouts~.", 0.3, 0.95], ["Then the shooting ~starts~.", 0.4, 0.9], ["In the chaos, Andre pulls the trigger... and Ray goes ~down~.", 0, 0.9]],
-    [["Andre kneels next to Ray... but it's too ~late~.", 0.35, 0.88], ["The pistol he carried since he was seventeen... just took his *best friend*.", 0.35, 0.92], ["Sirens in the distance... and Andre ~runs~.", 0, 0.92]],
-    [["Weeks later he finds out... the rumor about Ray was a ~lie~.", 0.35, 0.92], ["Andre made it to the *top*... and he's completely alone.", 0.35, 0.92], ["Every rank costs something.", 0.3, 0.92], ["The last one cost him ~everything~.", 0, 0.85]]
+    [
+      [
+        "Rank five is the *boss*.",
+        0.35,
+        0.92
+      ],
+      [
+        "Andre controls every corner, every runner... every *dollar*.",
+        0.3,
+        1.0
+      ],
+      [
+        "And nobody climbs this high without making ~enemies~.",
+        0,
+        0.95
+      ]
+    ],
+    [
+      [
+        "One night, Andre asks Ray to meet him at the old *schoolyard*.",
+        0.3,
+        1.0
+      ],
+      [
+        "The same place where they met in *second grade*.",
+        0.3,
+        0.95
+      ],
+      [
+        "Ray shows up... but somebody ~followed~ him.",
+        0,
+        0.92
+      ]
+    ],
+    [
+      [
+        "Headlights flood the yard... and somebody ~shouts~.",
+        0.3,
+        0.95
+      ],
+      [
+        "Then the shooting ~starts~.",
+        0.4,
+        0.9
+      ],
+      [
+        "In the chaos, Andre pulls the trigger... and Ray goes ~down~.",
+        0,
+        0.9
+      ]
+    ],
+    [
+      [
+        "Andre kneels next to Ray... but it's too ~late~.",
+        0.35,
+        0.88
+      ],
+      [
+        "The pistol he carried since he was seventeen... just took his *best friend*.",
+        0.35,
+        0.92
+      ],
+      [
+        "Sirens in the distance... and Andre ~runs~.",
+        0,
+        0.92
+      ]
+    ],
+    [
+      [
+        "Weeks later he finds out... the rumor about Ray was a ~lie~.",
+        0.35,
+        0.92
+      ],
+      [
+        "A mansion... gold chains... five *cars* in the driveway.",
+        0.35,
+        0.95
+      ],
+      [
+        "Andre made it to the *top*... and he's completely alone.",
+        0.35,
+        0.92
+      ],
+      [
+        "Every rank costs something.",
+        0.3,
+        0.92
+      ],
+      [
+        "The last one cost him ~everything~.",
+        0,
+        0.85
+      ]
+    ]
   ]
 }

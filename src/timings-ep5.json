@@ -101,8 +101,8 @@
    ]
   },
   {
-   "duration": 10.363,
-   "frames": 339,
+   "duration": 13.778,
+   "frames": 442,
    "sentences": [
     {
      "text": "Weeks later he finds out... the rumor about Ray was a ~lie~.",
@@ -110,19 +110,24 @@
      "end": 3.223
     },
     {
-     "text": "Andre made it to the *top*... and he's completely alone.",
+     "text": "A mansion... gold chains... five *cars* in the driveway.",
      "start": 3.503,
-     "end": 6.437
+     "end": 6.639
+    },
+    {
+     "text": "Andre made it to the *top*... and he's completely alone.",
+     "start": 6.918,
+     "end": 9.853
     },
     {
      "text": "Every rank costs something.",
-     "start": 6.717,
-     "end": 8.201
+     "start": 10.133,
+     "end": 11.617
     },
     {
      "text": "The last one cost him ~everything~.",
-     "start": 8.441,
-     "end": 10.363
+     "start": 11.857,
+     "end": 13.778
     }
    ]
   }
