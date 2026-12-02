@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { C, FONT, bg, fg, red } from "../theme";
+import { C, FONT, amber, bg, fg, red } from "../theme";
 import { CameraRig } from "../components/CameraRig";
 import { Fog, Grade, Lantern, Moon, Sea } from "../components/Atmosphere";
 import { Stage } from "../components/Stage";
@@ -25,7 +25,8 @@ const Interior: React.FC<{ fireX?: number }> = ({ fireX = 180 }) => {
   const fl = flicker(f, 2);
   return (
     <g>
-      <rect x={-400} y={400} width={1900} height={1600} fill={fg(0.05)} />
+      <rect x={-400} y={400} width={1900} height={1600} fill={amber(0.06)} />
+      <ellipse cx={fireX} cy={1500} rx={1000 * fl} ry={900 * fl} fill="url(#halo)" opacity={0.55} />
       <ellipse cx={fireX} cy={1500} rx={900 * fl} ry={800 * fl} fill="url(#haloRed)" opacity={0.35} />
       {Array.from({ length: 24 }).map((_, i) => (
         <line key={i} x1={-400 + i * 80} y1={400} x2={-400 + i * 80} y2={1760} stroke={bg(0.6)} strokeWidth={4} />
@@ -127,7 +128,7 @@ export const RunScene: React.FC<SceneProps> = ({ dur, hl }) => {
         </Stage>
       </CameraRig>
       <AbsoluteFill style={{ background: fg(0.5 * Math.exp(-g / 3)) }} />
-      <Grade vignette={0.85} />
+      <Grade vignette={0.85} tone="warm" />
     </AbsoluteFill>
   );
 };
@@ -160,7 +161,7 @@ export const FireScene: React.FC<SceneProps> = ({ dur, hl }) => {
         </Stage>
       </CameraRig>
       <CalloutLabel at={hl + 4} x={64} y={730} tx={600} ty={915} label="THE FERRYMAN" sub="LEFT ON THE 23:40 FERRY" accent />
-      <Grade vignette={0.8} />
+      <Grade vignette={0.8} tone="warm" />
     </AbsoluteFill>
   );
 };
@@ -183,7 +184,7 @@ export const WhisperScene: React.FC<SceneProps> = ({ dur, hl }) => {
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         <VoiceCompare x={120} y={1640} w={840} match={tw(f, [10, hl], [0.3, 1])} redOn={redOn} labelA="YOUR VOICE" labelB={redOn > 0.5 ? "HIS VOICE · IDENTICAL" : "HIS VOICE"} />
       </svg>
-      <Grade vignette={0.85} pulse={redOn * Math.exp(-Math.max(0, f - hl) / 12)} />
+      <Grade vignette={0.85} tone="warm" pulse={redOn * Math.exp(-Math.max(0, f - hl) / 12)} />
     </AbsoluteFill>
   );
 };
@@ -205,7 +206,7 @@ export const ShadowScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <ShadowDefs />
           <Interior fireX={-200} />
           {/* bright firelit patch on the wall */}
-          <ellipse cx={560} cy={1150} rx={560} ry={720} fill={fg(0.26)} filter="url(#blur30)" />
+          <ellipse cx={560} cy={1150} rx={560} ry={720} fill={amber(0.3)} filter="url(#blur30)" />
           <ellipse cx={560} cy={1250} rx={600} ry={700} fill="url(#haloRed)" opacity={0.5} />
           {/* his human shadow fades as the true shape rises */}
           <g filter="url(#toShadow)" opacity={1 - morph}>
@@ -227,7 +228,7 @@ export const ShadowScene: React.FC<SceneProps> = ({ dur, hl }) => {
         </Stage>
       </CameraRig>
       {f > hl - 4 && <CalloutLabel at={hl} x={640} y={1500} tx={540 + (ex - 560) * camS} ty={960 + (ey - camY) * camS} label="HOOKED WICK" sub="THE ECHOWICK · M-07" accent />}
-      <Grade vignette={0.85} pulse={ember * Math.exp(-Math.max(0, f - hl) / 14)} />
+      <Grade vignette={0.85} tone="warm" pulse={ember * Math.exp(-Math.max(0, f - hl) / 14)} />
     </AbsoluteFill>
   );
 };

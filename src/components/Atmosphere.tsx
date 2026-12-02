@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, random, useCurrentFrame } from "remotion";
-import { C, bg, fg, red } from "../theme";
+import { C, amber, bg, fg, moon, red } from "../theme";
 import { flicker, wobble } from "../lib/anim";
 
 /** Shared SVG filters: rim light (light from upper-left), soft glow, blur levels. */
@@ -50,9 +50,14 @@ export const Defs: React.FC<{ id?: string }> = ({ id = "" }) => (
     <filter id={`blur12${id}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
     <filter id={`blur30${id}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
     <radialGradient id={`halo${id}`}>
-      <stop offset="0%" stopColor={C.fg} stopOpacity="0.55" />
-      <stop offset="35%" stopColor={C.fg} stopOpacity="0.16" />
-      <stop offset="100%" stopColor={C.fg} stopOpacity="0" />
+      <stop offset="0%" stopColor={C.amber} stopOpacity="0.7" />
+      <stop offset="35%" stopColor={C.amber} stopOpacity="0.2" />
+      <stop offset="100%" stopColor={C.amber} stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id={`haloCold${id}`}>
+      <stop offset="0%" stopColor={C.moon} stopOpacity="0.6" />
+      <stop offset="35%" stopColor={C.moon} stopOpacity="0.18" />
+      <stop offset="100%" stopColor={C.moon} stopOpacity="0" />
     </radialGradient>
     <radialGradient id={`haloRed${id}`}>
       <stop offset="0%" stopColor={C.red} stopOpacity="0.7" />
@@ -61,8 +66,8 @@ export const Defs: React.FC<{ id?: string }> = ({ id = "" }) => (
     </radialGradient>
     <linearGradient id={`sky${id}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stopColor={C.bg} />
-      <stop offset="60%" stopColor={C.fg} stopOpacity="0.07" />
-      <stop offset="100%" stopColor={C.fg} stopOpacity="0.13" />
+      <stop offset="55%" stopColor={C.moon} stopOpacity="0.13" />
+      <stop offset="100%" stopColor={C.moon} stopOpacity="0.24" />
     </linearGradient>
   </defs>
 );
@@ -93,7 +98,7 @@ export const Fog: React.FC<{ density?: number; seed?: number; y?: number; height
           const x = ((r2 * 1800 + f * (0.6 + r * 1.4) * speed) % 2000) - 460;
           const yy = y + (r - 0.5) * height + wobble(f, i + seed, 0.5) * 30;
           return (
-            <ellipse key={i} cx={x} cy={yy} rx={w} ry={w * (0.22 + r2 * 0.12)} fill={C.fg} opacity={Math.min(0.5, density * (0.09 + r2 * 0.1))} />
+            <ellipse key={i} cx={x} cy={yy} rx={w} ry={w * (0.22 + r2 * 0.12)} fill={C.moon} opacity={Math.min(0.6, density * (0.11 + r2 * 0.12))} />
           );
         })}
       </g>
@@ -102,11 +107,19 @@ export const Fog: React.FC<{ density?: number; seed?: number; y?: number; height
 };
 
 /** Film grain + vignette + optional red heartbeat pulse. Always on top. */
-export const Grade: React.FC<{ vignette?: number; pulse?: number }> = ({ vignette = 0.75, pulse = 0 }) => {
+export const Grade: React.FC<{ vignette?: number; pulse?: number; tone?: "cold" | "warm" }> = ({ vignette = 0.75, pulse = 0, tone = "cold" }) => {
   const f = useCurrentFrame();
   const seed = Math.floor(f / 2);
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill
+        style={{
+          background:
+            tone === "warm"
+              ? `radial-gradient(ellipse 90% 60% at 30% 85%, ${amber(0.16)} 0%, ${amber(0)} 70%)`
+              : `linear-gradient(180deg, ${moon(0)} 25%, ${moon(0.08)} 60%, ${moon(0.04)} 100%)`,
+        }}
+      />
       <AbsoluteFill
         style={{
           background: `radial-gradient(ellipse 75% 60% at 50% 55%, ${bg(0)} 40%, ${bg(vignette)} 100%)`,
@@ -139,7 +152,7 @@ export const Lantern: React.FC<{ x: number; y: number; scale?: number; lit?: num
 }) => {
   const f = useCurrentFrame();
   const fl = flicker(f, seed) * lit;
-  const col = isRed ? C.red : C.fg;
+  const col = isRed ? C.red : C.amber;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       {lit > 0.01 && <circle cx={0} cy={-118} r={150 * fl} fill={isRed ? "url(#haloRed)" : "url(#halo)"} opacity={fl} />}
@@ -157,7 +170,7 @@ export const Lantern: React.FC<{ x: number; y: number; scale?: number; lit?: num
       {lit > 0.05 && (
         <path
           d={`M0 ${-106} C -7 -116 -4 -126 ${0 + Math.sin(f * 0.7 + seed) * 2} ${-136 - 4 * fl} C 4 -126 7 -116 0 -106 Z`}
-          fill={isRed ? C.fg : C.fg}
+          fill={isRed ? C.fg : "#FFE3A3"}
           opacity={fl}
         />
       )}
@@ -184,14 +197,14 @@ export const Sea: React.FC<{ y: number; h?: number; opacity?: number }> = ({ y, 
   const f = useCurrentFrame();
   return (
     <g opacity={opacity}>
-      <rect x={-600} y={y} width={2400} height={h} fill={fg(0.035)} />
+      <rect x={-600} y={y} width={2400} height={h} fill={moon(0.07)} />
       {Array.from({ length: 10 }).map((_, i) => {
         const yy = y + 12 + i * i * 4.5;
         const amp = 3 + i * 0.8;
         const ph = f * (0.04 + i * 0.006) + i;
         let d = `M -600 ${yy}`;
         for (let xx = -600; xx <= 1800; xx += 60) d += ` L ${xx} ${yy + Math.sin(xx * 0.012 + ph) * amp}`;
-        return <path key={i} d={d} fill="none" stroke={fg(0.05 + i * 0.012)} strokeWidth={1.5 + i * 0.25} />;
+        return <path key={i} d={d} fill="none" stroke={moon(0.08 + i * 0.02)} strokeWidth={1.5 + i * 0.25} />;
       })}
     </g>
   );
@@ -199,8 +212,10 @@ export const Sea: React.FC<{ y: number; h?: number; opacity?: number }> = ({ y, 
 
 export const Moon: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 70 }) => (
   <g>
-    <circle cx={x} cy={y} r={r * 3.2} fill="url(#halo)" opacity={0.5} />
-    <circle cx={x} cy={y} r={r} fill={fg(0.85)} />
-    <circle cx={x + r * 0.35} cy={y - r * 0.15} r={r * 0.92} fill={C.bg} opacity={0.88} />
+    <circle cx={x} cy={y} r={r * 3.6} fill="url(#haloCold)" opacity={0.85} />
+    <circle cx={x} cy={y} r={r} fill={moon(1)} />
+    <circle cx={x - r * 0.15} cy={y - r * 0.15} r={r * 0.8} fill={fg(0.35)} />
+    <circle cx={x + r * 0.3} cy={y + r * 0.2} r={r * 0.22} fill={moon(0.9)} />
+    <circle cx={x - r * 0.35} cy={y + r * 0.35} r={r * 0.14} fill={moon(0.9)} />
   </g>
 );

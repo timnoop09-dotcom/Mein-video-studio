@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { C, FONT, bg, fg, red } from "../theme";
+import { C, FONT, bg, fg, moon, red } from "../theme";
 import { CameraRig } from "../components/CameraRig";
 import { Defs, Fog, Grade } from "../components/Atmosphere";
 import { MonsterIcon } from "../components/MonsterIcons";
@@ -25,7 +25,7 @@ const Wheel: React.FC<{ angle: number; lock: number; winner: number; ghost?: num
       const [x0, y0] = pt(a0, R);
       const [x1, y1] = pt(a1, R);
       const isW = i === winner;
-      const fill = isW && lock > 0 ? red(0.25 + 0.65 * lock) : i % 2 ? fg(0.1) : fg(0.045);
+      const fill = isW && lock > 0 ? red(0.25 + 0.65 * lock) : i % 2 ? moon(0.16) : fg(0.045);
       return (
         <g key={m.code}>
           <path d={`M0 0 L ${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1} Z`} fill={fill} stroke={fg(0.55)} strokeWidth={3} />
@@ -87,7 +87,8 @@ export const WheelScene: React.FC<SceneProps> = ({ dur, abs }) => {
           <g opacity={tw(f, [riseL, riseL + 20], [0, 0.9])}>
             <Echowick x={540 - 160 * 0.75} y={1980 - tw(f, [riseL, riseL + 40], [0, 260])} scale={1.35} ember={1} />
           </g>
-          <circle cx={CX} cy={CY} r={R + 60} fill="url(#halo)" opacity={0.35 * appear} />
+          <circle cx={CX} cy={CY} r={R + 160} fill="url(#haloCold)" opacity={0.6 * appear} />
+          <circle cx={CX} cy={CY} r={R + 60} fill="url(#haloRed)" opacity={0.35 * appear * (0.6 + 0.4 * lock)} />
           <g opacity={appear} transform={`translate(${CX} ${CY}) scale(${0.85 + 0.15 * appear}) translate(${-CX} ${-CY})`}>
             <circle cx={CX} cy={CY} r={R + 26} fill={C.bg} stroke={fg(0.7)} strokeWidth={5} />
             {/* rim studs */}

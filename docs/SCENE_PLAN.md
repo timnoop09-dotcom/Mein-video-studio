@@ -2,7 +2,7 @@
 
 Audio-first: every sentence is synthesized first (`tts/generate_voice.py`), scene lengths come from the voice, and highlights land on the spoken key word.
 
-**Voice:** Kokoro-82M (local ONNX, voice `af_heart`), per-chunk speed + hand-placed pauses for tension. **Palette:** `#090A0F` · `#F8FAFC` · `#DC2626`. **Font:** Inter.
+**Voice:** Kokoro-82M (local ONNX, voice `af_heart`), per-chunk speed + hand-placed pauses for tension. **Palette:** `#090A0F` background · `#F8FAFC` text · `#DC2626` accent (key word, monster, highlights). Added on request for more colour: `#F5A524` warm amber (lanterns, fire, cabin light) and `#8FB3E0` cold moonlight (sky, fog, sea, moon). Text stays white + red only. **Font:** Inter.
 
 ## Opening wheel — 10 original monsters
 

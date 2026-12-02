@@ -12,7 +12,7 @@ const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const composition = await selectComposition({ serveUrl, id: "Lanternwake", browserExecutable });
 for (const s of timing.scenes) {
-  if (only && !s.id.includes(only)) continue;
+  if (only && !only.split(",").some((o) => s.id.includes(o))) continue;
   const frames = {
     a: s.start + Math.round(s.duration * 0.3),
     b: Math.min(s.start + s.duration - 3, s.start + s.highlightFrame + 10),

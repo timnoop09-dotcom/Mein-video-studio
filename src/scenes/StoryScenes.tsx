@@ -118,6 +118,7 @@ export const FerrymanScene: React.FC<SceneProps> = ({ dur, hl }) => {
         <Stage>
           {/* ferry office wall + window + hanging lamp */}
           <rect x={-300} y={700} width={1700} height={1300} fill={fg(0.04)} />
+          <ellipse cx={480} cy={950} rx={700} ry={600} fill="url(#halo)" opacity={0.45} />
           {Array.from({ length: 22 }).map((_, i) => (
             <line key={i} x1={-300 + i * 80} y1={700} x2={-300 + i * 80} y2={1700} stroke={fg(0.05)} strokeWidth={3} />
           ))}
@@ -145,7 +146,7 @@ export const FerrymanScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 600 + i * 110 + ((f * 37 + i * 53) % 90), height: 3, background: fg(0.4 * rewind) }} />
         ))}
       <TimelineHeader time="EARLIER · 21:10" place="FERRY OFFICE" at={2} y={1740} />
-      <Grade vignette={0.85} />
+      <Grade vignette={0.85} tone="warm" />
     </AbsoluteFill>
   );
 };
@@ -193,8 +194,8 @@ export const Rule2Scene: React.FC<SceneProps> = ({ dur, hl }) => {
       <CameraRig keys={[{ f: 0, s: 1.0, x: 540, y: 1250 }, { f: hl, s: 1.08, x: 540, y: 1240 }, { f: dur, s: 1.14, x: 560, y: 1240 }]}>
         <Stage>
           <Sky />
-          <circle cx={250} cy={1290} r={430} fill="url(#halo)" opacity={0.75} />
-          <circle cx={830} cy={1290} r={430} fill={redOn > 0.5 ? "url(#haloRed)" : "url(#halo)"} opacity={0.75 * dbl} />
+          <circle cx={250} cy={1290} r={430} fill="url(#haloCold)" opacity={0.85} />
+          <circle cx={830} cy={1290} r={430} fill={redOn > 0.5 ? "url(#haloRed)" : "url(#haloCold)"} opacity={0.85 * dbl} />
           <rect x={-300} y={1560} width={1700} height={1000} fill={C.bg} />
           <line x1={-300} y1={1560} x2={1400} y2={1560} stroke={fg(0.3)} strokeWidth={3} />
           <Wanderer x={250} y={1560} scale={1.2} breath={breathOf(f)} />

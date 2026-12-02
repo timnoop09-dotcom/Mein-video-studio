@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { C, FONT, bg, fg, red } from "../theme";
+import { C, FONT, amber, bg, fg, red } from "../theme";
 import { flicker, wobble } from "../lib/anim";
 
 /** Lonely cliff cabin. window 0..1 = glow, door 0..1 = open amount. Origin at ground centre. */
@@ -9,7 +9,7 @@ export const Cabin: React.FC<{ x: number; y: number; scale?: number; window?: nu
   const fl = flicker(f, 4) * window;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      {window > 0.01 && <ellipse cx={-70} cy={-150} rx={300 * fl} ry={220 * fl} fill="url(#halo)" opacity={0.9 * fl} />}
+      {window > 0.01 && <ellipse cx={-70} cy={-150} rx={300 * fl} ry={220 * fl} fill="url(#halo)" opacity={1.3 * fl} />}
       <g filter="url(#rim)">
         {/* chimney */}
         <rect x={90} y={-390} width={46} height={120} fill={C.bg} />
@@ -22,7 +22,7 @@ export const Cabin: React.FC<{ x: number; y: number; scale?: number; window?: nu
       ))}
       <path d="M -250 -256 L 0 -414 L 250 -256" stroke={fg(0.3)} strokeWidth={4} fill="none" />
       {/* window */}
-      <rect x={-150} y={-200} width={130} height={110} fill={fg(0.08 + 0.85 * fl)} stroke={fg(0.5)} strokeWidth={6} />
+      <rect x={-150} y={-200} width={130} height={110} fill={amber(0.08 + 0.85 * fl)} stroke={fg(0.5)} strokeWidth={6} />
       <line x1={-85} y1={-200} x2={-85} y2={-90} stroke={C.bg} strokeWidth={8} />
       <line x1={-150} y1={-145} x2={-20} y2={-145} stroke={C.bg} strokeWidth={8} />
       {/* door */}
@@ -93,8 +93,10 @@ export const Fire: React.FC<{ x: number; y: number; scale?: number }> = ({ x, y,
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <ellipse cx={0} cy={-60} rx={260} ry={200} fill="url(#haloRed)" opacity={0.8 + 0.2 * Math.sin(f * 0.7)} />
+      <ellipse cx={0} cy={-80} rx={340} ry={260} fill="url(#halo)" opacity={0.6 + 0.15 * Math.sin(f * 0.9)} />
       {[0, 1, 2].map((i) => flame(i, 170 - Math.abs(i - 1) * 50, red(0.95), 40))}
-      {[0, 1, 2].map((i) => flame(i, 90 - Math.abs(i - 1) * 30, fg(0.85), 18))}
+      {[0, 1, 2].map((i) => flame(i, 120 - Math.abs(i - 1) * 35, amber(0.95), 28))}
+      {[0, 1, 2].map((i) => flame(i, 60 - Math.abs(i - 1) * 20, fg(0.9), 12))}
       <path d="M -110 4 L 110 -10 M -100 -8 L 100 6" stroke={C.bg} strokeWidth={22} strokeLinecap="round" />
     </g>
   );
