@@ -10,7 +10,7 @@
       "am_onyx": 0.4
     },
     "lang": "en-us",
-    "speedScale": 1.12,
+    "speedScale": 1.17,
     "pitch": 0.917
   },
   "wheel": {
@@ -80,6 +80,10 @@
       0.5
     ],
     [
+      "s02b_fried",
+      0.75
+    ],
+    [
       "s03_road",
       0.35
     ],
@@ -125,13 +129,15 @@
       "chunks": [
         {
           "t": "The wheel turns again...",
-          "speed": 0.88,
-          "pause": 0.2
+          "speed": 0.85,
+          "pause": 0.2,
+          "emo": "intense:0.4"
         },
         {
           "t": "tonight.",
-          "speed": 0.86,
-          "pause": 0.35
+          "speed": 0.82,
+          "pause": 0.35,
+          "emo": "whisper:0.7"
         }
       ],
       "leadIn": 0.35,
@@ -156,12 +162,13 @@
         {
           "t": "Ten monsters...",
           "speed": 0.9,
-          "pause": 0.45
+          "pause": 0.32
         },
         {
           "t": "one empty cage.",
-          "speed": 0.84,
-          "pause": 0.4
+          "speed": 0.82,
+          "pause": 0.32,
+          "emo": "whisper:0.6"
         }
       ],
       "leadIn": 0.1,
@@ -181,13 +188,16 @@
       "chunks": [
         {
           "t": "This time...",
-          "speed": 0.86,
-          "pause": 0.5
+          "speed": 0.84,
+          "pause": 0.37,
+          "emo": "tremble:0.5",
+          "breath": true
         },
         {
           "t": "it's the Mothwife.",
-          "speed": 0.8,
-          "pause": 0.85
+          "speed": 0.78,
+          "pause": 0.35,
+          "emo": "intense:0.8"
         }
       ],
       "leadIn": 0.15,
@@ -200,6 +210,38 @@
       "plan": "Wheel crawls to M-03, segment floods red, the Mothwife rises behind the wheel, wings opening."
     },
     {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "leadIn": 0.05,
+      "plan": "Verdict line right after the lock: red flash, camera punch-in on the Mothwife, rising embers; crackle sizzle + boom on 'fried'.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.82,
+          "pause": 0.12,
+          "emo": "intense:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.72,
+          "pause": 0.67,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ]
+    },
+    {
       "id": "s03_road",
       "visual": "mw_road",
       "text": "Your car dies on Route Nine, just before midnight.",
@@ -207,13 +249,15 @@
       "chunks": [
         {
           "t": "Your car dies on Route Nine,",
-          "speed": 0.92,
-          "pause": 0.2
+          "speed": 0.96,
+          "pause": 0.2,
+          "emo": "tremble:0.3"
         },
         {
           "t": "just before midnight.",
-          "speed": 0.9,
-          "pause": 0.45
+          "speed": 0.86,
+          "pause": 0.32,
+          "emo": "whisper:0.4"
         }
       ],
       "leadIn": 0.2,
@@ -245,7 +289,7 @@
         {
           "t": "is the Starlite Motel.",
           "speed": 0.9,
-          "pause": 0.4
+          "pause": 0.32
         }
       ],
       "leadIn": 0.1,
@@ -266,13 +310,14 @@
       "chunks": [
         {
           "t": "The night clerk slides you a key...",
-          "speed": 0.9,
+          "speed": 0.92,
           "pause": 0.35
         },
         {
           "t": "and a rule.",
-          "speed": 0.84,
-          "pause": 0.4
+          "speed": 0.8,
+          "pause": 0.32,
+          "emo": "whisper:0.6"
         }
       ],
       "leadIn": 0.1,
@@ -293,12 +338,14 @@
         {
           "t": "At midnight,",
           "speed": 0.9,
-          "pause": 0.2
+          "pause": 0.2,
+          "emo": "intense:0.4"
         },
         {
           "t": "turn off every light in your room.",
-          "speed": 0.88,
-          "pause": 0.4
+          "speed": 0.9,
+          "pause": 0.32,
+          "emo": "intense:0.3"
         }
       ],
       "leadIn": 0.1,
@@ -322,13 +369,15 @@
       "chunks": [
         {
           "t": "And never open the door...",
-          "speed": 0.86,
-          "pause": 0.3
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "intense:0.7"
         },
         {
           "t": "no matter who knocks.",
-          "speed": 0.88,
-          "pause": 0.45
+          "speed": 0.86,
+          "pause": 0.37,
+          "emo": "whisper:0.8"
         }
       ],
       "leadIn": 0.1,
@@ -353,13 +402,15 @@
       "chunks": [
         {
           "t": "At twelve, you flip the switch.",
-          "speed": 0.92,
-          "pause": 0.35
+          "speed": 0.95,
+          "pause": 0.37
         },
         {
           "t": "Darkness.",
-          "speed": 0.78,
-          "pause": 0.5
+          "speed": 0.74,
+          "pause": 0.42,
+          "emo": "whisper:0.9",
+          "breath": true
         }
       ],
       "leadIn": 0.1,
@@ -380,12 +431,14 @@
         {
           "t": "Outside,",
           "speed": 0.9,
-          "pause": 0.2
+          "pause": 0.2,
+          "emo": "whisper:0.4"
         },
         {
           "t": "the neon sign begins to flicker.",
-          "speed": 0.9,
-          "pause": 0.4
+          "speed": 0.92,
+          "pause": 0.32,
+          "emo": "tremble:0.4"
         }
       ],
       "leadIn": 0.1,
@@ -407,13 +460,15 @@
       "chunks": [
         {
           "t": "Hundreds of moths...",
-          "speed": 0.9,
-          "pause": 0.25
+          "speed": 0.92,
+          "pause": 0.25,
+          "emo": "tremble:0.6"
         },
         {
           "t": "cover your window.",
           "speed": 0.9,
-          "pause": 0.4
+          "pause": 0.32,
+          "emo": "tremble:0.6"
         }
       ],
       "leadIn": 0.1,
@@ -434,13 +489,16 @@
       "chunks": [
         {
           "t": "Then something soft...",
-          "speed": 0.9,
-          "pause": 0.3
+          "speed": 0.86,
+          "pause": 0.3,
+          "emo": "whisper:0.9",
+          "breath": true
         },
         {
           "t": "brushes the glass.",
-          "speed": 0.86,
-          "pause": 0.45
+          "speed": 0.84,
+          "pause": 0.37,
+          "emo": "whisper:0.9+tremble:0.5"
         }
       ],
       "leadIn": 0.1,
@@ -460,13 +518,15 @@
       "chunks": [
         {
           "t": "A shadow...",
-          "speed": 0.88,
-          "pause": 0.3
+          "speed": 0.86,
+          "pause": 0.3,
+          "emo": "tremble:0.7"
         },
         {
           "t": "with wings as wide as the door.",
-          "speed": 0.88,
-          "pause": 0.45
+          "speed": 0.9,
+          "pause": 0.37,
+          "emo": "tremble:0.8"
         }
       ],
       "leadIn": 0.1,
@@ -487,13 +547,16 @@
       "chunks": [
         {
           "t": "Then...",
-          "speed": 0.86,
-          "pause": 0.55
+          "speed": 0.84,
+          "pause": 0.47,
+          "emo": "whisper:0.9",
+          "breath": true
         },
         {
-          "t": "a knock.",
+          "t": "a knock!",
           "speed": 0.8,
-          "pause": 0.7
+          "pause": 0.57,
+          "emo": "intense:1.0"
         }
       ],
       "leadIn": 0.1,
@@ -514,13 +577,15 @@
       "chunks": [
         {
           "t": "It's the clerk's voice,",
-          "speed": 0.92,
-          "pause": 0.2
+          "speed": 1.0,
+          "pause": 0.15,
+          "emo": "tremble:0.6"
         },
         {
-          "t": "begging you to open up.",
-          "speed": 0.94,
-          "pause": 0.45
+          "t": "begging you to open up!",
+          "speed": 1.02,
+          "pause": 0.37,
+          "emo": "intense:0.6+tremble:0.7"
         }
       ],
       "leadIn": 0.1,
@@ -546,12 +611,15 @@
         {
           "t": "You remember the rule.",
           "speed": 0.9,
-          "pause": 0.3
+          "pause": 0.37,
+          "emo": "whisper:0.6"
         },
         {
           "t": "You stay perfectly still.",
-          "speed": 0.84,
-          "pause": 0.5
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:1.0+tremble:0.6",
+          "breath": true
         }
       ],
       "leadIn": 0.1,
@@ -571,13 +639,15 @@
       "chunks": [
         {
           "t": "The knocking stops.",
-          "speed": 0.9,
-          "pause": 0.35
+          "speed": 0.88,
+          "pause": 0.35,
+          "emo": "whisper:0.5"
         },
         {
           "t": "At dawn, the sign goes dark.",
           "speed": 0.9,
-          "pause": 0.45
+          "pause": 0.37,
+          "breath": true
         }
       ],
       "leadIn": 0.1,
@@ -598,7 +668,7 @@
         {
           "t": "You finally switch on the lamp.",
           "speed": 0.9,
-          "pause": 0.45
+          "pause": 0.37
         }
       ],
       "leadIn": 0.1,
@@ -622,13 +692,15 @@
       "chunks": [
         {
           "t": "Dust is drifting down...",
-          "speed": 0.88,
-          "pause": 0.35
+          "speed": 0.86,
+          "pause": 0.35,
+          "emo": "tremble:0.5"
         },
         {
           "t": "from the ceiling.",
-          "speed": 0.82,
-          "pause": 0.5
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.8+tremble:0.5"
         }
       ],
       "leadIn": 0.1,
@@ -649,13 +721,16 @@
       "chunks": [
         {
           "t": "She has been above you...",
-          "speed": 0.84,
-          "pause": 0.25
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "whisper:0.8+tremble:0.7",
+          "breath": true
         },
         {
           "t": "all night.",
-          "speed": 0.76,
-          "pause": 0.7
+          "speed": 0.74,
+          "pause": 0.62,
+          "emo": "intense:1.0"
         }
       ],
       "leadIn": 0.1,
@@ -676,12 +751,14 @@
         {
           "t": "The woman at the desk...",
           "speed": 0.86,
-          "pause": 0.3
+          "pause": 0.3,
+          "emo": "tremble:0.4"
         },
         {
           "t": "was never the clerk.",
-          "speed": 0.82,
-          "pause": 0.5
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "intense:0.8"
         }
       ],
       "leadIn": 0.2,
@@ -706,12 +783,14 @@
         {
           "t": "The real one...",
           "speed": 0.84,
-          "pause": 0.3
+          "pause": 0.3,
+          "emo": "whisper:0.6"
         },
         {
           "t": "was the knock you didn't answer.",
           "speed": 0.8,
-          "pause": 1.9
+          "pause": 1.7,
+          "emo": "whisper:0.7+tremble:0.6"
         }
       ],
       "leadIn": 0.1,

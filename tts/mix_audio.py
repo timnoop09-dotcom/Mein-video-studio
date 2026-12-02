@@ -255,6 +255,19 @@ def s_sting():
     return norm(reverb(x, 3, 0.45), 1)
 
 
+def s_sizzle(d=1.6):
+    """'fried': hot crackle burst — dense pops over a hissing bed, decaying."""
+    t = tt(d)
+    hiss = band(noise(d), 3000, 9000) * np.exp(-t * 2.2) * 0.35
+    pops = np.zeros(len(t))
+    for _ in range(140):
+        i = int(rng.uniform(0, 0.8) ** 1.8 * len(t))
+        k = int(SR * rng.uniform(0.0008, 0.003))
+        pops[i:i + k] += rng.uniform(-1, 1) * np.exp(-np.arange(min(k, len(t) - i)) / (k / 4))
+    x = hiss + band(pops, 900, 8000)
+    return norm(fade(x, 0.002, 0.3), 1)
+
+
 def s_drone_end():
     d = TOTAL - TIMING["scenes"][-1]["start"] / FPS + 0.5
     t = tt(d)
@@ -410,6 +423,7 @@ MAKERS = {
     "key": lambda c: (s_key(), 0.5), "flutter": lambda c: (s_flutter(c.get("dur", 3)), 0.35),
     "brush": lambda c: (s_brush(), 0.6), "birds": lambda c: (s_birds(), 0.5),
     "dust": lambda c: (s_dust(c.get("dur", 3)), 0.4),
+    "sizzle": lambda c: (s_sizzle(), 0.45),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):

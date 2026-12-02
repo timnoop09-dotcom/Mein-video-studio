@@ -42,6 +42,83 @@ def trim(x: np.ndarray, thresh=0.012, pad=0.03) -> np.ndarray:
     return x[a:b]
 
 
+# ------------------------------------------------------------------ emotion DSP
+# Kokoro has no emotion control, so each chunk can carry an "emo" tag that is
+# rendered as performance: whisper (breathy, soft), tremble (fearful vibrato +
+# tremolo), intense (pushed, slightly gritty), and optional audible breaths.
+RNG = np.random.default_rng(7)
+
+
+def fft_band(x: np.ndarray, lo=None, hi=None) -> np.ndarray:
+    X = np.fft.rfft(x)
+    fr = np.fft.rfftfreq(len(x), 1 / SR)
+    m = np.ones_like(fr)
+    if lo:
+        m *= 1 / (1 + (lo / np.maximum(fr, 1)) ** 4)
+    if hi:
+        m *= 1 / (1 + (fr / hi) ** 4)
+    return np.fft.irfft(X * m, len(x)).astype(np.float32)
+
+
+def envelope(x: np.ndarray, ms=12) -> np.ndarray:
+    k = max(1, int(SR * ms / 1000))
+    return np.convolve(np.abs(x), np.ones(k) / k, mode="same").astype(np.float32)
+
+
+def rms(x):
+    return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
+
+
+def emo_whisper(x, amount=1.0):
+    r = rms(x)
+    air = fft_band(RNG.standard_normal(len(x)).astype(np.float32), 1200, 6500) * envelope(fft_band(x, 900))
+    air *= (r * 0.9) / rms(air)
+    thin = fft_band(x, 160)  # drop chest resonance
+    y = (1 - 0.45 * amount) * thin + 0.55 * amount * air
+    return y * (r / rms(y)) * (1 - 0.35 * amount)  # softer, but compressor keeps it audible
+
+
+def emo_tremble(x, amount=1.0):
+    n = np.arange(len(x), dtype=np.float32)
+    t = n / SR
+    rate = 5.6
+    drift = 1 + 0.25 * np.sin(2 * np.pi * 0.7 * t)  # unsteady, like a shaky breath
+    A = 0.014 * amount * SR / (2 * np.pi * rate)
+    y = np.interp(n - A * (1 + np.sin(2 * np.pi * rate * t * drift)), n, x).astype(np.float32)
+    trem = 1 - 0.13 * amount * (0.5 + 0.5 * np.sin(2 * np.pi * 6.4 * t + 1.1))
+    return y * trem
+
+
+def emo_intense(x, amount=1.0):
+    r = rms(x)
+    y = np.tanh(x / (np.abs(x).max() + 1e-9) * (1.6 + 1.4 * amount))
+    y = y + 0.25 * amount * fft_band(y, 1800, 5000)  # presence: pushed delivery
+    return y * (r * (1 + 0.35 * amount) / rms(y))
+
+
+def breath(ref_rms: float, d=0.42) -> np.ndarray:
+    n = int(d * SR)
+    t = np.linspace(0, 1, n, dtype=np.float32)
+    shape = np.sin(np.pi * np.clip(t * 1.15, 0, 1)) ** 2 * (0.6 + 0.4 * t)
+    nz = fft_band(RNG.standard_normal(n).astype(np.float32), 500, 3200)
+    nz += 0.4 * fft_band(RNG.standard_normal(n).astype(np.float32), 2500, 7000)
+    b = nz * shape
+    return (b * (ref_rms * 0.22) / rms(b)).astype(np.float32)
+
+
+def perform(audio: np.ndarray, ch: dict) -> np.ndarray:
+    for tag in ch.get("emo", "").split("+"):
+        name, _, amt = tag.partition(":")
+        a = float(amt) if amt else 1.0
+        if name == "whisper":
+            audio = emo_whisper(audio, a)
+        elif name == "tremble":
+            audio = emo_tremble(audio, a)
+        elif name == "intense":
+            audio = emo_intense(audio, a)
+    return audio.astype(np.float32)
+
+
 def norm_word(w: str) -> str:
     return re.sub(r"[^a-z']", "", w.lower())
 
@@ -71,6 +148,15 @@ for scene in SCRIPT["scenes"]:
             assert sr == SR
             audio = trim(audio.astype(np.float32))
             sf.write(cpath, audio, SR)
+        audio = perform(audio, ch)
+        if ch.get("breath"):
+            b = breath(rms(audio))
+            prev = pieces[-1]
+            if not prev.any() and len(prev) >= len(b) + int(0.06 * SR):
+                prev[-len(b):] += b  # breathe inside the previous pause: no extra time
+            else:
+                pieces.append(b)
+                t += len(b) / SR
         dur = len(audio) / SR
         chunks_out.append({"text": ch["t"], "start": round(t, 3), "end": round(t + dur, 3)})
         # highlight word timing: proportional position of the word's centre inside the chunk
