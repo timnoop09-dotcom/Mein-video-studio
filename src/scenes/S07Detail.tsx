@@ -4,7 +4,7 @@ import { Scene, sec, YOU, CLOCK_POS } from "../scenes";
 import { Shell, YouLabel, FocusDim } from "./Shell";
 import { CameraRig, useCam } from "../components/CameraRig";
 import { FloorPlan } from "../components/FloorPlan";
-import { PersonDot } from "../components/PersonDot";
+import { Figure } from "../components/Figure";
 import { CalloutLabel } from "../components/CalloutLabel";
 import { C, FONT, bgA, fgA, prog } from "../theme";
 
@@ -35,7 +35,7 @@ export const S07Detail: React.FC<{ scene: Scene }> = ({ scene }) => {
   const stage = (
     <CameraRig keys={scene.camera}>
       <FloorPlan clockAlert={alert} lights={0.7} labels={false} />
-      <PersonDot x={YOU.x} y={YOU.y} you />
+      <Figure x={YOU.x} y={YOU.y} variant="you" />
       <YouLabel x={YOU.x} y={YOU.y} />
       <FocusDim id="fd7" x={CLOCK_POS.x} y={CLOCK_POS.y} r={70} amount={prog(frame, sec(b.zoom), 30) * 0.8} />
       <CalloutLabel x={CLOCK_POS.x + 62} y={CLOCK_POS.y} dx={120} dy={-170} label="TUNNEL CLOCK" sub="ABOVE TRACKS" appear={10} vanish={sec(b.zoom) + 10} />

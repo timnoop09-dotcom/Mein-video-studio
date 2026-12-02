@@ -4,7 +4,7 @@ import { Scene, sec, YOU } from "../scenes";
 import { Shell } from "./Shell";
 import { CameraRig, useCam } from "../components/CameraRig";
 import { FloorPlan } from "../components/FloorPlan";
-import { PersonDot } from "../components/PersonDot";
+import { Figure } from "../components/Figure";
 import { InfoPanel } from "../components/InfoPanel";
 import { C, FONT, bgA, fgA, prog } from "../theme";
 
@@ -54,11 +54,20 @@ const YouBeacon: React.FC = () => {
     <g>
       {[0, 0.5].map((o) => {
         const u = (beat + o) % 1;
-        return <circle key={o} cx={YOU.x} cy={YOU.y} r={(16 + u * 90) * k} fill="none" stroke={C.red} strokeWidth={3 * k} opacity={(1 - u) * 0.9} />;
+        return <circle key={o} cx={YOU.x} cy={YOU.y - 40} r={(30 + u * 110) * k} fill="none" stroke={C.red} strokeWidth={3 * k} opacity={(1 - u) * 0.9} />;
       })}
-      <circle cx={YOU.x} cy={YOU.y} r={9 * k} fill={C.fg} />
-      <rect x={YOU.x + 26 * k} y={YOU.y - 50 * k} width={86 * k} height={40 * k} rx={4 * k} fill={bgA(0.85)} />
-      <text x={YOU.x + 36 * k} y={YOU.y - 20 * k} fontFamily={FONT} fontWeight={800} fontSize={26 * k} letterSpacing={3 * k} fill={C.fg}>YOU</text>
+    </g>
+  );
+};
+
+const YouTag: React.FC = () => {
+  const { s } = useCam();
+  const k = 1 / s;
+  const ty = YOU.y - 84 - 12 * k;
+  return (
+    <g>
+      <rect x={YOU.x + 18 * k} y={ty - 30 * k} width={86 * k} height={40 * k} rx={4 * k} fill={bgA(0.85)} />
+      <text x={YOU.x + 28 * k} y={ty} fontFamily={FONT} fontWeight={800} fontSize={26 * k} letterSpacing={3 * k} fill={C.fg}>YOU</text>
     </g>
   );
 };
@@ -70,8 +79,9 @@ export const S09Alone: React.FC<{ scene: Scene }> = ({ scene }) => {
     <CameraRig keys={scene.camera}>
       <Network appear={sec(b.network)} />
       <FloorPlan lights={0.5} dim={1 - 0.4 * prog(frame, sec(b.network), 20)} />
-      <PersonDot x={YOU.x} y={YOU.y} r={0} />
       <YouBeacon />
+      <Figure x={YOU.x} y={YOU.y} variant="you" />
+      <YouTag />
     </CameraRig>
   );
   return (

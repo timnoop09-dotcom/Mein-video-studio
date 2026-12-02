@@ -6,7 +6,7 @@ import { Headline } from "../components/Headline";
 import { TimelineHeader } from "../components/TimelineHeader";
 import { CameraRig } from "../components/CameraRig";
 import { FloorPlan } from "../components/FloorPlan";
-import { PersonDot } from "../components/PersonDot";
+import { Figure } from "../components/Figure";
 import { CalloutLabel } from "../components/CalloutLabel";
 import { SCENES } from "../scenes";
 import { C, FONT, STAGE, bgA, fgA, prog, lerp, easeInOut, redA } from "../theme";
@@ -35,13 +35,12 @@ export const S10Twist: React.FC<{ scene: Scene }> = ({ scene }) => {
           <g opacity={0.85}>
             <FloorPlan lights={0.45} />
           </g>
-          <PersonDot x={YOU.x} y={YOU.y} you />
-          <YouLabel x={YOU.x} y={YOU.y} dx={-80} />
           <g opacity={strangerIn}>
-            <PersonDot x={sx} y={sy} color="red" />
-            <circle cx={sx} cy={sy} r={26} fill="none" stroke={redA(0.6)} strokeWidth={2} strokeDasharray="3 4" />
+            <Figure x={sx} y={sy} variant="stranger" flip />
           </g>
-          <CalloutLabel x={sx} y={sy} dx={120} dy={130} label="UNKNOWN" sub="NO ID · NO SIGNAL" appear={scene.hl + 2} accent />
+          <Figure x={YOU.x} y={YOU.y} variant="you" />
+          <YouLabel x={YOU.x} y={YOU.y} dx={-80} />
+          <CalloutLabel x={sx + 8} y={sy - 66} dx={120} dy={-60} label="UNKNOWN" sub="NO ID · NO SIGNAL" appear={scene.hl + 2} accent />
         </CameraRig>
         {/* CCTV chrome */}
         <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(9,10,15,0.35) 0px, rgba(9,10,15,0.35) 2px, transparent 2px, transparent 5px)" }} />

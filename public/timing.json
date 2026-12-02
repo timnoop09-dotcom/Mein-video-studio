@@ -1,5 +1,5 @@
 {
- "total": 66.804,
+ "total": 66.808,
  "scenes": [
   {
    "id": "hook",
@@ -67,9 +67,9 @@
   {
    "id": "twist",
    "start": 57.611,
-   "speechEnd": 63.604,
-   "highlightAt": 62.757,
-   "end": 66.804
+   "speechEnd": 63.608,
+   "highlightAt": 62.779,
+   "end": 66.808
   }
  ]
 }

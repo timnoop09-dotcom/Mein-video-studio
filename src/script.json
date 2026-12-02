@@ -72,11 +72,11 @@
     },
     {
       "id": "twist",
-      "text": "So why does the security monitor still show two dots, one of them standing right behind you?",
+      "text": "So why does the security monitor still show two people, one of them standing right behind you?",
       "highlight": "behind",
       "speed": 0.84,
       "pauseAfter": 0.0,
-      "speak": "So why does the security monitor still show two dots... one of them standing right behind you?"
+      "speak": "So why does the security monitor still show two people... one of them standing right behind you?"
     }
   ]
 }

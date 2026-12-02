@@ -3,7 +3,7 @@ import { useCurrentFrame, random } from "remotion";
 import { Scene, sec } from "../scenes";
 import { Shell } from "./Shell";
 import { CameraRig } from "../components/CameraRig";
-import { PersonDot } from "../components/PersonDot";
+import { Figure } from "../components/Figure";
 import { InfoPanel } from "../components/InfoPanel";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import { C, FONT, fgA, prog } from "../theme";
@@ -42,7 +42,7 @@ export const S01Hook: React.FC<{ scene: Scene }> = ({ scene }) => {
       {BLIPS.map((bl, i) => {
         const d = (sweep - bl.a + 360) % 360;
         const glow = Math.exp(-d / 110);
-        return <PersonDot key={i} x={bl.x} y={bl.y} r={10} appear={sec(b.blips) + i * 3} vanish={scene.hl + i * 2} opacity={0.45 + 0.55 * glow} />;
+        return <Figure key={i} x={bl.x} y={bl.y + 18} scale={0.75} variant={i % 2 ? "woman" : "man"} flip={i % 3 === 0} appear={sec(b.blips) + i * 3} vanish={scene.hl + i * 2} opacity={0.45 + 0.55 * glow} />;
       })}
       <circle cx={CX} cy={CY} r={6} fill={C.fg} />
     </CameraRig>

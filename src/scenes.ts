@@ -14,21 +14,21 @@ type Board = {
 
 // Plan coordinates of the people on the floor plan (stage space).
 export const YOU = { x: 540, y: 640 };
-export const PEOPLE: { x: number; y: number; tag?: string }[] = [
-  { x: 372, y: 262, tag: "guard" },
-  { x: 618, y: 420, tag: "couple" },
-  { x: 646, y: 438, tag: "couple" },
-  { x: 708, y: 652, tag: "newspaper" },
-  { x: 380, y: 540 },
-  { x: 470, y: 722 },
-  { x: 612, y: 840 },
-  { x: 362, y: 880 },
-  { x: 702, y: 958 },
-  { x: 500, y: 410 },
-  { x: 440, y: 990 },
+export const PEOPLE: { x: number; y: number; tag?: string; v: "man" | "woman" | "guard" | "reader"; flip?: boolean }[] = [
+  { x: 372, y: 262, tag: "guard", v: "guard" },
+  { x: 616, y: 424, tag: "couple", v: "man" },
+  { x: 640, y: 428, tag: "couple", v: "woman", flip: true },
+  { x: 728, y: 662, tag: "newspaper", v: "reader", flip: true },
+  { x: 380, y: 540, v: "woman" },
+  { x: 470, y: 744, v: "man" },
+  { x: 612, y: 840, v: "woman", flip: true },
+  { x: 362, y: 880, v: "man" },
+  { x: 690, y: 958, v: "man", flip: true },
+  { x: 500, y: 400, v: "woman" },
+  { x: 440, y: 1000, v: "woman", flip: true },
 ];
 export const CLOCK_POS = { x: 540, y: 1046 };
-export const STRANGER = { from: { x: 556, y: 716 }, to: { x: 548, y: 676 } };
+export const STRANGER = { from: { x: 584, y: 596 }, to: { x: 556, y: 624 } };
 
 const boards: Record<string, Board> = {
   hook: {
@@ -46,21 +46,21 @@ const boards: Record<string, Board> = {
     beats: { dots: 0.5, guard: 2.4, couple: 3.9, newspaper: 5.4 },
     camera: [
       { t: 0, x: 540, y: 600, s: 0.98 },
-      { t: 2.2, x: 420, y: 320, s: 1.55, d: 1.0 },
-      { t: 3.7, x: 600, y: 450, s: 1.6, d: 1.0 },
-      { t: 5.2, x: 660, y: 640, s: 1.7, d: 1.0 },
+      { t: 2.2, x: 420, y: 290, s: 1.55, d: 1.0 },
+      { t: 3.7, x: 600, y: 410, s: 1.6, d: 1.0 },
+      { t: 5.2, x: 660, y: 610, s: 1.7, d: 1.0 },
     ],
   },
   flicker: {
     location: "PLATFORM B · 02:47 AM",
     beats: { strobe: 0.5, focus: 2.9, phone: 4.0 },
-    camera: [{ t: 0, x: 540, y: 600, s: 1.1 }, { t: 2.9, x: 560, y: 640, s: 2.5, d: 0.9 }],
+    camera: [{ t: 0, x: 540, y: 580, s: 1.1 }, { t: 2.9, x: 560, y: 600, s: 2.5, d: 0.9 }],
   },
   empty: {
     location: "PLATFORM B · 02:47 AM",
     beats: { reveal: 1.0, creep: 3.8 },
     camera: [
-      { t: 0, x: 560, y: 640, s: 2.5 },
+      { t: 0, x: 560, y: 600, s: 2.5 },
       { t: 1.0, x: 540, y: 600, s: 1.0, d: 1.4 },
       { t: 3.8, x: 540, y: 630, s: 1.3, d: 2.4 },
     ],
@@ -88,7 +88,7 @@ const boards: Record<string, Board> = {
     location: "LINE 9 · NETWORK SCAN",
     beats: { station: 1.8, network: 3.3 },
     camera: [
-      { t: 0, x: 540, y: 640, s: 3.0 },
+      { t: 0, x: 540, y: 605, s: 3.0 },
       { t: 1.8, x: 540, y: 600, s: 0.95, d: 1.3 },
       { t: 3.3, x: 540, y: 760, s: 0.42, d: 1.8 },
     ],
@@ -98,9 +98,9 @@ const boards: Record<string, Board> = {
     beats: { second: 2.6, closer: 6.6, cut: 7.9 },
     camera: [
       { t: 0, x: 540, y: 600, s: 1.0 },
-      { t: 0.5, x: 545, y: 650, s: 1.35, d: 2.6 },
-      { t: 4.9, x: 548, y: 668, s: 3.0, d: 1.4 },
-      { t: 6.5, x: 548, y: 664, s: 3.6, d: 2.0 },
+      { t: 0.5, x: 548, y: 610, s: 1.35, d: 2.6 },
+      { t: 4.9, x: 552, y: 600, s: 2.6, d: 1.4 },
+      { t: 6.5, x: 552, y: 596, s: 3.1, d: 2.0 },
     ],
   },
 };

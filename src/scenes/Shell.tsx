@@ -32,7 +32,7 @@ export const YouLabel: React.FC<{ x: number; y: number; appear?: number; dx?: nu
   const k = 1 / s;
   const p = prog(frame, appear, 12);
   return (
-    <text x={x + dx * k} y={y - 18 * k} opacity={p} fontFamily={FONT} fontWeight={800} fontSize={26 * k} letterSpacing={3 * k} fill={C.fg} stroke={C.bg} strokeWidth={6 * k} paintOrder="stroke">
+    <text x={x + dx * k} y={y - 84 - 10 * k} opacity={p} fontFamily={FONT} fontWeight={800} fontSize={26 * k} letterSpacing={3 * k} fill={C.fg} stroke={C.bg} strokeWidth={6 * k} paintOrder="stroke">
       YOU
     </text>
   );
