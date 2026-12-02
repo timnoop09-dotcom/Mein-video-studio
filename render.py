@@ -13,7 +13,7 @@ FPS = 30
 RW, RH = 540, 960          # internal render resolution
 OW, OH = 1080, 1920        # output resolution
 from components import (BG, TEXT, ACCENT, font, layout, draw_word, callout_label, animated_counter, hud, mix, spring,
-                        map_pin, distance_line, distance_meter, timeline_bar)
+                        map_pin, distance_line, distance_meter, timeline_bar, draw_caption)
 
 SCRIPT = json.load(open(os.path.join(ROOT, "script.json")))
 VO = json.load(open(os.path.join(ROOT, "assets/voice/durations.json")))
@@ -1118,109 +1118,9 @@ def captions(canvas, t):
     i, k = scene_at(t)
     if is_black(t) and i != END:
         return
-    sc = SCRIPT[i]
-    words = sc["text"].upper().split()
-    keyw = sc["key"].upper()
-    f, sz, boxes, block_h = layout(words)
-    top = 290
-    # darken the top so the sentence always reads (BG colour)
-    grad = Image.linear_gradient("L").resize((OW, 780)).point(lambda v: int(170 * (1 - v / 255) ** 1.4))
-    shade = Image.new("RGBA", (OW, 780), BG + (0,))
-    shade.putalpha(grad)
-    canvas.alpha_composite(shade, (0, 0))
-    # audio-first highlight: key word turns ACCENT exactly when it is spoken
-    kq = ease_out((t - KEY_T[i]) / 0.25)
-    kbump = math.sin(math.pi * min(1.0, max(0.0, (t - KEY_T[i]) / 0.4)))
-    char_pos = 0
-    for j, (wd, x, y) in enumerate(boxes):
-        is_key = wd.strip(".,!?").replace("’", "'") == keyw or keyw in wd.strip(".,!?'")
-        col = mix(TEXT, ACCENT, kq) if is_key else TEXT
-        X, Y, alpha, scale, reveal = x, top + y, 1.0, 1.0, 1.0
-        a = ANIM[i]
-        if a == 0:      # words pop in one by one (spring)
-            p = (k - 0.15 - j * 0.16) / 0.35
-            alpha = smooth(p * 2); scale = 0.6 + 0.4 * spring(p)
-        elif a == 1:    # drops in from above, jolts with every impact
-            p = ease_out((k - 0.1) / 0.4)
-            Y -= (1 - p) * 220; alpha = smooth(p * 2)
-            e = bang_energy(t, 10)
-            X += e * 12 * math.sin(t * 40 + j); Y += e * 8 * math.sin(t * 34 + j)
-        elif a == 2:    # soft left-to-right wipe, word after word (diary)
-            reveal = (k - 0.15 - char_pos / 22) / (len(wd) / 22 + 0.15)
-            char_pos += len(wd) + 1
-        elif a == 3:    # slow, quiet fade – key word last
-            d0 = 0.15 + j * 0.25 + (0.5 if is_key else 0)
-            alpha = smooth((k - d0) / 0.7)
-            scale = 1.0 + 0.08 * (1 - smooth((k - d0) / 1.5))
-        elif a == 4:    # lines rise softly into place
-            line = round(y / (sz * 1.18))
-            p = ease_out((k - 0.25 - line * 0.18) / 0.6)
-            Y += (1 - p) * 60; alpha = p
-        elif a == 5:    # each word lands when the beam hits something
-            p = (k - 0.2 - j * 0.45) / 0.3
-            alpha = smooth(p * 1.5); scale = 1.25 - 0.25 * ease_out(p)
-        elif a == 6:    # slides in from the left, settles with a damped wobble
-            p = ease_out((k - 0.1 - j * 0.07) / 0.45)
-            X -= (1 - p) * 900; alpha = smooth(p * 1.5)
-        elif a == 7:    # creeping zoom; key word swells
-            p = ease_out((k - 0.1 - j * 0.1) / 0.5)
-            alpha = smooth(p * 1.5)
-            if is_key:
-                scale = 0.6 + 0.4 * ease_out((k - 0.6) / 0.8)
-                alpha = smooth((k - 0.6) / 0.35)
-        elif a == 8:    # words drift in from alternating sides
-            p = ease_out((k - 0.1 - j * 0.12) / 0.55)
-            X += (1 - p) * (140 if j % 2 else -140); alpha = smooth(p * 1.4)
-        elif a == 9:    # hit + panic: damped spring shake
-            p = ease_out((k - 0.1) / 0.3)
-            alpha = smooth(p * 2)
-            env = 14 * math.exp(-max(0, k - 0.15) * 4) + 26 * (math.exp(-max(0, t - PANIC) * 2.2) if t > PANIC else 0)
-            X += env * math.sin(k * 26 + j * 1.3); Y += env * 0.6 * math.sin(k * 21 + j)
-            scale = 0.85 + 0.15 * p
-        elif a == 10:   # rises from below, keeps trembling softly
-            p = ease_out((k - 0.1 - j * 0.12) / 0.5)
-            Y += (1 - p) * 120; alpha = smooth(p * 1.4)
-            X += 2.5 * math.sin(k * 31 + j * 1.7)
-        elif a == 11:   # sinks in from above (we look up)
-            p = ease_out((k - 0.15 - j * 0.15) / 0.6)
-            Y -= (1 - p) * 180; alpha = p
-        elif a == 12:   # one word at a time, each fades up from small
-            p = ease_out((k - 0.15 - j * 0.3) / 0.25)
-            alpha = p; scale = 0.88 + 0.12 * p
-        elif a == 13:   # words spring open like a signal tuning in
-            p = (k - 0.1 - j * 0.14) / 0.5
-            alpha = smooth(p * 2); scale = 0.5 + 0.5 * spring(p)
-        elif a == 14:   # every impact on the door knocks the next word in
-            hits = sum(1 for b in BANGS if START[i] <= b <= t)
-            if j >= hits + 1:
-                continue
-            last = max([b for b in BANGS if b <= t] + [START[i]])
-            if j == hits:
-                q = ease_out((t - last) / 0.2)
-                scale = 1.3 - 0.3 * q; alpha = smooth(q * 2)
-        elif a == 15:   # appears and slowly sinks, heavy
-            p = smooth((k - 0.1 - j * 0.18) / 0.6)
-            alpha = p; Y += 20 * smooth(k / DUR[i]) - (1 - p) * 30
-        elif a == 16:   # whole line pushes in slowly
-            p = ease_out((k - 0.1) / 0.5)
-            alpha = p; scale = 0.82 + 0.18 * p + 0.03 * smooth(k / DUR[i])
-            X = OW / 2 + (X + f.getlength(wd) / 2 - OW / 2) * scale - f.getlength(wd) / 2
-        elif a == 17:   # whispered: wide tracking that slowly tightens
-            p = ease_out((k - 0.1) / 1.4)
-            alpha = smooth((k - 0.1) / 0.5)
-            cxw = X + f.getlength(wd) / 2
-            X += (cxw - OW / 2) * 0.35 * (1 - p)
-        elif a == 18:   # settles from slightly large, like focus pulling in
-            p = ease_out((k - 0.3 - j * 0.08) / 0.8)
-            alpha = smooth(p * 1.5); scale = 1.18 - 0.18 * p
-        elif a == 19:   # words appear from the centre outwards
-            cxw = x + f.getlength(wd) / 2
-            d0 = 0.15 + abs(cxw - OW / 2) / OW * 0.9 + y / 400
-            p = ease_out((k - d0) / 0.45)
-            alpha = smooth(p * 1.5); X += (cxw - OW / 2) * -0.15 * (1 - p)
-        if is_key:
-            scale *= 1 + 0.08 * kbump
-        draw_word(canvas, f, sz, wd, X, Y, col, alpha, scale, reveal)
+    hits = [b - START[i] for b in BANGS if START[i] <= b]
+    draw_caption(canvas, SCRIPT[i]["text"], SCRIPT[i]["key"], k, ANIM[i], KEY_T[i] - START[i], DUR[i],
+                 e=bang_energy(t, 10), panic_k=(t - PANIC) if t > PANIC else None, hits=hits, t_abs=t)
 
 
 def callout_state(t):

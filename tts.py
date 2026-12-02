@@ -13,6 +13,9 @@ from kokoro_onnx import Kokoro
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KD = os.environ.get("KOKORO_DIR", "/tmp/claude-0/kokoro")
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "am_michael"
+SCRIPT_PATH = os.path.join(ROOT, sys.argv[2] if len(sys.argv) > 2 else "script.json")
+OUT_DIR = os.path.join(ROOT, sys.argv[3] if len(sys.argv) > 3 else "assets/voice")
+os.makedirs(OUT_DIR, exist_ok=True)
 SR = 24000
 k = Kokoro(os.path.join(KD, "kokoro.onnx"), os.path.join(KD, "voices.bin"))
 rng = np.random.default_rng(1)
@@ -28,15 +31,15 @@ STYLE = {
 RADIO_VOICE = "af_heart"     # the woman on the radio (band-limited later in audio.py)
 
 info = []
-for i, line in enumerate(json.load(open(os.path.join(ROOT, "script.json")))):
+for i, line in enumerate(json.load(open(SCRIPT_PATH))):
     parts = [(m.group(1), m.group(2).strip()) for m in re.finditer(r"\[(\w+)\]([^|]+)", line["say"])]
     if not parts:                          # silent scene (e.g. the end card)
-        sf.write(os.path.join(ROOT, f"assets/voice/s{i:02d}.wav"), np.zeros(int(1.5 * SR), np.float32), SR)
+        sf.write(os.path.join(OUT_DIR, f"s{i:02d}.wav"), np.zeros(int(1.5 * SR), np.float32), SR)
         info.append({"dur": 1.5, "key_t": 0.5, "silent": True})
         print(i, "silent", flush=True)
         continue
     text = " ".join(p for _, p in parts)
-    voice = RADIO_VOICE if line.get("radio") else VOICE
+    voice = line.get("voice") or (RADIO_VOICE if line.get("radio") else VOICE)
     speed = sum(STYLE[c][0] * len(p) for c, p in parts) / len(text.replace(" ", "")) 
     y, _ = k.create(text, voice=voice, speed=speed, lang="en-us")
     y = y.astype(np.float64)
@@ -57,7 +60,7 @@ for i, line in enumerate(json.load(open(os.path.join(ROOT, "script.json")))):
     kp = text.lower().find(key)
     frac = (kp + 0.3 * len(key)) / len(text) if kp >= 0 else 0.8
     key_t = (len(pad) + s0 + frac * (s1 - s0)) / SR
-    sf.write(os.path.join(ROOT, f"assets/voice/s{i:02d}.wav"), np.clip(y, -1, 1).astype(np.float32), SR)
+    sf.write(os.path.join(OUT_DIR, f"s{i:02d}.wav"), np.clip(y, -1, 1).astype(np.float32), SR)
     info.append({"dur": round(len(y) / SR, 3), "key_t": round(key_t, 3), "radio": bool(line.get("radio"))})
     print(i, "+".join(c for c, _ in parts), info[-1], flush=True)
-json.dump(info, open(os.path.join(ROOT, "assets/voice/durations.json"), "w"))
+json.dump(info, open(os.path.join(OUT_DIR, "durations.json"), "w"))

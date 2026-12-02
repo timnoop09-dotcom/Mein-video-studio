@@ -1,0 +1,837 @@
+[
+ {
+  "id": "BURN",
+  "set": "tunnel",
+  "text": "I ran until my lungs were burning.",
+  "key": "BURNING",
+  "say": "[f]I ran...|[L]until my lungs were burning.",
+  "flash": 1,
+  "shake": 1.0,
+  "run": 1,
+  "camera": [
+   [
+    0,
+    700,
+    790,
+    1.0
+   ],
+   [
+    2.6,
+    700,
+    780,
+    1.18
+   ]
+  ],
+  "events": {},
+  "visual": "Dark tunnel, ribs rush towards the camera, running bounce, flashlight swinging"
+ },
+ {
+  "id": "LADDER",
+  "set": "shaft",
+  "text": "Then a ladder. Up to a manhole.",
+  "key": "LADDER",
+  "say": "[w]Then...|[f]a ladder.|[w]Up to a manhole.",
+  "flash": 1,
+  "shake": 0.9,
+  "camera": [
+   [
+    0,
+    600,
+    1300,
+    1.15
+   ],
+   [
+    1.2,
+    600,
+    1150,
+    1.1
+   ],
+   [
+    2.7,
+    600,
+    780,
+    1.0
+   ]
+  ],
+  "events": {
+   "climb": 0.3
+  },
+  "visual": "Looking up a round shaft, ladder rungs converge to a closed manhole lid"
+ },
+ {
+  "id": "AIR",
+  "set": "shaft",
+  "text": "Fresh air. For the first time in 41 days.",
+  "key": "AIR",
+  "say": "[q]Fresh air...|[t]for the first time in forty-one days.",
+  "flash": 1,
+  "shake": 0.7,
+  "camera": [
+   [
+    0,
+    600,
+    780,
+    1.0
+   ],
+   [
+    2.8,
+    600,
+    560,
+    2.1
+   ]
+  ],
+  "events": {
+   "lid_open": 0.3
+  },
+  "callout": {
+   "t": 1.3,
+   "type": "counter",
+   "from": 0,
+   "to": 41,
+   "label": "DAYS UNDERGROUND",
+   "target": [
+    600,
+    560
+   ]
+  },
+  "visual": "The lid scrapes aside, night sky and moonlight pour in, push through the hole"
+ },
+ {
+  "id": "SILENT",
+  "set": "street",
+  "text": "The city is dead silent.",
+  "key": "SILENT",
+  "say": "[q]The city...|[q]it's dead silent.",
+  "shake": 0.6,
+  "camera": [
+   [
+    0,
+    1100,
+    800,
+    0.62
+   ],
+   [
+    2.7,
+    1350,
+    790,
+    0.66
+   ]
+  ],
+  "events": {},
+  "visual": "Wide night street: dead facades, burned cars, sodium streetlights, a fire far away"
+ },
+ {
+  "id": "ROUTE",
+  "set": "street",
+  "text": "12 kilometers to the North Bridge.",
+  "key": "12",
+  "say_key": "Twelve",
+  "say": "[w]Twelve kilometers...|[t]to the North Bridge.",
+  "shake": 0.6,
+  "camera": [
+   [
+    0,
+    1350,
+    790,
+    0.66
+   ],
+   [
+    2.7,
+    1500,
+    820,
+    0.72
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "minimap",
+    "t": 0.3,
+    "from": 0.0,
+    "to": 0.0
+   }
+  ],
+  "visual": "Mini-map draws the route BUNKER -> NORTH BRIDGE"
+ },
+ {
+  "id": "SHADOWS",
+  "set": "street",
+  "text": "I stay in the shadows.",
+  "key": "SHADOWS",
+  "say": "[q]Stay in the shadows...|[q]stay low.",
+  "shake": 0.8,
+  "camera": [
+   [
+    0,
+    820,
+    1230,
+    1.35
+   ],
+   [
+    2.6,
+    1180,
+    1220,
+    1.4
+   ]
+  ],
+  "events": {},
+  "visual": "Low, along the burned car and the shutters, streetlight pools avoided"
+ },
+ {
+  "id": "NOBODY",
+  "set": "street",
+  "text": "Burned cars. Empty windows. Nobody.",
+  "key": "NOBODY",
+  "say": "[w]Burned cars...|[w]empty windows...|[q]nobody.",
+  "shake": 0.8,
+  "camera": [
+   [
+    0,
+    1180,
+    1220,
+    1.4
+   ],
+   [
+    1.3,
+    1750,
+    1000,
+    1.05
+   ],
+   [
+    2.8,
+    2050,
+    640,
+    0.95
+   ]
+  ],
+  "events": {},
+  "visual": "Pan along the wrecks, tilt up the facades with broken windows and graffiti"
+ },
+ {
+  "id": "THEM",
+  "set": "street",
+  "text": "Then I see them.",
+  "key": "THEM",
+  "say": "[q]Then...|[w]I see them.",
+  "shake": 0.6,
+  "camera": [
+   [
+    0,
+    2400,
+    1050,
+    0.95
+   ],
+   [
+    2.4,
+    3750,
+    1130,
+    0.92
+   ]
+  ],
+  "events": {},
+  "actors": [
+   {
+    "type": "walkers",
+    "t": 0,
+    "until": "BUS",
+    "n": 26,
+    "x": [
+     3350,
+     4450
+    ],
+    "y": [
+     1330,
+     1660
+    ],
+    "seed": 4
+   }
+  ],
+  "visual": "Pan past the bus: a crowd of silhouettes under the last working streetlight"
+ },
+ {
+  "id": "DOZENS",
+  "set": "street",
+  "text": "Dozens. Right in my way.",
+  "key": "DOZENS",
+  "say": "[fw]Dozens of them...|[f]right in my way.",
+  "shake": 0.9,
+  "camera": [
+   [
+    0,
+    3750,
+    1130,
+    0.92
+   ],
+   [
+    2.6,
+    3950,
+    1260,
+    1.25
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 0.9,
+   "type": "counter",
+   "from": 0,
+   "to": 37,
+   "label": "INFECTED",
+   "target": [
+    3950,
+    1380
+   ]
+  },
+  "visual": "Push into the horde, counter of infected"
+ },
+ {
+  "id": "BUS",
+  "set": "under",
+  "text": "I crawl under a bus and hold my breath.",
+  "key": "BUS",
+  "say": "[f]Under the bus...|[q]hold your breath.",
+  "shake": 0.8,
+  "camera": [
+   [
+    0,
+    560,
+    900,
+    1.0
+   ],
+   [
+    2.6,
+    550,
+    760,
+    0.66
+   ]
+  ],
+  "events": {},
+  "visual": "Cut: under the bus, chassis above, the lit street beyond the gap"
+ },
+ {
+  "id": "FEET",
+  "set": "under",
+  "text": "Their feet drag past my face.",
+  "key": "FEET",
+  "say": "[q]Their feet...|[q]right past my face.",
+  "shake": 0.35,
+  "camera": [
+   [
+    0,
+    550,
+    760,
+    0.66
+   ],
+   [
+    2.6,
+    520,
+    790,
+    0.8
+   ]
+  ],
+  "events": {
+   "feet": 0.2
+  },
+  "actors": [
+   {
+    "type": "feet",
+    "t": 0.1,
+    "until": "HALF",
+    "seed": 7
+   }
+  ],
+  "visual": "Rotten shoes drag through the gap, inches away"
+ },
+ {
+  "id": "GONE",
+  "set": "under",
+  "text": "One by one... they're gone.",
+  "key": "GONE",
+  "say": "[q]One by one...|[w]they're gone.",
+  "shake": 0.35,
+  "camera": [
+   [
+    0,
+    520,
+    790,
+    0.8
+   ],
+   [
+    2.6,
+    560,
+    770,
+    0.7
+   ]
+  ],
+  "events": {},
+  "visual": "The last legs pass, the gap is empty"
+ },
+ {
+  "id": "HALF",
+  "set": "street",
+  "text": "Six kilometers. Halfway there.",
+  "key": "HALFWAY",
+  "say": "[t]Six kilometers.|[r]Halfway there.",
+  "shake": 0.7,
+  "camera": [
+   [
+    0,
+    4150,
+    1000,
+    0.82
+   ],
+   [
+    2.6,
+    4250,
+    960,
+    0.9
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "minimap",
+    "t": 0.2,
+    "from": 0.0,
+    "to": 0.5
+   }
+  ],
+  "visual": "Empty street under the streetlight, mini-map marker moves to half"
+ },
+ {
+  "id": "PHARM",
+  "set": "pharmacy",
+  "text": "A pharmacy. The door is smashed.",
+  "key": "PHARMACY",
+  "say": "[w]A pharmacy...|[w]the door's smashed.",
+  "shake": 0.7,
+  "camera": [
+   [
+    0,
+    540,
+    860,
+    0.76
+   ],
+   [
+    2.6,
+    580,
+    840,
+    0.8
+   ]
+  ],
+  "events": {},
+  "visual": "Shopfront with a flickering cross light box, shattered glass door"
+ },
+ {
+  "id": "SUPPLY",
+  "set": "pharmacy",
+  "text": "Bandages. Water. Painkillers.",
+  "key": "PAINKILLERS",
+  "say": "[r]Bandages. Water.|[r]Painkillers.",
+  "flash": 1,
+  "shake": 0.8,
+  "camera": [
+   [
+    0,
+    1300,
+    860,
+    1.2
+   ],
+   [
+    2.6,
+    1800,
+    870,
+    1.2
+   ]
+  ],
+  "events": {},
+  "visual": "Inside: flashlight sweeps along the shelves"
+ },
+ {
+  "id": "MOVE",
+  "set": "pharmacy",
+  "text": "Something moves behind the counter.",
+  "key": "MOVES",
+  "say_key": "behind",
+  "say": "[q]Wait...|[q]something's behind the counter.",
+  "flash": 1,
+  "shake": 0.45,
+  "camera": [
+   [
+    0,
+    2100,
+    930,
+    1.0
+   ],
+   [
+    2.6,
+    2070,
+    900,
+    1.35
+   ]
+  ],
+  "events": {
+   "rustle": 1.2
+  },
+  "actors": [
+   {
+    "type": "dog",
+    "t": 0,
+    "until": "SIDE",
+    "mode": "hide"
+   }
+  ],
+  "visual": "Push in on the counter, two eyes catch the light"
+ },
+ {
+  "id": "DOG",
+  "set": "pharmacy",
+  "text": "It's a dog. Just a dog.",
+  "key": "DOG",
+  "say": "[fw]Oh... it's a dog.|[r]Just a dog.",
+  "flash": 1,
+  "shake": 0.6,
+  "camera": [
+   [
+    0,
+    2070,
+    900,
+    1.35
+   ],
+   [
+    2.6,
+    2200,
+    1100,
+    1.3
+   ]
+  ],
+  "events": {
+   "dog_out": 0.2
+  },
+  "visual": "A scruffy dog steps out, tail starts to wag"
+ },
+ {
+  "id": "SIDE",
+  "set": "street",
+  "text": "He won't leave my side.",
+  "key": "SIDE",
+  "say": "[t]He won't leave my side.|[r]Come on, buddy.",
+  "shake": 0.8,
+  "walk": 1,
+  "camera": [
+   [
+    0,
+    250,
+    1250,
+    1.15
+   ],
+   [
+    2.8,
+    640,
+    1240,
+    1.15
+   ]
+  ],
+  "events": {},
+  "actors": [
+   {
+    "type": "dog",
+    "t": 0,
+    "until": "GREY",
+    "mode": "walk"
+   }
+  ],
+  "visual": "Walking along the street, the dog trots right beside the camera"
+ },
+ {
+  "id": "GREY",
+  "set": "street",
+  "text": "The sky is turning grey.",
+  "key": "GREY",
+  "say": "[w]The sky...|[t]it's turning grey.",
+  "shake": 0.7,
+  "camera": [
+   [
+    0,
+    1250,
+    950,
+    0.78
+   ],
+   [
+    2.7,
+    1500,
+    640,
+    0.7
+   ]
+  ],
+  "events": {},
+  "overlay": [
+   {
+    "type": "timeline",
+    "t": 0.4,
+    "labels": [
+     "NOW",
+     "DAWN"
+    ],
+    "from": 0.55,
+    "to": 0.9,
+    "dur": 1.8
+   }
+  ],
+  "visual": "Tilt up: the sky behind the rooftops starts to lighten"
+ },
+ {
+  "id": "BRIDGE",
+  "set": "bridge",
+  "text": "There it is. The North Bridge.",
+  "key": "BRIDGE",
+  "say": "[f]There it is...|[L]the North Bridge!",
+  "shake": 0.8,
+  "camera": [
+   [
+    0,
+    1200,
+    840,
+    0.72
+   ],
+   [
+    2.7,
+    1500,
+    790,
+    0.58
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 1.0,
+   "label": "SAFE ZONE: 400 M",
+   "target": [
+    1220,
+    860
+   ]
+  },
+  "visual": "Suspension bridge in the dawn haze, container barricade with floodlights"
+ },
+ {
+  "id": "GROWL",
+  "set": "bridge",
+  "text": "Then the dog starts growling.",
+  "key": "GROWLING",
+  "say": "[q]Then the dog...|[w]starts growling.",
+  "shake": 0.6,
+  "camera": [
+   [
+    0,
+    1500,
+    790,
+    0.58
+   ],
+   [
+    2.5,
+    1190,
+    1330,
+    1.2
+   ]
+  ],
+  "events": {},
+  "actors": [
+   {
+    "type": "dog",
+    "t": 0,
+    "until": "RUN",
+    "mode": "growl"
+   }
+  ],
+  "visual": "Tilt down: the dog stares back the way they came, hackles up"
+ },
+ {
+  "id": "FOLLOWED",
+  "set": "bridge",
+  "text": "They followed us.",
+  "key": "FOLLOWED",
+  "say": "[fw]No...|[L]they followed us!",
+  "shake": 1.4,
+  "camera": [
+   [
+    0,
+    420,
+    1120,
+    0.85
+   ],
+   [
+    2.4,
+    380,
+    1180,
+    1.0
+   ]
+  ],
+  "events": {},
+  "actors": [
+   {
+    "type": "walkers",
+    "t": 0,
+    "until": "RUN",
+    "n": 24,
+    "x": [
+     -200,
+     700
+    ],
+    "y": [
+     1180,
+     1560
+    ],
+    "seed": 9,
+    "advance": 95
+   }
+  ],
+  "visual": "Whip around: the horde pours out of the ruined street"
+ },
+ {
+  "id": "RUN",
+  "set": "bridge",
+  "text": "We run!",
+  "key": "RUN",
+  "say": "[P]Run! Run!",
+  "shake": 1.6,
+  "run": 1,
+  "camera": [
+   [
+    0,
+    1000,
+    960,
+    0.8
+   ],
+   [
+    2.2,
+    1000,
+    900,
+    1.3
+   ]
+  ],
+  "events": {},
+  "visual": "Sprint towards the gate, hard running bounce"
+ },
+ {
+  "id": "GATE",
+  "set": "bridge",
+  "text": "The gate opens. Hands pull us inside.",
+  "key": "GATE",
+  "say": "[L]Open the gate!|[P]Open it!",
+  "shake": 1.2,
+  "camera": [
+   [
+    0,
+    1000,
+    880,
+    1.3
+   ],
+   [
+    2.7,
+    1000,
+    860,
+    1.62
+   ]
+  ],
+  "events": {
+   "gate_open": 0.4,
+   "hands": 1.1
+  },
+  "visual": "The barred gate slides open, silhouettes reach out and pull them in"
+ },
+ {
+  "id": "MADE",
+  "set": "bridge",
+  "text": "We made it.",
+  "key": "MADE",
+  "say": "[w]We...|[t]we made it.",
+  "shake": 0.5,
+  "camera": [
+   [
+    0,
+    2350,
+    800,
+    0.78
+   ],
+   [
+    2.8,
+    2550,
+    770,
+    0.88
+   ]
+  ],
+  "events": {
+   "sun": 0.0
+  },
+  "visual": "Inside the safe zone: the sun rises behind the bridge"
+ },
+ {
+  "id": "ARM",
+  "set": "arm",
+  "text": "Then a soldier grabs my arm.",
+  "key": "ARM",
+  "say": "[q]Then a soldier...|[w]grabs my arm.",
+  "flash": 1,
+  "shake": 0.6,
+  "camera": [
+   [
+    0,
+    650,
+    950,
+    0.72
+   ],
+   [
+    2.5,
+    780,
+    1080,
+    0.95
+   ]
+  ],
+  "events": {
+   "grab": 0.5
+  },
+  "visual": "Close-up: a gloved hand clamps around his forearm, torch on the sleeve"
+ },
+ {
+  "id": "BITTEN",
+  "set": "arm",
+  "text": "\"He's been bitten.\"",
+  "key": "BITTEN",
+  "voice": "am_onyx",
+  "say": "[t]Step back.|[t]He's been bitten.",
+  "flash": 1,
+  "shake": 0.4,
+  "camera": [
+   [
+    0,
+    780,
+    1080,
+    0.95
+   ],
+   [
+    2.6,
+    820,
+    1130,
+    1.6
+   ]
+  ],
+  "events": {},
+  "callout": {
+   "t": 1.0,
+   "label": "BITE WOUND",
+   "target": [
+    830,
+    1140
+   ]
+  },
+  "visual": "Push in on the bite marks, focus callout"
+ },
+ {
+  "id": "END",
+  "set": "black",
+  "text": "To be continued.",
+  "key": "CONTINUED",
+  "say": "",
+  "camera": [],
+  "events": {},
+  "visual": "Black, only the sentence"
+ }
+]
