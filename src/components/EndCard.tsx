@@ -1,0 +1,27 @@
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame, interpolate, spring, useVideoConfig} from 'remotion';
+import {FONT, T, C, retro, textStroke} from '../theme';
+
+export const EndCard: React.FC = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const s = spring({frame: f - 4, fps, config: {damping: 14}});
+  const dots = '...'.slice(0, Math.min(3, Math.floor(Math.max(0, f - 24) / 7)));
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, #3a1626 0%, #12060c 70%)', justifyContent: 'center', alignItems: 'center'}}>
+      <div style={{display: 'flex', gap: 14, marginBottom: 80, opacity: s}}>
+        {[1, 2, 3, 4, 5].map((r) => (
+          <div key={r} style={{width: 120, height: 18, borderRadius: 9,
+            background: r === 1 ? C.yellow : r === 2 ? `rgba(255,210,63,${0.35 + 0.65 * Math.abs(Math.sin(f / 6))})` : 'rgba(255,241,214,0.25)'}} />
+        ))}
+      </div>
+      <div style={{...retro(190), opacity: s, transform: `translateY(${(1 - s) * 80}px)`}}>
+        RANK 2<br />COMING<span style={{display: 'inline-block', width: 130, textAlign: 'left'}}>{dots}</span>
+      </div>
+      <div style={{marginTop: 90, fontFamily: FONT, fontSize: 72, color: T.cream, letterSpacing: 2, ...textStroke(7),
+        opacity: interpolate(f, [20, 32], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+        WOULD YOU TAKE <span style={{color: T.red}}>THE MEETING?</span>
+      </div>
+    </AbsoluteFill>
+  );
+};

@@ -1,9 +1,20 @@
-"""Generates the 51 s (6 s intro + 45 s episode) retro synth score + SFX (pager beeps, distant siren, crackle) as public/audio/music.wav."""
-import numpy as np, wave, os
+"""Generates the score (length follows src/vo-timings.json) retro synth score + SFX (pager beeps, distant siren, crackle) as public/audio/music.wav."""
+import numpy as np, wave, os, json
 
 SR = 44100
-O = 6.0     # intro hook length; episode events are shifted by this
-DUR = 45.0 + O
+# Timeline comes from the voice-over timings so the score always matches the edit.
+_T = json.load(open(os.path.join(os.path.dirname(__file__), "..", "src", "vo-timings.json")))
+FPS, VO_OFF, END_CARD = 30, 10, 90
+O = _T["intro"]["frames"] / FPS                      # intro hook length
+CS = [O]                                              # clip start times (s)
+for c in _T["clips"]:
+    CS.append(CS[-1] + c["frames"] / FPS)
+END_T = CS[5]                                         # end card start
+DUR = END_T + END_CARD / FPS
+def sent_t(ci, si):  # absolute (start, end) of sentence si in clip ci (0-based)
+    s = _T["clips"][ci]["sentences"][si]; b = CS[ci] + VO_OFF / FPS
+    return b + s["start"], b + s["end"]
+POL0, POL1 = CS[2], CS[3]                             # police clip
 N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(83)
@@ -30,7 +41,7 @@ mix_l = np.zeros(N); mix_r = np.zeros(N)
 # --- Pad: Am | F | Dm | E, 4.5 s each
 chords = [[45, 57, 60, 64], [41, 53, 57, 60], [38, 50, 53, 57], [40, 52, 56, 59]]
 seg = 4.5
-for ci in range(int(DUR / seg)):
+for ci in range(int(np.ceil(DUR / seg))):
     ch = chords[ci % 4]
     s, e = int(ci * seg * SR), int(min(DUR, (ci + 1) * seg + 0.6) * SR)
     tt = np.arange(e - s) / SR
@@ -48,9 +59,9 @@ mix_l = lp_fast(mix_l, 1800); mix_r = lp_fast(mix_r, 1800)
 bpm = 96; step = 60 / bpm / 2
 roots = [33, 29, 26, 28]
 k = 0
-while k * step < DUR - 2.5:
+while k * step < DUR - 3.5:
     st = k * step
-    if st > 0.8 and not (19.0 + O < st < 26.5 + O and k % 2):  # thinner during the police scene
+    if st > 0.8 and not (POL0 < st < POL1 and k % 2):  # thinner during the police scene
         root = roots[int(st // seg) % 4]
         L = int(0.22 * SR); s = int(st * SR); tt = np.arange(L) / SR
         f = note(root + (12 if k % 4 == 3 else 0))
@@ -62,9 +73,9 @@ while k * step < DUR - 2.5:
 # --- Hats on off-beats + snare-ish on 2 & 4
 beat = 60 / bpm
 k = 0
-while k * beat < DUR - 3:
+while k * beat < DUR - 3.5:
     st = k * beat
-    if (st > 9.0 + O or 2.0 < st < O - 0.6) and not (18.5 + O < st < 27 + O):
+    if (st > CS[1] + 3 or 2.0 < st < O - 0.6) and not (POL0 - 0.3 < st < POL1):
         for off, amp, dec in ((beat / 2, 0.05, 60), (0, 0.0, 1)):
             s = int((st + off) * SR); L = int(0.08 * SR)
             n = rng.standard_normal(L); n = n - lp_fast(n, 6000, 1)
@@ -78,7 +89,7 @@ while k * beat < DUR - 3:
     k += 1
 
 # --- Distant siren during clip 3 (18-27 s)
-s, e = int((18.6 + O) * SR), int((26.5 + O) * SR); tt = np.arange(e - s) / SR
+s, e = int((sent_t(2, 2)[0] - 0.8) * SR), int((POL1 - 0.2) * SR); tt = np.arange(e - s) / SR
 freq = 700 + 260 * np.sin(2 * np.pi * 0.55 * tt)
 ph = 2 * np.pi * np.cumsum(freq) / SR
 env = np.sin(np.pi * tt / tt[-1]) ** 2
@@ -86,14 +97,14 @@ siren = lp_fast(np.sin(ph) + 0.3 * np.sin(2 * ph), 1500) * env * 0.05
 mix_l[s:e] += siren * 0.6; mix_r[s:e] += siren
 
 # --- Low boom on title + end card
-for st, amp in ((0.05, 0.45), (O + 0.15, 0.55), (O + 42.0, 0.55)):
+for st, amp in ((0.05, 0.45), (CS[1] + 0.05, 0.4), (CS[2] + 0.05, 0.55), (END_T, 0.6)):
     L = int(2.2 * SR); s = int(st * SR); tt = np.arange(L) / SR
     f = 55 * np.exp(-tt * 1.4) + 30
     v = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 2.2) * amp
     e = min(N, s + L); mix_l[s:e] += v[: e - s]; mix_r[s:e] += v[: e - s]
 
 # --- Pager beeps in clip 5
-for st in (O + 36.6, O + 37.1, O + 37.6, O + 39.4, O + 39.9, O + 40.4):
+for st in (CS[4] + 0.6, CS[4] + 1.1, CS[4] + 1.6):
     for j in range(3):
         L = int(0.06 * SR); s = int((st + j * 0.09) * SR); tt = np.arange(L) / SR
         v = np.sign(np.sin(2 * np.pi * 2900 * tt)) * 0.06 * np.minimum(1, (L - np.arange(L)) / 200)

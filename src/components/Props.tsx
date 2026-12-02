@@ -41,3 +41,38 @@ export const Sun: React.FC<{cx: number; cy: number; r: number}> = ({cx, cy, r}) 
     <circle cx={cx} cy={cy} r={r} fill="url(#sunG)" clipPath="url(#sunClip)" />
   </g>
 );
+
+export const House: React.FC<{x: number; w: number; h: number; color: string; roof: string; base?: number}> = ({x, w, h, color, roof, base = 1010}) => (
+  <g>
+    <rect x={x} y={base - h} width={w} height={h} fill={color} />
+    <polygon points={`${x - 20},${base - h} ${x + w / 2},${base - h - 70} ${x + w + 20},${base - h}`} fill={roof} />
+    <rect x={x + w * 0.18} y={base - h * 0.7} width={w * 0.22} height={h * 0.32} fill="#ffcf7a" opacity={0.55} />
+    <rect x={x + w * 0.6} y={base - h * 0.75} width={w * 0.18} height={h * 0.75} fill={roof} />
+  </g>
+);
+
+export const Blur: React.FC<{id: string; v: number}> = ({id, v}) => (
+  <filter id={id} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={v} /></filter>
+);
+
+/** 20-dollar bill (no text: typography rule). */
+export const Bill: React.FC<{x: number; y: number; rot?: number; s?: number}> = ({x, y, rot = 0, s = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <rect x={-80} y={-36} width={160} height={72} rx={5} fill="#86a873" stroke="#4f6b45" strokeWidth={3} />
+    <rect x={-68} y={-26} width={136} height={52} rx={3} fill="none" stroke="#5d7d52" strokeWidth={2} />
+    <ellipse cx={0} cy={0} rx={20} ry={22} fill="#a9c495" stroke="#5d7d52" strokeWidth={2} />
+    <circle cx={-52} cy={-12} r={7} fill="#5d7d52" /><circle cx={52} cy={12} r={7} fill="#5d7d52" />
+  </g>
+);
+
+/** Paper bag. */
+export const Bag: React.FC<{x: number; y: number; rot?: number; s?: number; flap?: number}> = ({x, y, rot = 0, s = 1, flap = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M -60 -70 L 60 -70 L 66 80 L -66 80 Z" fill="#b2865a" />
+    <g transform={`rotate(${-flap * 25} -60 -70)`}>
+      <path d="M -60 -70 L -48 -92 L -30 -74 L -12 -94 L 6 -74 L 24 -95 L 42 -73 L 60 -70 Z" fill="#c69a6a" />
+    </g>
+    <path d="M -40 -40 L -46 70 M 30 -50 L 40 72" stroke="#8d6440" strokeWidth={4} opacity={0.6} />
+    <rect x={-66} y={60} width={132} height={20} fill="#8d6440" opacity={0.5} />
+  </g>
+);

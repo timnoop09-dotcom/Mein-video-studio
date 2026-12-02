@@ -17,7 +17,7 @@ export const FilmLook: React.FC<{children: React.ReactNode}> = ({children}) => {
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{
         transform: `translate(${weaveX}px, ${weaveY}px) scale(1.01)`,
-        filter: `sepia(0.22) saturate(0.85) contrast(1.06) brightness(${flicker})`,
+        filter: `sepia(0.15) saturate(0.9) contrast(1.06) brightness(${flicker})`,
       }}>
         {children}
       </AbsoluteFill>
@@ -44,7 +44,7 @@ export const FilmLook: React.FC<{children: React.ReactNode}> = ({children}) => {
       </AbsoluteFill>
       {/* vignette */}
       <AbsoluteFill style={{
-        background: 'radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(20,8,10,0.75) 100%)',
+        background: 'radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(20,8,10,0.5) 100%)',
       }} />
     </AbsoluteFill>
   );

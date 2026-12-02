@@ -54,3 +54,29 @@ export const AndreHeadSide: React.FC<{cx: number; cy: number; r: number; look?: 
     <path d={`M ${cx - r * 0.2} ${cy + r * 0.98} Q ${cx + r * 0.9} ${cy + r * 1.0} ${cx + r * 1.08} ${cy + r * 0.45}`} stroke="#ffb36b" strokeWidth={r * 0.05} fill="none" opacity={0.6} />
   </g>
 );
+
+/** Andre front view (head + shoulders). (cx, cy) = face centre, r = face radius. */
+export const AndreFront: React.FC<{cx: number; cy: number; r: number; smile?: number; eyesDown?: boolean}> = ({cx, cy, r, smile = 0, eyesDown}) => {
+  const k = r / 100;
+  const ey = eyesDown ? 4 * k : 0;
+  return (
+    <g>
+      <path d={`M ${cx - 240 * k} ${cy + 580 * k} Q ${cx - 250 * k} ${cy + 190 * k} ${cx} ${cy + 170 * k} Q ${cx + 250 * k} ${cy + 190 * k} ${cx + 240 * k} ${cy + 580 * k} Z`} fill={C.tan} />
+      <path d={`M ${cx - 70 * k} ${cy + 180 * k} L ${cx} ${cy + 280 * k} L ${cx + 70 * k} ${cy + 180 * k}`} stroke={C.tanDark} strokeWidth={20 * k} fill="none" strokeLinejoin="round" />
+      <rect x={cx - 35 * k} y={cy + 80 * k} width={70 * k} height={110 * k} fill={C.skin} />
+      <path d={`M ${cx - 85 * k} ${cy - 40 * k} L ${cx - 78 * k} ${cy - 185 * k} Q ${cx} ${cy - 205 * k} ${cx + 78 * k} ${cy - 185 * k} L ${cx + 85 * k} ${cy - 40 * k} Z`} fill={C.hair} />
+      <ellipse cx={cx} cy={cy} rx={98 * k} ry={108 * k} fill={C.skin} />
+      <ellipse cx={cx + 25 * k} cy={cy - 30 * k} rx={60 * k} ry={50 * k} fill="#ffd2a0" opacity={0.12} />
+      <path d={`M ${cx - 94 * k} ${cy - 20 * k} Q ${cx - 90 * k} ${cy - 120 * k} ${cx} ${cy - 125 * k} Q ${cx + 90 * k} ${cy - 120 * k} ${cx + 94 * k} ${cy - 20 * k} L ${cx + 80 * k} ${cy - 40 * k} Q ${cx} ${cy - 90 * k} ${cx - 80 * k} ${cy - 40 * k} Z`} fill={C.hair} opacity={0.8} />
+      <ellipse cx={cx - 100 * k} cy={cy + 10 * k} rx={16 * k} ry={26 * k} fill={C.skinLight} />
+      <ellipse cx={cx + 100 * k} cy={cy + 10 * k} rx={16 * k} ry={26 * k} fill={C.skinLight} />
+      <ellipse cx={cx - 35 * k} cy={cy + 5 * k} rx={15 * k} ry={8 * k} fill="#f3e6d0" />
+      <ellipse cx={cx + 35 * k} cy={cy + 5 * k} rx={15 * k} ry={8 * k} fill="#f3e6d0" />
+      <circle cx={cx - 35 * k} cy={cy + 6 * k + ey} r={6.5 * k} fill="#1a0e0a" />
+      <circle cx={cx + 35 * k} cy={cy + 6 * k + ey} r={6.5 * k} fill="#1a0e0a" />
+      <path d={`M ${cx - 55 * k} ${cy - 20 * k} Q ${cx - 35 * k} ${cy - 28 * k} ${cx - 17 * k} ${cy - 20 * k} M ${cx + 17 * k} ${cy - 20 * k} Q ${cx + 35 * k} ${cy - 28 * k} ${cx + 55 * k} ${cy - 20 * k}`} stroke={C.hair} strokeWidth={6 * k} fill="none" strokeLinecap="round" />
+      <path d={`M ${cx - 8 * k} ${cy + 25 * k} Q ${cx} ${cy + 45 * k} ${cx + 8 * k} ${cy + 25 * k}`} stroke="#3e2216" strokeWidth={5 * k} fill="none" />
+      <path d={`M ${cx - 32 * k} ${cy + 65 * k} Q ${cx} ${cy + (68 + 20 * smile) * k} ${cx + 32 * k} ${cy + 65 * k}`} stroke="#2a150e" strokeWidth={6 * k} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
