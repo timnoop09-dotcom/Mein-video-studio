@@ -51,7 +51,9 @@ export const Scene3Fence: React.FC = () => {
             <stop offset="0.55" stopColor="#6b3a6a" />
             <stop offset="1" stopColor="#d4706a" />
           </linearGradient>
+          <filter id="dof3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2" /></filter>
         </defs>
+        <g filter="url(#dof3)">
         <rect width="1080" height="1100" fill="url(#sky3)" />
         <circle cx={820} cy={300} r={6} fill="#fff" opacity={0.6} />
         <circle cx={230} cy={180} r={4} fill="#fff" opacity={0.5} />
@@ -60,6 +62,7 @@ export const Scene3Fence: React.FC = () => {
         <path d="M 0 900 L 140 900 L 140 860 L 330 860 L 330 905 L 620 905 L 620 850 L 840 850 L 840 900 L 1080 900 L 1080 1010 L 0 1010 Z" fill="#2a1a33" />
         <rect y={1000} width="1080" height="110" fill="#2d2530" />
         <Cruiser x={carX} f={f} />
+        </g>
         {/* fence (foreground), with gaps */}
         {Array.from({length: 15}, (_, i) => {
           const x = i * 74 - 10;

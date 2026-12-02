@@ -28,6 +28,15 @@ export const AndreHeadSide: React.FC<{cx: number; cy: number; r: number; look?: 
     <ellipse cx={cx + r * 0.25} cy={cy + r * 0.3} rx={r * 0.85} ry={r * 0.72} fill={C.skin} />
     {/* faded side */}
     <path d={`M ${cx - r * 0.95} ${cy - r * 0.1} Q ${cx - r * 0.9} ${cy - r * 0.95} ${cx + r * 0.75} ${cy - r * 0.62} L ${cx + r * 0.8} ${cy - r * 0.45} Q ${cx - r * 0.1} ${cy - r * 0.6} ${cx - r * 0.6} ${cy + r * 0.25} Z`} fill={C.hair} opacity={0.55} />
+    <defs>
+      <radialGradient id={`hs${Math.round(cx)}${Math.round(cy)}`} cx="0.68" cy="0.32" r="0.85">
+        <stop offset="0" stopColor="#ffd2a0" stopOpacity={0.32} />
+        <stop offset="0.45" stopColor="#000" stopOpacity={0} />
+        <stop offset="1" stopColor="#000" stopOpacity={0.45} />
+      </radialGradient>
+    </defs>
+    <circle cx={cx} cy={cy} r={r} fill={`url(#hs${Math.round(cx)}${Math.round(cy)})`} />
+    <ellipse cx={cx + r * 0.25} cy={cy + r * 0.3} rx={r * 0.85} ry={r * 0.72} fill={`url(#hs${Math.round(cx)}${Math.round(cy)})`} opacity={0.7} />
     {/* ear */}
     <ellipse cx={cx - r * 0.12} cy={cy + r * 0.12} rx={r * 0.14} ry={r * 0.2} fill={C.skinLight} />
     {/* nose */}

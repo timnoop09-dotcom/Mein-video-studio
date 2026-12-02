@@ -66,6 +66,8 @@ export const Scene1Ride: React.FC = () => {
             <stop offset="0.7" stopColor="#f6a15c" />
             <stop offset="1" stopColor="#ffd98a" />
           </linearGradient>
+          <filter id="dofFar" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5" /></filter>
+          <filter id="dofMid" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6" /></filter>
           <linearGradient id="road1" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#5a3a40" />
             <stop offset="1" stopColor="#1e1418" />
@@ -73,6 +75,7 @@ export const Scene1Ride: React.FC = () => {
         </defs>
         <rect width="1080" height="1010" fill="url(#sky1)" />
         <Sun cx={560} cy={760} r={250} />
+        <g filter="url(#dofFar)">
         {/* far hills */}
         <path d="M0 900 Q 200 820 420 880 T 820 860 T 1080 870 L 1080 1010 L 0 1010 Z" fill={C.dusk} opacity={0.8} />
         {/* houses (parallax) */}
@@ -84,6 +87,8 @@ export const Scene1Ride: React.FC = () => {
             <House x={1060} w={240} h={140} color="#80455a" roof="#4c253b" />
           </g>
         ))}
+        </g>
+        <g filter="url(#dofMid)">
         {/* tall LA palms (faster parallax) */}
         {[0, 1].map((tile) => (
           <g key={tile} transform={`translate(${tile * 1300 - wrap(palmShift, 1300)} 0)`}>
@@ -92,6 +97,7 @@ export const Scene1Ride: React.FC = () => {
             <Palm x={900} y={1010} h={820} lean={45} color="#2a1428" sway={10} />
           </g>
         ))}
+        </g>
         {/* sidewalk + road */}
         <rect y={1005} width="1080" height="60" fill="#c98f6c" />
         <rect y={1060} width="1080" height="10" fill="#7a4a48" />

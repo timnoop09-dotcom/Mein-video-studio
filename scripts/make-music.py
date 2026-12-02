@@ -1,8 +1,9 @@
-"""Generates the 45 s retro synth score + SFX (pager beeps, distant siren, crackle) as public/audio/music.wav."""
+"""Generates the 51 s (6 s intro + 45 s episode) retro synth score + SFX (pager beeps, distant siren, crackle) as public/audio/music.wav."""
 import numpy as np, wave, os
 
 SR = 44100
-DUR = 45.0
+O = 6.0     # intro hook length; episode events are shifted by this
+DUR = 45.0 + O
 N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(83)
@@ -49,7 +50,7 @@ roots = [33, 29, 26, 28]
 k = 0
 while k * step < DUR - 2.5:
     st = k * step
-    if st > 0.8 and not (19.0 < st < 26.5 and k % 2):  # thinner during the police scene
+    if st > 0.8 and not (19.0 + O < st < 26.5 + O and k % 2):  # thinner during the police scene
         root = roots[int(st // seg) % 4]
         L = int(0.22 * SR); s = int(st * SR); tt = np.arange(L) / SR
         f = note(root + (12 if k % 4 == 3 else 0))
@@ -63,7 +64,7 @@ beat = 60 / bpm
 k = 0
 while k * beat < DUR - 3:
     st = k * beat
-    if st > 9.0 and not (18.5 < st < 27):
+    if (st > 9.0 + O or 2.0 < st < O - 0.6) and not (18.5 + O < st < 27 + O):
         for off, amp, dec in ((beat / 2, 0.05, 60), (0, 0.0, 1)):
             s = int((st + off) * SR); L = int(0.08 * SR)
             n = rng.standard_normal(L); n = n - lp_fast(n, 6000, 1)
@@ -77,7 +78,7 @@ while k * beat < DUR - 3:
     k += 1
 
 # --- Distant siren during clip 3 (18-27 s)
-s, e = int(18.6 * SR), int(26.5 * SR); tt = np.arange(e - s) / SR
+s, e = int((18.6 + O) * SR), int((26.5 + O) * SR); tt = np.arange(e - s) / SR
 freq = 700 + 260 * np.sin(2 * np.pi * 0.55 * tt)
 ph = 2 * np.pi * np.cumsum(freq) / SR
 env = np.sin(np.pi * tt / tt[-1]) ** 2
@@ -85,14 +86,14 @@ siren = lp_fast(np.sin(ph) + 0.3 * np.sin(2 * ph), 1500) * env * 0.05
 mix_l[s:e] += siren * 0.6; mix_r[s:e] += siren
 
 # --- Low boom on title + end card
-for st, amp in ((0.15, 0.5), (42.0, 0.55)):
+for st, amp in ((0.05, 0.45), (O + 0.15, 0.55), (O + 42.0, 0.55)):
     L = int(2.2 * SR); s = int(st * SR); tt = np.arange(L) / SR
     f = 55 * np.exp(-tt * 1.4) + 30
     v = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 2.2) * amp
     e = min(N, s + L); mix_l[s:e] += v[: e - s]; mix_r[s:e] += v[: e - s]
 
 # --- Pager beeps in clip 5
-for st in (36.6, 37.1, 37.6, 39.4, 39.9, 40.4):
+for st in (O + 36.6, O + 37.1, O + 37.6, O + 39.4, O + 39.9, O + 40.4):
     for j in range(3):
         L = int(0.06 * SR); s = int((st + j * 0.09) * SR); tt = np.arange(L) / SR
         v = np.sign(np.sin(2 * np.pi * 2900 * tt)) * 0.06 * np.minimum(1, (L - np.arange(L)) / 200)

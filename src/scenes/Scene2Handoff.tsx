@@ -36,7 +36,7 @@ export const Scene2Handoff: React.FC = () => {
   const look = f > 150 && f < 200 ? -1 : f > 200 && f < 225 ? 1 : 0.3;
 
   // "point A to point B" graphic, synced to the narration chunk
-  const ch = timings[1].chunks[2];
+  const ch = timings.clips[1].chunks[2];
   const gs = VO_OFFSET + ch.start * FPS;
   const prog = interpolate(f, [gs, gs + (ch.end - ch.start) * FPS], [0, 1], ease);
   const gOpacity = interpolate(f, [gs - 6, gs, gs + 85, gs + 100], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -49,12 +49,15 @@ export const Scene2Handoff: React.FC = () => {
             <stop offset="0" stopColor="#f2b671" />
             <stop offset="1" stopColor="#b8644f" />
           </linearGradient>
+          <filter id="dof2a" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.6" /></filter>
+          <filter id="dof2b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2" /></filter>
           <linearGradient id="car2" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#8a2c3a" />
             <stop offset="1" stopColor="#4a1520" />
           </linearGradient>
         </defs>
         <g transform={`translate(${sx} ${sy}) translate(540 960) scale(${push}) translate(-540 -960)`}>
+          <g filter="url(#dof2a)">
           <rect width="1080" height="1920" fill="url(#wall2)" />
           {/* sunlight slats on the stucco */}
           {[0, 1, 2].map((i) => <polygon key={i} points={`${-200 + i * 260},0 ${-60 + i * 260},0 ${260 + i * 260},1920 ${120 + i * 260},1920`} fill="#fff1c9" opacity={0.12} />)}
@@ -71,6 +74,8 @@ export const Scene2Handoff: React.FC = () => {
             ))}
             <rect x={220} y={760} width={90} height={14} rx={7} fill="#55565c" />
           </g>
+          </g>
+          <g filter="url(#dof2b)">
           {/* car: door + open window */}
           <g transform={`translate(0 ${Math.sin(f / 9) * 2})`}>
             <path d="M 600 760 L 760 700 L 1080 700 L 1080 1640 L 600 1640 Z" fill="url(#car2)" />
@@ -88,6 +93,7 @@ export const Scene2Handoff: React.FC = () => {
           <path d={`M 1100 960 L ${armX} 1010`} stroke="#3b2a22" strokeWidth={56} strokeLinecap="round" />
           <circle cx={armX - 20} cy={1018} r={30} fill="#6a4632" />
           {!withAndre && <Bag x={bagX} y={bagY} rot={-6} />}
+          </g>
           {/* Andre, chest-up close-up */}
           <path d="M 80 1920 L 120 1330 Q 160 1200 330 1180 Q 520 1190 560 1330 L 620 1920 Z" fill={C.tan} />
           <path d="M 230 1200 L 300 1290 L 360 1195" stroke={C.tanDark} strokeWidth={22} fill="none" strokeLinejoin="round" />

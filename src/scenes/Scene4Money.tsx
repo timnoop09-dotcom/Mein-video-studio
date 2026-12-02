@@ -29,6 +29,7 @@ export const Scene4Money: React.FC = () => {
     <AbsoluteFill>
       <svg width="1080" height="1920" viewBox="0 0 1080 1920">
         <defs>
+          <filter id="dof4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4" /></filter>
           <radialGradient id="lamp4" cx="0.82" cy="0.32" r="0.8">
             <stop offset="0" stopColor="#ffcf86" stopOpacity={0.85 * lampFlicker} />
             <stop offset="0.5" stopColor="#c2604a" stopOpacity={0.35} />
@@ -36,6 +37,7 @@ export const Scene4Money: React.FC = () => {
           </radialGradient>
         </defs>
         <g transform={`translate(540 1000) scale(${push}) translate(-540 -1000)`}>
+          <g filter="url(#dof4)">
           <rect width="1080" height="1920" fill="#3a2230" />
           {/* wallpaper stripes */}
           {Array.from({length: 18}, (_, i) => <rect key={i} x={i * 64} y={0} width={30} height={1200} fill="#432838" />)}
@@ -60,6 +62,7 @@ export const Scene4Money: React.FC = () => {
             <circle cx={495} cy={305} r={34} fill="#55555c" /><circle cx={595} cy={305} r={34} fill="#55555c" />
             <circle cx={495} cy={305} r={14} fill="#1a1a1e" /><circle cx={595} cy={305} r={14} fill="#1a1a1e" />
             <rect x={470} y={215} width={150} height={20} rx={4} fill="#2b2b30" />
+          </g>
           </g>
           <rect width="1080" height="1920" fill="url(#lamp4)" />
           <g transform="translate(0 -230)">

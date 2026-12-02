@@ -11,8 +11,9 @@ import {Scene2Handoff} from './scenes/Scene2Handoff';
 import {Scene3Fence} from './scenes/Scene3Fence';
 import {Scene4Money} from './scenes/Scene4Money';
 import {Scene5Pager} from './scenes/Scene5Pager';
+import {Intro, INTRO_FRAMES} from './scenes/Intro';
 
-export const TOTAL_FRAMES = CLIP * 5; // 45 s
+export const TOTAL_FRAMES = INTRO_FRAMES + CLIP * 5; // 6 s hook + 45 s
 const END_CARD_START = CLIP * 4 + 200;
 const SCENES = [Scene1Ride, Scene2Handoff, Scene3Fence, Scene4Money, Scene5Pager];
 
@@ -23,7 +24,7 @@ const CutFlash: React.FC = () => {
   return <AbsoluteFill style={{background: 'radial-gradient(circle at 70% 30%, #fff3d0, #ff9a4a 60%, #b0303a)', opacity: o, mixBlendMode: 'screen'}} />;
 };
 
-export const Episode1: React.FC = () => {
+const Episode: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
@@ -38,7 +39,7 @@ export const Episode1: React.FC = () => {
       {/* series badge (after title, hidden under end card) */}
       <RankLadder active={1} opacity={fadeIn(f, 86, 100) * (1 - fadeIn(f, END_CARD_START - 10, END_CARD_START))} />
 
-      {timings.map((t, i) => (
+      {timings.clips.map((t, i) => (
         <Sequence key={i} from={i * CLIP} durationInFrames={CLIP}>
           <Sequence from={VO_OFFSET}>
             <Audio src={staticFile(`audio/vo${i + 1}.wav`)} />
@@ -53,13 +54,25 @@ export const Episode1: React.FC = () => {
       <Sequence durationInFrames={90}><TitleCard /></Sequence>
       <Sequence from={END_CARD_START}><EndCard /></Sequence>
 
-      {timings.map((t, i) => (
+      {timings.clips.map((t, i) => (
         <Sequence key={i} from={i * CLIP} durationInFrames={CLIP}>
           <Subtitles chunks={t.chunks} offset={VO_OFFSET} />
         </Sequence>
       ))}
 
-      <Audio src={staticFile('audio/music.wav')} volume={0.32} />
     </AbsoluteFill>
   );
 };
+
+export const Episode1: React.FC = () => (
+  <AbsoluteFill style={{backgroundColor: '#000'}}>
+    <Sequence durationInFrames={INTRO_FRAMES}>
+      <FilmLook><Intro /></FilmLook>
+      <Sequence from={VO_OFFSET}><Audio src={staticFile('audio/vo0.wav')} /></Sequence>
+      <Subtitles chunks={timings.intro.chunks} offset={VO_OFFSET} />
+    </Sequence>
+    <Sequence from={INTRO_FRAMES - 3} durationInFrames={12}><CutFlash /></Sequence>
+    <Sequence from={INTRO_FRAMES}><Episode /></Sequence>
+    <Audio src={staticFile('audio/music.wav')} volume={0.3} />
+  </AbsoluteFill>
+);
