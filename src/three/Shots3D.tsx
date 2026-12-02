@@ -36,8 +36,8 @@ const Stage: React.FC<{children: React.ReactNode; bg: string; fog?: [string, num
     <color attach="background" args={[bg]} />
     {fog && <fog attach="fog" args={fog} />}
     {children}
-    <EffectComposer multisampling={4}>
-      <N8AO aoRadius={0.6} intensity={2.2} distanceFalloff={0.6} quality="medium" halfRes />
+    <EffectComposer multisampling={0}>
+      <N8AO aoRadius={0.6} intensity={2.2} distanceFalloff={0.6} quality="low" halfRes />
       <Bloom intensity={bloom} luminanceThreshold={0.88} luminanceSmoothing={0.3} mipmapBlur />
       {focus !== undefined ? <DepthOfField worldFocusDistance={focus} worldFocusRange={range} bokehScale={bokeh} /> : <></>}
     </EffectComposer>
