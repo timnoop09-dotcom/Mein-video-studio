@@ -1,0 +1,82 @@
+{
+  "voice": "af_heart",
+  "leadIn": 0.8,
+  "tail": 3.2,
+  "sentences": [
+    {
+      "id": "hook",
+      "text": "Imagine looking away for just one second, and when you look back, everyone is gone.",
+      "highlight": "gone",
+      "speed": 0.9,
+      "pauseAfter": 1.3
+    },
+    {
+      "id": "clock",
+      "text": "It's 2:47 AM, and you're waiting for the last train of the night, deep beneath the city.",
+      "speak": "It's two forty-seven A.M.... and you're waiting for the last train of the night, deep beneath the city.",
+      "highlight": "2:47",
+      "speed": 0.92,
+      "pauseAfter": 0.9
+    },
+    {
+      "id": "strangers",
+      "text": "Eleven strangers wait with you: a guard, a tired couple, a man hiding behind his newspaper.",
+      "highlight": "Eleven",
+      "speed": 0.93,
+      "pauseAfter": 0.9
+    },
+    {
+      "id": "flicker",
+      "text": "Then the lights flicker, just once, and for a single heartbeat you glance down at your phone.",
+      "highlight": "once",
+      "speed": 0.95,
+      "pauseAfter": 1.6
+    },
+    {
+      "id": "empty",
+      "text": "When you look up again, the platform is completely empty.",
+      "highlight": "empty",
+      "speed": 0.86,
+      "pauseAfter": 1.7,
+      "speak": "When you look up again... the platform is completely empty."
+    },
+    {
+      "id": "newspaper",
+      "text": "No footsteps, no doors, no screams, only a newspaper slowly drifting down to the floor.",
+      "highlight": "newspaper",
+      "speed": 0.95,
+      "pauseAfter": 1.0
+    },
+    {
+      "id": "detail",
+      "text": "Then you notice the tiny detail you missed: the clock above the tunnel never moved past 2:47.",
+      "speak": "Then you notice the tiny detail you missed... the clock above the tunnel never moved past two forty-seven.",
+      "highlight": "never",
+      "speed": 1.0,
+      "pauseAfter": 0.8
+    },
+    {
+      "id": "signal",
+      "text": "Every radio, every phone, every signal went silent at the exact same second.",
+      "highlight": "silent",
+      "speed": 1.06,
+      "pauseAfter": 1.1
+    },
+    {
+      "id": "alone",
+      "text": "You are the only person left down here, completely alone.",
+      "highlight": "only",
+      "speed": 0.88,
+      "pauseAfter": 1.8,
+      "speak": "You are the only person left down here... completely alone."
+    },
+    {
+      "id": "twist",
+      "text": "So why does the security monitor still show two dots, one of them standing right behind you?",
+      "highlight": "behind",
+      "speed": 0.84,
+      "pauseAfter": 0.0,
+      "speak": "So why does the security monitor still show two dots... one of them standing right behind you?"
+    }
+  ]
+}

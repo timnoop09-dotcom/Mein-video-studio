@@ -1,0 +1,75 @@
+{
+ "total": 66.804,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.8,
+   "speechEnd": 5.856,
+   "highlightAt": 5.43,
+   "end": 7.156
+  },
+  {
+   "id": "clock",
+   "start": 7.156,
+   "speechEnd": 13.042,
+   "highlightAt": 7.357,
+   "end": 13.942
+  },
+  {
+   "id": "strangers",
+   "start": 13.942,
+   "speechEnd": 20.052,
+   "highlightAt": 13.942,
+   "end": 20.952
+  },
+  {
+   "id": "flicker",
+   "start": 20.952,
+   "speechEnd": 25.997,
+   "highlightAt": 22.471,
+   "end": 27.597
+  },
+  {
+   "id": "empty",
+   "start": 27.597,
+   "speechEnd": 31.033,
+   "highlightAt": 30.551,
+   "end": 32.733
+  },
+  {
+   "id": "newspaper",
+   "start": 32.733,
+   "speechEnd": 38.421,
+   "highlightAt": 35.414,
+   "end": 39.421
+  },
+  {
+   "id": "detail",
+   "start": 39.421,
+   "speechEnd": 45.632,
+   "highlightAt": 44.029,
+   "end": 46.432
+  },
+  {
+   "id": "signal",
+   "start": 46.432,
+   "speechEnd": 51.207,
+   "highlightAt": 49.071,
+   "end": 52.307
+  },
+  {
+   "id": "alone",
+   "start": 52.307,
+   "speechEnd": 55.811,
+   "highlightAt": 52.922,
+   "end": 57.611
+  },
+  {
+   "id": "twist",
+   "start": 57.611,
+   "speechEnd": 63.604,
+   "highlightAt": 62.757,
+   "end": 66.804
+  }
+ ]
+}
