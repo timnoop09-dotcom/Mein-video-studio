@@ -1,16 +1,18 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate} from 'remotion';
 import {FilmLook, Weave} from './lib';
-import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8} from './three/Scenes3D';
+import {Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8, SceneCrew, SceneMoney} from './three/Scenes3D';
 import {DURATIONS, STARTS, FPS, LINES, VO_LEN, VO_OFFSET, TOTAL_FRAMES} from './scenes';
 
-const SCENES = [Scene1, Scene2, Scene3, Scene4, Scene5, Scene6, Scene7, Scene8];
+const SCENES = [Scene1, Scene2, Scene3, SceneCrew, Scene4, SceneMoney, Scene5, Scene6, Scene7, Scene8];
 // Farbstimmung pro Szene
 const GRADES = [
   {tint: '#8a8f94', tintOpacity: 0.18},
   {tint: '#e0a050', tintOpacity: 0.22},
   {tint: '#a8c090', tintOpacity: 0.15},
+  {tint: '#c97a60', tintOpacity: 0.16},
   {tint: '#c9a060', tintOpacity: 0.15},
+  {tint: '#d9a050', tintOpacity: 0.16},
   {tint: '#4a6aa8', tintOpacity: 0.2},
   {tint: '#ff9040', tintOpacity: 0.2},
   {tint: '#5a6ab0', tintOpacity: 0.15},

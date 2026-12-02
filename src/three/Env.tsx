@@ -1,13 +1,14 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {random} from 'remotion';
+import {tex, textTex} from './Tex';
 
-export const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: number; m?: number; rot?: [number, number, number]; e?: string; ei?: number; shadow?: boolean; opacity?: number}> = ({
-  p, s, c, r = 0.85, m = 0, rot = [0, 0, 0], e, ei = 1, shadow = true, opacity,
+export const Box: React.FC<{p: [number, number, number]; s: [number, number, number]; c: string; r?: number; m?: number; rot?: [number, number, number]; e?: string; ei?: number; shadow?: boolean; opacity?: number; t?: THREE.Texture}> = ({
+  p, s, c, r = 0.85, m = 0, rot = [0, 0, 0], e, ei = 1, shadow = true, opacity, t,
 }) => (
   <mesh position={p} rotation={rot} castShadow={shadow} receiveShadow>
     <boxGeometry args={s} />
-    <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e ?? '#000'} emissiveIntensity={e ? ei : 0} transparent={opacity !== undefined} opacity={opacity ?? 1} />
+    <meshStandardMaterial color={t ? '#ffffff' : c} map={t ?? null} roughness={r} metalness={m} emissive={e ?? '#000'} emissiveIntensity={e ? ei : 0} transparent={opacity !== undefined} opacity={opacity ?? 1} />
   </mesh>
 );
 
@@ -48,8 +49,8 @@ const Gable: React.FC<{w: number; d: number; h: number; y: number; c: string}> =
 };
 
 /** Kleines einstöckiges Haus (Front zeigt nach +z). */
-export const House3D: React.FC<{x: number; z: number; w?: number; d?: number; h?: number; color: string; roof: string; boarded?: boolean; lit?: boolean; trim?: string; seed?: string}> = ({
-  x, z, w = 7, d = 6, h = 2.9, color, roof, boarded, lit, trim = '#e8e2d6', seed = 'h',
+export const House3D: React.FC<{x: number; z: number; w?: number; d?: number; h?: number; color: string; roof: string; boarded?: boolean; lit?: boolean; trim?: string; seed?: string; graffiti?: string; graffitiColor?: string}> = ({
+  x, z, w = 7, d = 6, h = 2.9, color, roof, boarded, lit, trim = '#e8e2d6', seed = 'h', graffiti, graffitiColor,
 }) => {
   const roofH = 1.4;
   const win = (wx: number) => (
@@ -66,12 +67,14 @@ export const House3D: React.FC<{x: number; z: number; w?: number; d?: number; h?
   );
   return (
     <group position={[x, 0, z]}>
-      <Box p={[0, h / 2, 0]} s={[w, h, d]} c={color} />
+      <Box p={[0, h / 2, 0]} s={[w, h, d]} c={color} t={tex('siding', color, [2, 1], 0.1)} />
+      {graffiti && (
+        <mesh position={[-w * 0.3, 0.75, d / 2 + 0.04]}>
+          <planeGeometry args={[2.4, 0.75]} />
+          <meshStandardMaterial map={textTex(graffiti, graffitiColor ?? '#d8402a', 'transparent', 'italic 900 110px Inter')} transparent roughness={0.9} />
+        </mesh>
+      )}
       <Gable w={w + 0.8} d={d + 0.8} h={roofH} y={h} c={roof} />
-      {/* Verkleidung (Linien) */}
-      {Array.from({length: 7}).map((_, i) => (
-        <Box key={i} p={[0, 0.35 + i * 0.37, d / 2 + 0.005]} s={[w, 0.025, 0.01]} c={new THREE.Color(color).multiplyScalar(0.85).getStyle()} shadow={false} />
-      ))}
       {win(-w * 0.3)}
       {win(w * 0.3)}
       {/* Tür + Veranda */}
@@ -194,5 +197,80 @@ export const Extra: React.FC<{p: [number, number, number]; ry?: number; c?: stri
     </group>
     <mesh position={[-0.09, 0.47, 0]} castShadow><capsuleGeometry args={[0.065, 0.8, 6, 10]} /><meshStandardMaterial color={c} roughness={1} /></mesh>
     <mesh position={[0.09, 0.47, 0]} castShadow><capsuleGeometry args={[0.065, 0.8, 6, 10]} /><meshStandardMaterial color={c} roughness={1} /></mesh>
+  </group>
+);
+
+// ---------- Details ----------
+export const TrashCan: React.FC<{p: [number, number, number]; tipped?: boolean}> = ({p, tipped}) => (
+  <group position={p} rotation={[tipped ? Math.PI / 2 : 0, 0, 0]}>
+    <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
+      <cylinderGeometry args={[0.28, 0.25, 0.9, 16]} />
+      <meshStandardMaterial color="#6d7066" metalness={0.6} roughness={0.55} map={tex('noise', '#6d7066', [2, 1], 0.25)} />
+    </mesh>
+    <mesh position={[0, 0.92, 0]}><cylinderGeometry args={[0.3, 0.3, 0.05, 16]} /><meshStandardMaterial color="#5d6058" metalness={0.6} roughness={0.5} /></mesh>
+  </group>
+);
+
+export const Tree: React.FC<{p: [number, number, number]; s?: number; c?: string}> = ({p, s = 1, c = '#4a6a34'}) => (
+  <group position={p} scale={s}>
+    <mesh position={[0, 1.4, 0]} castShadow><cylinderGeometry args={[0.12, 0.2, 2.8, 8]} /><meshStandardMaterial color="#5a4636" roughness={1} /></mesh>
+    {[[0, 3.4, 0, 1.4], [0.8, 3.0, 0.3, 1.0], [-0.7, 3.1, -0.2, 1.1], [0.2, 3.9, -0.5, 1.0], [-0.3, 2.8, 0.6, 0.9]].map(([x, y, z, r], i) => (
+      <mesh key={i} position={[x, y, z]} castShadow>
+        <icosahedronGeometry args={[r, 1]} />
+        <meshStandardMaterial color={c} roughness={1} flatShading />
+      </mesh>
+    ))}
+  </group>
+);
+
+export const StreetSign: React.FC<{p: [number, number, number]; text: string; ry?: number}> = ({p, text, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh position={[0, 1.5, 0]} castShadow><cylinderGeometry args={[0.04, 0.04, 3, 8]} /><meshStandardMaterial color="#8a8e90" metalness={0.8} roughness={0.4} /></mesh>
+    <mesh position={[0.45, 2.85, 0]}>
+      <boxGeometry args={[1.1, 0.25, 0.02]} />
+      <meshStandardMaterial map={textTex(text, '#ffffff', '#1f6b3a', 'bold 64px Inter', 512, 116, 0)} roughness={0.5} />
+    </mesh>
+  </group>
+);
+
+export const Hydrant: React.FC<{p: [number, number, number]}> = ({p}) => (
+  <group position={p}>
+    <mesh position={[0, 0.3, 0]} castShadow><cylinderGeometry args={[0.1, 0.12, 0.6, 12]} /><meshStandardMaterial color="#c8b23a" metalness={0.4} roughness={0.5} /></mesh>
+    <mesh position={[0, 0.63, 0]}><sphereGeometry args={[0.11, 12, 8]} /><meshStandardMaterial color="#c8b23a" metalness={0.4} roughness={0.5} /></mesh>
+  </group>
+);
+
+export const PowerLines: React.FC<{x1: number; x2: number; z: number; y?: number}> = ({x1, x2, z, y = 9.2}) => (
+  <group>
+    {[-0.9, -0.3, 0.3, 0.9].map((dz, i) => (
+      <mesh key={i} position={[(x1 + x2) / 2, y - 0.25 - Math.abs(dz) * 0.1, z]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.012, 0.012, x2 - x1, 4]} />
+        <meshBasicMaterial color="#1a1a1a" />
+      </mesh>
+    ))}
+  </group>
+);
+
+/** Geldstapel (Bündel) */
+export const CashStack: React.FC<{p: [number, number, number]; n?: number; ry?: number}> = ({p, n = 4, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    {Array.from({length: n}).map((_, i) => (
+      <group key={i} position={[0, 0.03 + i * 0.062, 0]}>
+        <Box p={[0, 0, 0]} s={[0.16, 0.06, 0.07]} c="#8faa7c" r={0.9} t={tex('cloth', '#8faa7c', [1, 1], 0.12)} />
+        <Box p={[0, 0, 0]} s={[0.03, 0.062, 0.072]} c="#e6e0cf" r={0.9} />
+      </group>
+    ))}
+  </group>
+);
+
+export const Duffel: React.FC<{p: [number, number, number]; ry?: number; open?: boolean}> = ({p, ry = 0, open = true}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh position={[0, 0.2, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.8]} castShadow>
+      <capsuleGeometry args={[0.2, 0.5, 6, 14]} />
+      <meshStandardMaterial color="#15161a" roughness={0.75} map={tex('cloth', '#15161a', [3, 2], 0.3)} />
+    </mesh>
+    {open && Array.from({length: 6}).map((_, i) => (
+      <Box key={i} p={[-0.25 + (i % 3) * 0.17, 0.4, (i < 3 ? -0.05 : 0.05)]} s={[0.16, 0.06, 0.07]} rot={[0, 0.2 * i, 0.15]} c="#8faa7c" r={0.9} />
+    ))}
   </group>
 );

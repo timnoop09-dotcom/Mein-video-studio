@@ -7,7 +7,7 @@ export type Look3D = {
   skin: string; hair: string; jacket: string; shirt: string; pants: string; shoes: string;
   hairStyle?: 'short' | 'messy' | 'curly'; beard?: boolean; stubble?: boolean; mustache?: boolean; chain?: boolean;
   shades?: boolean; tie?: string; hood?: boolean; build?: number; watch?: boolean; suit?: boolean; open?: boolean;
-  eyeWhite?: string; stripes?: string;
+  eyeWhite?: string; stripes?: string; cap?: string;
 };
 
 export type Pose3D = {
@@ -172,6 +172,18 @@ const Head: React.FC<{look: Look3D}> = ({look}) => {
           {mat(look.hair, 1)}
         </mesh>
       )}
+      {look.cap && (
+        <group position={[0, 0.045, -0.004]}>
+          <mesh scale={[1.0, 0.9, 1.06]} castShadow>
+            <sphereGeometry args={[0.122, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
+            {mat(look.cap, 0.8)}
+          </mesh>
+          <mesh position={[0, 0.0, 0.13]} rotation={[0.12, 0, 0]} scale={[1, 0.12, 1]} castShadow>
+            <cylinderGeometry args={[0.09, 0.09, 0.08, 20, 1, false, -Math.PI / 2, Math.PI]} />
+            {mat(look.cap, 0.8)}
+          </mesh>
+        </group>
+      )}
       {look.hairStyle === 'messy' &&
         Array.from({length: 10}).map((_, i) => (
           <mesh key={i} position={[Math.cos(i * 1.7) * 0.07, 0.1 + (i % 3) * 0.01, Math.sin(i * 1.7) * 0.06 - 0.02]} rotation={[i, i * 2, 0]}>
@@ -295,3 +307,4 @@ export const L_END: Look3D = {skin: '#513222', hair: '#0d0a09', jacket: '#6c6b67
 export const L_AGENT: Look3D = {skin: '#d2a487', hair: '#5a3b24', jacket: '#7a7b80', shirt: '#e8e6e0', pants: '#6c6d72', shoes: '#1a1614', mustache: true, shades: true, tie: '#23262e', build: 1.05, suit: true};
 export const L_LEON: Look3D = {skin: '#4d2e1f', hair: '#0d0a09', jacket: '#b3232a', shirt: '#f2efe8', pants: '#b3232a', shoes: '#efefef', hairStyle: 'curly', build: 1.15, stripes: '#f2f2f2'};
 export const L_CUSTOMER: Look3D = {skin: '#7a5340', hair: '#2a1d16', jacket: '#55443a', shirt: '#9c8b6d', pants: '#2a2a2e', shoes: '#1a1a1a', hairStyle: 'messy', build: 0.9};
+export const L_KEVIN: Look3D = {skin: '#3f2719', hair: '#0d0a09', jacket: '#2f5a3a', shirt: '#f2efe8', pants: '#26262c', shoes: '#efefef', build: 1.22, cap: '#151515', mustache: false};
