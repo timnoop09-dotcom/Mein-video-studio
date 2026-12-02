@@ -53,7 +53,7 @@ const Subtitle: React.FC<{text: string; voLen: number}> = ({text, voLen}) => {
 
 const TitleCard: React.FC = () => {
   const f = useCurrentFrame();
-  const text = 'Sommer 1983 – South Central, Los Angeles';
+  const text = 'Summer 1983 – South Central, Los Angeles';
   const n = Math.floor(interpolate(f, [12, 60], [0, text.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const o = interpolate(f, [0, 10, 200, 240], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
