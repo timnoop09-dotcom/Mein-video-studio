@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render src/index.ts Franklin out/video.mp4 --concurrency=1"
+    "render": "scripts/render_chunks.sh 0 1 && scripts/render_chunks.sh join"
   },
   "dependencies": {
     "@react-three/drei": "^9.117.3",
