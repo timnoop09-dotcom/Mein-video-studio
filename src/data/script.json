@@ -79,13 +79,24 @@
     {
       "id": "l7",
       "scene": 5,
-      "start": 35.8,
-      "text": "Everybody in this town... except for me.",
+      "start": 35.0,
+      "text": "Everybody in this town is sleeping... except me.",
       "accent": "EXCEPT",
-      "gain": -3.0,
-      "style": "whisper",
-      "tts": "Everybody in this town... except for me.",
-      "speed": 0.84
+      "gain": -1.0,
+      "style": "cold",
+      "tts": "Everybody in this town is sleeping... except me.",
+      "speed": 0.86
+    },
+    {
+      "id": "l8",
+      "scene": 6,
+      "start": 39.0,
+      "text": "I'm training hard.",
+      "accent": "TRAINING",
+      "gain": 2.0,
+      "style": "power",
+      "tts": "I'm training hard.",
+      "speed": 0.86
     }
   ],
   "titles": [
@@ -112,9 +123,15 @@
       "slam": true
     },
     {
-      "text": "...EXCEPT FOR ME.",
-      "start": 37.8,
-      "end": 41.0
+      "text": "...EXCEPT ME.",
+      "start": 37.64,
+      "end": 38.8
+    },
+    {
+      "text": "TRAINING HARD.",
+      "start": 39.05,
+      "end": 41.15,
+      "slam": true
     }
   ],
   "events": {
@@ -124,8 +141,15 @@
     "revealEnd": 24.6,
     "suvArrive": 28.6,
     "richRetreat": 31.4,
-    "eyesFlare": 37.8,
-    "finalHit": 39.15,
-    "silence": 39.9
+    "eyesFlare": 37.64,
+    "finalHit": 40.65,
+    "silence": 41.2,
+    "punches": [
+      39.05,
+      39.45,
+      39.85,
+      40.25,
+      40.65
+    ]
   }
 }

@@ -96,18 +96,29 @@
     ]
   },
   "l7": {
-    "start": 35.8,
-    "duration": 3.229,
+    "start": 35.0,
+    "duration": 3.639,
     "phrases": [
       {
-        "text": "Everybody in this town...",
+        "text": "Everybody in this town is sleeping...",
         "t0": 0.05,
-        "t1": 1.56
+        "t1": 2.11
       },
       {
-        "text": "except for me.",
-        "t0": 1.99,
-        "t1": 3.019
+        "text": "except me.",
+        "t0": 2.64,
+        "t1": 3.469
+      }
+    ]
+  },
+  "l8": {
+    "start": 39.0,
+    "duration": 1.52,
+    "phrases": [
+      {
+        "text": "I'm training hard.",
+        "t0": 0.05,
+        "t1": 1.35
       }
     ]
   }

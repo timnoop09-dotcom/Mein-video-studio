@@ -45,7 +45,8 @@ export type SceneId =
   | 'ots'
   | 'convoy'
   | 'fear'
-  | 'warning';
+  | 'warning'
+  | 'training';
 
 export type SceneDef = {
   id: SceneId;
@@ -65,5 +66,6 @@ export const SCENES: SceneDef[] = [
   {id: 'ots', from: 26, to: 28.6, line: 'l6', shot: 'Over-the-shoulder behind the King walking down the wet street toward the three; walking bob, push-in.'},
   {id: 'convoy', from: 28.6, to: 31.4, line: 'l6', shot: 'Side wide: two black SUVs slide in behind him, headlights throw his long shadow toward the three.'},
   {id: 'fear', from: 31.4, to: 35, line: 'l6', shot: 'Reverse: the three freeze and step back, glow dies, his shadow swallows them. Counter: STREETS CONTROLLED.'},
-  {id: 'warning', from: 35, to: 42, line: 'l7', shot: 'Extreme close-up of the helm, red eyes through rain, red skyline spotlights, smirk, eyes flare, slow zoom out, black.'},
+  {id: 'warning', from: 35, to: 38.85, line: 'l7', shot: 'Extreme close-up of the helm; behind him the city windows switch off one by one (everyone asleep); smirk, eyes flare on "except".'},
+  {id: 'training', from: 38.85, to: 42, line: 'l8', shot: 'Rooftop in the rain, dark sleeping city: the King pounds a heavy bag on the beat, big final punch, cut to black.'},
 ];

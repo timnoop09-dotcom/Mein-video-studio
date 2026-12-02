@@ -40,7 +40,9 @@ export const Skyline: React.FC<{
   /** 0..1 – flicker / power-up of windows */
   t?: number;
   redWash?: number;
-}> = ({seed, baseY, x0 = -500, x1 = 1600, minH, maxH, fill, windowOpacity = 0.5, t = 0, redWash = 0}) => {
+  /** 0..1 share of windows switched off (the town going to sleep) */
+  off?: number;
+}> = ({seed, baseY, x0 = -500, x1 = 1600, minH, maxH, fill, windowOpacity = 0.5, t = 0, redWash = 0, off = 0}) => {
   const bs = React.useMemo(() => makeBuildings(seed, x0, x1, minH, maxH), [seed, x0, x1, minH, maxH]);
   return (
     <g>
@@ -52,6 +54,7 @@ export const Skyline: React.FC<{
           {b.antenna && <circle cx={b.w / 2} cy={-42} r={3} fill={C.accent} opacity={0.5 + 0.5 * Math.sin(t * 3 + i)} />}
           {b.windows.map((w, j) => {
             const flick = random(`${seed}f${i}-${j}-${Math.floor(t * 2)}`) > 0.985 ? 0.2 : 1;
+            if (off > 0 && random(`${seed}off${i}-${j}`) < off) return null;
             return (
               <rect
                 key={j}

@@ -18,7 +18,7 @@ export const S5Warning: React.FC<{t: number}> = ({t}) => {
   const keys = [
     {t: 35, x: 540, y: HEAD_C + 20, zoom: 1.3, rot: -1.5},
     {t: EV.eyesFlare, x: 540, y: HEAD_C + 40, zoom: 1.16, rot: 0},
-    {t: 42, x: 540, y: HEAD_C + 260, zoom: 0.72, rot: 1},
+    {t: 38.85, x: 540, y: HEAD_C + 120, zoom: 1.02, rot: 1},
   ];
   const flare = pop(t, EV.eyesFlare, 0.7);
   const hit = Math.max(0, 1 - Math.abs(t - EV.finalHit) * 4);
@@ -28,10 +28,10 @@ export const S5Warning: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill style={{background: C.dark}}>
       <CameraRig t={t} keys={keys} shake={hit * 22} drift={4}>
-        <Layer depth={0.35} blur={5}>
+        <Layer depth={0.35} blur={2.5}>
           <Sky red={0.5 + lights * 0.5} />
-          <Searchlights t={t} baseY={1500} intensity={lights} count={5} />
-          <Skyline seed="end" baseY={1500} minH={300} maxH={900} fill={C.dark1} windowOpacity={0.3} t={t} redWash={0.6 + lights * 0.4} />
+          <Searchlights t={t} baseY={1500} intensity={lights * 0.6} count={5} />
+          <Skyline seed="end" baseY={1500} minH={300} maxH={900} fill={C.dark1} windowOpacity={0.9} t={t} redWash={0.1} off={prog(t, 35.3, 37.4)} />
           <Fog t={t} y={1350} opacity={0.4} tint={C.accentDark} />
         </Layer>
         <Layer depth={1}>

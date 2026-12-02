@@ -204,7 +204,7 @@ sfx = np.zeros((N, 2))
 # Pads: dark & closed in the intro, opening up during the build, wide after the drop.
 music += pad_layer(0, DROP, (380, 1100)) * 0.22
 music += pad_layer(DROP, 35, (1600, 2200)) * 0.2
-music += pad_layer(35, 40.2, (900, 400)) * 0.2
+music += pad_layer(35, EV["finalHit"] + 0.4, (900, 400)) * 0.2
 
 # Sub drone in the intro
 for k in range(int(DROP // CHORD_LEN)):
@@ -269,6 +269,13 @@ place(sfx, impact(), EV["revealEnd"], 0.45)
 
 # Outro: pad + one last 808 and the final hit, then sudden silence.
 place(music, bass808(note("D1") * 2, 3.5), 35.0, 0.6)
+# Training: every punch lands on a kick + body hit, hats drive it to the final blow.
+for i, at in enumerate(EV["punches"]):
+    place(drums, kick(), at, 0.85)
+    place(sfx, thud(), at + 0.01, 0.9, pan=0.3)
+    place(drums, clap(), at + 0.02, 0.25)
+for k in range(int((EV["finalHit"] - EV["punches"][0]) / (STEP * 2))):
+    place(drums, hat(), EV["punches"][0] + k * STEP * 2, 0.3, pan=0.2)
 place(sfx, impact(), EV["finalHit"], 0.9)
 place(music, bass808(note("D1") * 2, 0.9), EV["finalHit"], 0.8)
 
@@ -310,7 +317,7 @@ bed *= duck[:, None]
 mix = bed * 0.55 + reverb(voice, 1.6, 0.12) * 1.25
 
 # Hard stop: silence after the final hit's tail.
-cut = np.clip((EV["silence"] + 1.6 - tt) / 1.2, 0, 1)
+cut = np.clip((EV["silence"] + 0.7 - tt) / 0.6, 0, 1)
 mix *= cut[:, None]
 
 mix = np.tanh(mix * 1.1)
