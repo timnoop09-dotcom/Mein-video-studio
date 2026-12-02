@@ -274,3 +274,41 @@ export const Duffel: React.FC<{p: [number, number, number]; ry?: number; open?: 
     ))}
   </group>
 );
+
+// ---------- Waffen (Requisiten) ----------
+const gunMat = (c = '#1b1b1d', m = 0.75, r = 0.35) => <meshStandardMaterial color={c} metalness={m} roughness={r} />;
+
+/** Pistole: Lauf zeigt nach +z, Griff nach -y (Ursprung = Griff) */
+export const Pistol3D: React.FC<{s?: number}> = ({s = 1}) => (
+  <group scale={s}>
+    <mesh position={[0, 0.05, 0.05]} castShadow><boxGeometry args={[0.028, 0.035, 0.17]} />{gunMat('#1a1a1c', 0.85, 0.3)}</mesh>
+    <mesh position={[0, 0.03, 0.05]}><boxGeometry args={[0.026, 0.02, 0.15]} />{gunMat('#222225')}</mesh>
+    <mesh position={[0, -0.02, -0.005]} rotation={[0.25, 0, 0]} castShadow><boxGeometry args={[0.03, 0.1, 0.045]} />{gunMat('#141414', 0.3, 0.7)}</mesh>
+    <mesh position={[0, 0.005, 0.04]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.017, 0.004, 6, 12, Math.PI]} />{gunMat()}</mesh>
+  </group>
+);
+
+/** Maschinenpistole (Uzi-Bauart) */
+export const SMG3D: React.FC<{s?: number}> = ({s = 1}) => (
+  <group scale={s}>
+    <mesh position={[0, 0.05, 0.06]} castShadow><boxGeometry args={[0.045, 0.07, 0.26]} />{gunMat('#202022', 0.8, 0.35)}</mesh>
+    <mesh position={[0, 0.06, 0.23]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.009, 0.009, 0.08, 8]} />{gunMat()}</mesh>
+    <mesh position={[0, -0.06, 0.07]} castShadow><boxGeometry args={[0.032, 0.18, 0.04]} />{gunMat('#141414', 0.3, 0.7)}</mesh>
+    <mesh position={[0, -0.17, 0.07]}><boxGeometry args={[0.026, 0.06, 0.03]} />{gunMat('#2a2a2c')}</mesh>
+    <mesh position={[0, 0.06, -0.12]}><boxGeometry args={[0.012, 0.02, 0.14]} />{gunMat()}</mesh>
+    <mesh position={[0, 0.0, -0.19]}><boxGeometry args={[0.04, 0.1, 0.012]} />{gunMat()}</mesh>
+  </group>
+);
+
+/** Sturmgewehr (AK-Bauart, Holzschaft) */
+export const Rifle3D: React.FC<{s?: number}> = ({s = 1}) => (
+  <group scale={s}>
+    <mesh position={[0, 0.04, 0.05]} castShadow><boxGeometry args={[0.045, 0.07, 0.36]} />{gunMat('#1c1c1e', 0.8, 0.35)}</mesh>
+    <mesh position={[0, 0.06, 0.42]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.01, 0.01, 0.42, 8]} />{gunMat()}</mesh>
+    <mesh position={[0, 0.03, 0.31]} castShadow><boxGeometry args={[0.042, 0.05, 0.2]} /><meshStandardMaterial color="#7a3e1c" roughness={0.6} /></mesh>
+    <mesh position={[0, -0.02, -0.25]} rotation={[-0.12, 0, 0]} castShadow><boxGeometry args={[0.04, 0.09, 0.3]} /><meshStandardMaterial color="#7a3e1c" roughness={0.6} /></mesh>
+    <mesh position={[0, -0.05, -0.04]} rotation={[0.3, 0, 0]}><boxGeometry args={[0.03, 0.1, 0.04]} />{gunMat('#141414', 0.3, 0.7)}</mesh>
+    {/* gebogenes Magazin */}
+    <mesh position={[0, -0.09, 0.1]} rotation={[-0.35, 0, 0]} castShadow><boxGeometry args={[0.028, 0.18, 0.05]} />{gunMat('#26262a', 0.7, 0.4)}</mesh>
+  </group>
+);

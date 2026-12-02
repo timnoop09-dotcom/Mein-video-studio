@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {EffectComposer, Bloom, DepthOfField, N8AO} from '@react-three/postprocessing';
 import {Cam} from './Cam';
 import {Person3D, walk3D, STAND_Y, L_FRANKLIN, L_LATER, L_END, L_AGENT, L_LEON, L_CUSTOMER, L_KEVIN} from './Rig';
-import {Box, Sky, House3D, Fence3D, Palm3D, Car3D, Pole, BagBottle3D, Briefcase3D, Bill3D, Extra, TrashCan, Tree, StreetSign, Hydrant, PowerLines, CashStack, Duffel} from './Env';
+import {Box, Sky, House3D, Fence3D, Palm3D, Car3D, Pole, BagBottle3D, Briefcase3D, Bill3D, Extra, TrashCan, Tree, StreetSign, Hydrant, PowerLines, CashStack, Duffel, Pistol3D, SMG3D, Rifle3D} from './Env';
 import {tex, textTex} from './Tex';
 import {lerp, lin} from '../lib';
 
@@ -326,9 +326,13 @@ export const Crew: React.FC<ShotProps> = ({shot, dur}) => {
       <Hydrant p={[2.0, 0.14, 0.75]} />
       <Car3D p={[-5, 0, 2.2]} color="#5a2a5a" />
       <Person3D look={L_FRANKLIN} position={[-0.6, 0.14 + STAND_Y, -1.2]} ry={35} pose={{lean: -4, headY: franklinHead, armL: -8, foreL: 25, spreadL: 8, armR: -8, foreR: 25, spreadR: 8}} />
-      <Person3D look={L_LEON} position={LEON_POS} ry={-75} pose={{armR: leonArm, foreR: 15, headX: shot === 'leon' ? lerp(p, [0.2, 0.5, 0.8], [8, -6, 4]) : 5, itemR: leonArm > 30 ? <Bill3D /> : undefined}} />
+      <Person3D look={L_LEON} position={LEON_POS} ry={-75} pose={{armL: shot === 'block' ? 25 : 0, foreL: shot === 'block' ? 70 : 10, itemL: shot === 'block' ? <group position={[0, -0.03, 0.02]}><Pistol3D s={1.15} /></group> : undefined, armR: leonArm, foreR: 15, headX: shot === 'leon' ? lerp(p, [0.2, 0.5, 0.8], [8, -6, 4]) : 5, itemR: leonArm > 30 ? <Bill3D /> : undefined}} />
       <Person3D look={L_KEVIN} position={KEVIN_POS} ry={-130}
-        pose={{armR: 45, foreR: 50 + Math.sin(t * 9) * 8, armL: 40, foreL: 55, headX: kevinHead, itemR: <group position={[0, -0.02, 0.06]}><CashStack p={[0, -0.03, 0]} n={2} /></group>}} />
+        pose={{armR: 45, foreR: 50 + Math.sin(t * 9) * 8, armL: shot === 'kevin' ? lerp(p, [0, 0.5], [20, 55]) : 0, foreL: shot === 'kevin' ? lerp(p, [0, 0.5], [40, 95]) : 12, headX: kevinHead, itemR: <group position={[0, -0.02, 0.06]}><CashStack p={[0, -0.03, 0]} n={2} /></group>, itemL: <group position={[0, -0.03, 0.02]} rotation={[0.2, 0, 0]}><Pistol3D s={1.1} /></group>}} />
+      {/* Pistole im Hosenbund von Leon */}
+      <group position={[LEON_POS[0], LEON_POS[1], LEON_POS[2]]} rotation={[0, -75 * Math.PI / 180, 0]}>
+        <group position={[0.14, 0.12, 0.1]} rotation={[Math.PI, 0, 0]}><Pistol3D s={1.1} /></group>
+      </group>
       {dealing && cust(-0.75, 0)}
       {dealing && cust(0.7, 1)}
       <Bike p={[Math.sin(t * 0.9 + 1) * 4 - 1, 0, 4.2 + Math.cos(t * 0.9 + 1) * 1.4]} ry={t * 0.9 + 1 + Math.PI / 2} c="#2a6ab5" rider="#1a1a20" />
@@ -408,7 +412,15 @@ export const Money: React.FC<ShotProps> = ({shot, dur}) => {
         <Box p={[0, 0.16, 0.141]} s={[0.12, 0.04, 0.005]} c="#103010" e="#40ff60" ei={1.5} />
         {flying.map((u, i) => <Box key={i} p={[0, 0.22 + u * 0.06, -0.05 + u * 0.14]} s={[0.15, 0.002, 0.07]} rot={[0.4, 0, 0]} c="#9cb58a" shadow={false} />)}
       </group>
+      {/* Waffen auf dem Tisch */}
+      <group position={[-0.55, 0.9, 0.35]} rotation={[Math.PI / 2, 0, 0.6]}><SMG3D s={1.1} /></group>
+      <group position={[0.38, 0.87, 0.42]} rotation={[Math.PI / 2, 0, -0.4]}><Pistol3D s={1.3} /></group>
+      <group position={[0.95, 0.88, 0.62]} rotation={[Math.PI / 2, 0, 2.2]}><SMG3D s={1.15} /></group>
+      <group position={[0.05, 0.9, -0.42]} rotation={[Math.PI / 2, 0, 1.4]}><Rifle3D s={1.05} /></group>
+      {/* Gewehr an die Wand gelehnt */}
+      <group position={[-3.38, 0.62, -1.6]} rotation={[0, Math.PI / 2, 0]}><group rotation={[-1.25, 0, 0]}><Rifle3D s={1.1} /></group></group>
       <Duffel p={[-1.6, 0, 0.6]} ry={0.4} />
+      <group position={[-1.45, 0.43, 0.75]} rotation={[Math.PI / 2, 0, 0.9]}><SMG3D s={1.2} /></group>
       <Duffel p={[-1.4, 0, -0.8]} ry={-0.3} />
       <Duffel p={[1.6, 0, -0.6]} ry={1.2} />
       {/* Bündel fallen in die Tasche */}
@@ -419,6 +431,9 @@ export const Money: React.FC<ShotProps> = ({shot, dur}) => {
       <Person3D look={L_FRANKLIN} position={[0, STAND_Y, -1.05]} ry={0} pose={{lean: 6, headX: fHead, armL: 10, foreL: 10, armR: 10, foreR: 10}} />
       <Person3D look={L_LEON} position={[-0.75, STAND_Y, 0.85]} ry={170} pose={{lean: 24, headX: 18, armL: 55, foreL: 25, armR: 50 + Math.sin(t * 5) * 6, foreR: 30, itemR: <Bill3D />}} />
       <Person3D look={L_KEVIN} position={[1.45, STAND_Y, 0.25]} ry={-110} pose={{lean: 20, headX: 20, armL: 50, foreL: 35, armR: 55, foreR: 30 + Math.sin(t * 7) * 10}} />
+      {/* Wache an der Tür mit Maschinenpistole */}
+      <Person3D look={{...L_CUSTOMER, jacket: '#2a2a30', pants: '#1a1a1e', hairStyle: 'short', build: 1.15}} position={[2.4, STAND_Y, -2.2]} ry={-35}
+        pose={{armR: 35, foreR: 55, armL: 30, foreL: 70, headY: -15, itemR: <group position={[0, -0.02, 0.04]} rotation={[0.5, 0, 0]}><SMG3D s={1.2} /></group>}} />
     </Stage>
   );
 };
@@ -601,6 +616,11 @@ export const Mansion: React.FC<ShotProps> = ({shot, dur}) => {
         </group>
       ))}
       <Box p={[0, 0.5, -7]} s={[16, 1.0, 0.3]} c={calm ? '#e8e0d0' : '#2c2e36'} />
+      {!calm && (shot === 'back' || shot === 'loved') && [-2.3, -1.5, 1.5, 2.3].map((x, i) => (
+        <Person3D key={i} look={{skin: '#3a2a22', hair: '#111', jacket: '#141820', shirt: '#141820', pants: '#141820', shoes: '#0a0a0a', cap: '#0e1016', build: 1.15}}
+          position={[x, STAND_Y, -4.6 + (shot === 'loved' ? 1.4 : lerp(p, [0, 1], [0, 1.0]))]} ry={180 + (i < 2 ? -25 : 25)}
+          pose={{...(shot === 'back' ? walk3D(f / 6, 0.5) : {}), lean: 10, armR: 70, foreR: 35, armL: 75, foreL: 60, spreadL: -10, headX: 8, itemR: <group position={[0, 0.02, 0.06]} rotation={[-0.1, 0, 0]}><Rifle3D s={1.05} /></group>}} />
+      ))}
       {calm && (
         <>
           {/* Kronleuchter + Sofa im Luxus-Zustand */}
