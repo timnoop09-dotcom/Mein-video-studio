@@ -59,8 +59,8 @@
    ]
   },
   {
-   "duration": 8.224,
-   "frames": 275,
+   "duration": 11.415,
+   "frames": 371,
    "sentences": [
     {
      "text": "Here's the thing *nobody* tells you.",
@@ -76,6 +76,11 @@
      "text": "So when something goes wrong... he's the ~first one~ to go down.",
      "start": 5.027,
      "end": 8.224
+    },
+    {
+     "text": "That's why he carries a ~small pistol~... just in case.",
+     "start": 8.504,
+     "end": 11.415
     }
    ]
   },

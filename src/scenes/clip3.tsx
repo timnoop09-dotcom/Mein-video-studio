@@ -192,3 +192,41 @@ export const SceneFence: React.FC<SceneProps> = ({wf, len}) => {
     </AbsoluteFill>
   );
 };
+
+/** 3.4 "That's why he carries a small pistol... just in case." – jacket lifts, grip in the waistband, jacket drops back. */
+export const ScenePistol: React.FC<SceneProps> = ({wf, len}) => {
+  const f = useCurrentFrame();
+  const lift = interpolate(f, [wf('small') - 8, wf('pistol') + 4, wf('just') + 2, wf('case') + 6], [0, 1, 1, 0], {...cl, easing: Easing.inOut(Easing.cubic)});
+  const push = interpolate(f, [0, len], [1, 1.12]);
+  const breathe = Math.sin(f / 9) * 4;
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 40% 55%, #3a2a3a 0%, #160c14 70%)'}}>
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g transform={`translate(540 1250) scale(${push}) translate(-540 ${-1250 + breathe})`}>
+          {/* jeans + belt */}
+          <path d="M 180 1250 L 900 1250 L 940 1920 L 140 1920 Z" fill={C.denim} />
+          <path d="M 540 1300 L 540 1920" stroke="#24304e" strokeWidth={8} />
+          <rect x={170} y={1235} width={740} height={50} fill="#2a1a14" />
+          <rect x={500} y={1232} width={80} height={56} rx={6} fill="none" stroke="#b9a37a" strokeWidth={8} />
+          {/* small pistol grip tucked in the waistband */}
+          <g transform="translate(700 1130) rotate(8) scale(1.25)">
+            <rect x={-38} y={0} width={76} height={170} rx={16} fill="#2b2b30" />
+            {Array.from({length: 6}, (_, i) => <rect key={i} x={-26} y={22 + i * 22} width={52} height={8} rx={4} fill="#1a1a1e" />)}
+            <rect x={-48} y={150} width={96} height={40} rx={8} fill="#3a3a40" />
+          </g>
+          {/* jacket body, hem lifting on "pistol" */}
+          <path d={`M 200 560 Q 540 500 880 560 L 930 ${1330 - 300 * lift} Q 740 ${1360 - 330 * lift} 540 ${1340 - 120 * lift} Q 320 1350 150 1330 Z`} fill={C.tan} />
+          <path d={`M 540 520 L 540 ${1340 - 120 * lift}`} stroke={C.tanDark} strokeWidth={10} />
+          <path d={`M 150 1320 Q 320 1340 540 ${1330 - 120 * lift} Q 740 ${1350 - 330 * lift} 930 ${1320 - 300 * lift}`} stroke={C.tanDark} strokeWidth={26} fill="none" strokeLinecap="round" />
+          {/* left arm hanging, right arm lifting the hem */}
+          <path d="M 170 580 Q 90 900 110 1360" stroke={C.tan} strokeWidth={150} fill="none" strokeLinecap="round" />
+          <path d="M 120 1000 Q 150 1200 150 1330" stroke={C.tanDark} strokeWidth={10} fill="none" opacity={0.6} />
+          <ellipse cx={115} cy={1450} rx={55} ry={60} fill={C.skin} />
+          <path d={`M 900 590 Q 1010 ${900 - 120 * lift} ${interpolate(lift, [0, 1], [930, 880]) + 40} ${1300 - 300 * lift}`} stroke={C.tan} strokeWidth={140} fill="none" strokeLinecap="round" />
+          <ellipse cx={interpolate(lift, [0, 1], [930, 880])} cy={1345 - 300 * lift} rx={56} ry={46} fill={C.skin} />
+        </g>
+      </svg>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 65% 62%, rgba(0,0,0,0) 25%, rgba(10,4,8,0.55) 75%)'}} />
+    </AbsoluteFill>
+  );
+};

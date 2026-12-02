@@ -9,7 +9,7 @@ import {EndCard} from './components/EndCard';
 import {IntroRise, IntroCrane} from './scenes/intro';
 import {SceneLA, SceneAndre, SceneRide} from './scenes/clip1';
 import {SceneRankTitle, SceneHandoff, SceneBag} from './scenes/clip2';
-import {SceneWalk, ScenePyramid, SceneFence} from './scenes/clip3';
+import {SceneWalk, ScenePyramid, SceneFence, ScenePistol} from './scenes/clip3';
 import {SceneMoney, SceneCompare, SceneEasy} from './scenes/clip4';
 import {ScenePager, SceneHigherUp, SceneDoor} from './scenes/clip5';
 
@@ -19,7 +19,7 @@ const LINES: {line: Line; scenes: React.FC<SceneProps>[]; vo: string}[] = [
   {line: timings.intro, scenes: [IntroRise, IntroCrane], vo: 'vo0'},
   {line: timings.clips[0], scenes: [SceneLA, SceneAndre, SceneRide], vo: 'vo1'},
   {line: timings.clips[1], scenes: [SceneRankTitle, SceneHandoff, SceneBag], vo: 'vo2'},
-  {line: timings.clips[2], scenes: [SceneWalk, ScenePyramid, SceneFence], vo: 'vo3'},
+  {line: timings.clips[2], scenes: [SceneWalk, ScenePyramid, SceneFence, ScenePistol], vo: 'vo3'},
   {line: timings.clips[3], scenes: [SceneMoney, SceneCompare, SceneEasy], vo: 'vo4'},
   {line: timings.clips[4], scenes: [ScenePager, SceneHigherUp, SceneDoor], vo: 'vo5'},
 ];
