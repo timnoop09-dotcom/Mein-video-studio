@@ -1,0 +1,178 @@
+"""Reusable visual components: palette, typography, caption words, CalloutLabel, AnimatedCounter, HUD.
+
+House rules (CLAUDE.md): one typeface (Inter), three colours (BG / TEXT / ACCENT), soft easing only.
+"""
+import math, os
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+FONT_PATH = os.path.join(ROOT, "assets/fonts/Inter-ExtraBold.otf")
+
+# ---- the three colours ----
+BG = (11, 15, 23)          # #0B0F17
+TEXT = (248, 250, 252)     # #F8FAFC
+ACCENT = (245, 158, 11)    # #F59E0B
+PALETTE = (BG, TEXT, ACCENT)
+
+OW, OH = 1080, 1920
+
+
+def clamp01(x):
+    return min(max(x, 0.0), 1.0)
+
+
+def ease_out(x):
+    x = clamp01(x)
+    return 1 - (1 - x) ** 3
+
+
+def smooth(x):
+    x = clamp01(x)
+    return x * x * (3 - 2 * x)
+
+
+def spring(x, overshoot=0.12, freq=2.2):
+    """0 -> 1 with a soft, organic overshoot (damped)."""
+    if x <= 0:
+        return 0.0
+    return 1 - math.exp(-6 * x) * math.cos(freq * math.pi * x)
+
+
+def mix(c1, c2, q):
+    q = clamp01(q)
+    return tuple(int(round(a + (b - a) * q)) for a, b in zip(c1, c2))
+
+
+_fonts = {}
+
+
+def font(sz):
+    if sz not in _fonts:
+        _fonts[sz] = ImageFont.truetype(FONT_PATH, sz)
+    return _fonts[sz]
+
+
+# ------------------------------------------------------------------ caption typography
+def layout(words, maxw=960, start=118, max_lines=3):
+    """Fit the sentence into <= 3 centred lines; returns (font, size, [(word, x, y_rel)], block_h)."""
+    sz = start
+    while sz > 50:
+        f = font(sz)
+        space = f.getlength(" ")
+        lines, cur, cw = [], [], 0
+        for wd in words:
+            wl = f.getlength(wd)
+            if cur and cw + space + wl > maxw:
+                lines.append(cur); cur, cw = [], 0
+            cur.append(wd); cw += (space if len(cur) > 1 else 0) + wl
+        lines.append(cur)
+        if len(lines) <= max_lines and all(f.getlength(" ".join(l)) <= maxw for l in lines):
+            break
+        sz -= 4
+    f = font(sz)
+    lh = int(sz * 1.18)
+    boxes = []
+    for li, l in enumerate(lines):
+        total = f.getlength(" ".join(l))
+        x = (OW - total) / 2
+        for wd in l:
+            boxes.append((wd, x, li * lh))
+            x += f.getlength(wd + " ")
+    return f, sz, boxes, len(lines) * lh
+
+
+def draw_word(canvas, f, sz, word, x, y, color, alpha=1.0, scale=1.0, reveal=1.0):
+    """One caption word: fill colour, BG-coloured outline + soft BG shadow. `reveal` = soft left-to-right wipe."""
+    if alpha <= 0.01 or reveal <= 0.0:
+        return
+    stroke = max(5, sz // 16)
+    pad = stroke * 2 + 14
+    tw = int(f.getlength(word))
+    w, h = tw + pad * 2, int(sz * 1.45) + pad * 2
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((pad + 4, pad + 8), word, font=f, fill=BG + (220,), stroke_width=stroke + 4, stroke_fill=BG + (220,))
+    lay = Image.alpha_composite(lay, sh.filter(ImageFilter.GaussianBlur(9)))
+    ImageDraw.Draw(lay).text((pad, pad), word, font=f, fill=color + (255,), stroke_width=stroke, stroke_fill=BG + (255,))
+    a = lay.getchannel("A")
+    if reveal < 1.0:   # soft wipe
+        grad = Image.linear_gradient("L").rotate(90, expand=True).resize((w, h))   # 255 left -> 0 right
+        edge = reveal * 1.3
+        lut = [int(255 * clamp01((edge - v / 255) / 0.3)) for v in range(256)]
+        a = Image.composite(a, Image.new("L", (w, h), 0), grad.point(lut))
+    if alpha < 1.0:
+        a = a.point(lambda v: int(v * alpha))
+    lay.putalpha(a)
+    if scale != 1.0:
+        lay = lay.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.BICUBIC)
+    cx, cy = x + tw / 2, y + sz * 0.72
+    canvas.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)))
+
+
+# ------------------------------------------------------------------ infographic components
+def callout_label(canvas, k, target, label, value=None, box_y=1430):
+    """CalloutLabel: focus ring on the target, leader line drawn with ease-out, label box slides in.
+    k = seconds since the callout started; target = (x, y) in output pixels."""
+    if k <= 0:
+        return
+    d = ImageDraw.Draw(canvas)
+    tx, ty = target
+    ring = ease_out(k / 0.45)
+    rr = 70 + 30 * (1 - ring)
+    al = int(255 * ring)
+    d.ellipse([tx - rr, ty - rr, tx + rr, ty + rr], outline=ACCENT + (al,), width=5)
+    d.ellipse([tx - 9, ty - 9, tx + 9, ty + 9], fill=ACCENT + (al,))
+    # box geometry
+    f = font(44)
+    fv = font(96)
+    side_left = tx > OW / 2
+    bw = int(max(f.getlength(label), fv.getlength(str(value)) if value is not None else 0)) + 70
+    bh = 96 if value is None else 200
+    bx = 70 if side_left else OW - 70 - bw
+    by = box_y
+    # leader line from ring edge to box (elbow), drawn progressively
+    p = ease_out((k - 0.2) / 0.5)
+    ang = math.atan2(by - ty, (bx + bw / 2) - tx)
+    sx, sy = tx + math.cos(ang) * rr, ty + math.sin(ang) * rr
+    ex, ey = bx + bw / 2, by
+    if p > 0:
+        d.line([(sx, sy), (sx + (ex - sx) * p, sy + (ey - sy) * p)], fill=ACCENT + (255,), width=5)
+    q = ease_out((k - 0.55) / 0.45)
+    if q <= 0:
+        return
+    off = int((1 - q) * 40)
+    box = Image.new("RGBA", (bw, bh), BG + (int(215 * q),))
+    bd = ImageDraw.Draw(box)
+    bd.rectangle([0, 0, bw - 1, bh - 1], outline=ACCENT + (int(255 * q),), width=4)
+    bd.rectangle([0, 0, 10, bh - 1], fill=ACCENT + (int(255 * q),))
+    if value is not None:
+        bd.text((36, 12), str(value), font=fv, fill=ACCENT + (int(255 * q),))
+        bd.text((36, 130), label, font=f, fill=TEXT + (int(255 * q),))
+    else:
+        bd.text((36, 18), label, font=f, fill=TEXT + (int(255 * q),))
+    canvas.alpha_composite(box, (bx, by + off))
+
+
+def animated_counter(k, start, end, dur=1.6):
+    """AnimatedCounter value with ease-out."""
+    return int(round(start + (end - start) * ease_out(k / dur)))
+
+
+def hud(canvas, t, clip_start=2 * 3600 + 13 * 60 + 41):
+    """Found-footage camera HUD: REC (soft pulsing dot), timecode, viewfinder corners, low battery."""
+    d = ImageDraw.Draw(canvas)
+    f = font(40)
+    pulse = 0.5 + 0.5 * math.cos(t * math.pi * 2 / 1.4)
+    d.ellipse([70, 106, 102, 138], fill=ACCENT + (int(80 + 175 * pulse),))
+    d.text((116, 98), "REC", font=f, fill=TEXT + (255,), stroke_width=3, stroke_fill=BG + (255,))
+    secs = int(t) + clip_start
+    tc = f"{secs // 3600:02d}:{secs // 60 % 60:02d}:{secs % 60:02d}"
+    d.text((OW - 70 - f.getlength(tc), 98), tc, font=f, fill=TEXT + (255,), stroke_width=3, stroke_fill=BG + (255,))
+    L, m = 70, 50
+    for (x, y, sx, sy) in [(m, 190, 1, 1), (OW - m, 190, -1, 1), (m, OH - m - 60, 1, -1), (OW - m, OH - m - 60, -1, -1)]:
+        d.line([(x, y), (x + L * sx, y)], fill=TEXT + (190,), width=4)
+        d.line([(x, y), (x, y + L * sy)], fill=TEXT + (190,), width=4)
+    bx, by = OW - 160, OH - 150
+    d.rectangle([bx, by, bx + 80, by + 36], outline=TEXT + (255,), width=4)
+    d.rectangle([bx + 80, by + 10, bx + 88, by + 26], fill=TEXT + (255,))
+    d.rectangle([bx + 7, by + 7, bx + 20, by + 29], fill=ACCENT + (255,))

@@ -83,15 +83,15 @@ for k in range(9):
 n = int(2.8 * SR); t = np.arange(n) / SR
 add(np.sin(2 * np.pi * 6200 * t) * 0.02 * np.sin(np.pi * t / t[-1]), s3 + 0.1)
 # --- shaky breathing
-for k, t0 in enumerate(np.arange(s3 + 0.6, R.START[R.HERE] + 1.0, 1.35)):
+for k, t0 in enumerate(np.arange(s3 + 0.6, R.PANIC, 1.35)):
     n = int(0.6 * SR); t = np.arange(n) / SR
     br = lp(rng.normal(0, 1, n).astype(np.float32), 0.25) * np.sin(np.pi * t / t[-1]) ** 2
     add(br * (0.12 if k % 2 else 0.08), t0)
 # --- flashlight click
 n = int(0.05 * SR)
 click = rng.normal(0, 1, n) * env(n, 0.0002, 0.004)
-add(click * 0.9, R.START[R.FLASH] + 0.25)
-add(click * 0.5, R.START[R.FLASH] + 0.29)
+add(click * 0.9, R.ev("flash_on"))
+add(click * 0.5, R.ev("flash_on") + 0.04)
 # scratching inside the vent: claws on sheet metal, getting closer
 t0 = R.START[R.SCRATCH] + 0.2
 while t0 < R.START[R.INSIDE] + 1.5:
@@ -102,7 +102,7 @@ while t0 < R.START[R.INSIDE] + 1.5:
     add(sc * np.sin(np.pi * t / t[-1]) * (0.05 + 0.12 * prog), t0)
     t0 += rng.uniform(0.25, 0.7)
 # --- heartbeat from "locked" on
-for t0 in np.arange(R.START[R.SCRATCH] + 0.2, R.START[R.HERE] + 1.0, 0.72):
+for t0 in np.arange(R.START[R.SCRATCH] + 0.2, R.PANIC, 0.72):
     n = int(0.25 * SR); t = np.arange(n) / SR
     hb = np.sin(2 * np.pi * 52 * t) * env(n, 0.004, 0.06)
     add(hb * 0.55, t0); add(hb * 0.35, t0 + 0.2)
@@ -111,22 +111,22 @@ n = int(1.4 * SR); t = np.arange(n) / SR
 f = 520 + 140 * np.sin(2 * np.pi * 1.3 * t) + 60 * np.sin(2 * np.pi * 7 * t)
 creak = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * t)) * np.sin(np.pi * t / t[-1])
 add(lp(creak.astype(np.float32), 0.15) * 0.12, R.START[R.OPEN_S] + 0.8)
-add(lp(creak.astype(np.float32), 0.15) * 0.08, R.START[R.NEVER] + 0.9)
+add(lp(creak.astype(np.float32), 0.15) * 0.08, R.ev("grate_creak"))
 # --- low growl from the shaft
 n = int(2.0 * SR); t = np.arange(n) / SR
 gr = np.sign(np.sin(2 * np.pi * (62 + 6 * np.sin(2 * np.pi * 5 * t)) * t)) + rng.normal(0, 1, n) * 0.8
-add(lp(gr.astype(np.float32), 0.04) * np.minimum(1, t / 0.6) * 0.45, R.START[R.INSIDE] + 0.45)
+add(lp(gr.astype(np.float32), 0.04) * np.minimum(1, t / 0.6) * 0.45, R.ev("eyes_on"))
 # --- the scare: sub drop, screech cluster, scream-like noise, panic
-s9 = R.START[R.HERE] + 0.15
+s9 = R.ev("hand")
 n = int(2.6 * SR); t = np.arange(n) / SR
 sub = np.sin(2 * np.pi * (70 * np.exp(-t * 1.5) + 28) * t) * env(n, 0.003, 0.9)
 screech = sum(np.sin(2 * np.pi * f * (1 + 0.02 * np.sin(2 * np.pi * 9 * t)) * t) for f in (1720, 1810, 2440, 3130)) * env(n, 0.02, 0.8) * 0.12
 scream = lp(rng.normal(0, 1, n).astype(np.float32), 0.5) * (np.sin(2 * np.pi * 7 * t) * 0.3 + 0.7) * env(n, 0.05, 1.1) * 0.35
 add(sub * 0.9 + screech + scream, s9)
 # panic handling noise
-pn = int((R.BLACK_AT - (R.START[R.HERE] + 1.0)) * SR)
+pn = int((R.BLACK_AT - (R.PANIC)) * SR)
 handling = lp(rng.normal(0, 1, pn).astype(np.float32), 0.12) * (np.abs(np.sin(np.arange(pn) / SR * 2 * np.pi * 6)) * 0.8 + 0.2)
-add(handling * 0.6, R.START[R.HERE] + 1.0)
+add(handling * 0.6, R.PANIC)
 # hard cut to black: nothing after
 out[int(R.BLACK_AT * SR):] = 0
 

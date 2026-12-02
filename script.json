@@ -1,20 +1,373 @@
 [
- {"text": "Day 41 since the outbreak.", "say": "Day forty-one... since the outbreak.", "key": "OUTBREAK", "mood": "tired"},
- {"text": "The dead took the whole city.", "say": "The dead took the whole city.", "key": "DEAD", "mood": "tired"},
- {"text": "So I hid down here, in this bunker.", "say": "So I hid down here... in this bunker.", "key": "BUNKER", "mood": "tired"},
- {"text": "The radio went quiet days ago.", "say": "The radio went quiet... days ago.", "key": "RADIO", "mood": "sad"},
- {"text": "Tonight, I heard something outside.", "say": "But tonight... I heard something. Outside.", "key": "OUTSIDE", "mood": "uneasy"},
- {"text": "They found me.", "say": "Oh no. They found me.", "key": "FOUND", "mood": "fear"},
- {"text": "The steel door won't hold forever.", "say": "The door won't hold forever!", "key": "DOOR", "mood": "fear"},
- {"text": "Their hands are hitting the glass.", "say": "They're hitting the glass!", "key": "GLASS", "mood": "fear"},
- {"text": "Then... total silence.", "say": "Then... nothing. Total silence.", "key": "SILENCE", "mood": "whisper"},
- {"text": "I switch on my flashlight.", "say": "Okay. Flashlight.", "key": "FLASHLIGHT", "mood": "whisper"},
- {"text": "Water. Food. Supplies. All still here.", "say": "Water. Food. Everything's still here.", "key": "SUPPLIES", "mood": "whisper"},
- {"text": "The back hatch is still locked.", "say": "The back hatch... still locked. Good.", "key": "LOCKED", "mood": "relief"},
- {"text": "Then I hear scratching.", "say": "Wait. What is that... scratching?", "key": "SCRATCHING", "mood": "whisper"},
- {"text": "It's coming from above me.", "say": "It's coming from... above me.", "key": "ABOVE", "mood": "whisper"},
- {"text": "The air vent is open.", "say": "The vent... it's open.", "key": "OPEN", "mood": "fear_whisper"},
- {"text": "I never opened it.", "say": "I never opened it.", "key": "NEVER", "mood": "fear_whisper"},
- {"text": "Something is inside.", "say": "Something's in there...", "key": "INSIDE", "mood": "fear_whisper"},
- {"text": "It's already here.", "say": "No, no, no! It's already here!", "key": "HERE", "mood": "panic"}
+ {
+  "text": "Day 41 since the outbreak.",
+  "say": "Day forty-one... since the outbreak.",
+  "key": "OUTBREAK",
+  "mood": "tired",
+  "camera": [
+   [
+    0,
+    300,
+    640,
+    1.35
+   ]
+  ],
+  "events": {},
+  "visual": "Phone camera starts; scratched tally marks on the wall, day counter",
+  "callout": {
+   "t": 1.0,
+   "type": "counter",
+   "from": 0,
+   "to": 41,
+   "label": "DAYS UNDERGROUND",
+   "target": [
+    300,
+    640
+   ]
+  }
+ },
+ {
+  "text": "The dead took the whole city.",
+  "say": "The dead took the whole city.",
+  "key": "DEAD",
+  "mood": "tired",
+  "camera": [
+   [
+    -0.3,
+    330,
+    650,
+    1.28
+   ],
+   [
+    2.2,
+    300,
+    780,
+    1.05
+   ]
+  ],
+  "events": {},
+  "visual": "Drift from the tally wall down to the cot"
+ },
+ {
+  "text": "So I hid down here, in this bunker.",
+  "say": "So I hid down here... in this bunker.",
+  "key": "BUNKER",
+  "mood": "tired",
+  "camera": [
+   [
+    0.3,
+    330,
+    760,
+    1.0
+   ]
+  ],
+  "events": {},
+  "visual": "Reveal the room: cot, family photo, radio"
+ },
+ {
+  "text": "The radio went quiet days ago.",
+  "say": "The radio went quiet... days ago.",
+  "key": "RADIO",
+  "mood": "sad",
+  "camera": [
+   [
+    -0.2,
+    720,
+    720,
+    1.0
+   ],
+   [
+    0.6,
+    790,
+    800,
+    1.45
+   ]
+  ],
+  "events": {
+   "lights_stutter": 1.6
+  },
+  "visual": "Push in on the radio, dial light fades out, signal callout",
+  "callout": {
+   "t": 0.9,
+   "label": "SIGNAL: NONE",
+   "target": [
+    800,
+    812
+   ]
+  }
+ },
+ {
+  "text": "Tonight, I heard something outside.",
+  "say": "But tonight... I heard something. Outside.",
+  "key": "OUTSIDE",
+  "mood": "uneasy",
+  "camera": [
+   [
+    1.25,
+    780,
+    790,
+    1.4
+   ],
+   [
+    2.3,
+    1300,
+    560,
+    0.95
+   ]
+  ],
+  "events": {
+   "thud": 1.15,
+   "shadow_pass": 2.2
+  },
+  "visual": "Distant thud, dust falls, whip pan to the blast door; a shadow passes the window"
+ },
+ {
+  "text": "They found me.",
+  "say": "Oh no. They found me.",
+  "key": "FOUND",
+  "mood": "fear",
+  "camera": [],
+  "events": {
+   "first_bang": 0.45
+  },
+  "visual": "Silhouettes appear at the window, first impact"
+ },
+ {
+  "text": "The steel door won't hold forever.",
+  "say": "The door won't hold forever!",
+  "key": "DOOR",
+  "mood": "fear",
+  "camera": [],
+  "events": {},
+  "visual": "Door and camera jolt on every impact, dust rains"
+ },
+ {
+  "text": "Their hands are hitting the glass.",
+  "say": "They're hitting the glass!",
+  "key": "GLASS",
+  "mood": "fear",
+  "camera": [],
+  "events": {},
+  "visual": "Palms slap the glass, crack appears; each hit reveals a word"
+ },
+ {
+  "text": "Then... total silence.",
+  "say": "Then... nothing. Total silence.",
+  "key": "SILENCE",
+  "mood": "whisper",
+  "camera": [
+   [
+    0,
+    1300,
+    545,
+    1.08
+   ]
+  ],
+  "events": {
+   "lights_die": 2.0
+  },
+  "visual": "Banging stops, silhouettes withdraw, lights die"
+ },
+ {
+  "text": "I switch on my flashlight.",
+  "say": "Okay. Flashlight.",
+  "key": "FLASHLIGHT",
+  "mood": "whisper",
+  "camera": [
+   [
+    0.6,
+    1300,
+    545,
+    1.12
+   ]
+  ],
+  "events": {
+   "flash_on": 0.25
+  },
+  "visual": "Flashlight clicks on, pan away from the door"
+ },
+ {
+  "text": "Water. Food. Supplies. All still here.",
+  "say": "Water. Food. Everything's still here.",
+  "key": "SUPPLIES",
+  "mood": "whisper",
+  "camera": [
+   [
+    0,
+    1960,
+    740,
+    1.05
+   ]
+  ],
+  "events": {},
+  "visual": "Beam scans the shelves: water, food, boxes",
+  "say_key": "Everything"
+ },
+ {
+  "text": "The back hatch is still locked.",
+  "say": "The back hatch... still locked. Good.",
+  "key": "LOCKED",
+  "mood": "relief",
+  "camera": [
+   [
+    -0.2,
+    2080,
+    730,
+    1.07
+   ],
+   [
+    0.6,
+    2470,
+    820,
+    1.02
+   ]
+  ],
+  "events": {},
+  "visual": "Chained back hatch, locked callout",
+  "callout": {
+   "t": 0.9,
+   "label": "BACK HATCH: LOCKED",
+   "target": [
+    2486,
+    927
+   ]
+  }
+ },
+ {
+  "text": "Then I hear scratching.",
+  "say": "Wait. What is that... scratching?",
+  "key": "SCRATCHING",
+  "mood": "whisper",
+  "camera": [
+   [
+    0.4,
+    2420,
+    760,
+    1.04
+   ],
+   [
+    1.4,
+    2250,
+    700,
+    1.06
+   ],
+   [
+    2.4,
+    2360,
+    640,
+    1.06
+   ]
+  ],
+  "events": {},
+  "visual": "Beam darts around, grit trickles from the ceiling"
+ },
+ {
+  "text": "It's coming from above me.",
+  "say": "It's coming from... above me.",
+  "key": "ABOVE",
+  "mood": "whisper",
+  "camera": [
+   [
+    0.5,
+    2300,
+    600,
+    1.05
+   ],
+   [
+    2.2,
+    2330,
+    370,
+    1.05
+   ]
+  ],
+  "events": {},
+  "visual": "Tilt up to the ceiling pipe"
+ },
+ {
+  "text": "The air vent is open.",
+  "say": "The vent... it's open.",
+  "key": "OPEN",
+  "mood": "fear_whisper",
+  "camera": [
+   [
+    0.9,
+    2690,
+    560,
+    1.06
+   ]
+  ],
+  "events": {},
+  "visual": "Beam freezes on the open vent, focus callout",
+  "callout": {
+   "t": 1.0,
+   "label": "AIR VENT: OPEN",
+   "target": [
+    2690,
+    420
+   ]
+  }
+ },
+ {
+  "text": "I never opened it.",
+  "say": "I never opened it.",
+  "key": "NEVER",
+  "mood": "fear_whisper",
+  "camera": [
+   [
+    0,
+    2690,
+    530,
+    1.12
+   ]
+  ],
+  "events": {
+   "grate_creak": 0.9
+  },
+  "visual": "Slow push-in, grate creaks"
+ },
+ {
+  "text": "Something is inside.",
+  "say": "Something's in there...",
+  "key": "INSIDE",
+  "mood": "fear_whisper",
+  "camera": [
+   [
+    0,
+    2690,
+    500,
+    1.3
+   ]
+  ],
+  "events": {
+   "eyes_on": 0.45
+  },
+  "visual": "Two glowing eyes in the shaft",
+  "say_key": "in there"
+ },
+ {
+  "text": "It's already here.",
+  "say": "No, no, no! It's already here!",
+  "key": "HERE",
+  "mood": "panic",
+  "camera": [
+   [
+    0,
+    2690,
+    480,
+    1.55
+   ],
+   [
+    1.4,
+    2690,
+    470,
+    1.85
+   ]
+  ],
+  "events": {
+   "hand": 0.15,
+   "panic": 1.5,
+   "black": 3.2
+  },
+  "visual": "Hand bursts out, panic, cut to black"
+ }
 ]

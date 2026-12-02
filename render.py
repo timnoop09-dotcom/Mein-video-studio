@@ -12,25 +12,54 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 RW, RH = 540, 960          # internal render resolution
 OW, OH = 1080, 1920        # output resolution
-FONT = os.path.join(ROOT, "assets/fonts/Anton.ttf")
-
-# ---- the three colours (one font: Anton) ----
-WHITE = (242, 240, 232)
-RED = (226, 28, 36)
-BLACK = (0, 0, 0)
+from components import BG, TEXT, ACCENT, font, layout, draw_word, callout_label, animated_counter, hud, mix, spring
 
 SCRIPT = json.load(open(os.path.join(ROOT, "script.json")))
 VO = json.load(open(os.path.join(ROOT, "assets/voice/durations.json")))
 NS = len(SCRIPT)
 (OUTBREAK, DEAD, BUNKER, RADIO, OUTSIDE, FOUND, DOOR_S, GLASS, SIL, FLASH, SUP, LOCK,
  SCRATCH, ABOVE, OPEN_S, NEVER, INSIDE, HERE) = range(18)
+VO_OFF = [0.4] + [-0.2] * (NS - 1)     # voice start relative to its scene
+
+
+def key_offsets():
+    """Audio-first: when is the key word spoken? (speech span from the wav, position by characters)"""
+    import soundfile as sf
+    out = []
+    for i, sc in enumerate(SCRIPT):
+        y, sr = sf.read(os.path.join(ROOT, f"assets/voice/s{i:02d}.wav"))
+        env = np.convolve(np.abs(y), np.ones(480) / 480, "same")
+        on = np.where(env > 0.12 * env.max())[0]
+        s0, s1 = on[0] / sr, on[-1] / sr
+        say = sc["say"].lower()
+        kw = sc.get("say_key", sc["key"]).lower()
+        pos = say.find(kw)
+        frac = (pos + 0.25 * len(kw)) / len(say) if pos >= 0 else 0.8
+        out.append(VO_OFF[i] + s0 + frac * (s1 - s0))
+    return out
+
+
+KEY_OFF = key_offsets()
 DUR = [max(2.5, v - 0.3) for v in VO]
 DUR[OUTBREAK] = VO[0] + 0.4
-DUR[HERE] = 3.9
+DUR = [max(d, k + 0.8) for d, k in zip(DUR, KEY_OFF)]   # the highlighted word stays on screen
+DUR[HERE] = max(3.9, KEY_OFF[HERE] + 0.8)
 START = np.concatenate([[0], np.cumsum(DUR)])[:-1].tolist()
 TOTAL = float(sum(DUR))
-BLACK_AT = START[HERE] + 3.0            # final cut to black
-VO_START = [0.4] + [START[i] - 0.2 for i in range(1, NS)]
+VO_START = [START[i] + VO_OFF[i] for i in range(NS)]
+KEY_T = [START[i] + KEY_OFF[i] for i in range(NS)]
+
+
+def ev(name):
+    """Absolute time of a named story event from script.json."""
+    for i, sc in enumerate(SCRIPT):
+        if name in sc.get("events", {}):
+            return START[i] + sc["events"][name]
+    raise KeyError(name)
+
+
+BLACK_AT = ev("black")            # final cut to black
+PANIC = ev("panic")
 # caption animation per scene (each sentence gets its own)
 ANIM = [2, 15, 16, 13, 17, 0, 1, 14, 3, 4, 5, 6, 10, 11, 7, 12, 8, 9]
 
@@ -405,7 +434,7 @@ MESH[1::16, :] = True
 
 # ----------------------------------------------------------------------------------- events
 BANGS = []
-t = START[FOUND] + 0.45
+t = ev("first_bang")
 while t < START[SIL] - 0.15:
     BANGS.append(t)
     if rng.random() < 0.3:
@@ -415,7 +444,7 @@ while t < START[SIL] - 0.15:
 BANGS.append(START[SIL] - 0.12)                       # last, loudest bang right before silence
 BANGS = sorted(set(round(b, 3) for b in BANGS if b < START[SIL]))
 BANG_ZOMBIE = [int(rng.integers(0, 3)) for _ in BANGS]
-THUD = START[OUTSIDE] + 1.15          # first distant hit, before anyone is seen
+THUD = ev("thud")                      # first distant hit, before anyone is seen
 
 
 def bang_energy(t, decay=7.0):
@@ -427,32 +456,16 @@ def bang_energy(t, decay=7.0):
 
 
 # ----------------------------------------------------------------------------------- camera
-KEYS = [  # t, cx, cy, zoom
-    (0.0, 300, 640, 1.35),                                   # tally marks on the wall
-    (START[DEAD] - 0.3, 330, 650, 1.28),
-    (START[DEAD] + 2.2, 300, 780, 1.05),                    # down to the cot
-    (START[BUNKER] + 0.3, 330, 760, 1.0),
-    (START[RADIO] - 0.2, 720, 720, 1.0),                    # photo + radio
-    (START[RADIO] + 0.6, 790, 800, 1.45),                   # push in on the radio
-    (START[OUTSIDE] + 1.25, 780, 790, 1.4),
-    (START[OUTSIDE] + 2.3, OX + 300, 560, 0.95),            # whip to the door
-    (START[SIL], OX + 300, 545, 1.08),
-    (START[FLASH] + 0.6, OX + 300, 545, 1.12),
-    (START[SUP], OX + 960, 740, 1.05),
-    (START[LOCK] - 0.2, OX + 1080, 730, 1.07),
-    (START[LOCK] + 0.6, OX + 1470, 820, 1.02),
-    (START[SCRATCH] + 0.4, OX + 1420, 760, 1.04),
-    (START[SCRATCH] + 1.4, OX + 1250, 700, 1.06),           # where is that sound?
-    (START[SCRATCH] + 2.4, OX + 1360, 640, 1.06),
-    (START[ABOVE] + 0.5, OX + 1300, 600, 1.05),
-    (START[ABOVE] + 2.2, OX + 1330, 370, 1.05),             # tilt up to the ceiling pipe
-    (START[OPEN_S] + 0.9, OX + 1690, 560, 1.06),            # beam lands on the vent
-    (START[NEVER], OX + 1690, 530, 1.12),
-    (START[INSIDE], OX + 1690, 500, 1.3),
-    (START[HERE], OX + 1690, 480, 1.55),
-    (START[HERE] + 1.4, OX + 1690, 470, 1.85),
-    (TOTAL, OX + 1690, 470, 1.85),
-]
+KEYS = sorted((START[i] + k[0], k[1], k[2], k[3]) for i, sc in enumerate(SCRIPT) for k in sc["camera"])
+KEYS.append((TOTAL + 1, *KEYS[-1][1:]))
+
+
+def project(t, wx, wy):
+    """World point -> output pixel position for the camera at time t (for callouts)."""
+    cx, cy, z, rot = camera(t)
+    dx, dy = wx - cx, wy - cy
+    c, s_ = math.cos(rot), math.sin(rot)
+    return (RW / 2 + z * (c * dx + s_ * dy)) * OW / RW, (RH / 2 + z * (-s_ * dx + c * dy)) * OH / RH
 
 
 def camera(t):
@@ -477,7 +490,7 @@ def camera(t):
         amp = 1.25
     elif START[OPEN_S] + 0.9 < t < START[HERE]:
         amp = 0.55         # flashlight freezes on vent
-    if t > START[HERE] + 1.0:
+    if t > PANIC:
         amp = 9.0          # panic
     s = (math.sin(t * 2.1 + 1) * 0.6 + math.sin(t * 3.7 + 2) * 0.3 + math.sin(t * 7.9) * 0.15 + math.sin(t * 13.3 + 4) * 0.08)
     s2 = (math.sin(t * 1.7 + 3) * 0.6 + math.sin(t * 4.3 + 1) * 0.3 + math.sin(t * 9.1 + 2) * 0.15 + math.sin(t * 15.1) * 0.08)
@@ -485,7 +498,7 @@ def camera(t):
     jx = s * 6 * amp + e * 9 * math.sin(t * 90)
     jy = s2 * 6 * amp + e * 12 * math.sin(t * 77 + 1)
     rot = math.radians(s * 0.8 * min(amp, 3) + e * 0.9 * math.sin(t * 60))
-    if t > START[HERE] + 1.0:   # violent whip
+    if t > PANIC:   # violent whip
         k = t - START[HERE] - 1.0
         jx += math.sin(k * 31) * 35 + math.sin(k * 17) * 45
         jy += math.sin(k * 23 + 1) * 50 + k * 90
@@ -498,14 +511,14 @@ def red_level(t):
     """Emergency red light intensity."""
     if t < 0.0:
         return 0.0
-    if t < START[SIL] + 2.0:
+    if t < ev("lights_die"):
         base = 1.0
-        if START[RADIO] + 1.6 < t < START[RADIO] + 1.75:
+        if ev("lights_stutter") < t < ev("lights_stutter") + 0.15:
             base = 0.45     # the lights stutter
         base -= 0.35 * min(1.0, bang_energy(t, 18.0))     # dips on impact
         base *= 0.92 + 0.08 * math.sin(t * 37) * math.sin(t * 11)
         return base
-    k = t - (START[SIL] + 2.0)
+    k = t - ev("lights_die")
     seq = [(0.0, 1.0), (0.12, 0.1), (0.2, 0.9), (0.34, 0.05), (0.5, 0.6), (0.56, 0.0)]
     v = 0.0
     for tt, vv in seq:
@@ -526,14 +539,14 @@ def dial_level(t):
 
 
 def flash_level(t):
-    on = START[FLASH] + 0.25
+    on = ev("flash_on")
     if t < on:
         return 0.0
     k = t - on
     if k < 0.25:
         return [0.0, 0.8, 0.1, 1.0, 0.3, 1.0][min(5, int(k / 0.045))]
     v = 1.0
-    if START[HERE] + 1.0 < t:
+    if PANIC < t:
         v = 1.0 if math.sin(t * 45) > -0.6 else 0.35       # panic flicker
     return v
 
@@ -547,10 +560,10 @@ def beam_screen(t, cam_prev, cam_now):
     if START[SCRATCH] < t < START[ABOVE]:          # nervous darting
         cx += math.sin(t * 5.3) * 70
         cy += math.sin(t * 4.1 + 1) * 50
-    if START[OPEN_S] + 0.9 <= t < START[HERE] + 1.0:   # frozen on the vent
+    if START[OPEN_S] + 0.9 <= t < PANIC:   # frozen on the vent
         cx = RW / 2 + math.sin(t * 9) * 2.5
         cy = RH / 2 - 10 + math.sin(t * 7) * 2.5
-    if t >= START[HERE] + 1.0:
+    if t >= PANIC:
         k = t - START[HERE] - 1.0
         cx += math.sin(k * 25) * 220
         cy += math.cos(k * 19) * 260
@@ -569,7 +582,7 @@ def window_content(t):
     present = 1.0
     if t < START[FOUND] + 0.35:
         present = 0.0
-        k = (t - START[OUTSIDE] - 2.2) / 1.3
+        k = (t - ev("shadow_pass")) / 1.3
         if 0 < k < 1:                     # something walks past the glass
             x = (-0.4 + 1.8 * k) * w
             d.ellipse([x - 26, h * 0.45, x + 26, h * 0.45 + 64], fill=(10, 11, 10))
@@ -703,11 +716,11 @@ def render_scene(t):
 
     # ---- hand + eyes (vent)
     vx, vy = VENT
-    hand_t = t - (START[HERE] + 0.15)
+    hand_t = t - ev("hand")
     if hand_t > 0:
         s = 0.2 + 0.75 * ease_out(hand_t / 0.6)
         if hand_t > 0.85:
-            s += 1.1 * ease_out((hand_t - 0.85) / 0.35) + 0.6 * max(0, hand_t - 1.2)
+            s += 0.45 * ease_out((hand_t - 0.85) / 0.4) + 0.25 * max(0, hand_t - 1.25)
         hw, hh = int(HAND.width * s * 0.42), int(HAND.height * s * 0.42)
         him = HAND.resize((max(2, hw), max(2, hh)), Image.BILINEAR)
         ha = np.asarray(him, np.float32) / 255.0
@@ -743,6 +756,7 @@ def render_scene(t):
         ring = 0.18 * np.exp(-((np.sqrt(d2) - sig * 1.5) ** 2) / (2 * (sig * 0.18) ** 2))
         L += np.array([1.0, 0.93, 0.80], np.float32) * (fl * (beam + ring))[..., None]
     img = alb * L
+    acc = np.zeros(alb.shape[:2], np.float32)      # where the accent colour may appear: light sources
 
     # ---- emissive: window, lamp glow, eyes
     wx0, wy0 = DOOR_X + dox + WIN_X - x0, DOOR_Y + doy + WIN_Y - y0
@@ -755,12 +769,16 @@ def render_scene(t):
     if rl > 0:
         for (lx_, ly_) in LAMPS:
             d2 = (X - lx_) ** 2 + (Y - ly_) ** 2
-            img += np.array([1.0, 0.18, 0.12], np.float32) * (rl * (1.2 * np.exp(-d2 / (2 * 22 ** 2)) + 0.35 * np.exp(-d2 / (2 * 70 ** 2))))[..., None]
+            g_ = rl * (1.2 * np.exp(-d2 / (2 * 22 ** 2)) + 0.35 * np.exp(-d2 / (2 * 70 ** 2)))
+            img += np.array([1.0, 0.18, 0.12], np.float32) * g_[..., None]
+            acc += g_
     if dl > 0:
         d2 = ((X - DIAL[0]) / 2.2) ** 2 + (Y - DIAL[1]) ** 2
-        img += np.array([1.0, 0.65, 0.25], np.float32) * (dl * (0.9 * np.exp(-d2 / (2 * 16 ** 2))))[..., None]
-    eyes_on = START[INSIDE] + 0.45
-    if t > eyes_on and t < START[HERE] + 1.0:
+        g_ = dl * (0.9 * np.exp(-d2 / (2 * 16 ** 2)))
+        img += np.array([1.0, 0.65, 0.25], np.float32) * g_[..., None]
+        acc += g_ * 1.4
+    eyes_on = ev("eyes_on")
+    if t > eyes_on and t < PANIC:
         k = t - eyes_on
         lvl = min(1.0, k / 0.35)
         if 1.35 < k < 1.47:
@@ -769,7 +787,9 @@ def render_scene(t):
         ey = vy - y0 + 2
         for sx in (-17, 17):
             d2 = (xx - (ex + sx)) ** 2 + (yy - ey) ** 2
-            img += np.array([1.0, 0.86, 0.35], np.float32) * (lvl * (2.2 * np.exp(-d2 / (2 * 3.2 ** 2)) + 0.45 * np.exp(-d2 / (2 * 12 ** 2))))[..., None]
+            g_ = lvl * (2.2 * np.exp(-d2 / (2 * 3.2 ** 2)) + 0.45 * np.exp(-d2 / (2 * 12 ** 2)))
+            img += np.array([1.0, 0.86, 0.35], np.float32) * g_[..., None]
+            acc += g_ * 1.5
 
     img = img / (1 + 0.25 * img) * 1.12
     u8 = (np.clip(img, 0, 1) ** (1 / 1.05) * 255).astype(np.uint8)
@@ -780,7 +800,10 @@ def render_scene(t):
     d_, e_ = s_ / z, c / z
     cc = cx - x0 - (a * RW / 2 + b_ * RH / 2)
     ff = cy - y0 - (d_ * RW / 2 + e_ * RH / 2)
-    return pil.transform((RW, RH), Image.AFFINE, (a, b_, cc, d_, e_, ff), resample=Image.BILINEAR)
+    am = Image.fromarray((np.clip(acc, 0, 1) * 255).astype(np.uint8))
+    tr = (a, b_, cc, d_, e_, ff)
+    return (pil.transform((RW, RH), Image.AFFINE, tr, resample=Image.BILINEAR),
+            am.transform((RW, RH), Image.AFFINE, tr, resample=Image.BILINEAR))
 
 
 # ----------------------------------------------------------------------------------- post + HUD + captions
@@ -788,7 +811,12 @@ VIGNETTE = None
 _prev_frame = None
 
 
-def post(pil, t):
+_BG = np.array(BG, np.float32) / 255
+_TX = np.array(TEXT, np.float32) / 255
+_AC = np.array(ACCENT, np.float32) / 255
+
+
+def post(pil, accm, t, focus=None):
     global VIGNETTE, _prev_frame
     a = np.asarray(pil, np.float32) / 255.0
     if VIGNETTE is None:
@@ -801,7 +829,7 @@ def post(pil, t):
     a[..., 2] = np.roll(a[..., 2], -1, 1)
     # motion blur / phone smear
     if _prev_frame is not None:
-        mix = 0.55 if t > START[HERE] + 1.0 else 0.28
+        mix = 0.55 if t > PANIC else 0.28
         a = a * (1 - mix) + _prev_frame * mix
     _prev_frame = a.copy()
     # sensor noise
@@ -810,73 +838,26 @@ def post(pil, t):
     noise = np.asarray(Image.fromarray(((noise + 0.5) * 255).clip(0, 255).astype(np.uint8)).resize((RW, RH), Image.BILINEAR), np.float32) / 255 - 0.5
     a = a + noise[..., None] * (0.6 + 0.8 * (1 - a.mean(-1, keepdims=True)))
     # panic glitch: horizontal tearing + exposure spikes
-    if START[HERE] + 1.0 < t < BLACK_AT:
+    if PANIC < t < BLACK_AT:
         for _ in range(6):
             y0 = int(r.integers(0, RH - 60)); hgt = int(r.integers(10, 60))
             a[y0:y0 + hgt] = np.roll(a[y0:y0 + hgt], int(r.integers(-60, 60)), 1)
         if r.random() < 0.25:
             a = a * 1.8
-    img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)
+    # depth: darken everything but the subject while a callout is active
+    if focus is not None:
+        fx, fy, fs = focus
+        yy, xx = np.mgrid[0:RH, 0:RW].astype(np.float32)
+        dd = np.sqrt((xx - fx * RW / OW) ** 2 + (yy - fy * RH / OH) ** 2)
+        a = a * (1 - fs * np.clip((dd - 50) / 160, 0, 1))[..., None]
+    # three-colour grade: luminance -> BG..TEXT ramp, light sources -> ACCENT
+    v = np.clip(0.55 * a.max(-1) + 0.45 * (a @ np.array([0.299, 0.587, 0.114], np.float32)), 0, 1) ** 0.85
+    out = _BG + (_TX - _BG) * v[..., None]
+    am = np.asarray(accm, np.float32) / 255.0
+    w = np.clip(am * 1.6, 0, 1)[..., None] * np.clip(v * 1.8, 0, 1)[..., None]
+    out = out * (1 - w) + _AC * w
+    img = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)
     return img
-
-
-_font_cache = {}
-
-
-def font(sz):
-    if sz not in _font_cache:
-        _font_cache[sz] = ImageFont.truetype(FONT, sz)
-    return _font_cache[sz]
-
-
-def layout(words, maxw=960, start=150):
-    sz = start
-    while sz > 60:
-        f = font(sz)
-        space = f.getlength(" ")
-        lines, cur, cw = [], [], 0
-        for wd in words:
-            wl = f.getlength(wd)
-            if cur and cw + space + wl > maxw:
-                lines.append(cur); cur, cw = [], 0
-            cur.append(wd); cw += (space if len(cur) > 1 else 0) + wl
-        lines.append(cur)
-        if len(lines) <= 3 and all(f.getlength(" ".join(l)) <= maxw for l in lines):
-            break
-        sz -= 6
-    f = font(sz)
-    lh = int(sz * 1.12)
-    boxes = []
-    for li, l in enumerate(lines):
-        total = f.getlength(" ".join(l))
-        x = (OW - total) / 2
-        for wd in l:
-            boxes.append((wd, x, li * lh))
-            x += f.getlength(wd + " ")
-    return f, sz, boxes, len(lines) * lh
-
-
-def draw_word(canvas, f, sz, word, x, y, color, alpha=1.0, scale=1.0, stroke=None):
-    """Render one word into its own layer (white/red fill, black stroke + shadow) and alpha-composite."""
-    stroke = stroke or max(6, sz // 14)
-    w = int(f.getlength(word)) + stroke * 4 + 20
-    h = int(sz * 1.5) + stroke * 4
-    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((stroke * 2 + 6, stroke * 2 + 8), word, font=f, fill=BLACK + (200,), stroke_width=stroke + 4, stroke_fill=BLACK + (200,))
-    sh = sh.filter(ImageFilter.GaussianBlur(10))
-    lay = Image.alpha_composite(sh, lay)
-    d = ImageDraw.Draw(lay)
-    d.text((stroke * 2, stroke * 2), word, font=f, fill=color + (255,), stroke_width=stroke, stroke_fill=BLACK + (255,))
-    if scale != 1.0:
-        lay = lay.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.BICUBIC)
-    if alpha < 1.0:
-        al = lay.getchannel("A").point(lambda v: int(v * max(0.0, alpha)))
-        lay.putalpha(al)
-    cx = x + (w - stroke * 4 - 20) / 2
-    cy = y + h / 2
-    canvas.alpha_composite(lay, (int(cx - lay.width / 2 + stroke * 0), int(cy - lay.height / 2)))
 
 
 def captions(canvas, t):
@@ -887,105 +868,82 @@ def captions(canvas, t):
     words = sc["text"].upper().split()
     keyw = sc["key"].upper()
     f, sz, boxes, block_h = layout(words)
-    top = 300
-    # darken top area so text stays readable
-    grad = Image.new("L", (1, 760))
-    for y in range(760):
-        grad.putpixel((0, y), int(150 * (1 - y / 760) ** 1.4))
-    shade = Image.new("RGBA", (OW, 760), BLACK + (0,))
-    shade.putalpha(grad.resize((OW, 760)))
+    top = 290
+    # darken the top so the sentence always reads (BG colour)
+    grad = Image.linear_gradient("L").resize((OW, 780)).point(lambda v: int(170 * (1 - v / 255) ** 1.4))
+    shade = Image.new("RGBA", (OW, 780), BG + (0,))
+    shade.putalpha(grad)
     canvas.alpha_composite(shade, (0, 0))
-    r = np.random.default_rng(int(t * 60))
-    n = len(boxes)
+    # audio-first highlight: key word turns ACCENT exactly when it is spoken
+    kq = ease_out((t - KEY_T[i]) / 0.25)
+    kbump = math.sin(math.pi * min(1.0, max(0.0, (t - KEY_T[i]) / 0.4)))
+    char_pos = 0
     for j, (wd, x, y) in enumerate(boxes):
-        is_key = keyw in wd.strip(".,!?'").replace("’", "'") or wd.strip(".,!?") == keyw
-        col = RED if is_key else WHITE
-        X, Y, alpha, scale = x, top + y, 1.0, 1.0
+        is_key = wd.strip(".,!?").replace("’", "'") == keyw or keyw in wd.strip(".,!?'")
+        col = mix(TEXT, ACCENT, kq) if is_key else TEXT
+        X, Y, alpha, scale, reveal = x, top + y, 1.0, 1.0, 1.0
         a = ANIM[i]
-        if a == 0:      # words pop in one by one
-            p = (k - 0.15 - j * 0.16) / 0.22
-            alpha = min(1, max(0, p)); scale = 1.5 - 0.5 * ease_out(p)
-            if is_key and k > 1.2:
-                scale *= 1 + 0.06 * math.sin(k * 12)
-        elif a == 1:    # slams down from above, jolts with every impact
-            p = ease_out((k - 0.1) / 0.3)
-            Y -= (1 - p) * 260; alpha = min(1, p * 2)
+        if a == 0:      # words pop in one by one (spring)
+            p = (k - 0.15 - j * 0.16) / 0.35
+            alpha = smooth(p * 2); scale = 0.6 + 0.4 * spring(p)
+        elif a == 1:    # drops in from above, jolts with every impact
+            p = ease_out((k - 0.1) / 0.4)
+            Y -= (1 - p) * 220; alpha = smooth(p * 2)
             e = bang_energy(t, 10)
-            X += e * 14 * math.sin(t * 80 + j); Y += e * 10 * math.sin(t * 70 + j)
-        elif a == 2:    # typewriter letter by letter
-            chars_before = sum(len(b[0]) + 1 for b in boxes[:j])
-            shown = int((k - 0.1) * 26) - chars_before
-            if shown <= 0:
-                continue
-            wd = wd[:shown]
-            e = bang_energy(t, 10)
-            X += e * 8 * math.sin(t * 90 + j)
+            X += e * 12 * math.sin(t * 40 + j); Y += e * 8 * math.sin(t * 34 + j)
+        elif a == 2:    # soft left-to-right wipe, word after word (diary)
+            reveal = (k - 0.15 - char_pos / 22) / (len(wd) / 22 + 0.15)
+            char_pos += len(wd) + 1
         elif a == 3:    # slow, quiet fade – key word last
             d0 = 0.15 + j * 0.25 + (0.5 if is_key else 0)
             alpha = smooth((k - d0) / 0.7)
             scale = 1.0 + 0.08 * (1 - smooth((k - d0) / 1.5))
-        elif a == 4:    # flickers on like a faulty bulb
-            on = (k > 0.25 and (k > 0.75 or r.random() < 0.55))
-            if not on:
-                continue
-            if is_key and k > 0.75:
-                scale = 1 + 0.04 * math.sin(k * 8)
+        elif a == 4:    # lines rise softly into place
+            line = round(y / (sz * 1.18))
+            p = ease_out((k - 0.25 - line * 0.18) / 0.6)
+            Y += (1 - p) * 60; alpha = p
         elif a == 5:    # each word lands when the beam hits something
-            d0 = 0.2 + j * 0.45
-            p = (k - d0) / 0.18
-            if p <= 0:
-                continue
-            alpha = min(1, p); scale = 1.25 - 0.25 * ease_out(p)
-        elif a == 6:    # slides in from the left, locks into place
-            p = ease_out((k - 0.1 - j * 0.07) / 0.35)
-            X -= (1 - p) * 900; alpha = min(1, p * 1.5)
-            if is_key and k > 0.9:
-                X += 6 * math.sin((k - 0.9) * 50) * math.exp(-(k - 0.9) * 6)
+            p = (k - 0.2 - j * 0.45) / 0.3
+            alpha = smooth(p * 1.5); scale = 1.25 - 0.25 * ease_out(p)
+        elif a == 6:    # slides in from the left, settles with a damped wobble
+            p = ease_out((k - 0.1 - j * 0.07) / 0.45)
+            X -= (1 - p) * 900; alpha = smooth(p * 1.5)
         elif a == 7:    # creeping zoom; key word swells
-            p = ease_out((k - 0.1 - j * 0.1) / 0.4)
-            alpha = min(1, p * 1.5)
+            p = ease_out((k - 0.1 - j * 0.1) / 0.5)
+            alpha = smooth(p * 1.5)
             if is_key:
-                scale = 0.6 + 0.5 * ease_out((k - 0.8) / 0.8)
-                alpha = min(1, max(0, (k - 0.8) / 0.25))
-        elif a == 8:    # glitch jitter
-            p = (k - 0.1 - j * 0.1) / 0.2
-            if p <= 0:
-                continue
-            if r.random() < 0.3:
-                X += r.uniform(-25, 25); Y += r.uniform(-8, 8)
-            if r.random() < 0.08:
-                continue
-        elif a == 9:    # violent shake, grows, cut
-            p = ease_out((k - 0.1) / 0.2)
-            alpha = min(1, p * 2)
-            sh = 4 + (28 if k > 1.15 else 0)
-            X += r.uniform(-sh, sh); Y += r.uniform(-sh, sh)
-            scale = 0.85 + 0.15 * p + (0.12 if is_key and k > 0.3 else 0)
-        elif a == 10:   # shivers up from below, never quite settles
-            p = ease_out((k - 0.1 - j * 0.12) / 0.4)
-            Y += (1 - p) * 120; alpha = min(1, p * 1.4)
-            X += r.uniform(-3, 3); Y += r.uniform(-3, 3)
+                scale = 0.6 + 0.4 * ease_out((k - 0.6) / 0.8)
+                alpha = smooth((k - 0.6) / 0.35)
+        elif a == 8:    # words drift in from alternating sides
+            p = ease_out((k - 0.1 - j * 0.12) / 0.55)
+            X += (1 - p) * (140 if j % 2 else -140); alpha = smooth(p * 1.4)
+        elif a == 9:    # hit + panic: damped spring shake
+            p = ease_out((k - 0.1) / 0.3)
+            alpha = smooth(p * 2)
+            env = 14 * math.exp(-max(0, k - 0.15) * 4) + 26 * (math.exp(-max(0, t - PANIC) * 2.2) if t > PANIC else 0)
+            X += env * math.sin(k * 26 + j * 1.3); Y += env * 0.6 * math.sin(k * 21 + j)
+            scale = 0.85 + 0.15 * p
+        elif a == 10:   # rises from below, keeps trembling softly
+            p = ease_out((k - 0.1 - j * 0.12) / 0.5)
+            Y += (1 - p) * 120; alpha = smooth(p * 1.4)
+            X += 2.5 * math.sin(k * 31 + j * 1.7)
         elif a == 11:   # sinks in from above (we look up)
             p = ease_out((k - 0.15 - j * 0.15) / 0.6)
             Y -= (1 - p) * 180; alpha = p
-        elif a == 12:   # one word at a time, hard cuts; key word pulses
-            if k < 0.15 + j * 0.3:
-                continue
-            if is_key:
-                scale = 1.0 + 0.035 * math.sin(k * 10)
-        elif a == 13:   # tuning in: jittery static that settles
-            p = smooth((k - 0.1 - j * 0.12) / 0.6)
-            if p <= 0 or (p < 1 and r.random() < 0.35 * (1 - p)):
-                continue
-            X += (1 - p) * r.uniform(-40, 40)
+        elif a == 12:   # one word at a time, each fades up from small
+            p = ease_out((k - 0.15 - j * 0.3) / 0.25)
+            alpha = p; scale = 0.88 + 0.12 * p
+        elif a == 13:   # words spring open like a signal tuning in
+            p = (k - 0.1 - j * 0.14) / 0.5
+            alpha = smooth(p * 2); scale = 0.5 + 0.5 * spring(p)
         elif a == 14:   # every impact on the door knocks the next word in
             hits = sum(1 for b in BANGS if START[i] <= b <= t)
             if j >= hits + 1:
                 continue
             last = max([b for b in BANGS if b <= t] + [START[i]])
             if j == hits:
-                q = ease_out((t - last) / 0.15)
-                scale = 1.3 - 0.3 * q
+                q = ease_out((t - last) / 0.2)
+                scale = 1.3 - 0.3 * q; alpha = smooth(q * 2)
         elif a == 15:   # appears and slowly sinks, heavy
             p = smooth((k - 0.1 - j * 0.18) / 0.6)
             alpha = p; Y += 20 * smooth(k / DUR[i]) - (1 - p) * 30
@@ -995,46 +953,65 @@ def captions(canvas, t):
             X = OW / 2 + (X + f.getlength(wd) / 2 - OW / 2) * scale - f.getlength(wd) / 2
         elif a == 17:   # whispered: wide tracking that slowly tightens
             p = ease_out((k - 0.1) / 1.4)
-            alpha = min(1, (k - 0.1) / 0.5) if k > 0.1 else 0
+            alpha = smooth((k - 0.1) / 0.5)
             cxw = X + f.getlength(wd) / 2
             X += (cxw - OW / 2) * 0.35 * (1 - p)
-            if is_key:
-                alpha = min(1, max(0, (k - 0.9) / 0.4))
-        draw_word(canvas, f, sz, wd, X, Y, col, alpha, scale)
+        if is_key:
+            scale *= 1 + 0.08 * kbump
+        draw_word(canvas, f, sz, wd, X, Y, col, alpha, scale, reveal)
 
 
-def hud(canvas, t):
-    d = ImageDraw.Draw(canvas)
-    f = font(46)
-    if int(t * 2) % 2 == 0:
-        d.ellipse([70, 108, 104, 142], fill=RED + (255,), outline=BLACK + (255,), width=3)
-    d.text((118, 96), "REC", font=f, fill=WHITE + (255,), stroke_width=3, stroke_fill=BLACK + (255,))
-    secs = int(t) + 2 * 3600 + 13 * 60 + 41   # clip recorded at 02:13:41
-    tc = f"{secs // 3600:02d}:{secs // 60 % 60:02d}:{secs % 60:02d}"
-    tw = f.getlength(tc)
-    d.text((OW - 70 - tw, 96), tc, font=f, fill=WHITE + (255,), stroke_width=3, stroke_fill=BLACK + (255,))
-    # viewfinder corners
-    L, m = 70, 50
-    for (x, y, sx, sy) in [(m, 190, 1, 1), (OW - m, 190, -1, 1), (m, OH - m - 60, 1, -1), (OW - m, OH - m - 60, -1, -1)]:
-        d.line([(x, y), (x + L * sx, y)], fill=WHITE + (200,), width=4)
-        d.line([(x, y), (x, y + L * sy)], fill=WHITE + (200,), width=4)
-    # battery – low
-    bx, by = OW - 160, OH - 150
-    d.rectangle([bx, by, bx + 80, by + 36], outline=WHITE + (255,), width=4)
-    d.rectangle([bx + 80, by + 10, bx + 88, by + 26], fill=WHITE + (255,))
-    d.rectangle([bx + 7, by + 7, bx + 20, by + 29], fill=RED + (255,))
+def callout_state(t):
+    """Active callout of the current scene -> (k, target_px, label, value) or None."""
+    i, _ = scene_at(t)
+    c = SCRIPT[i].get("callout")
+    if not c or t >= BLACK_AT:
+        return None
+    k = t - (START[i] + c["t"])
+    if k <= 0:
+        return None
+    value = animated_counter(k, c["from"], c["to"]) if c.get("type") == "counter" else None
+    return k, project(t, *c["target"]), c["label"], value
 
 
 def render_frame(t):
     if t >= BLACK_AT:
-        return Image.new("RGB", (OW, OH), BLACK)
-    base = post(render_scene(t), t).convert("RGBA")
+        return Image.new("RGB", (OW, OH), BG)
+    cs = callout_state(t)
+    focus = (cs[1][0], cs[1][1], 0.45 * ease_out(cs[0] / 0.6)) if cs else None
+    pil, accm = render_scene(t)
+    base = post(pil, accm, t, focus).convert("RGBA")
     if t < 0.6:   # camera app starting up
-        fade = smooth(t / 0.6)
-        base = Image.blend(Image.new("RGBA", base.size, BLACK + (255,)), base, fade)
+        base = Image.blend(Image.new("RGBA", base.size, BG + (255,)), base, smooth(t / 0.6))
     hud(base, t)
+    if cs:
+        callout_label(base, cs[0], cs[1], cs[2], cs[3])
     captions(base, t)
     return base.convert("RGB")
+
+
+def pacing_report():
+    """Rule 2: something new every 2–3 s. Lists the event times per scene and the largest gap."""
+    bad = 0
+    lines = []
+    for i, sc in enumerate(SCRIPT):
+        s0, s1 = START[i], START[i] + DUR[i]
+        evs = {s0: "cut", KEY_T[i]: "key word"}
+        for (kt, *_r) in KEYS:
+            if s0 < kt < s1:
+                evs[kt] = "camera move"
+        if "callout" in sc:
+            evs[s0 + sc["callout"]["t"]] = "callout"
+        for n, v in sc.get("events", {}).items():
+            evs[s0 + v] = n
+        for b in BANGS:
+            if s0 < b < s1:
+                evs[b] = "impact"
+        ts = sorted(t_ for t_ in evs if s0 <= t_ <= s1) + [s1]
+        gap = max(b - a for a, b in zip(ts, ts[1:]))
+        bad += gap > 3.0
+        lines.append((i, s0, DUR[i], gap, ", ".join(f"{evs[t_]}@{t_ - s0:.1f}" for t_ in sorted(evs) if s0 <= t_ <= s1)))
+    return lines, bad
 
 
 # ----------------------------------------------------------------------------------- main
@@ -1043,12 +1020,18 @@ if __name__ == "__main__":
     if mode == "stills":
         os.makedirs(os.path.join(ROOT, "build/stills"), exist_ok=True)
         for i in range(NS):
-            tt = START[i] + DUR[i] * 0.8
+            tt = START[i] + DUR[i] - 0.12          # end of scene: everything revealed
             _prev_cam = None; _prev_frame = None
             render_scene(tt - 1 / FPS)  # prime previous camera
             _prev_frame = None
+            _prev_frame = None
             render_frame(tt).save(os.path.join(ROOT, f"build/stills/scene{i + 1:02d}.jpg"), quality=88)
             print("still", i + 1, round(tt, 2), file=sys.stderr)
+    elif mode == "pacing":
+        lines, bad = pacing_report()
+        for i, s0, d, gap, desc in lines:
+            print(f"{i + 1:2d} {s0:5.1f}s dur {d:.1f}s  max gap {gap:.1f}s  {'OK' if gap <= 3 else 'TOO LONG'}  | {desc}")
+        print("scenes over 3 s without a new event:", bad)
     elif mode == "at":
         tt = float(sys.argv[2])
         render_frame(tt).save(os.path.join(ROOT, f"build/stills/t_{tt:.2f}.jpg"), quality=88)
