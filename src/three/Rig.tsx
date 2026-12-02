@@ -304,7 +304,7 @@ export const walk3D = (t: number, amp = 1): Pose3D => {
 export const L_FRANKLIN: Look3D = {skin: '#5b3826', hair: '#0d0a09', jacket: '#7f9ec4', shirt: '#f3f0ea', pants: '#1d2433', shoes: '#f2f0ec', chain: true, mustache: true};
 export const L_LATER: Look3D = {skin: '#583624', hair: '#0d0a09', jacket: '#1b1c22', shirt: '#f1efea', pants: '#1b1c22', shoes: '#0c0c0e', mustache: true, stubble: true, watch: true, suit: true, eyeWhite: '#e3c8bd'};
 export const L_END: Look3D = {skin: '#513222', hair: '#0d0a09', jacket: '#6c6b67', shirt: '#6c6b67', pants: '#3a4150', shoes: '#8f8a80', hairStyle: 'messy', beard: true, hood: true, build: 0.92, eyeWhite: '#dcbab0'};
-export const L_AGENT: Look3D = {skin: '#d2a487', hair: '#5a3b24', jacket: '#7a7b80', shirt: '#e8e6e0', pants: '#6c6d72', shoes: '#1a1614', mustache: true, shades: true, tie: '#23262e', build: 1.05, suit: true};
+export const L_AGENT: Look3D = {skin: '#b98a6e', hair: '#5a3b24', jacket: '#55565c', shirt: '#cfccc4', pants: '#4c4d52', shoes: '#1a1614', mustache: true, shades: true, tie: '#23262e', build: 1.05, suit: true};
 export const L_LEON: Look3D = {skin: '#4d2e1f', hair: '#0d0a09', jacket: '#b3232a', shirt: '#f2efe8', pants: '#b3232a', shoes: '#efefef', hairStyle: 'curly', build: 1.15, stripes: '#f2f2f2'};
 export const L_CUSTOMER: Look3D = {skin: '#7a5340', hair: '#2a1d16', jacket: '#55443a', shirt: '#9c8b6d', pants: '#2a2a2e', shoes: '#1a1a1a', hairStyle: 'messy', build: 0.9};
 export const L_KEVIN: Look3D = {skin: '#3f2719', hair: '#0d0a09', jacket: '#2f5a3a', shirt: '#f2efe8', pants: '#26262c', shoes: '#efefef', build: 1.22, cap: '#151515', mustache: false};
