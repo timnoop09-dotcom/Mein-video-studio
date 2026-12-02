@@ -5,43 +5,36 @@ import { Shell } from "./Shell";
 import { CameraRig } from "../components/CameraRig";
 import { SignalWave } from "../components/SignalWave";
 import { InfoPanel } from "../components/InfoPanel";
+import { PhoneHand } from "../components/art/PhoneHand";
 import { C, FONT, fgA, prog } from "../theme";
 
+/** Your phone in your hand: the bars die one by one; radio, phone and CCTV flatline together. */
 export const S08Signal: React.FC<{ scene: Scene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const b = scene.beats;
   const rows = [
-    { label: "RADIO · 98.4 FM", die: sec(b.radio), y: 200 },
-    { label: "PHONE · 4G LTE", die: sec(b.phone), y: 470 },
-    { label: "CCTV · CAM 04 LINK", die: scene.hl, y: 740 },
+    { label: "RADIO · 98.4 FM", die: sec(b.radio), y: 700 },
+    { label: "PHONE · 4G LTE", die: sec(b.phone), y: 805 },
+    { label: "CCTV · CAM 04 LINK", die: scene.hl, y: 910 },
   ];
   const alive = rows.filter((r) => frame < r.die + 6).length;
+  const bars = frame < sec(b.radio) ? 4 : frame < sec(b.phone) ? 2 : frame < scene.hl ? 1 : 0;
   const stage = (
     <CameraRig keys={scene.camera}>
+      <PhoneHand x={540} y={290} s={0.72} bars={bars} dead={prog(frame, scene.hl, 4)} />
       {rows.map((r, i) => {
         const dead = frame >= r.die + 6;
-        const a = prog(frame, i * 4, 12);
         return (
-          <g key={r.label} opacity={a}>
-            <rect x={70} y={r.y - 150} width={940} height={240} rx={6} fill={fgA(0.025)} stroke={dead ? C.red : fgA(0.18)} strokeWidth={2} />
-            <text x={100} y={r.y - 106} fontFamily={FONT} fontWeight={800} fontSize={30} letterSpacing={3} fill={C.fg}>{r.label}</text>
-            <circle cx={834} cy={r.y - 116} r={8} fill={dead ? C.red : C.fg} opacity={dead ? 1 : 0.5 + 0.5 * Math.sin(frame / 4)} />
-            <text x={980} y={r.y - 106} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={24} letterSpacing={3} fill={dead ? C.red : fgA(0.7)}>{dead ? "SILENT" : "LIVE"}</text>
-            <SignalWave x={100} y={r.y + 10} w={880} amp={62} freq={2 + i * 0.8} seed={i * 2.3} dieAt={r.die} />
+          <g key={r.label} opacity={prog(frame, i * 4, 12) * (1 - prog(frame, sec(3.4), 16))}>
+            <text x={90} y={r.y - 22} fontFamily={FONT} fontWeight={800} fontSize={24} letterSpacing={3} fill={fgA(0.85)}>{r.label}</text>
+            <text x={990} y={r.y - 22} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={22} letterSpacing={3} fill={dead ? C.red : fgA(0.6)}>{dead ? "SILENT" : "LIVE"}</text>
+            <SignalWave x={90} y={r.y + 26} w={900} amp={30} freq={2 + i * 0.8} seed={i * 2.3} dieAt={r.die} />
           </g>
         );
       })}
     </CameraRig>
   );
   return (
-    <Shell
-      scene={scene}
-      stage={stage}
-      hud={
-        <InfoPanel label="ACTIVE CHANNELS" appear={4} accent={alive === 0}>
-          {alive} / 3
-        </InfoPanel>
-      }
-    />
+    <Shell scene={scene} stage={stage} hud={<InfoPanel label="ACTIVE CHANNELS" appear={4} accent={alive === 0}>{alive} / 3</InfoPanel>} />
   );
 };

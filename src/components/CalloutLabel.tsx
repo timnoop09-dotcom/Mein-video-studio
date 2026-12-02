@@ -20,7 +20,7 @@ export const CalloutLabel: React.FC<{
   const tx = x + dx * k, ty = y + dy * k;
   const col = accent ? C.red : C.fg;
   const fs = 28 * k, sfs = 20 * k;
-  const w = (Math.max(label.length * 18.5, (sub?.length ?? 0) * 12.5) + 40) * k;
+  const w = (Math.max(label.length * 18.5, (sub?.length ?? 0) * 14) + 40) * k;
   const h = (sub ? 92 : 58) * k;
   const bx = dx >= 0 ? tx : tx - w;
   return (

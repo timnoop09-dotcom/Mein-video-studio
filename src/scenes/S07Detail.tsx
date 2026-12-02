@@ -1,11 +1,11 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { Scene, sec, YOU, CLOCK_POS } from "../scenes";
-import { Shell, YouLabel, FocusDim } from "./Shell";
+import { Scene, sec } from "../scenes";
+import { Shell, FocusDim } from "./Shell";
 import { CameraRig, useCam } from "../components/CameraRig";
-import { FloorPlan } from "../components/FloorPlan";
-import { Figure } from "../components/Figure";
 import { CalloutLabel } from "../components/CalloutLabel";
+import { TunnelMouth, TUNNEL_CLOCK } from "../components/art/TunnelMouth";
+import { Person } from "../components/art/Person";
 import { C, FONT, bgA, fgA, prog } from "../theme";
 
 const FocusBrackets: React.FC<{ appear: number }> = ({ appear }) => {
@@ -14,12 +14,11 @@ const FocusBrackets: React.FC<{ appear: number }> = ({ appear }) => {
   const p = prog(frame, appear, 14);
   if (p <= 0) return null;
   const k = 1 / s;
-  const w = 82 + (1 - p) * 60, h = 40 + (1 - p) * 40, l = 18 * k;
-  const { x, y } = CLOCK_POS;
-  const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const { x, y, w: cw, h: ch } = TUNNEL_CLOCK;
+  const w = cw / 2 + 18 + (1 - p) * 50, h = ch / 2 + 16 + (1 - p) * 40, l = 18 * k;
   return (
     <g opacity={p} stroke={C.red} strokeWidth={4 * k} fill="none" style={{ filter: "drop-shadow(0 0 6px rgba(220,38,38,0.8))" }}>
-      {c.map(([sx, sy], i) => (
+      {[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy], i) => (
         <path key={i} d={`M${x + sx * w} ${y + sy * h - sy * l} L${x + sx * w} ${y + sy * h} L${x + sx * w - sx * l} ${y + sy * h}`} />
       ))}
     </g>
@@ -32,19 +31,19 @@ export const S07Detail: React.FC<{ scene: Scene }> = ({ scene }) => {
   const alert = prog(frame, scene.hl, 8);
   const tl = prog(frame, sec(b.timeline), 14);
   const jitter = frame > sec(b.timeline) + 14 ? Math.sin(frame * 1.7) * 3 : 0;
+  const c = TUNNEL_CLOCK;
   const stage = (
     <CameraRig keys={scene.camera}>
-      <FloorPlan clockAlert={alert} lights={0.7} labels={false} />
-      <Figure x={YOU.x} y={YOU.y} variant="you" />
-      <YouLabel x={YOU.x} y={YOU.y} />
-      <FocusDim id="fd7" x={CLOCK_POS.x} y={CLOCK_POS.y} r={70} amount={prog(frame, sec(b.zoom), 30) * 0.8} />
-      <CalloutLabel x={CLOCK_POS.x + 62} y={CLOCK_POS.y} dx={120} dy={-170} label="TUNNEL CLOCK" sub="ABOVE TRACKS" appear={10} vanish={sec(b.zoom) + 10} />
+      <TunnelMouth clockAlert={alert} />
+      <Person x={150} y={1080} size={420} pose="stand" tone={0.42} />
+      <FocusDim id="fd7" x={c.x} y={c.y} r={110} amount={prog(frame, sec(b.zoom), 30) * 0.75} />
+      <CalloutLabel x={c.x + c.w / 2} y={c.y} dx={60} dy={-130} label="TUNNEL CLOCK" sub="ABOVE TRACK 1" appear={10} vanish={sec(b.zoom) + 10} />
       <FocusBrackets appear={scene.hl} />
-      <CalloutLabel x={CLOCK_POS.x + 40} y={CLOCK_POS.y - 22} dx={40} dy={-190} label="FROZEN" sub="LAST TICK · 02:47:00" appear={scene.hl + 6} accent />
+      <CalloutLabel x={c.x} y={c.y + c.h / 2 + 4} dx={40} dy={150} label="FROZEN" sub="LAST TICK · 02:47:00" appear={scene.hl + 6} accent />
     </CameraRig>
   );
   const hud = (
-    <div style={{ position: "absolute", top: 1630, left: 70, right: 70, opacity: tl, transform: `translateY(${(1 - tl) * 16}px)`, fontFamily: FONT, background: bgA(0.85), padding: "16px 24px 20px", borderRadius: 4, borderLeft: `6px solid ${C.red}` }}>
+    <div style={{ position: "absolute", top: 1630, left: 70, right: 70, opacity: tl, transform: `translateY(${(1 - tl) * 16}px)`, fontFamily: FONT, background: bgA(0.88), padding: "16px 24px 20px", borderRadius: 4, borderLeft: `6px solid ${C.red}` }}>
       <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "0.2em", color: fgA(0.6) }}>TIME SINCE THE BLINK</div>
       <div style={{ position: "relative", height: 64, marginTop: 12 }}>
         <div style={{ position: "absolute", top: 16, left: 0, right: 0, height: 4, background: fgA(0.2) }} />

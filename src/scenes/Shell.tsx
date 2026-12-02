@@ -25,14 +25,14 @@ export const Shell: React.FC<{ scene: Scene; stage: React.ReactNode; hud?: React
   );
 };
 
-/** "YOU" tag next to the viewer's dot, constant on-screen size. */
-export const YouLabel: React.FC<{ x: number; y: number; appear?: number; dx?: number }> = ({ x, y, appear = 0, dx = 30 }) => {
+/** "YOU" tag above a head (y = top of head), constant on-screen size. */
+export const YouLabel: React.FC<{ x: number; y: number; appear?: number; dx?: number }> = ({ x, y, appear = 0, dx = -30 }) => {
   const frame = useCurrentFrame();
   const { s } = useCam();
   const k = 1 / s;
   const p = prog(frame, appear, 12);
   return (
-    <text x={x + dx * k} y={y - 84 - 10 * k} opacity={p} fontFamily={FONT} fontWeight={800} fontSize={26 * k} letterSpacing={3 * k} fill={C.fg} stroke={C.bg} strokeWidth={6 * k} paintOrder="stroke">
+    <text x={x + dx * k} y={y - 16 * k} opacity={p} fontFamily={FONT} fontWeight={800} fontSize={26 * k} letterSpacing={3 * k} fill={C.fg} stroke={C.bg} strokeWidth={6 * k} paintOrder="stroke">
       YOU
     </text>
   );

@@ -3,6 +3,8 @@ import { useCurrentFrame } from "remotion";
 import { Scene, sec } from "../scenes";
 import { Shell } from "./Shell";
 import { CameraRig } from "../components/CameraRig";
+import { tone } from "../components/art/tone";
+import { Bench, CoffeeCup, DrapedCoat, Handbag, Lamp } from "../components/art/Props";
 import { InfoPanel } from "../components/InfoPanel";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import { C, FONT, fgA, prog, lerp, easeInOut, bgA } from "../theme";
@@ -17,20 +19,28 @@ export const S06Newspaper: React.FC<{ scene: Scene }> = ({ scene }) => {
   const t = (frame - fallStart) / 30;
   const still = 1 - p;
   const px = 540 + Math.sin(t * 2.1) * 120 * still;
-  const py = lerp(440, 880, p);
+  const py = lerp(380, 960, p);
   const rot = Math.sin(t * 2.6) * 28 * still + 8 * p;
   const sq = 1 - 0.45 * Math.abs(Math.sin(t * 2.6)) * still; // fake flutter via horizontal squash
   const ripple = prog(frame, land, 30);
   const stage = (
     <CameraRig keys={scene.camera}>
-      {/* floor tiles */}
-      <g stroke={fgA(0.06)} strokeWidth={2}>
-        {Array.from({ length: 20 }).map((_, i) => <line key={`v${i}`} x1={-360 + i * 100} x2={-360 + i * 100} y1={-200} y2={1600} />)}
-        {Array.from({ length: 19 }).map((_, i) => <line key={`h${i}`} x1={-400} x2={1500} y1={-200 + i * 100} y2={-200 + i * 100} />)}
+      {/* wall, floor, bench with what was left on it */}
+      <rect x={-600} y={-400} width={2300} height={1100} fill={tone(0.065)} />
+      <g stroke={fgA(0.035)} strokeWidth={2}>
+        {Array.from({ length: 30 }).map((_, i) => <line key={`v${i}`} x1={-600 + i * 80} x2={-600 + i * 80} y1={-400} y2={700} />)}
+        {Array.from({ length: 14 }).map((_, i) => <line key={`h${i}`} x1={-600} x2={1700} y1={-400 + i * 80} y2={-400 + i * 80} />)}
       </g>
+      <rect x={-600} y={700} width={2300} height={800} fill={tone(0.1)} />
+      {[760, 840, 940, 1060].map((y) => <line key={y} x1={-600} x2={1700} y1={y} y2={y} stroke={fgA(0.035)} strokeWidth={2} />)}
+      <Lamp x={540} y={-120} w={360} on={1} drop={1150} />
+      <Bench x={140} y={980} w={800} seat={230} t={0.2} />
+      <DrapedCoat x={330} y={750} s={2.6} />
+      <CoffeeCup x={810} y={750} s={2.6} steam />
+      <Handbag x={880} y={1000} s={2.4} />
       {/* landing shadow */}
-      <ellipse cx={px} cy={925} rx={180 * (0.4 + 0.6 * p)} ry={36 * (0.4 + 0.6 * p)} fill={fgA(0.05 + 0.07 * p)} opacity={frame >= fallStart ? 1 : 0} />
-      {ripple > 0 && ripple < 1 && <ellipse cx={px} cy={925} rx={180 + ripple * 260} ry={36 + ripple * 56} fill="none" stroke={fgA(0.5 * (1 - ripple))} strokeWidth={3} />}
+      <ellipse cx={px} cy={1015} rx={180 * (0.4 + 0.6 * p)} ry={36 * (0.4 + 0.6 * p)} fill={fgA(0.05 + 0.07 * p)} opacity={frame >= fallStart ? 1 : 0} />
+      {ripple > 0 && ripple < 1 && <ellipse cx={px} cy={1015} rx={180 + ripple * 260} ry={36 + ripple * 56} fill="none" stroke={fgA(0.5 * (1 - ripple))} strokeWidth={3} />}
       {/* newspaper silhouette */}
       <g transform={`translate(${px} ${py}) rotate(${rot}) scale(${sq * 1.7} 1.7)`} opacity={prog(frame, fallStart - 6, 10)}>
         <rect x={-95} y={-65} width={190} height={130} fill={C.bg} stroke={C.fg} strokeWidth={3} rx={2} />

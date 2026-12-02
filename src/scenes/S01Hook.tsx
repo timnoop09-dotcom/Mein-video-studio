@@ -1,60 +1,63 @@
 import React from "react";
-import { useCurrentFrame, random } from "remotion";
-import { Scene, sec } from "../scenes";
+import { useCurrentFrame, AbsoluteFill } from "remotion";
+import { Scene, sec, TRAIN_PEOPLE } from "../scenes";
 import { Shell } from "./Shell";
 import { CameraRig } from "../components/CameraRig";
-import { Figure } from "../components/Figure";
 import { InfoPanel } from "../components/InfoPanel";
 import { AnimatedCounter } from "../components/AnimatedCounter";
-import { C, FONT, fgA, prog } from "../theme";
+import { TrainCarBG, TRAIN } from "../components/art/TrainCar";
+import { Person } from "../components/art/Person";
+import { CoffeeCup, DroppedPhone, FlatNewspaper, Backpack, Handbag } from "../components/art/Props";
+import { C, prog } from "../theme";
 
-const CX = 540, CY = 560, R = 430;
-const BLIPS = Array.from({ length: 12 }).map((_, i) => {
-  const a = random(`a${i}`) * 360, r = 90 + random(`r${i}`) * (R - 130);
-  return { a, x: CX + Math.cos((a * Math.PI) / 180) * r, y: CY + Math.sin((a * Math.PI) / 180) * r };
-});
-
+/** Full night train, every face lit by a phone. A blink. Then only the phones are left. */
 export const S01Hook: React.FC<{ scene: Scene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const b = scene.beats;
-  const sweep = (frame * 4) % 360;
+  const rattle = Math.sin(frame / 2.7) * 1.6 + Math.sin(frame / 7) * 1.2;
+  const blinkAt = sec(b.blink);
+  const lid = frame < blinkAt ? 0 : frame < blinkAt + 5 ? prog(frame, blinkAt, 5) : 1 - prog(frame, blinkAt + 9, 6);
+  const order = [...TRAIN_PEOPLE].sort((a, b2) => a.y - b2.y);
+  const after = frame >= scene.hl + 14;
   const stage = (
-    <CameraRig keys={scene.camera}>
-      {[1, 2, 3, 4].map((i) => (
-        <circle key={i} cx={CX} cy={CY} r={(R * i) / 4} fill="none" stroke={fgA(i === 4 ? 0.5 : 0.2)} strokeWidth={i === 4 ? 3 : 2} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(frame, sec(b.rings) + i * 4, 22)} />
-      ))}
-      <g stroke={fgA(0.12)} strokeWidth={2} opacity={prog(frame, 10, 15)}>
-        <line x1={CX - R} x2={CX + R} y1={CY} y2={CY} />
-        <line x1={CX} x2={CX} y1={CY - R} y2={CY + R} />
-      </g>
-      {[0, 90, 180, 270].map((d, i) => (
-        <text key={d} x={CX + Math.cos((d * Math.PI) / 180) * (R + 34)} y={CY + Math.sin((d * Math.PI) / 180) * (R + 34) + 8} textAnchor="middle" fontFamily={FONT} fontWeight={600} fontSize={20} letterSpacing={3} fill={fgA(0.4)} opacity={prog(frame, 16, 12)}>
-          {["E", "S", "W", "N"][i]}
-        </text>
-      ))}
-      {/* sweep */}
-      <g transform={`rotate(${sweep} ${CX} ${CY})`} opacity={prog(frame, 8, 12)}>
-        {Array.from({ length: 14 }).map((_, i) => (
-          <path key={i} d={`M${CX} ${CY} L${CX + R} ${CY} A${R} ${R} 0 0 0 ${CX + Math.cos((-(i + 1) * 3 * Math.PI) / 180) * R} ${CY + Math.sin((-(i + 1) * 3 * Math.PI) / 180) * R} Z`} fill={fgA(0.05 * (1 - i / 14))} />
-        ))}
-        <line x1={CX} y1={CY} x2={CX + R} y2={CY} stroke={fgA(0.8)} strokeWidth={3} />
-      </g>
-      {BLIPS.map((bl, i) => {
-        const d = (sweep - bl.a + 360) % 360;
-        const glow = Math.exp(-d / 110);
-        return <Figure key={i} x={bl.x} y={bl.y + 18} scale={0.75} variant={i % 2 ? "woman" : "man"} flip={i % 3 === 0} appear={sec(b.blips) + i * 3} vanish={scene.hl + i * 2} opacity={0.45 + 0.55 * glow} />;
-      })}
-      <circle cx={CX} cy={CY} r={6} fill={C.fg} />
-    </CameraRig>
+    <>
+      <CameraRig keys={scene.camera}>
+        <g transform={`translate(0 ${rattle})`}>
+          <TrainCarBG />
+          {/* what they leave behind */}
+          <g opacity={prog(frame, scene.hl - 2, 6)}>
+            {TRAIN_PEOPLE.map((p, i) => {
+              switch (p.leaves) {
+                case "phone": return <DroppedPhone key={i} x={p.x + 30} y={TRAIN.seatTop} s={1.6} glow={0.6 + 0.4 * Math.sin(frame / 9 + i)} />;
+                case "paper": return <FlatNewspaper key={i} x={p.x + 40} y={TRAIN.seatTop} s={1.4} />;
+                case "cup": return <CoffeeCup key={i} x={p.x + 60} y={TRAIN.floor + 70} s={1.8} tipped />;
+                case "backpack": return <Backpack key={i} x={p.x} y={TRAIN.floor + 80} s={2.2} />;
+                case "bag": return <Handbag key={i} x={p.x + 10} y={TRAIN.seatTop} s={1.7} />;
+                default: return null;
+              }
+            })}
+          </g>
+          {order.map((p, i) => (
+            <Person key={i} {...p} appear={-30} vanish={scene.hl + TRAIN_PEOPLE.indexOf(p) * 2} />
+          ))}
+        </g>
+      </CameraRig>
+      {/* the blink: eyelids close and open */}
+      {lid > 0 && (
+        <AbsoluteFill>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: `${lid * 51}%`, background: C.bg, borderBottomLeftRadius: "50% 30%", borderBottomRightRadius: "50% 30%" }} />
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: `${lid * 51}%`, background: C.bg, borderTopLeftRadius: "50% 30%", borderTopRightRadius: "50% 30%" }} />
+        </AbsoluteFill>
+      )}
+    </>
   );
-  const after = frame >= scene.hl + 12;
   return (
     <Shell
       scene={scene}
       stage={stage}
       hud={
-        <InfoPanel label="SIGNALS DETECTED" appear={sec(b.counter)} accent={after}>
-          <AnimatedCounter from={12} to={0} start={scene.hl} dur={22} pad={2} />
+        <InfoPanel label="PASSENGERS · CAR 3" appear={sec(b.counter)} accent={after}>
+          <AnimatedCounter from={9} to={0} start={scene.hl} dur={20} pad={2} />
         </InfoPanel>
       }
     />

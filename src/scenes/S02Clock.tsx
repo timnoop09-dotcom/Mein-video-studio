@@ -4,6 +4,7 @@ import { Scene, sec } from "../scenes";
 import { Shell } from "./Shell";
 import { CameraRig, useCam } from "../components/CameraRig";
 import { MapPin } from "../components/MapPin";
+import { Person } from "../components/art/Person";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import { C, FONT, STAGE, fgA, prog, easeInOut, bgA } from "../theme";
 
@@ -62,6 +63,11 @@ export const S02Clock: React.FC<{ scene: Scene }> = ({ scene }) => {
             <line x1={930} x2={970} y1={200} y2={200} stroke={C.red} strokeWidth={3} />
             {depth > 0.98 && <line x1={930} x2={970} y1={905} y2={905} stroke={C.red} strokeWidth={3} />}
           </g>
+          {/* commuters: one riding down, a crowd waiting below */}
+          <Person x={520 + Math.min(1, frame / 200) * 30} y={420 + Math.min(1, frame / 200) * 120} size={90} pose="phone" tone={0.35} />
+          {[[280, "phone"], [340, "stand"], [395, "phone"], [660, "coffee"], [720, "phone"], [790, "stand"]].map(([px, pose], i) => (
+            <Person key={i} x={px as number} y={880} size={92} pose={pose as "phone"} hair={i % 2 ? "long" : "short"} facing={i % 3 ? 1 : -1} tone={0.32} appear={sec(b.section) + 14 + i * 3} />
+          ))}
           <DepthLabel y={560} start={sec(b.depth) + 6} />
           <MapPin x={540} y={880} label="PLATFORM B" appear={sec(b.pin)} />
         </g>

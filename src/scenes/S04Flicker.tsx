@@ -1,16 +1,20 @@
 import React from "react";
 import { useCurrentFrame, AbsoluteFill } from "remotion";
-import { Scene, sec, PEOPLE, YOU } from "../scenes";
-import { Shell, YouLabel, FocusDim } from "./Shell";
+import { Scene, sec } from "../scenes";
+import { Shell } from "./Shell";
 import { CameraRig } from "../components/CameraRig";
-import { FloorPlan } from "../components/FloorPlan";
-import { Figure } from "../components/Figure";
 import { CalloutLabel } from "../components/CalloutLabel";
 import { InfoPanel } from "../components/InfoPanel";
-import { C, fgA, prog } from "../theme";
+import { Person } from "../components/art/Person";
+import { ProfileHead } from "../components/art/ProfileHead";
+import { Lamp } from "../components/art/Props";
+import { tone } from "../components/art/tone";
+import { C, fgA, prog, easeInOut } from "../theme";
 
 const STROBE = [1, 0.1, 1, 0.6, 0, 0, 1, 0.3, 1, 1, 0.15, 1];
+const CROWD: [number, number, string][] = [[-60, 0.12, "phone"], [140, 0.1, "stand"], [330, 0.12, "phone"], [760, 0.11, "coffee"], [960, 0.12, "phone"], [1160, 0.1, "stand"]];
 
+/** Close-up profile: you glance down; the phone lights your face; the crowd behind dissolves into blur. */
 export const S04Flicker: React.FC<{ scene: Scene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const b = scene.beats;
@@ -18,29 +22,21 @@ export const S04Flicker: React.FC<{ scene: Scene }> = ({ scene }) => {
   let light = sf >= 0 && sf < STROBE.length ? STROBE[sf] : 1;
   const black = frame >= scene.hl && frame < scene.hl + 6;
   if (black) light = 0;
-  const focus = prog(frame, sec(b.focus), 24);
+  const down = prog(frame, sec(b.focus) - 6, 26, easeInOut);
   const phone = sec(b.phone);
   const away = Math.max(0, (frame - phone) / 30);
   const stage = (
     <>
       <CameraRig keys={scene.camera}>
-        <g opacity={0.25 + 0.75 * light}>
-          <FloorPlan lights={light} />
-          <defs>
-            <filter id="blurOthers" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation={focus * 5} />
-            </filter>
-          </defs>
-          <g filter="url(#blurOthers)" opacity={1 - focus * 0.55}>
-            {[...PEOPLE].sort((a, b) => a.y - b.y).map((p, i) => (
-        <Figure key={i} x={p.x} y={p.y} variant={p.v} flip={p.flip} />
-      ))}
-          </g>
-          <FocusDim id="fd4" x={YOU.x} y={YOU.y - 40} r={60} amount={focus} />
-          <Figure x={YOU.x} y={YOU.y} variant="you" phone={prog(frame, phone, 10)} />
-          <YouLabel x={YOU.x} y={YOU.y} dx={-80} />
-                    <CalloutLabel x={YOU.x + 8} y={YOU.y - 40} dx={110} dy={150} label="EYES DOWN" sub={`LOOKING AWAY · ${away.toFixed(2)} s`} appear={phone + 4} accent />
+        <rect x={-600} y={-400} width={2400} height={2200} fill={tone(0.05 + 0.03 * light)} />
+        <g stroke={fgA(0.03)} strokeWidth={2}>{Array.from({ length: 30 }).map((_, i) => <line key={i} x1={-600 + i * 80} x2={-600 + i * 80} y1={-400} y2={900} />)}</g>
+        <rect x={-600} y={900} width={2400} height={900} fill={tone(0.08 + 0.02 * light)} />
+        {[-200, 380, 960].map((lx) => <Lamp key={lx} x={lx} y={60} w={300} on={light} drop={900} />)}
+        <g style={{ filter: `blur(${4 + down * 6}px)` }} opacity={0.55 + 0.45 * light}>
+          {CROWD.map(([x, t, pose], i) => <Person key={i} x={x} y={1150} size={720} tone={t} pose={pose as "phone"} hair={i % 2 ? "long" : "short"} facing={i % 2 ? -1 : 1} />)}
         </g>
+        <ProfileHead x={470} y={790} s={3.1} down={down} glow={0.25 + 0.75 * down} />
+        <CalloutLabel x={770} y={650} dx={-40} dy={230} label="EYES DOWN" sub={`LOOKING AWAY · ${away.toFixed(2)} s`} appear={phone + 4} accent />
       </CameraRig>
       {black && <AbsoluteFill style={{ background: C.bg }} />}
     </>
