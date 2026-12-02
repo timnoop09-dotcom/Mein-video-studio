@@ -1,182 +1,182 @@
 {
  "intro": {
-  "duration": 5.144,
+  "duration": 4.831,
   "chunks": [
    {
     "text": "Every rank of a drug dealer.",
     "start": 0.0,
-    "end": 1.79
+    "end": 1.565
    },
    {
     "text": "From the runner at the bottom...",
-    "start": 1.91,
-    "end": 3.485
+    "start": 1.845,
+    "end": 3.242
    },
    {
     "text": "all the way up to the boss.",
-    "start": 3.585,
-    "end": 5.144
+    "start": 3.442,
+    "end": 4.831
    }
   ]
  },
  "clips": [
   {
-   "duration": 8.425,
+   "duration": 8.46,
    "chunks": [
     {
      "text": "Los Angeles, 1983.",
      "start": 0.0,
-     "end": 2.161
+     "end": 2.351
     },
     {
      "text": "This is Andre.",
-     "start": 2.281,
-     "end": 3.414
+     "start": 2.631,
+     "end": 3.598
     },
     {
      "text": "He's seventeen,",
-     "start": 3.514,
+     "start": 3.798,
      "end": 4.53
     },
     {
      "text": "he's broke,",
-     "start": 4.55,
-     "end": 5.217
+     "start": 4.53,
+     "end": 5.107
     },
     {
      "text": "and like everybody on his block...",
-     "start": 5.277,
-     "end": 7.047
+     "start": 5.107,
+     "end": 6.801
     },
     {
      "text": "he's looking for a way out.",
-     "start": 7.167,
-     "end": 8.425
+     "start": 7.041,
+     "end": 8.46
     }
    ]
   },
   {
-   "duration": 8.458,
+   "duration": 7.03,
    "chunks": [
     {
      "text": "Rank one is the runner.",
      "start": 0.0,
-     "end": 1.463
+     "end": 1.264
     },
     {
      "text": "You take a package",
-     "start": 1.603,
-     "end": 2.813
+     "start": 1.544,
+     "end": 2.497
     },
     {
      "text": "from point A to point B.",
-     "start": 2.833,
-     "end": 4.538
+     "start": 2.497,
+     "end": 3.711
     },
     {
      "text": "You don't open it,",
-     "start": 4.658,
-     "end": 5.696
+     "start": 3.951,
+     "end": 4.892
     },
     {
      "text": "and you definitely don't ask",
-     "start": 5.756,
-     "end": 7.383
+     "start": 4.892,
+     "end": 6.26
     },
     {
      "text": "what's inside.",
-     "start": 7.383,
-     "end": 8.458
+     "start": 6.26,
+     "end": 7.03
     }
    ]
   },
   {
-   "duration": 8.405,
+   "duration": 8.437,
    "chunks": [
     {
      "text": "Here's the thing nobody tells you.",
      "start": 0.0,
-     "end": 1.865
+     "end": 1.765
     },
     {
      "text": "The runner is the smallest piece",
-     "start": 1.985,
-     "end": 3.589
+     "start": 2.005,
+     "end": 3.556
     },
     {
      "text": "of the whole operation.",
-     "start": 3.589,
-     "end": 4.944
+     "start": 3.556,
+     "end": 4.719
     },
     {
      "text": "So when something goes wrong...",
-     "start": 5.064,
-     "end": 6.597
+     "start": 4.959,
+     "end": 6.46
     },
     {
      "text": "he's the first one to go down.",
-     "start": 6.717,
-     "end": 8.405
+     "start": 6.7,
+     "end": 8.437
     }
    ]
   },
   {
-   "duration": 8.123,
+   "duration": 7.549,
    "chunks": [
     {
      "text": "But that night,",
      "start": 0.0,
-     "end": 0.921
+     "end": 0.866
     },
     {
      "text": "Andre counts his first real money.",
-     "start": 0.981,
-     "end": 3.172
+     "start": 0.866,
+     "end": 2.597
     },
     {
      "text": "More than his mom makes in a week.",
-     "start": 3.292,
-     "end": 5.244
+     "start": 2.837,
+     "end": 4.535
     },
     {
      "text": "And for the first time...",
-     "start": 5.384,
-     "end": 6.723
+     "start": 4.815,
+     "end": 6.072
     },
     {
      "text": "it feels easy.",
-     "start": 6.863,
-     "end": 8.123
+     "start": 6.352,
+     "end": 7.549
     }
    ]
   },
   {
-   "duration": 8.358,
+   "duration": 7.601,
    "chunks": [
     {
      "text": "Then his pager goes off.",
      "start": 0.0,
-     "end": 1.587
+     "end": 1.335
     },
     {
      "text": "Somebody higher up wants to meet him.",
-     "start": 1.707,
-     "end": 3.748
+     "start": 1.575,
+     "end": 3.425
     },
     {
      "text": "And Andre knows...",
-     "start": 3.888,
-     "end": 5.196
+     "start": 3.705,
+     "end": 4.881
     },
     {
      "text": "once he walks through that door,",
-     "start": 5.316,
-     "end": 6.959
+     "start": 5.121,
+     "end": 6.561
     },
     {
      "text": "there's no going back.",
-     "start": 6.999,
-     "end": 8.358
+     "start": 6.561,
+     "end": 7.601
     }
    ]
   }

@@ -1,10 +1,11 @@
 {
-  "intro": [["Every rank of a drug dealer.", 0.3], ["From the runner at the bottom...", 0.25], ["all the way up to the boss.", 0]],
+  "_format": "each chunk = [caption text, pause after (s), optional speed for the sentence it starts]. Sentences are spoken whole (split after . ! ? or ...) for natural intonation.",
+  "intro": [["Every rank of a drug dealer.", 0.35, 0.95], ["From the runner at the bottom...", 0.25], ["all the way up to the boss.", 0, 0.9]],
   "clips": [
-    [["Los Angeles, 1983.", 0.3], ["This is Andre.", 0.25], ["He's seventeen,", 0.05], ["he's broke,", 0.15], ["and like everybody on his block...", 0.3], ["he's looking for a way out.", 0]],
-    [["Rank one is the runner.", 0.35], ["You take a package", 0.05], ["from point A to point B.", 0.3], ["You don't open it,", 0.15], ["and you definitely don't ask", 0.0], ["what's inside.", 0]],
-    [["Here's the thing nobody tells you.", 0.3], ["The runner is the smallest piece", 0.0], ["of the whole operation.", 0.3], ["So when something goes wrong...", 0.3], ["he's the first one to go down.", 0]],
-    [["But that night,", 0.15], ["Andre counts his first real money.", 0.3], ["More than his mom makes in a week.", 0.35], ["And for the first time...", 0.35], ["it feels easy.", 0]],
-    [["Then his pager goes off.", 0.3], ["Somebody higher up wants to meet him.", 0.35], ["And Andre knows...", 0.3], ["once he walks through that door,", 0.1], ["there's no going back.", 0]]
+    [["Los Angeles, 1983.", 0.35, 0.9], ["This is Andre.", 0.25], ["He's seventeen,", 0.05, 1.08], ["he's broke,", 0.15], ["and like everybody on his block...", 0.3], ["he's looking for a way out.", 0, 0.95]],
+    [["Rank one is the runner.", 0.35, 0.95], ["You take a package", 0.05, 1.08], ["from point A to point B.", 0.3], ["You don't open it,", 0.15], ["and you definitely don't ask", 0.0], ["what's inside.", 0]],
+    [["Here's the thing nobody tells you.", 0.3, 0.95], ["The runner is the smallest piece", 0.0, 1.05], ["of the whole operation.", 0.3], ["So when something goes wrong...", 0.3, 1.0], ["he's the first one to go down.", 0, 0.92]],
+    [["But that night,", 0.15, 1.0], ["Andre counts his first real money.", 0.3], ["More than his mom makes in a week.", 0.35, 1.05], ["And for the first time...", 0.35, 0.95], ["it feels easy.", 0, 0.85]],
+    [["Then his pager goes off.", 0.3, 1.0], ["Somebody higher up wants to meet him.", 0.35, 1.05], ["And Andre knows...", 0.3, 0.92], ["once he walks through that door,", 0.1, 1.0], ["there's no going back.", 0, 0.85]]
   ]
 }
