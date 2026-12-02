@@ -4,4 +4,4 @@ tts/models/
 out/stills/
 *.wav.tmp
 tts/cache/
-public/audio/sfx.wav
+public/audio/*/sfx.wav

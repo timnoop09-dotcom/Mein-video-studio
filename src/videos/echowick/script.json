@@ -633,5 +633,43 @@
       ],
       "plan": "Exterior cabin; window light dies, last lantern snuffs, smoke curls into a hook. Title THE ECHOWICK. Cut to black."
     }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s03_dock",
+      0.35
+    ],
+    [
+      "s08_fog",
+      0.55
+    ],
+    [
+      "s12_stalker",
+      0.9
+    ],
+    [
+      "s15_cabin",
+      0.45
+    ],
+    [
+      "s17_fire",
+      0.3
+    ],
+    [
+      "s19_shadow",
+      0.9
+    ],
+    [
+      "s21_home",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
   ]
 }

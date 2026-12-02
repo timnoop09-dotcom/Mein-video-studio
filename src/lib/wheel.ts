@@ -1,7 +1,7 @@
-import timing from "../data/timing.json";
+import type { Timing } from "./episode";
 
 /** MUST mirror wheel_angle() in tts/mix_audio.py (tick sounds are derived from it). */
-export const wheelAngle = (f: number): number => {
+export const wheelAngle = (f: number, timing: Timing): number => {
   const w = timing.wheel;
   const total = w.turns * 360 + ((360 - w.winnerIndex * 36) % 360);
   if (f <= w.spinStart) return 0;
@@ -14,4 +14,4 @@ export const wheelAngle = (f: number): number => {
   return a;
 };
 
-export const wheelVelocity = (f: number) => Math.abs(wheelAngle(f + 0.5) - wheelAngle(f - 0.5));
+export const wheelVelocity = (f: number, timing: Timing) => Math.abs(wheelAngle(f + 0.5, timing) - wheelAngle(f - 0.5, timing));

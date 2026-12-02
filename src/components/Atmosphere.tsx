@@ -64,6 +64,36 @@ export const Defs: React.FC<{ id?: string }> = ({ id = "" }) => (
       <stop offset="40%" stopColor={C.red} stopOpacity="0.2" />
       <stop offset="100%" stopColor={C.red} stopOpacity="0" />
     </radialGradient>
+    <radialGradient id={`haloMagenta${id}`}>
+      <stop offset="0%" stopColor={C.magenta} stopOpacity="0.75" />
+      <stop offset="35%" stopColor={C.magenta} stopOpacity="0.22" />
+      <stop offset="100%" stopColor={C.magenta} stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id={`haloCyan${id}`}>
+      <stop offset="0%" stopColor={C.cyan} stopOpacity="0.75" />
+      <stop offset="35%" stopColor={C.cyan} stopOpacity="0.22" />
+      <stop offset="100%" stopColor={C.cyan} stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id={`haloViolet${id}`}>
+      <stop offset="0%" stopColor={C.violet} stopOpacity="0.75" />
+      <stop offset="35%" stopColor={C.violet} stopOpacity="0.22" />
+      <stop offset="100%" stopColor={C.violet} stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id={`haloDawn${id}`}>
+      <stop offset="0%" stopColor={C.dawn} stopOpacity="0.75" />
+      <stop offset="35%" stopColor={C.dawn} stopOpacity="0.22" />
+      <stop offset="100%" stopColor={C.dawn} stopOpacity="0" />
+    </radialGradient>
+    <linearGradient id={`skyNeon${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor={C.bg} />
+      <stop offset="55%" stopColor={C.violet} stopOpacity="0.16" />
+      <stop offset="100%" stopColor={C.magenta} stopOpacity="0.22" />
+    </linearGradient>
+    <linearGradient id={`wingGrad${id}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stopColor={C.violet} stopOpacity="0.95" />
+      <stop offset="55%" stopColor={C.magenta} stopOpacity="0.75" />
+      <stop offset="100%" stopColor={C.amber} stopOpacity="0.85" />
+    </linearGradient>
     <linearGradient id={`sky${id}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stopColor={C.bg} />
       <stop offset="55%" stopColor={C.moon} stopOpacity="0.13" />

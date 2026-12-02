@@ -8,8 +8,11 @@ import { CalloutLabel } from "../components/CalloutLabel";
 import { Echowick } from "../components/characters/Echowick";
 import { kf, tw } from "../lib/anim";
 import { wheelAngle, wheelVelocity } from "../lib/wheel";
-import script from "../data/script.json";
-import timing from "../data/timing.json";
+import { Script, useEpisode } from "../lib/episode";
+import { Mothwife } from "../components/characters/Mothwife";
+
+/** per-segment hues for colourful episodes */
+const HUES = ["#22D3EE", "#F59E0B", "#A855F7", "#10B981", "#EC4899", "#84CC16", "#F97316", "#3B82F6", "#E879F9", "#14B8A6"];
 import { SceneProps } from "./types";
 
 const CX = 540;
@@ -17,7 +20,7 @@ const CY = 1210;
 const R = 420;
 const pt = (deg: number, r: number) => [Math.sin((deg * Math.PI) / 180) * r, -Math.cos((deg * Math.PI) / 180) * r];
 
-const Wheel: React.FC<{ angle: number; lock: number; winner: number; ghost?: number; lite?: boolean }> = ({ angle, lock, winner, ghost = 1, lite }) => (
+const Wheel: React.FC<{ script: Script; angle: number; lock: number; winner: number; ghost?: number; lite?: boolean }> = ({ script, angle, lock, winner, ghost = 1, lite }) => (
   <g transform={`translate(${CX} ${CY}) rotate(${angle})`} opacity={ghost}>
     {script.monsters.map((m, i) => {
       const a0 = i * 36 - 18;
@@ -25,7 +28,7 @@ const Wheel: React.FC<{ angle: number; lock: number; winner: number; ghost?: num
       const [x0, y0] = pt(a0, R);
       const [x1, y1] = pt(a1, R);
       const isW = i === winner;
-      const fill = isW && lock > 0 ? red(0.25 + 0.65 * lock) : i % 2 ? moon(0.16) : fg(0.045);
+      const fill = isW && lock > 0 ? red(0.25 + 0.65 * lock) : script.wheel.colorful ? `${HUES[i]}${i % 2 ? "4D" : "33"}` : i % 2 ? moon(0.16) : fg(0.045);
       return (
         <g key={m.code}>
           <path d={`M0 0 L ${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1} Z`} fill={fill} stroke={fg(0.55)} strokeWidth={3} />
@@ -50,10 +53,12 @@ const Wheel: React.FC<{ angle: number; lock: number; winner: number; ghost?: num
 
 export const WheelScene: React.FC<SceneProps> = ({ dur, abs }) => {
   const f = useCurrentFrame();
+  const { script, timing, id } = useEpisode();
+  const winM = script.monsters[timing.wheel.winnerIndex];
   const F = f + abs;
   const w = timing.wheel;
-  const angle = wheelAngle(F);
-  const v = wheelVelocity(F);
+  const angle = wheelAngle(F, timing);
+  const v = wheelVelocity(F, timing);
   const lockL = w.lockFrame - abs; // local
   const lock = tw(f, [lockL - 2, lockL + 6], [0, 1]);
   const appear = tw(f, [0, 16], [0, 1]);
@@ -83,9 +88,13 @@ export const WheelScene: React.FC<SceneProps> = ({ dur, abs }) => {
       >
         <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible" }}>
           <Defs />
-          {/* the Echowick rises behind the wheel after lock */}
+          {/* the selected monster rises behind the wheel after lock */}
           <g opacity={tw(f, [riseL, riseL + 20], [0, 0.9])}>
-            <Echowick x={540 - 160 * 0.75} y={1980 - tw(f, [riseL, riseL + 40], [0, 260])} scale={1.35} ember={1} />
+            {id === "mothwife" ? (
+              <Mothwife x={540} y={2000 - tw(f, [riseL, riseL + 40], [0, 300])} scale={1.3} spread={0.9} />
+            ) : (
+              <Echowick x={540 - 160 * 0.75} y={1980 - tw(f, [riseL, riseL + 40], [0, 260])} scale={1.35} ember={1} />
+            )}
           </g>
           <circle cx={CX} cy={CY} r={R + 160} fill="url(#haloCold)" opacity={0.6 * appear} />
           <circle cx={CX} cy={CY} r={R + 60} fill="url(#haloRed)" opacity={0.35 * appear * (0.6 + 0.4 * lock)} />
@@ -96,8 +105,8 @@ export const WheelScene: React.FC<SceneProps> = ({ dur, abs }) => {
               const [x, y] = pt(i * 36 - 18 + angle, R + 13);
               return <circle key={i} cx={CX + x} cy={CY + y} r={6} fill={fg(0.85)} />;
             })}
-            {v > 6 && <Wheel angle={angle - v * 0.5} lock={0} winner={6} ghost={0.5} lite />}
-            <Wheel angle={angle} lock={lock} winner={w.winnerIndex} ghost={v > 6 ? 0.85 : 1} />
+            {v > 6 && <Wheel script={script} angle={angle - v * 0.5} lock={0} winner={-1} ghost={0.5} lite />}
+            <Wheel script={script} angle={angle} lock={lock} winner={w.winnerIndex} ghost={v > 6 ? 0.85 : 1} />
             <circle cx={CX} cy={CY} r={58} fill={C.bg} stroke={fg(0.8)} strokeWidth={5} />
             <circle cx={CX} cy={CY} r={16} fill={lock > 0.5 ? C.red : fg(0.8)} />
             {/* pointer */}
@@ -121,7 +130,7 @@ export const WheelScene: React.FC<SceneProps> = ({ dur, abs }) => {
         </div>
       </div>
       {f >= lockL && (
-        <CalloutLabel at={lockL + 22} x={250} y={1560} tx={540} ty={1010} label="M-07 · THE ECHOWICK" sub="STATUS: ESCAPED TONIGHT" accent />
+        <CalloutLabel at={lockL + 22} x={250} y={1560} tx={540} ty={1010} label={`${winM.code} · THE ${winM.name}`} sub="STATUS: ESCAPED TONIGHT" accent />
       )}
       <Grade vignette={kf(f, [0, lockL - 30, lockL], [0.7, 0.92, 0.75])} pulse={heart * 0.8 + flash * 0.6} />
     </AbsoluteFill>

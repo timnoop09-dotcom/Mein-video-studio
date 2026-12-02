@@ -15,7 +15,11 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = json.loads((ROOT / "src/data/script.json").read_text())
+EP = sys.argv[1] if len(sys.argv) > 1 else "echowick"
+DATA = ROOT / "src/videos" / EP
+AUDIO = ROOT / "public/audio" / EP
+AUDIO.mkdir(parents=True, exist_ok=True)
+SCRIPT = json.loads((DATA / "script.json").read_text())
 FPS = SCRIPT["fps"]
 SR = 24000
 
@@ -107,7 +111,7 @@ for scene in SCRIPT["scenes"]:
     cursor_frames += dur_frames
 
 voice = np.concatenate(voice_parts)
-sf.write(ROOT / "public/audio/voice.wav", voice, SR)
+sf.write(AUDIO / "voice.wav", voice, SR)
 
 # Wheel timing: spin starts shortly into the intro and creeps to a stop just before the name is spoken
 w = SCRIPT["wheel"]
@@ -128,5 +132,5 @@ timing = {
     },
     "scenes": scenes_out,
 }
-(ROOT / "src/data/timing.json").write_text(json.dumps(timing, indent=2))
+(DATA / "timing.json").write_text(json.dumps(timing, indent=2))
 print(f"TOTAL {cursor_frames/FPS:.2f}s ({cursor_frames} frames)")

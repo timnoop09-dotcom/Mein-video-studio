@@ -5,6 +5,7 @@ Reads script.json (sfx cues) and timing.json (frame-exact scene starts) and writ
   public/audio/mix.wav  -- voice (EQ, compression, small room) + ducked SFX bed
 """
 import json
+import sys
 import subprocess
 from pathlib import Path
 
@@ -12,8 +13,12 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = json.loads((ROOT / "src/data/script.json").read_text())
-TIMING = json.loads((ROOT / "src/data/timing.json").read_text())
+EP = sys.argv[1] if len(sys.argv) > 1 else "echowick"
+DATA = ROOT / "src/videos" / EP
+AUDIO = ROOT / "public/audio" / EP
+AUDIO.mkdir(parents=True, exist_ok=True)
+SCRIPT = json.loads((DATA / "script.json").read_text())
+TIMING = json.loads((DATA / "timing.json").read_text())
 FPS = TIMING["fps"]
 SR = 48000
 TOTAL = TIMING["totalFrames"] / FPS
@@ -258,6 +263,96 @@ def s_drone_end():
     return norm(x, 0.7)
 
 
+
+# ---------------------------------------------------------------- episode 2 sounds
+def s_sputter():
+    d = 2.2
+    t = tt(d)
+    rate = 18 * np.exp(-t * 0.9) + 2
+    ph = np.cumsum(rate) / SR
+    pulses = (np.sin(2 * np.pi * ph) > 0.6).astype(float) * np.exp(-t * 0.8)
+    x = band(noise(d), 60, 500) * pulses + 0.4 * np.sin(2 * np.pi * 45 * t) * pulses
+    return norm(fade(x, 0.01, 0.4), 0.9)
+
+
+def s_click():
+    d = 0.08
+    t = tt(d)
+    x = band(noise(d), 1500, 8000) * np.exp(-t * 160) + 0.5 * np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 120)
+    return norm(x, 0.8)
+
+
+def s_neon(d, flick=False):
+    t = tt(d)
+    x = 0.6 * np.sign(np.sin(2 * np.pi * 120 * t)) + 0.3 * np.sin(2 * np.pi * 240 * t)
+    x = band(x, 100, 3000)
+    if flick:
+        gate = np.ones_like(t)
+        for _ in range(int(d * 5)):
+            a = rng.uniform(0, d - 0.2)
+            i, j = int(a * SR), int((a + rng.uniform(0.04, 0.15)) * SR)
+            gate[i:j] = 0.05
+            x[i:i + 400] += band(noise(400 / SR), 2000, 9000) * 2
+        x *= gate
+    return norm(fade(x, 0.2, 0.3), 0.6)
+
+
+def s_key():
+    d = 1.2
+    t = tt(d)
+    slide = band(noise(d), 2000, 7000) * np.clip(1 - t / 0.6, 0, 1) * 0.5
+    jing = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in [(3100, 9), (4370, 11), (5230, 14)])
+    jing *= (t > 0.55)
+    return norm(slide + 0.5 * jing, 0.7)
+
+
+def s_knock():
+    d = 0.5
+    t = tt(d)
+    x = np.sin(2 * np.pi * (110 + 60 * np.exp(-t * 60)) * t) * np.exp(-t * 28)
+    x += 0.5 * band(noise(d), 400, 2500) * np.exp(-t * 70)
+    return norm(reverb(x, 0.9, 0.35), 1)
+
+
+def s_flutter(d):
+    t = tt(d)
+    am = 0.5 + 0.5 * np.sin(2 * np.pi * 24 * t + 3 * np.sin(2 * np.pi * 1.3 * t))
+    x = band(noise(d), 300, 3500) * am * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * t))
+    return norm(fade(x, 0.3, 0.4), 0.6)
+
+
+def s_brush():
+    d = 1.4
+    t = tt(d)
+    x = band(noise(d), 800, 5000) * np.sin(np.pi * t / d) ** 2
+    return norm(reverb(x, 1.5, 0.4), 0.7)
+
+
+def s_birds():
+    d = 2.5
+    out = np.zeros(int(d * SR))
+    for k in range(5):
+        a = rng.uniform(0, d - 0.4)
+        cd = rng.uniform(0.08, 0.16)
+        tc = tt(cd)
+        f0 = rng.uniform(2800, 4200)
+        chirp = np.sin(2 * np.pi * np.cumsum(f0 + 1500 * np.sin(np.pi * tc / cd)) / SR) * np.sin(np.pi * tc / cd)
+        i = int(a * SR)
+        out[i:i + len(chirp)] += chirp
+    return norm(reverb(out, 2.0, 0.5), 0.4)
+
+
+def s_dust(d):
+    t = tt(d)
+    x = band(noise(d), 5000, 12000) * 0.3
+    for _ in range(int(d * 18)):
+        i = rng.integers(0, int(d * SR) - 2000)
+        f = rng.uniform(3000, 7000)
+        g = np.sin(2 * np.pi * f * tt(0.04)) * np.exp(-tt(0.04) * 90)
+        x[i:i + len(g)] += g * rng.uniform(0.2, 0.6)
+    return norm(fade(x, 0.4, 0.5), 0.5)
+
+
 # ---------------------------------------------------------------- wheel ticks
 def wheel_angle(f):
     """MUST mirror src/lib/wheel.ts"""
@@ -294,9 +389,8 @@ brown = norm(brown, 1)
 drone = sum(np.sin(2 * np.pi * f * t_all + p) for f, p in [(41.2, 0), (41.7, 1.3), (82.4, .4)]) / 3
 # dread curve: ambience grows across the story, dips in the cabin (false safety), surges at the twist
 starts = {s["id"]: s["start"] / FPS for s in TIMING["scenes"]}
-curve_pts = [(0, .5), (starts["s03_dock"], .35), (starts["s08_fog"], .55), (starts["s12_stalker"], .9),
-             (starts["s15_cabin"], .45), (starts["s17_fire"], .3), (starts["s19_shadow"], .9),
-             (starts["s21_home"], 1.0), (TOTAL, .2)]
+starts["END"] = TOTAL
+curve_pts = [(starts[sid], v) for sid, v in SCRIPT["dread"]]
 curve = np.interp(t_all, [p[0] for p in curve_pts], [p[1] for p in curve_pts])
 bed += (0.16 * brown + 0.1 * drone) * curve
 
@@ -311,19 +405,32 @@ MAKERS = {
     "warm": lambda c: (s_warm(), 0.35), "slam": lambda c: (s_slam(), 0.9),
     "fire": lambda c: (s_fire(c.get("dur", 4)), 0.35), "sting": lambda c: (s_sting(), 0.75),
     "snuff": lambda c: (s_snuff(), 0.6), "drone_end": lambda c: (s_drone_end(), 0.4),
+    "sputter": lambda c: (s_sputter(), 0.6), "switch": lambda c: (s_click(), 0.7),
+    "neon": lambda c: (s_neon(c.get("dur", 3), c.get("flicker", False)), 0.18),
+    "key": lambda c: (s_key(), 0.5), "flutter": lambda c: (s_flutter(c.get("dur", 3)), 0.35),
+    "brush": lambda c: (s_brush(), 0.6), "birds": lambda c: (s_birds(), 0.5),
+    "dust": lambda c: (s_dust(c.get("dur", 3)), 0.4),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):
     base = tm["start"] / FPS
     for c in sc.get("sfx", []):
         at = c["at"]
-        if at == "highlight":
-            off = tm["highlightFrame"] / FPS
+        if isinstance(at, str) and at.startswith("highlight"):
+            off = tm["highlightFrame"] / FPS + (float(at[9:]) if len(at) > 9 else 0.0)
         elif isinstance(at, str) and at.startswith("end-"):
             off = tm["duration"] / FPS - float(at[4:])
         else:
             off = float(at)
         typ = c["type"]
+        if typ in ("knock", "hazard"):
+            for i in range(c.get("count", 1)):
+                gap = c.get("interval", 0.32)
+                if typ == "knock":
+                    put(s_knock(), base + off + i * gap, 0.85)
+                else:
+                    put(s_click(), base + off + i * gap, 0.25)
+            continue
         if typ in ("steps", "steps_double", "snuffs"):
             for i in range(c["count"]):
                 ti = base + off + i * c["interval"]
@@ -338,7 +445,7 @@ for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):
         put(snd, base + off, g)
 
 bed = np.tanh(bed * 1.2) / 1.2  # soft clip
-sf.write(ROOT / "public/audio/sfx.wav", bed.astype(np.float32), SR)
+sf.write(AUDIO / "sfx.wav", bed.astype(np.float32), SR)
 
 # ---------------------------------------------------------------- final mix (ffmpeg)
 PITCH = SCRIPT["voice"].get("pitch", 1.0)  # <1 = deeper; tempo is restored so timing is unchanged
@@ -354,9 +461,9 @@ fc = (
     "alimiter=limit=0.89,loudnorm=I=-15:TP=-1.5:LRA=11,atrim=0:" + f"{TOTAL:.3f}" + "[out]"
 )
 subprocess.run(
-    ["ffmpeg", "-y", "-loglevel", "error", "-i", str(ROOT / "public/audio/voice.wav"),
-     "-i", str(ROOT / "public/audio/sfx.wav"), "-filter_complex", fc, "-map", "[out]",
-     "-ar", "48000", "-ac", "2", str(ROOT / "public/audio/mix.wav")],
+    ["ffmpeg", "-y", "-loglevel", "error", "-i", str(AUDIO / "voice.wav"),
+     "-i", str(AUDIO / "sfx.wav"), "-filter_complex", fc, "-map", "[out]",
+     "-ar", "48000", "-ac", "2", str(AUDIO / "mix.wav")],
     check=True,
 )
 print("mix written", TOTAL)

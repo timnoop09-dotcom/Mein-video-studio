@@ -4,13 +4,16 @@ import { renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
 
-const timing = JSON.parse(fs.readFileSync("src/data/timing.json", "utf8"));
-const only = process.argv[2];
-const outDir = "out/stills";
+// usage: node scripts/stills.mjs <episode> [filter,filter]
+const EP = { echowick: "Lanternwake", mothwife: "Mothwife" };
+const ep = process.argv[2] ?? "echowick";
+const timing = JSON.parse(fs.readFileSync(`src/videos/${ep}/timing.json`, "utf8"));
+const only = process.argv[3];
+const outDir = `out/stills/${ep}`;
 fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
-const composition = await selectComposition({ serveUrl, id: "Lanternwake", browserExecutable });
+const composition = await selectComposition({ serveUrl, id: EP[ep], browserExecutable });
 for (const s of timing.scenes) {
   if (only && !only.split(",").some((o) => s.id.includes(o))) continue;
   const frames = {

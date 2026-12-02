@@ -1,0 +1,732 @@
+{
+  "title": "The Mothwife",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "michael60_onyx40",
+    "blend": {
+      "am_michael": 0.6,
+      "am_onyx": 0.4
+    },
+    "lang": "en-us",
+    "speedScale": 1.12,
+    "pitch": 0.917
+  },
+  "wheel": {
+    "winnerIndex": 2,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s03_road",
+      0.35
+    ],
+    [
+      "s08_dark",
+      0.6
+    ],
+    [
+      "s12_wings",
+      0.95
+    ],
+    [
+      "s13_knock",
+      0.7
+    ],
+    [
+      "s16_dawn",
+      0.3
+    ],
+    [
+      "s18_dust",
+      0.7
+    ],
+    [
+      "s19_above",
+      1.0
+    ],
+    [
+      "s21_real",
+      0.8
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns again tonight.",
+      "highlight": "again",
+      "chunks": [
+        {
+          "t": "The wheel turns again...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "tonight.",
+          "speed": 0.86,
+          "pause": 0.35
+        }
+      ],
+      "leadIn": 0.35,
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0
+        },
+        {
+          "type": "whoosh",
+          "at": 0.5
+        }
+      ],
+      "plan": "Colourful wheel of the same 10 monsters fades up; spin kicks in."
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… one empty cage.",
+      "highlight": "empty",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.9,
+          "pause": 0.45
+        },
+        {
+          "t": "one empty cage.",
+          "speed": 0.84,
+          "pause": 0.4
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.3
+        }
+      ],
+      "plan": "Wheel blurs, pointer rattles, vignette tightens."
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "This time… it's the Mothwife.",
+      "highlight": "Mothwife",
+      "chunks": [
+        {
+          "t": "This time...",
+          "speed": 0.86,
+          "pause": 0.5
+        },
+        {
+          "t": "it's the Mothwife.",
+          "speed": 0.8,
+          "pause": 0.85
+        }
+      ],
+      "leadIn": 0.15,
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight"
+        }
+      ],
+      "plan": "Wheel crawls to M-03, segment floods red, the Mothwife rises behind the wheel, wings opening."
+    },
+    {
+      "id": "s03_road",
+      "visual": "mw_road",
+      "text": "Your car dies on Route Nine, just before midnight.",
+      "highlight": "midnight",
+      "chunks": [
+        {
+          "t": "Your car dies on Route Nine,",
+          "speed": 0.92,
+          "pause": 0.2
+        },
+        {
+          "t": "just before midnight.",
+          "speed": 0.9,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.2,
+      "sfx": [
+        {
+          "type": "sputter",
+          "at": 0.1
+        },
+        {
+          "type": "hazard",
+          "at": 0.9,
+          "count": 6,
+          "interval": 0.5
+        }
+      ],
+      "plan": "Forest highway at night; sedan coasts to a stop, amber hazards blink, steam from the hood, you step out. 23:52 · ROUTE 9."
+    },
+    {
+      "id": "s04_motel",
+      "visual": "mw_motel",
+      "text": "The only light for miles is the Starlite Motel.",
+      "highlight": "Starlite",
+      "chunks": [
+        {
+          "t": "The only light for miles...",
+          "speed": 0.92,
+          "pause": 0.25
+        },
+        {
+          "t": "is the Starlite Motel.",
+          "speed": 0.9,
+          "pause": 0.4
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "neon",
+          "at": 0,
+          "dur": 4.2
+        }
+      ],
+      "plan": "Wide: magenta/cyan neon sign STARLITE MOTEL, row of doors, VACANCY in red. You walk toward it. Map pin."
+    },
+    {
+      "id": "s05_clerk",
+      "visual": "mw_clerk",
+      "text": "The night clerk slides you a key… and a rule.",
+      "highlight": "rule",
+      "chunks": [
+        {
+          "t": "The night clerk slides you a key...",
+          "speed": 0.9,
+          "pause": 0.35
+        },
+        {
+          "t": "and a rule.",
+          "speed": 0.84,
+          "pause": 0.4
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "key",
+          "at": 1.2
+        }
+      ],
+      "plan": "Office: old woman clerk in cardigan and glasses behind the counter, key with tag 7 slides across; moths circle the ceiling lamp. Push in."
+    },
+    {
+      "id": "s06_rule1",
+      "visual": "mw_rule1",
+      "text": "At midnight, turn off every light in your room.",
+      "highlight": "every",
+      "chunks": [
+        {
+          "t": "At midnight,",
+          "speed": 0.9,
+          "pause": 0.2
+        },
+        {
+          "t": "turn off every light in your room.",
+          "speed": 0.88,
+          "pause": 0.4
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.25
+        },
+        {
+          "type": "switch",
+          "at": "highlight"
+        }
+      ],
+      "plan": "RULE 01: lamp, ceiling light and TV icons in a row, each switching off with a click."
+    },
+    {
+      "id": "s07_rule2",
+      "visual": "mw_rule2",
+      "text": "And never open the door, no matter who knocks.",
+      "highlight": "never",
+      "chunks": [
+        {
+          "t": "And never open the door...",
+          "speed": 0.86,
+          "pause": 0.3
+        },
+        {
+          "t": "no matter who knocks.",
+          "speed": 0.88,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.25
+        },
+        {
+          "type": "knock",
+          "at": 2.2,
+          "count": 2
+        }
+      ],
+      "plan": "RULE 02: door of room 7, chain lock, peephole glinting; knuckle silhouette."
+    },
+    {
+      "id": "s08_dark",
+      "visual": "mw_dark",
+      "text": "At twelve, you flip the switch. Darkness.",
+      "highlight": "Darkness",
+      "chunks": [
+        {
+          "t": "At twelve, you flip the switch.",
+          "speed": 0.92,
+          "pause": 0.35
+        },
+        {
+          "t": "Darkness.",
+          "speed": 0.78,
+          "pause": 0.5
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "switch",
+          "at": "highlight-0.25"
+        }
+      ],
+      "plan": "Room in amber light; clock hits 00:00; click — black, only magenta/cyan neon stripes through the curtain."
+    },
+    {
+      "id": "s09_neon",
+      "visual": "mw_neon",
+      "text": "Outside, the neon sign begins to flicker.",
+      "highlight": "flicker",
+      "chunks": [
+        {
+          "t": "Outside,",
+          "speed": 0.9,
+          "pause": 0.2
+        },
+        {
+          "t": "the neon sign begins to flicker.",
+          "speed": 0.9,
+          "pause": 0.4
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "neon",
+          "at": 0,
+          "dur": 3.5,
+          "flicker": true
+        }
+      ],
+      "plan": "Close on the sign: letters stutter, a cloud of moths spirals around the tubes."
+    },
+    {
+      "id": "s10_moths",
+      "visual": "mw_moths",
+      "text": "Hundreds of moths cover your window.",
+      "highlight": "Hundreds",
+      "chunks": [
+        {
+          "t": "Hundreds of moths...",
+          "speed": 0.9,
+          "pause": 0.25
+        },
+        {
+          "t": "cover your window.",
+          "speed": 0.9,
+          "pause": 0.4
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "flutter",
+          "at": 0,
+          "dur": 3.6
+        }
+      ],
+      "plan": "Inside looking at the window: moths land one after another until the glass is covered. Counter MOTHS ON GLASS."
+    },
+    {
+      "id": "s11_brush",
+      "visual": "mw_brush",
+      "text": "Then something soft brushes the glass.",
+      "highlight": "soft",
+      "chunks": [
+        {
+          "t": "Then something soft...",
+          "speed": 0.9,
+          "pause": 0.3
+        },
+        {
+          "t": "brushes the glass.",
+          "speed": 0.86,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "brush",
+          "at": "highlight"
+        }
+      ],
+      "plan": "Close on your face lit by neon; a huge pale furred wing edge sweeps across the window behind you."
+    },
+    {
+      "id": "s12_wings",
+      "visual": "mw_wings",
+      "text": "A shadow with wings as wide as the door.",
+      "highlight": "wings",
+      "chunks": [
+        {
+          "t": "A shadow...",
+          "speed": 0.88,
+          "pause": 0.3
+        },
+        {
+          "t": "with wings as wide as the door.",
+          "speed": 0.88,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0,
+          "dur": 3.8
+        }
+      ],
+      "plan": "Curtain backlit by neon: the Mothwife's silhouette spreads its wings, eye-spots glow through the fabric. WINGSPAN callout."
+    },
+    {
+      "id": "s13_knock",
+      "visual": "mw_knock",
+      "text": "Then… a knock.",
+      "highlight": "knock",
+      "chunks": [
+        {
+          "t": "Then...",
+          "speed": 0.86,
+          "pause": 0.55
+        },
+        {
+          "t": "a knock.",
+          "speed": 0.8,
+          "pause": 0.7
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight",
+          "count": 3
+        }
+      ],
+      "plan": "Door from inside; each knock shakes it, dust jumps, red impact rings; chain rattles."
+    },
+    {
+      "id": "s14_voice",
+      "visual": "mw_voice",
+      "text": "It's the clerk's voice, begging you to open up.",
+      "highlight": "begging",
+      "chunks": [
+        {
+          "t": "It's the clerk's voice,",
+          "speed": 0.92,
+          "pause": 0.2
+        },
+        {
+          "t": "begging you to open up.",
+          "speed": 0.94,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": 0.6
+        },
+        {
+          "type": "knock",
+          "at": 2.4,
+          "count": 2
+        }
+      ],
+      "plan": "Door + voice waveform labelled CLERK; you back away toward the bed."
+    },
+    {
+      "id": "s15_still",
+      "visual": "mw_still",
+      "text": "You remember the rule. You stay perfectly still.",
+      "highlight": "still",
+      "chunks": [
+        {
+          "t": "You remember the rule.",
+          "speed": 0.9,
+          "pause": 0.3
+        },
+        {
+          "t": "You stay perfectly still.",
+          "speed": 0.84,
+          "pause": 0.5
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "plan": "You sit on the bed hugging your knees in the dark; RULE 02 · KEPT; heartbeat pulse."
+    },
+    {
+      "id": "s16_dawn",
+      "visual": "mw_dawn",
+      "text": "The knocking stops. At dawn, the sign goes dark.",
+      "highlight": "dawn",
+      "chunks": [
+        {
+          "t": "The knocking stops.",
+          "speed": 0.9,
+          "pause": 0.35
+        },
+        {
+          "t": "At dawn, the sign goes dark.",
+          "speed": 0.9,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "birds",
+          "at": 1.4
+        }
+      ],
+      "plan": "Exterior: sky shifts from violet to orange dawn, the neon dies letter by letter. 05:48."
+    },
+    {
+      "id": "s17_lamp",
+      "visual": "mw_lamp",
+      "text": "You finally switch on the lamp.",
+      "highlight": "lamp",
+      "chunks": [
+        {
+          "t": "You finally switch on the lamp.",
+          "speed": 0.9,
+          "pause": 0.45
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "switch",
+          "at": "highlight"
+        },
+        {
+          "type": "warm",
+          "at": "highlight"
+        }
+      ],
+      "plan": "Your hand on the lamp; click — warm amber floods the room."
+    },
+    {
+      "id": "s18_dust",
+      "visual": "mw_dust",
+      "text": "Dust is drifting down… from the ceiling.",
+      "highlight": "ceiling",
+      "chunks": [
+        {
+          "t": "Dust is drifting down...",
+          "speed": 0.88,
+          "pause": 0.35
+        },
+        {
+          "t": "from the ceiling.",
+          "speed": 0.82,
+          "pause": 0.5
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "dust",
+          "at": 0,
+          "dur": 3.6
+        }
+      ],
+      "plan": "Glittering gold/violet scale-dust falls through the lamp light; you slowly look up; camera tilts."
+    },
+    {
+      "id": "s19_above",
+      "visual": "mw_above",
+      "text": "She has been above you all night.",
+      "highlight": "above",
+      "chunks": [
+        {
+          "t": "She has been above you...",
+          "speed": 0.84,
+          "pause": 0.25
+        },
+        {
+          "t": "all night.",
+          "speed": 0.76,
+          "pause": 0.7
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "plan": "Reveal: the Mothwife spread flat across the ceiling, wings full of eye-spots, face turning down toward you."
+    },
+    {
+      "id": "s20_twist",
+      "visual": "mw_twist",
+      "text": "The woman at the desk was never the clerk.",
+      "highlight": "never",
+      "chunks": [
+        {
+          "t": "The woman at the desk...",
+          "speed": 0.86,
+          "pause": 0.3
+        },
+        {
+          "t": "was never the clerk.",
+          "speed": 0.82,
+          "pause": 0.5
+        }
+      ],
+      "leadIn": 0.2,
+      "sfx": [
+        {
+          "type": "rewind",
+          "at": 0
+        },
+        {
+          "type": "boom",
+          "at": "highlight"
+        }
+      ],
+      "plan": "Flashback to check-in: the clerk's shadow behind the counter has wings and antennae; moth dust on her cardigan."
+    },
+    {
+      "id": "s21_real",
+      "visual": "mw_real",
+      "text": "The real one was the knock you didn't answer.",
+      "highlight": "real",
+      "chunks": [
+        {
+          "t": "The real one...",
+          "speed": 0.84,
+          "pause": 0.3
+        },
+        {
+          "t": "was the knock you didn't answer.",
+          "speed": 0.8,
+          "pause": 1.9
+        }
+      ],
+      "leadIn": 0.1,
+      "sfx": [
+        {
+          "type": "drone_end",
+          "at": 0
+        },
+        {
+          "type": "flutter",
+          "at": "end-1.8",
+          "dur": 1.6
+        }
+      ],
+      "plan": "Outside room 7 at dawn: a dropped flashlight still on, a name tag MARGARET · NIGHT CLERK, a trail of moth dust. Title THE MOTHWIFE."
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "fps": 30,
+  "totalFrames": 2388,
+  "wheel": {
+    "spinStart": 15,
+    "spinEnd": 259,
+    "lockFrame": 268,
+    "turns": 6,
+    "winnerIndex": 2
+  },
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "start": 0,
+      "duration": 89,
+      "highlightFrame": 42,
+      "chunks": [
+        {
+          "text": "The wheel turns again...",
+          "start": 0.35,
+          "end": 1.793
+        },
+        {
+          "text": "tonight.",
+          "start": 1.993,
+          "end": 2.614
+        }
+      ]
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "start": 89,
+      "duration": 107,
+      "highlightFrame": 64,
+      "chunks": [
+        {
+          "text": "Ten monsters...",
+          "start": 0.1,
+          "end": 1.225
+        },
+        {
+          "text": "one empty cage.",
+          "start": 1.675,
+          "end": 3.165
+        }
+      ]
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "start": 196,
+      "duration": 114,
+      "highlightFrame": 72,
+      "chunks": [
+        {
+          "text": "This time...",
+          "start": 0.15,
+          "end": 1.112
+        },
+        {
+          "text": "it's the Mothwife.",
+          "start": 1.612,
+          "end": 2.938
+        }
+      ]
+    },
+    {
+      "id": "s03_road",
+      "visual": "mw_road",
+      "start": 310,
+      "duration": 115,
+      "highlightFrame": 89,
+      "chunks": [
+        {
+          "text": "Your car dies on Route Nine,",
+          "start": 0.2,
+          "end": 1.967
+        },
+        {
+          "text": "just before midnight.",
+          "start": 2.167,
+          "end": 3.386
+        }
+      ]
+    },
+    {
+      "id": "s04_motel",
+      "visual": "mw_motel",
+      "start": 425,
+      "duration": 117,
+      "highlightFrame": 77,
+      "chunks": [
+        {
+          "text": "The only light for miles...",
+          "start": 0.1,
+          "end": 1.735
+        },
+        {
+          "text": "is the Starlite Motel.",
+          "start": 1.985,
+          "end": 3.514
+        }
+      ]
+    },
+    {
+      "id": "s05_clerk",
+      "visual": "mw_clerk",
+      "start": 542,
+      "duration": 108,
+      "highlightFrame": 85,
+      "chunks": [
+        {
+          "text": "The night clerk slides you a key...",
+          "start": 0.1,
+          "end": 1.919
+        },
+        {
+          "text": "and a rule.",
+          "start": 2.269,
+          "end": 3.19
+        }
+      ]
+    },
+    {
+      "id": "s06_rule1",
+      "visual": "mw_rule1",
+      "start": 650,
+      "duration": 109,
+      "highlightFrame": 54,
+      "chunks": [
+        {
+          "text": "At midnight,",
+          "start": 0.1,
+          "end": 1.046
+        },
+        {
+          "text": "turn off every light in your room.",
+          "start": 1.246,
+          "end": 3.217
+        }
+      ]
+    },
+    {
+      "id": "s07_rule2",
+      "visual": "mw_rule2",
+      "start": 759,
+      "duration": 118,
+      "highlightFrame": 12,
+      "chunks": [
+        {
+          "text": "And never open the door...",
+          "start": 0.1,
+          "end": 1.737
+        },
+        {
+          "text": "no matter who knocks.",
+          "start": 2.037,
+          "end": 3.484
+        }
+      ]
+    },
+    {
+      "id": "s08_dark",
+      "visual": "mw_dark",
+      "start": 877,
+      "duration": 108,
+      "highlightFrame": 74,
+      "chunks": [
+        {
+          "text": "At twelve, you flip the switch.",
+          "start": 0.1,
+          "end": 1.789
+        },
+        {
+          "text": "Darkness.",
+          "start": 2.139,
+          "end": 3.084
+        }
+      ]
+    },
+    {
+      "id": "s09_neon",
+      "visual": "mw_neon",
+      "start": 985,
+      "duration": 109,
+      "highlightFrame": 84,
+      "chunks": [
+        {
+          "text": "Outside,",
+          "start": 0.1,
+          "end": 0.978
+        },
+        {
+          "text": "the neon sign begins to flicker.",
+          "start": 1.178,
+          "end": 3.237
+        }
+      ]
+    },
+    {
+      "id": "s10_moths",
+      "visual": "mw_moths",
+      "start": 1094,
+      "duration": 96,
+      "highlightFrame": 8,
+      "chunks": [
+        {
+          "text": "Hundreds of moths...",
+          "start": 0.1,
+          "end": 1.409
+        },
+        {
+          "text": "cover your window.",
+          "start": 1.659,
+          "end": 2.806
+        }
+      ]
+    },
+    {
+      "id": "s11_brush",
+      "visual": "mw_brush",
+      "start": 1190,
+      "duration": 107,
+      "highlightFrame": 33,
+      "chunks": [
+        {
+          "text": "Then something soft...",
+          "start": 0.1,
+          "end": 1.49
+        },
+        {
+          "text": "brushes the glass.",
+          "start": 1.79,
+          "end": 3.101
+        }
+      ]
+    },
+    {
+      "id": "s12_wings",
+      "visual": "mw_wings",
+      "start": 1297,
+      "duration": 113,
+      "highlightFrame": 49,
+      "chunks": [
+        {
+          "text": "A shadow...",
+          "start": 0.1,
+          "end": 0.961
+        },
+        {
+          "text": "with wings as wide as the door.",
+          "start": 1.261,
+          "end": 3.333
+        }
+      ]
+    },
+    {
+      "id": "s13_knock",
+      "visual": "mw_knock",
+      "start": 1410,
+      "duration": 83,
+      "highlightFrame": 47,
+      "chunks": [
+        {
+          "text": "Then...",
+          "start": 0.1,
+          "end": 0.701
+        },
+        {
+          "text": "a knock.",
+          "start": 1.251,
+          "end": 2.077
+        }
+      ]
+    },
+    {
+      "id": "s14_voice",
+      "visual": "mw_voice",
+      "start": 1493,
+      "duration": 100,
+      "highlightFrame": 51,
+      "chunks": [
+        {
+          "text": "It's the clerk's voice,",
+          "start": 0.1,
+          "end": 1.375
+        },
+        {
+          "text": "begging you to open up.",
+          "start": 1.575,
+          "end": 2.888
+        }
+      ]
+    },
+    {
+      "id": "s15_still",
+      "visual": "mw_still",
+      "start": 1593,
+      "duration": 113,
+      "highlightFrame": 87,
+      "chunks": [
+        {
+          "text": "You remember the rule.",
+          "start": 0.1,
+          "end": 1.34
+        },
+        {
+          "text": "You stay perfectly still.",
+          "start": 1.64,
+          "end": 3.26
+        }
+      ]
+    },
+    {
+      "id": "s16_dawn",
+      "visual": "mw_dawn",
+      "start": 1706,
+      "duration": 120,
+      "highlightFrame": 59,
+      "chunks": [
+        {
+          "text": "The knocking stops.",
+          "start": 0.1,
+          "end": 1.393
+        },
+        {
+          "text": "At dawn, the sign goes dark.",
+          "start": 1.743,
+          "end": 3.554
+        }
+      ]
+    },
+    {
+      "id": "s17_lamp",
+      "visual": "mw_lamp",
+      "start": 1826,
+      "duration": 69,
+      "highlightFrame": 47,
+      "chunks": [
+        {
+          "text": "You finally switch on the lamp.",
+          "start": 0.1,
+          "end": 1.851
+        }
+      ]
+    },
+    {
+      "id": "s18_dust",
+      "visual": "mw_dust",
+      "start": 1895,
+      "duration": 112,
+      "highlightFrame": 84,
+      "chunks": [
+        {
+          "text": "Dust is drifting down...",
+          "start": 0.1,
+          "end": 1.746
+        },
+        {
+          "text": "from the ceiling.",
+          "start": 2.096,
+          "end": 3.25
+        }
+      ]
+    },
+    {
+      "id": "s19_above",
+      "visual": "mw_above",
+      "start": 2007,
+      "duration": 108,
+      "highlightFrame": 27,
+      "chunks": [
+        {
+          "text": "She has been above you...",
+          "start": 0.1,
+          "end": 1.617
+        },
+        {
+          "text": "all night.",
+          "start": 1.867,
+          "end": 2.893
+        }
+      ]
+    },
+    {
+      "id": "s20_twist",
+      "visual": "mw_twist",
+      "start": 2115,
+      "duration": 118,
+      "highlightFrame": 69,
+      "chunks": [
+        {
+          "text": "The woman at the desk...",
+          "start": 0.2,
+          "end": 1.675
+        },
+        {
+          "text": "was never the clerk.",
+          "start": 1.975,
+          "end": 3.444
+        }
+      ]
+    },
+    {
+      "id": "s21_real",
+      "visual": "mw_real",
+      "start": 2233,
+      "duration": 155,
+      "highlightFrame": 12,
+      "chunks": [
+        {
+          "text": "The real one...",
+          "start": 0.1,
+          "end": 1.107
+        },
+        {
+          "text": "was the knock you didn't answer.",
+          "start": 1.407,
+          "end": 3.262
+        }
+      ]
+    }
+  ]
+}
