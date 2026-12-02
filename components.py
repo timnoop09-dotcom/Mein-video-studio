@@ -395,7 +395,7 @@ def draw_caption(canvas, text, key, k, a, key_k, dur, e=0.0, panic_k=None, hits=
 _ROUTE = [(0.06, 0.82), (0.2, 0.74), (0.3, 0.78), (0.42, 0.6), (0.55, 0.56), (0.64, 0.4), (0.78, 0.34), (0.9, 0.2)]
 
 
-def minimap(canvas, k, progress, total_km, y=1340):
+def minimap(canvas, k, progress, total_km, y=1340, labels=("BUNKER", "NORTH BRIDGE")):
     """Route mini-map: BUNKER -> NORTH BRIDGE, travelled part in ACCENT, pulsing position marker, km left."""
     if k <= 0:
         return
@@ -433,7 +433,7 @@ def minimap(canvas, k, progress, total_km, y=1340):
         trail = [point_at(progress * j / m) for j in range(m + 1)]
         pd.line(trail, fill=ACCENT + (int(255 * q),), width=9, joint="curve")
     f = font(30)
-    for (fx, fy), lab, anchor in ((pts[0], "BUNKER", 0), (pts[-1], "NORTH BRIDGE", 1)):
+    for (fx, fy), lab, anchor in ((pts[0], labels[0], 0), (pts[-1], labels[1], 1)):
         pd.ellipse([fx - 10, fy - 10, fx + 10, fy + 10], fill=TEXT + (int(255 * q),))
         tx = fx + 18 if anchor == 0 else fx - 18 - f.getlength(lab)
         pd.text((tx, fy + (14 if anchor == 0 else -48)), lab, font=f, fill=TEXT + (int(230 * q),))
