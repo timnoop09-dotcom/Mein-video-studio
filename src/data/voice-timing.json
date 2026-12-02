@@ -1,0 +1,119 @@
+{
+  "l1": {
+    "start": 0.9,
+    "duration": 5.007,
+    "phrases": [
+      {
+        "text": "In this town,",
+        "t0": 0.0,
+        "t1": 1.105
+      },
+      {
+        "text": "they judge you",
+        "t0": 1.525,
+        "t1": 2.781
+      },
+      {
+        "text": "by the clothes on your back.",
+        "t0": 3.201,
+        "t1": 4.847
+      }
+    ]
+  },
+  "l2": {
+    "start": 8.35,
+    "duration": 2.733,
+    "phrases": [
+      {
+        "text": "They laugh",
+        "t0": 0.0,
+        "t1": 0.824
+      },
+      {
+        "text": "when you're at the bottom.",
+        "t0": 1.244,
+        "t1": 2.603
+      }
+    ]
+  },
+  "l3": {
+    "start": 12.0,
+    "duration": 3.105,
+    "phrases": [
+      {
+        "text": "They forget",
+        "t0": 0.0,
+        "t1": 0.957
+      },
+      {
+        "text": "who built these streets.",
+        "t0": 1.377,
+        "t1": 2.975
+      }
+    ]
+  },
+  "l4": {
+    "start": 16.6,
+    "duration": 1.721,
+    "phrases": [
+      {
+        "text": "You wanted a monster?",
+        "t0": 0.0,
+        "t1": 1.501
+      }
+    ]
+  },
+  "l5": {
+    "start": 21.2,
+    "duration": 2.517,
+    "phrases": [
+      {
+        "text": "You just",
+        "t0": 0.0,
+        "t1": 0.878
+      },
+      {
+        "text": "woke him up.",
+        "t0": 1.298,
+        "t1": 2.297
+      }
+    ]
+  },
+  "l6": {
+    "start": 27.2,
+    "duration": 4.065,
+    "phrases": [
+      {
+        "text": "Now.",
+        "t0": 0.0,
+        "t1": 0.659
+      },
+      {
+        "text": "Every shadow",
+        "t0": 1.079,
+        "t1": 2.162
+      },
+      {
+        "text": "belongs to me.",
+        "t0": 2.582,
+        "t1": 3.825
+      }
+    ]
+  },
+  "l7": {
+    "start": 36.2,
+    "duration": 2.989,
+    "phrases": [
+      {
+        "text": "In this town...",
+        "t0": 0.0,
+        "t1": 1.158
+      },
+      {
+        "text": "expect me.",
+        "t0": 1.578,
+        "t1": 2.689
+      }
+    ]
+  }
+}
