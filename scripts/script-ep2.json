@@ -1,0 +1,22 @@
+{
+  "_format": "One entry per sentence = one scene: [text, pause after (s), speed]. Mark the key word: *yellow* or ~red~.",
+  "_caption": "Rank 2 of 5 – would you hold the corner? 👀  #everyrank #80s #losangeles #aivideo #crimestory",
+  "music": {
+    "chords": [[38, 50, 53, 57], [34, 46, 50, 53], [43, 50, 55, 58], [45, 52, 57, 61]],
+    "roots": [26, 22, 31, 33],
+    "quiet_clip": 3,
+    "siren": [2, 2],
+    "beeps": ["intro", 0.6]
+  },
+  "intro": [
+    ["Last time... Andre's ~pager~ went off.", 0.35, 0.95],
+    ["Now he climbs one step higher... to rank *two*.", 0, 0.95]
+  ],
+  "clips": [
+    [["The man who paged him is called *Marcus*.", 0.3, 0.95], ["Nice car, *gold chain*, and a voice that never gets loud.", 0.3, 1.0], ["Marcus doesn't need a *runner* anymore.", 0.2, 1.0], ["He needs somebody on the *corner*.", 0, 0.95]],
+    [["Rank two is the *corner boy*.", 0.35, 0.95], ["Same street, every day, selling *hand to hand*.", 0.3, 1.0], ["He's the face of the business... and the easiest one to ~see~.", 0, 0.95]],
+    [["The money is *ten times* what he made as a runner.", 0.3, 1.0], ["But the corner *never sleeps*.", 0.3, 0.95], ["Every car that slows down could be a customer... or a ~cop~.", 0, 0.95]],
+    [["The corner belongs to whoever can *hold* it.", 0.3, 0.95], ["One night, a crew from across town rolls by... ~slow~.", 0.35, 0.92], ["Andre feels the pistol in his waistband... and for the first time, he's ~scared~.", 0, 0.95]],
+    [["The car keeps driving... *this time*.", 0.35, 0.92], ["The next morning, Marcus gives him a *new job*.", 0.3, 1.0], ["He smiles and says... you're not a corner boy *anymore*.", 0, 0.92]]
+  ]
+}

@@ -56,7 +56,7 @@ export const AndreHeadSide: React.FC<{cx: number; cy: number; r: number; look?: 
 );
 
 /** Andre front view (head + shoulders). (cx, cy) = face centre, r = face radius. */
-export const AndreFront: React.FC<{cx: number; cy: number; r: number; smile?: number; eyesDown?: boolean}> = ({cx, cy, r, smile = 0, eyesDown}) => {
+export const AndreFront: React.FC<{cx: number; cy: number; r: number; smile?: number; eyesDown?: boolean; wide?: number; look?: number; sweat?: number}> = ({cx, cy, r, smile = 0, eyesDown, wide = 0, look = 0, sweat = 0}) => {
   const k = r / 100;
   const ey = eyesDown ? 4 * k : 0;
   return (
@@ -70,10 +70,11 @@ export const AndreFront: React.FC<{cx: number; cy: number; r: number; smile?: nu
       <path d={`M ${cx - 94 * k} ${cy - 20 * k} Q ${cx - 90 * k} ${cy - 120 * k} ${cx} ${cy - 125 * k} Q ${cx + 90 * k} ${cy - 120 * k} ${cx + 94 * k} ${cy - 20 * k} L ${cx + 80 * k} ${cy - 40 * k} Q ${cx} ${cy - 90 * k} ${cx - 80 * k} ${cy - 40 * k} Z`} fill={C.hair} opacity={0.8} />
       <ellipse cx={cx - 100 * k} cy={cy + 10 * k} rx={16 * k} ry={26 * k} fill={C.skinLight} />
       <ellipse cx={cx + 100 * k} cy={cy + 10 * k} rx={16 * k} ry={26 * k} fill={C.skinLight} />
-      <ellipse cx={cx - 35 * k} cy={cy + 5 * k} rx={15 * k} ry={8 * k} fill="#f3e6d0" />
-      <ellipse cx={cx + 35 * k} cy={cy + 5 * k} rx={15 * k} ry={8 * k} fill="#f3e6d0" />
-      <circle cx={cx - 35 * k} cy={cy + 6 * k + ey} r={6.5 * k} fill="#1a0e0a" />
-      <circle cx={cx + 35 * k} cy={cy + 6 * k + ey} r={6.5 * k} fill="#1a0e0a" />
+      <ellipse cx={cx - 35 * k} cy={cy + 5 * k} rx={15 * k} ry={(8 + 6 * wide) * k} fill="#f3e6d0" />
+      <ellipse cx={cx + 35 * k} cy={cy + 5 * k} rx={15 * k} ry={(8 + 6 * wide) * k} fill="#f3e6d0" />
+      <circle cx={cx - 35 * k + look * 7 * k} cy={cy + 6 * k + ey} r={(6.5 - 1.5 * wide) * k} fill="#1a0e0a" />
+      <circle cx={cx + 35 * k + look * 7 * k} cy={cy + 6 * k + ey} r={(6.5 - 1.5 * wide) * k} fill="#1a0e0a" />
+      {sweat > 0 && <path d={`M ${cx + 75 * k} ${cy - 40 * k + sweat * 60 * k} q ${-9 * k} ${16 * k} 0 ${22 * k} q ${9 * k} ${-6 * k} 0 ${-22 * k} Z`} fill="#cfe8ff" opacity={0.85} />}
       <path d={`M ${cx - 55 * k} ${cy - 20 * k} Q ${cx - 35 * k} ${cy - 28 * k} ${cx - 17 * k} ${cy - 20 * k} M ${cx + 17 * k} ${cy - 20 * k} Q ${cx + 35 * k} ${cy - 28 * k} ${cx + 55 * k} ${cy - 20 * k}`} stroke={C.hair} strokeWidth={6 * k} fill="none" strokeLinecap="round" />
       <path d={`M ${cx - 8 * k} ${cy + 25 * k} Q ${cx} ${cy + 45 * k} ${cx + 8 * k} ${cy + 25 * k}`} stroke="#3e2216" strokeWidth={5 * k} fill="none" />
       <path d={`M ${cx - 32 * k} ${cy + 65 * k} Q ${cx} ${cy + (68 + 20 * smile) * k} ${cx + 32 * k} ${cy + 65 * k}`} stroke="#2a150e" strokeWidth={6 * k} fill="none" strokeLinecap="round" />

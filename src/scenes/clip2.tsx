@@ -8,13 +8,13 @@ import {AndreHeadSide} from '../components/Andre';
 const cl = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 const io = {...cl, easing: Easing.inOut(Easing.cubic)};
 
-/** 2.1 "Rank one is the runner." – five rank bars rise, bar 1 slams on with a runner icon. */
-export const SceneRankTitle: React.FC<SceneProps> = ({wf}) => {
+/** Rank title (ep1: "Rank one is the runner.") – five rank bars rise, bar 1 slams on with a runner icon. */
+export const makeRankTitle = (rank: number, keyWord: string, pose: 'run' | 'stand'): React.FC<SceneProps> => ({wf}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const lit = f >= wf('runner') - 3;
-  const slam = spring({frame: f - (wf('runner') - 3), fps, config: {damping: 9, stiffness: 180}});
-  const shake = lit && f < wf('runner') + 8 ? Math.sin(f * 4) * 10 : 0;
+  const lit = f >= wf(keyWord) - 3;
+  const slam = spring({frame: f - (wf(keyWord) - 3), fps, config: {damping: 9, stiffness: 180}});
+  const shake = lit && f < wf(keyWord) + 8 ? Math.sin(f * 4) * 10 : 0;
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 60%, #4a2236 0%, #1a0a14 60%, #070306 100%)'}}>
       <AbsoluteFill style={{background: 'conic-gradient(from 170deg at 30% -5%, transparent 0deg, rgba(255,200,120,0.14) 10deg, transparent 22deg)'}} />
@@ -23,25 +23,27 @@ export const SceneRankTitle: React.FC<SceneProps> = ({wf}) => {
           const rise = spring({frame: f - i * 3, fps, config: {damping: 14}});
           const h = (180 + i * 140) * rise;
           const x = 130 + i * 170;
-          const on = i === 0 && lit;
+          const on = i < rank - 1 || (i === rank - 1 && lit);
           return (
             <g key={i}>
               <rect x={x} y={1500 - h} width={140} height={h} rx={10}
                 fill={on ? C.yellow : i === 4 ? '#6a1c28' : '#3c2034'} stroke={on ? '#fff3b0' : '#6b4060'} strokeWidth={4} />
-              {on && <rect x={x - 20} y={1500 - h - 20} width={180} height={h + 40} rx={20} fill={C.yellow} opacity={0.25 * slam} />}
+              {on && i === rank - 1 && <rect x={x - 20} y={1500 - h - 20} width={180} height={h + 40} rx={20} fill={C.yellow} opacity={0.25 * slam} />}
             </g>
           );
         })}
         {/* runner icon on bar 1 */}
-        <g transform={`translate(200 ${1300 - 30 * slam}) scale(${lit ? slam : 0})`}>
+        <g transform={`translate(${200 + (rank - 1) * 170} ${1300 - (rank - 1) * 140 - 30 * slam}) scale(${lit ? slam : 0})`}>
           <circle cx={0} cy={-110} r={26} fill={OUTLINE} />
-          <path d="M 0 -80 L -8 -20 M -8 -20 L -40 20 L -30 60 M -8 -20 L 30 10 L 50 55 M -2 -70 L -40 -40 L -60 -60 M -2 -70 L 35 -55 L 55 -80" stroke={OUTLINE} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          {pose === 'run'
+            ? <path d="M 0 -80 L -8 -20 M -8 -20 L -40 20 L -30 60 M -8 -20 L 30 10 L 50 55 M -2 -70 L -40 -40 L -60 -60 M -2 -70 L 35 -55 L 55 -80" stroke={OUTLINE} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            : <path d="M 0 -80 L 0 -15 M 0 -15 L -18 60 M 0 -15 L 18 60 M 0 -68 L -30 -30 L -8 -10 M 0 -68 L 30 -30 L 8 -10" stroke={OUTLINE} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" fill="none" />}
         </g>
         <rect x={60} y={1500} width={960} height={10} fill="#6b4060" />
       </svg>
       <div style={{position: 'absolute', top: 1560, width: '100%', textAlign: 'center', fontFamily: FONT, fontSize: 64,
         color: T.cream, letterSpacing: 6, ...textStroke(6), opacity: interpolate(f, [4, 12], [0, 1], cl)}}>
-        RANK <span style={{color: T.yellow}}>1</span> OF 5
+        RANK <span style={{color: T.yellow}}>{rank}</span> OF 5
       </div>
     </AbsoluteFill>
   );
@@ -153,3 +155,5 @@ export const SceneBag: React.FC<SceneProps> = ({wf, len}) => {
     </AbsoluteFill>
   );
 };
+
+export const SceneRankTitle = makeRankTitle(1, 'runner', 'run');

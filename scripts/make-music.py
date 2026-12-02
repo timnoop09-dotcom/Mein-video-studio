@@ -1,20 +1,26 @@
-"""Generates the score (length follows src/vo-timings.json) retro synth score + SFX (pager beeps, distant siren, crackle) as public/audio/music.wav."""
-import numpy as np, wave, os, json
+"""Retro synth score + SFX (pager beeps, distant siren, crackle) for one episode.
+Usage: python3 scripts/make-music.py ep2   -> public/audio/ep2/music.wav
+Timeline follows src/timings-<ep>.json, cues come from the "music" block of scripts/script-<ep>.json."""
+import numpy as np, wave, os, json, sys
+EP = sys.argv[1] if len(sys.argv) > 1 else "ep1"
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(HERE, f"script-{EP}.json"))).get("music", {})
 
 SR = 44100
 # Timeline comes from the voice-over timings so the score always matches the edit.
-_T = json.load(open(os.path.join(os.path.dirname(__file__), "..", "src", "vo-timings.json")))
+_T = json.load(open(os.path.join(HERE, "..", "src", f"timings-{EP}.json")))
 FPS, VO_OFF, END_CARD = 30, 10, 90
 O = _T["intro"]["frames"] / FPS                      # intro hook length
 CS = [O]                                              # clip start times (s)
 for c in _T["clips"]:
     CS.append(CS[-1] + c["frames"] / FPS)
-END_T = CS[5]                                         # end card start
+END_T = CS[len(_T["clips"])]                                         # end card start
 DUR = END_T + END_CARD / FPS
 def sent_t(ci, si):  # absolute (start, end) of sentence si in clip ci (0-based)
     s = _T["clips"][ci]["sentences"][si]; b = CS[ci] + VO_OFF / FPS
     return b + s["start"], b + s["end"]
-POL0, POL1 = CS[2], CS[3]                             # police clip
+Q = CFG.get("quiet_clip", 2)
+POL0, POL1 = CS[Q], CS[Q + 1]                         # tense clip: thinner groove, no hats
 N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(83)
@@ -39,7 +45,7 @@ def lp_fast(x, cutoff, passes=2):
 mix_l = np.zeros(N); mix_r = np.zeros(N)
 
 # --- Pad: Am | F | Dm | E, 4.5 s each
-chords = [[45, 57, 60, 64], [41, 53, 57, 60], [38, 50, 53, 57], [40, 52, 56, 59]]
+chords = CFG.get("chords", [[45, 57, 60, 64], [41, 53, 57, 60], [38, 50, 53, 57], [40, 52, 56, 59]])
 seg = 4.5
 for ci in range(int(np.ceil(DUR / seg))):
     ch = chords[ci % 4]
@@ -57,7 +63,7 @@ mix_l = lp_fast(mix_l, 1800); mix_r = lp_fast(mix_r, 1800)
 
 # --- Bass pulse (8ths @ 96 bpm), root of chord
 bpm = 96; step = 60 / bpm / 2
-roots = [33, 29, 26, 28]
+roots = CFG.get("roots", [33, 29, 26, 28])
 k = 0
 while k * step < DUR - 3.5:
     st = k * step
@@ -89,7 +95,8 @@ while k * beat < DUR - 3.5:
     k += 1
 
 # --- Distant siren during clip 3 (18-27 s)
-s, e = int((sent_t(2, 2)[0] - 0.8) * SR), int((POL1 - 0.2) * SR); tt = np.arange(e - s) / SR
+SC, SS = CFG.get("siren", [2, 2])
+s, e = int((sent_t(SC, SS)[0] - 0.8) * SR), int((CS[SC + 1] - 0.2) * SR); tt = np.arange(e - s) / SR
 freq = 700 + 260 * np.sin(2 * np.pi * 0.55 * tt)
 ph = 2 * np.pi * np.cumsum(freq) / SR
 env = np.sin(np.pi * tt / tt[-1]) ** 2
@@ -104,7 +111,9 @@ for st, amp in ((0.05, 0.45), (CS[1] + 0.05, 0.4), (CS[2] + 0.05, 0.55), (END_T,
     e = min(N, s + L); mix_l[s:e] += v[: e - s]; mix_r[s:e] += v[: e - s]
 
 # --- Pager beeps in clip 5
-for st in (CS[4] + 0.6, CS[4] + 1.1, CS[4] + 1.6):
+BC, BO = CFG.get("beeps", [4, 0.6])
+B0 = 0.0 if BC == "intro" else CS[BC]
+for st in (B0 + BO, B0 + BO + 0.5, B0 + BO + 1.0):
     for j in range(3):
         L = int(0.06 * SR); s = int((st + j * 0.09) * SR); tt = np.arange(L) / SR
         v = np.sign(np.sin(2 * np.pi * 2900 * tt)) * 0.06 * np.minimum(1, (L - np.arange(L)) / 200)
@@ -122,8 +131,9 @@ fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo)
 stereo = np.stack([mix_l, mix_r], 1) * fade[:, None]
 stereo = np.tanh(stereo * 1.6) / np.tanh(1.6)
 stereo /= max(1e-9, np.abs(stereo).max()) / 0.89
-os.makedirs("public/audio", exist_ok=True)
-with wave.open("public/audio/music.wav", "wb") as w:
+OUT = os.path.join(HERE, "..", "public", "audio", EP, "music.wav")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with wave.open(OUT, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((stereo * 32767).astype("<i2").tobytes())
-print("music.wav written")
+print(f"{EP}/music.wav written ({DUR:.1f} s)")
