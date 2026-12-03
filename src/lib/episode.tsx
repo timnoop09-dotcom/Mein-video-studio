@@ -9,6 +9,8 @@ import knockbackScript from "../videos/knockback/script.json";
 import knockbackTiming from "../videos/knockback/timing.json";
 import tenantScript from "../videos/tenant/script.json";
 import tenantTiming from "../videos/tenant/timing.json";
+import gulletScript from "../videos/gullet/script.json";
+import gulletTiming from "../videos/gullet/timing.json";
 
 export type Timing = typeof echowickTiming;
 export type Script = typeof echowickScript & { wheel: { colorful?: boolean } };
@@ -21,6 +23,7 @@ export const EPISODES: Record<string, Episode> = {
   usher: { id: "usher", compId: "DrownedUsher", script: usherScript as unknown as Script, timing: usherTiming as Timing, audio: "audio/usher/mix.wav" },
   knockback: { id: "knockback", compId: "KnockBack", script: knockbackScript as unknown as Script, timing: knockbackTiming as Timing, audio: "audio/knockback/mix.wav" },
   tenant: { id: "tenant", compId: "PaleTenant", script: tenantScript as unknown as Script, timing: tenantTiming as Timing, audio: "audio/tenant/mix.wav" },
+  gullet: { id: "gullet", compId: "GulletTree", script: gulletScript as unknown as Script, timing: gulletTiming as Timing, audio: "audio/gullet/mix.wav" },
 };
 
 const Ctx = createContext<Episode>(EPISODES.echowick);

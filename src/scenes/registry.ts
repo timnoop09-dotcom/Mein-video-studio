@@ -7,6 +7,7 @@ import * as M from "./MothwifeScenes";
 import * as U from "./UsherScenes";
 import * as K from "./KnockScenes";
 import * as P from "./TenantScenes";
+import * as G from "./GulletScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -110,4 +111,23 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   pt_wave: P.WavePtScene,
   pt_face: P.FacePtScene,
   pt_end: P.EndPtScene,
+  gt_village: G.VillageGtScene,
+  gt_elder: G.ElderGtScene,
+  gt_rule1: G.Rule1GtScene,
+  gt_rule2: G.Rule2GtScene,
+  gt_wind: G.WindGtScene,
+  gt_lanterns: G.LanternsGtScene,
+  gt_roots: G.RootsGtScene,
+  gt_call: G.CallGtScene,
+  gt_mother: G.MotherGtScene,
+  gt_bite: G.BiteGtScene,
+  gt_throat: G.ThroatGtScene,
+  gt_answer: G.AnswerGtScene,
+  gt_whole: G.WholeGtScene,
+  gt_dawn: G.DawnGtScene,
+  gt_back: G.BackGtScene,
+  gt_down: G.DownGtScene,
+  gt_shadow: G.ShadowGtScene,
+  gt_under: G.UnderGtScene,
+  gt_end: G.EndGtScene,
 };

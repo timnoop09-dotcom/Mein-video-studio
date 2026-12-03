@@ -71,6 +71,10 @@ export const PaleTenant: React.FC<{
         <path d={`M -18 ${-760 + breath} L 18 ${-760 + breath} L 22 ${-660 + breath} L -22 ${-660 + breath} Z`} fill={skinDark} />
         {/* head */}
         <g transform={`translate(0 ${-820 + breath}) rotate(${Math.sin(f * 0.02) * 3 + tilt * 0.5})`}>
+          {face === "you" && !sh && (
+            /* your hood, bleached, pulled up like yours */
+            <path d="M -92 60 C -104 -60 -60 -116 0 -118 C 60 -116 104 -60 92 60 C 70 100 -70 100 -92 60 Z" fill={coat} />
+          )}
           <ellipse cx={0} cy={0} rx={60} ry={76} fill={skin} />
           {!sh && <path d="M 60 0 C 56 50 30 76 0 76 C 34 56 46 26 44 -10 Z" fill={skinDark} opacity={0.6} />}
           {face === "you" && !sh && (
@@ -80,12 +84,20 @@ export const PaleTenant: React.FC<{
           {/* porcelain cracks */}
           {!sh && <path d="M -30 -70 L -18 -44 L -26 -26 M 34 -62 L 24 -40 L 36 -20 L 30 -6" stroke={skinDark} strokeWidth={2.5} fill="none" />}
           {/* hollow eyes */}
-          {[-22, 22].map((ex) => (
-            <g key={ex}>
-              <ellipse cx={ex} cy={-6} rx={face === "you" ? 14 : 12} ry={face === "you" ? 10 : 16} fill={C.bg} />
-              <circle cx={ex} cy={-4} r={3} fill={moon(0.3 + 0.6 * eyes)} />
-            </g>
-          ))}
+          {[-22, 22].map((ex) =>
+            face === "you" && !sh ? (
+              <g key={ex}>
+                <path d={`M ${ex - 15} -6 Q ${ex} -18 ${ex + 15} -6 Q ${ex} 4 ${ex - 15} -6 Z`} fill={fg(0.95)} />
+                <circle cx={ex} cy={-7} r={6} fill={C.bg} />
+                <circle cx={ex - 2} cy={-9} r={1.6} fill={fg(1)} />
+              </g>
+            ) : (
+              <g key={ex}>
+                <ellipse cx={ex} cy={-6} rx={12} ry={16} fill={C.bg} />
+                <circle cx={ex} cy={-4} r={3} fill={moon(0.3 + 0.6 * eyes)} />
+              </g>
+            ),
+          )}
           {face === "you" && !sh && <path d="M -36 -26 Q -22 -34 -8 -26 M 8 -26 Q 22 -34 36 -26" stroke={skinDark} strokeWidth={5} fill="none" strokeLinecap="round" />}
           {face === "you" && !sh && <path d="M 0 2 L -6 26 L 6 28" stroke={skinDark} strokeWidth={4} fill="none" />}
           {/* thin, too-wide smile */}

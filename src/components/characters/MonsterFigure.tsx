@@ -4,6 +4,7 @@ import { Mothwife } from "./Mothwife";
 import { Usher } from "./Usher";
 import { KnockBack } from "./KnockBack";
 import { PaleTenant } from "./PaleTenant";
+import { GulletTree } from "./GulletTree";
 
 /**
  * The selected monster on the wheel, per episode id.
@@ -24,6 +25,12 @@ export const MonsterFigure: React.FC<{ id: string; mode: "rise" | "verdict"; t: 
       return rise ? <KnockBack x={540} y={2080 - 320 * t} scale={1.25} eyes={1} /> : <KnockBack x={540} y={2010 - 30 * t} scale={1.18 + 0.08 * t} eyes={1} knock={1} reach={0.2} />;
     case "tenant":
       return rise ? <PaleTenant x={540} y={2080 - 320 * t} scale={1.25} eyes={1} /> : <PaleTenant x={540} y={2010 - 30 * t} scale={1.2 + 0.08 * t} eyes={1} reach={0.9} smile={1} />;
+    case "gullet":
+      return rise ? (
+        <GulletTree x={540} y={2150 - 330 * t} scale={0.85} open={0.6} glow={1} eyes={1} />
+      ) : (
+        <GulletTree x={540} y={2120 - 30 * t} scale={0.82 + 0.06 * t} open={1} glow={1} eyes={1} reach={1} />
+      );
     default:
       return rise ? <Echowick x={420} y={1980 - 260 * t} scale={1.35} ember={1} /> : <Echowick x={420} y={1960} scale={1.4} ember={1} />;
   }

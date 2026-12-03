@@ -1,0 +1,837 @@
+{
+  "title": "The Gullet Tree",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 5,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_village",
+      0.3
+    ],
+    [
+      "s07_wind",
+      0.5
+    ],
+    [
+      "s10_call",
+      0.8
+    ],
+    [
+      "s13_throat",
+      1.0
+    ],
+    [
+      "s16_dawn",
+      0.25
+    ],
+    [
+      "s18_down",
+      0.6
+    ],
+    [
+      "s19_shadow",
+      0.9
+    ],
+    [
+      "s20_under",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the sixth time.",
+      "highlight": "sixth",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "intense:0.3"
+        },
+        {
+          "t": "for the sixth time.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage is full of roots.",
+      "highlight": "roots",
+      "plan": "Wheel blur, heartbeat; creak on 'roots'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "is full of roots.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "creak",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Gullet Tree.",
+      "highlight": "Tree",
+      "plan": "Wheel locks on M-06; the Gullet Tree rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Gullet Tree.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: wheel dims, the tree's throat opens wide; red flash, embers.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_village",
+      "visual": "gt_village",
+      "text": "Your hike ends in a village that isn't on any map.",
+      "highlight": "map",
+      "plan": "Dusk valley: thatched cottages, a giant hollow oak on the hill; the wanderer arrives. Map pin 'NOT ON ANY MAP'.",
+      "chunks": [
+        {
+          "t": "Your hike ends in a village...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "that isn't on any map.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 4
+        },
+        {
+          "type": "birds",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_elder",
+      "visual": "gt_elder",
+      "text": "An old woman points at the hollow oak on the hill.",
+      "highlight": "oak",
+      "plan": "Village lane: the elder in a shawl points; the oak silhouette on the hill, sunset behind.",
+      "chunks": [
+        {
+          "t": "An old woman points...",
+          "speed": 0.86,
+          "pause": 0.2
+        },
+        {
+          "t": "at the hollow oak on the hill.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "gt_rule1",
+      "text": "Rule one: never stand in its shadow after sunset.",
+      "highlight": "shadow",
+      "plan": "The sun sinks; the tree's shadow stretches across the village; red boundary line.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never stand in its shadow...",
+          "speed": 0.8,
+          "pause": 0.2,
+          "emo": "intense:0.6"
+        },
+        {
+          "t": "after sunset.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "gt_rule2",
+      "text": "Rule two: if it calls your name, stay silent.",
+      "highlight": "silent",
+      "plan": "Close-up: a finger on the lips, mouth stitched by a red line; voice waveform flat.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "if it calls your name...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "stay silent.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_wind",
+      "visual": "gt_wind",
+      "text": "That night, the branches move… without any wind.",
+      "highlight": "wind",
+      "plan": "Night: the oak's branches flex like arms; village roofs still; stars.",
+      "chunks": [
+        {
+          "t": "That night...",
+          "speed": 0.84,
+          "pause": 0.35,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "the branches move...",
+          "speed": 0.82,
+          "pause": 0.45,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "without any wind.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": 1.0
+        },
+        {
+          "type": "creak",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_lanterns",
+      "visual": "gt_lanterns",
+      "text": "One by one, the village lanterns go out.",
+      "highlight": "out",
+      "plan": "Row of cottages; lanterns snuff out from the far end toward the viewer.",
+      "chunks": [
+        {
+          "t": "One by one...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "the village lanterns go out.",
+          "speed": 0.82,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "snuffs",
+          "at": 0.6,
+          "count": 5,
+          "interval": 0.45
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_roots",
+      "visual": "gt_roots",
+      "text": "Roots crawl between the houses like fingers.",
+      "highlight": "fingers",
+      "plan": "Ground level: roots slither between cottages, curling like fingers toward the wanderer's door.",
+      "chunks": [
+        {
+          "t": "Roots crawl between the houses...",
+          "speed": 0.84,
+          "pause": 0.25,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "like fingers.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brush",
+          "at": 0.2
+        },
+        {
+          "type": "creak",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_call",
+      "visual": "gt_call",
+      "text": "Then the tree calls your name.",
+      "highlight": "name",
+      "plan": "The oak's throat glows; voice panel 'YOUR NAME'; the wanderer at the window.",
+      "chunks": [
+        {
+          "t": "Then the tree...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "calls your name.",
+          "speed": 0.78,
+          "pause": 0.5,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight-0.2",
+          "dur": 1.5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_mother",
+      "visual": "gt_mother",
+      "text": "It uses your mother's voice.",
+      "highlight": "mother's",
+      "plan": "Voice panel 'MOM?' in warm amber; a soft silhouette of a woman inside the glowing hollow.",
+      "chunks": [
+        {
+          "t": "It uses...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "your mother's voice.",
+          "speed": 0.76,
+          "pause": 0.55,
+          "emo": "tremble:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight",
+          "dur": 1.6
+        },
+        {
+          "type": "heartbeat",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_bite",
+      "visual": "gt_bite",
+      "text": "You bite your tongue until it bleeds.",
+      "highlight": "bleeds",
+      "plan": "Close-up: hand clamped over the mouth, eyes squeezed shut, a red drop.",
+      "chunks": [
+        {
+          "t": "You bite your tongue...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "tremble:0.6"
+        },
+        {
+          "t": "until it bleeds.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "intense:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_throat",
+      "visual": "gt_throat",
+      "text": "The hollow opens wider… like a throat.",
+      "highlight": "throat",
+      "plan": "Huge close-up of the trunk: the throat yawns open, bark teeth, ember glow.",
+      "chunks": [
+        {
+          "t": "The hollow opens wider...",
+          "speed": 0.82,
+          "pause": 0.5,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "like a throat.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0.2,
+          "dur": 3
+        },
+        {
+          "type": "creak",
+          "at": "highlight-0.2"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_answer",
+      "visual": "gt_answer",
+      "text": "Behind you, a villager answers.",
+      "highlight": "answers",
+      "plan": "A villager walks out toward the glowing tree, arms slack, calling back.",
+      "chunks": [
+        {
+          "t": "Behind you...",
+          "speed": 0.82,
+          "pause": 0.5,
+          "emo": "whisper:0.8",
+          "breath": true
+        },
+        {
+          "t": "a villager answers.",
+          "speed": 0.8,
+          "pause": 0.45,
+          "emo": "tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight",
+          "dur": 1.0
+        },
+        {
+          "type": "steps",
+          "at": 0.2,
+          "count": 5,
+          "interval": 0.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_whole",
+      "visual": "gt_whole",
+      "text": "And the tree swallows him whole.",
+      "highlight": "whole",
+      "plan": "The roots pull him in; the throat snaps shut; red flash; silence.",
+      "chunks": [
+        {
+          "t": "And the tree...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "swallows him whole.",
+          "speed": 0.74,
+          "pause": 0.6,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "slam",
+          "at": "highlight"
+        },
+        {
+          "type": "boom",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_dawn",
+      "visual": "gt_dawn",
+      "text": "At dawn, you leave the valley alone.",
+      "highlight": "alone",
+      "plan": "Golden dawn; the wanderer walks out on the path; the tree small on the hill behind.",
+      "chunks": [
+        {
+          "t": "At dawn...",
+          "speed": 0.86,
+          "pause": 0.4
+        },
+        {
+          "t": "you leave the valley alone.",
+          "speed": 0.86,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "birds",
+          "at": 0.2
+        },
+        {
+          "type": "warm",
+          "at": 0
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s17_back",
+      "visual": "gt_back",
+      "text": "The morning sun is warm on your back.",
+      "highlight": "warm",
+      "plan": "Low sun behind the wanderer; long shadows of fence posts and stones stretch forward.",
+      "chunks": [
+        {
+          "t": "The morning sun...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "is warm on your back.",
+          "speed": 0.86,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_down",
+      "visual": "gt_down",
+      "text": "But when you look down…",
+      "highlight": "down",
+      "plan": "The wanderer looks down at the ground; camera tilts down.",
+      "chunks": [
+        {
+          "t": "But when you look down...",
+          "speed": 0.8,
+          "pause": 0.9,
+          "emo": "whisper:0.8",
+          "breath": true
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_shadow",
+      "visual": "gt_shadow",
+      "text": "You have no shadow.",
+      "highlight": "shadow",
+      "plan": "Every post and stone casts a shadow — the wanderer casts none; red ring.",
+      "chunks": [
+        {
+          "t": "You have...",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "no shadow.",
+          "speed": 0.72,
+          "pause": 0.7,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_under",
+      "visual": "gt_under",
+      "text": "It's still standing under the tree.",
+      "highlight": "tree",
+      "plan": "Far away on the hill: a dark human-shaped shadow stands under the oak, alone.",
+      "chunks": [
+        {
+          "t": "It's still standing...",
+          "speed": 0.78,
+          "pause": 0.6,
+          "emo": "whisper:0.9+tremble:0.6"
+        },
+        {
+          "t": "under the tree.",
+          "speed": 0.74,
+          "pause": 0.7,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "gt_end",
+      "text": "And tonight… it will answer to your name.",
+      "highlight": "name",
+      "plan": "Night falls on the hill: your shadow steps into the glowing throat; end title.",
+      "chunks": [
+        {
+          "t": "And tonight...",
+          "speed": 0.8,
+          "pause": 0.8,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "it will answer to your name.",
+          "speed": 0.74,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

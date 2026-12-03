@@ -67,7 +67,7 @@ export const CityPtScene: React.FC<SceneProps> = ({ dur, hl }) => {
       </CameraRig>
       <Rain n={90} />
       <TimelineHeader time="21:30" place="NO. 55 · HARBOR STREET" at={6} y={1730} />
-      <CalloutLabel at={hl - 4} x={90} y={640} tx={560} ty={950} label="FLAT 5B · $90 / MONTH" sub="“NO QUESTIONS ASKED”" accent />
+      <CalloutLabel at={hl - 4} x={560} y={1480} tx={548} ty={588} label="FLAT 5B · $90 / MONTH" sub="“NO QUESTIONS ASKED”" accent />
       <Grade vignette={0.78} />
     </AbsoluteFill>
   );
@@ -127,10 +127,10 @@ export const Rule2PtScene: React.FC<SceneProps> = ({ dur, hl }) => {
   const bar = tw(f, [hl - 2, hl + 8], [0, 1]);
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <CameraRig keys={[{ f: 0, s: 1.0, x: 520, y: 1250 }, { f: hl, s: 1.08, x: 640, y: 1250 }, { f: dur, s: 1.14, x: 680, y: 1250 }]} shakeAt={hl} shakeAmount={6}>
+      <CameraRig keys={[{ f: 0, s: 1.0, x: 540, y: 1250 }, { f: hl, s: 1.06, x: 580, y: 1250 }, { f: dur, s: 1.1, x: 600, y: 1250 }]} shakeAt={hl} shakeAmount={6}>
         <Stage>
           <rect x={-600} y={0} width={2300} height={2100} fill="#1C2522" />
-          <Note x={300} y={1260} scale={0.62} rot={-3} lines={RULES} mark={tw(f, [20, 40], [0, 1]) > 0.5 ? 6 : -1} />
+          <Note x={320} y={1260} scale={0.56} rot={-3} lines={RULES} mark={tw(f, [20, 40], [0, 1]) > 0.5 ? 6 : -1} />
           <SwitchPlate x={800} y={1250} scale={1.1} />
           <g opacity={bar}>
             <rect x={800 - 260 * bar} y={1210} width={520 * bar} height={80} rx={10} fill={C.red} transform="rotate(-14 800 1250)" />
@@ -162,7 +162,7 @@ export const RoomPtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <Wanderer x={150} y={1650} scale={1.35} breath={b} rim="rimR" />
         </Stage>
       </CameraRig>
-      <CalloutLabel at={hl} x={600} y={640} tx={620} ty={1000} label="ANTIQUE MIRROR" sub="CAME WITH THE FLAT" accent />
+      <CalloutLabel at={hl} x={620} y={1700} tx={600} ty={1250} label="ANTIQUE MIRROR" sub="CAME WITH THE FLAT" accent />
       <Grade tone="warm" vignette={0.82} />
     </AbsoluteFill>
   );
@@ -268,8 +268,8 @@ export const BedPtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           </Flat>
           <rect x={-600} y={0} width={2300} height={2100} fill={bg(0.35)} />
           {/* faint pale outline where it sits */}
-          <g opacity={0.25 * dip}>
-            <PaleTenant x={720} y={1470} scale={0.6} mode="shadow" eyes={1} />
+          <g opacity={0.35 * dip}>
+            <PaleTenant x={720} y={1470} scale={0.6} eyes={1} />
           </g>
         </Stage>
       </CameraRig>
@@ -454,7 +454,7 @@ export const UpPtScene: React.FC<SceneProps> = ({ dur, hl }) => {
         </Stage>
       </CameraRig>
       <Rain n={70} opacity={0.7} />
-      <CalloutLabel at={hl + 4} x={600} y={1500} tx={445} ty={820} label="WINDOW 5B" sub="THE LIGHT IS ON" accent />
+      <CalloutLabel at={hl + 4} x={600} y={1500} tx={486} ty={650} label="WINDOW 5B" sub="THE LIGHT IS ON" accent />
       <Grade vignette={0.82} />
     </AbsoluteFill>
   );
