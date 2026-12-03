@@ -485,7 +485,7 @@ starts = {s["id"]: s["start"] / FPS for s in TIMING["scenes"]}
 starts["END"] = TOTAL
 curve_pts = [(starts[sid], v) for sid, v in SCRIPT["dread"]]
 curve = np.interp(t_all, [p[0] for p in curve_pts], [p[1] for p in curve_pts])
-bed += (0.16 * brown + 0.1 * drone) * curve
+bed += (0.025 * brown + 0.07 * drone) * curve  # rumble bed kept low: no audible hiss
 
 # ---------------------------------------------------------------- cue sheet
 MAKERS = {
@@ -502,12 +502,12 @@ MAKERS = {
     "neon": lambda c: (s_neon(c.get("dur", 3), c.get("flicker", False)), 0.18),
     "key": lambda c: (s_key(), 0.5), "flutter": lambda c: (s_flutter(c.get("dur", 3)), 0.35),
     "brush": lambda c: (s_brush(), 0.6), "birds": lambda c: (s_birds(), 0.5),
-    "dust": lambda c: (s_dust(c.get("dur", 3)), 0.4),
-    "sizzle": lambda c: (s_sizzle(), 0.45),
+    "dust": lambda c: (s_dust(c.get("dur", 3)), 0.25),
+    "sizzle": lambda c: (s_sizzle(), 0.35),
     "drip": lambda c: (s_drip(), 0.45), "squelch": lambda c: (s_squelch(), 0.5),
-    "rain": lambda c: (s_rain(c.get("dur", 4)), 0.22), "bulbs": lambda c: (s_bulbs(), 0.35),
-    "projector": lambda c: (s_projector(c.get("dur", 3)), 0.16), "water": lambda c: (s_water(c.get("dur", 3)), 0.3),
-    "crackle": lambda c: (s_crackle(c.get("dur", 3)), 0.18), "creak": lambda c: (s_creak(), 0.45),
+    "rain": lambda c: (s_rain(c.get("dur", 4)), 0.1), "bulbs": lambda c: (s_bulbs(), 0.35),
+    "projector": lambda c: (s_projector(c.get("dur", 3)), 0.07), "water": lambda c: (s_water(c.get("dur", 3)), 0.2),
+    "crackle": lambda c: (s_crackle(c.get("dur", 3)), 0.07), "creak": lambda c: (s_creak(), 0.45),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):
@@ -547,21 +547,24 @@ sf.write(AUDIO / "sfx.wav", bed.astype(np.float32), SR)
 
 # ---------------------------------------------------------------- final mix (ffmpeg)
 PITCH = SCRIPT["voice"].get("pitch", 1.0)  # <1 = deeper; tempo is restored so timing is unchanged
-fc = (
+# narrator chain: deep + dark (chest up, less glare), gentle compression so surges stay big, longer dark room
+pre = (
     f"[0:a]asetrate={int(24000 * PITCH)},aresample=24000,atempo={1 / PITCH:.4f},"
-    "aresample=48000,highpass=f=55,equalizer=f=140:t=q:w=1:g=2.5,"
-    "equalizer=f=3000:t=q:w=1.2:g=3,equalizer=f=400:t=q:w=1:g=-1.5,"
-    "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,"
-    "aecho=0.8:0.5:38|71:0.16|0.09,volume=1.25,asplit=2[v][vsc];"
-    "[1:a]volume=0.95[b];"
-    "[b][vsc]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=350[bd];"
-    "[v][bd]amix=inputs=2:normalize=0:duration=longest,"
-    "alimiter=limit=0.89,loudnorm=I=-15:TP=-1.5:LRA=11,atrim=0:" + f"{TOTAL:.3f}" + "[out]"
+    "aresample=48000,highpass=f=50,equalizer=f=120:t=q:w=1:g=3.5,"
+    "equalizer=f=2800:t=q:w=1.2:g=1.2,equalizer=f=420:t=q:w=1:g=-2,highshelf=f=7500:g=-3,"
+    "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160:makeup=1.6,"
+    "aecho=0.8:0.55:45|95|170:0.17|0.11|0.06,volume=1.25,asplit=2[v][vsc];"
+    "[1:a]volume=0.5,lowpass=f=9000[b];"
+    "[b][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=400[bd];"
+    "[v][bd]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.89"
 )
-subprocess.run(
-    ["ffmpeg", "-y", "-loglevel", "error", "-i", str(AUDIO / "voice.wav"),
-     "-i", str(AUDIO / "sfx.wav"), "-filter_complex", fc, "-map", "[out]",
-     "-ar", "48000", "-ac", "2", str(AUDIO / "mix.wav")],
-    check=True,
-)
-print("mix written", TOTAL)
+inputs = ["ffmpeg", "-y", "-i", str(AUDIO / "voice.wav"), "-i", str(AUDIO / "sfx.wav")]
+# pass 1: measure loudness, pass 2: LINEAR gain to -15 LUFS (no dynamic pumping that lifts the noise floor)
+meas = subprocess.run(inputs + ["-filter_complex", pre + ",loudnorm=I=-15:TP=-1.5:LRA=20:print_format=json[out]", "-map", "[out]", "-f", "null", "-"],
+                      capture_output=True, text=True, check=True).stderr
+m = json.loads(meas[meas.rindex("{"): meas.rindex("}") + 1])
+ln = (f"loudnorm=I=-15:TP=-1.5:LRA=20:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+      f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+fc = pre + "," + ln + ",atrim=0:" + f"{TOTAL:.3f}" + "[out]"
+subprocess.run(inputs[:2] + ["-loglevel", "error"] + inputs[2:] + ["-filter_complex", fc, "-map", "[out]", "-ar", "48000", "-ac", "2", str(AUDIO / "mix.wav")], check=True)
+print("mix written", TOTAL, "| loudness in", m["input_i"], "LUFS, LRA", m["input_lra"])

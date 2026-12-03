@@ -4,14 +4,15 @@
   "width": 1080,
   "height": 1920,
   "voice": {
-    "name": "michael60_onyx40",
+    "name": "onyx55_michael45",
     "blend": {
-      "am_michael": 0.6,
-      "am_onyx": 0.4
+      "am_onyx": 0.55,
+      "am_michael": 0.45
     },
     "lang": "en-us",
-    "speedScale": 1.2,
-    "pitch": 0.917
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
   },
   "wheel": {
     "winnerIndex": 7,
@@ -131,14 +132,14 @@
         {
           "t": "The wheel turns...",
           "speed": 0.86,
-          "pause": 0.15,
-          "emo": "intense:0.4"
+          "pause": 0.23,
+          "emo": "intense:0.3"
         },
         {
           "t": "for the third time.",
           "speed": 0.84,
-          "pause": 0.23,
-          "emo": "whisper:0.5"
+          "pause": 0.29,
+          "emo": "whisper:0.6"
         }
       ],
       "sfx": [
@@ -151,7 +152,7 @@
           "at": 0.4
         }
       ],
-      "leadIn": 0.3
+      "leadIn": 0.2
     },
     {
       "id": "s01_wheel_spin",
@@ -162,14 +163,20 @@
       "chunks": [
         {
           "t": "Ten monsters...",
-          "speed": 0.92,
-          "pause": 0.23
+          "speed": 0.88,
+          "pause": 0.33
         },
         {
-          "t": "and one cage is dripping wet.",
-          "speed": 0.88,
-          "pause": 0.28,
-          "emo": "tremble:0.4"
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "is dripping wet.",
+          "speed": 0.8,
+          "pause": 0.33,
+          "emo": "tremble:0.5+whisper:0.4"
         }
       ],
       "sfx": [
@@ -181,7 +188,8 @@
           "type": "drip",
           "at": "highlight"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s02_wheel_lock",
@@ -192,16 +200,16 @@
       "chunks": [
         {
           "t": "Tonight...",
-          "speed": 0.84,
-          "pause": 0.33,
-          "emo": "tremble:0.5",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
           "breath": true
         },
         {
           "t": "it's the Drowned Usher.",
-          "speed": 0.78,
-          "pause": 0.23,
-          "emo": "intense:0.8"
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
         }
       ],
       "sfx": [
@@ -221,14 +229,14 @@
       "chunks": [
         {
           "t": "You are...",
-          "speed": 0.82,
-          "pause": 0.12,
-          "emo": "intense:0.5"
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
         },
         {
           "t": "fried.",
-          "speed": 0.72,
-          "pause": 0.63,
+          "speed": 0.7,
+          "pause": 0.9,
           "emo": "intense:1.0"
         }
       ],
@@ -253,14 +261,14 @@
       "chunks": [
         {
           "t": "The old Bijou Cinema reopens...",
-          "speed": 0.94,
-          "pause": 0.15
+          "speed": 0.9,
+          "pause": 0.2
         },
         {
           "t": "for one night only.",
-          "speed": 0.86,
-          "pause": 0.28,
-          "emo": "whisper:0.4"
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
         }
       ],
       "sfx": [
@@ -273,7 +281,8 @@
           "at": 0,
           "dur": 4
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s04_ticket",
@@ -284,14 +293,19 @@
       "chunks": [
         {
           "t": "Your ticket says...",
-          "speed": 0.92,
-          "pause": 0.15
+          "speed": 0.9,
+          "pause": 0.23
         },
         {
-          "t": "Row M, Seat thirteen.",
-          "speed": 0.86,
-          "pause": 0.28,
-          "emo": "tremble:0.3"
+          "t": "Row M.",
+          "speed": 0.84,
+          "pause": 0.2
+        },
+        {
+          "t": "Seat... thirteen.",
+          "speed": 0.78,
+          "pause": 0.36,
+          "emo": "intense:0.5"
         }
       ],
       "sfx": [
@@ -299,7 +313,8 @@
           "type": "stamp",
           "at": "highlight"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s05_usher",
@@ -310,14 +325,20 @@
       "chunks": [
         {
           "t": "A pale usher...",
-          "speed": 0.88,
-          "pause": 0.2,
+          "speed": 0.84,
+          "pause": 0.26,
           "emo": "tremble:0.4"
         },
         {
-          "t": "with a dripping flashlight shows you in.",
-          "speed": 0.94,
-          "pause": 0.28
+          "t": "with a dripping flashlight...",
+          "speed": 0.88,
+          "pause": 0.13,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "shows you in.",
+          "speed": 0.86,
+          "pause": 0.29
         }
       ],
       "sfx": [
@@ -333,7 +354,8 @@
           "type": "squelch",
           "at": 2.2
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s06_rule1",
@@ -344,15 +366,21 @@
       "chunks": [
         {
           "t": "Rule one:",
-          "speed": 0.9,
-          "pause": 0.15,
+          "speed": 0.86,
+          "pause": 0.26,
           "emo": "intense:0.4"
         },
         {
-          "t": "never leave your seat while the film is running.",
-          "speed": 0.94,
-          "pause": 0.28,
-          "emo": "intense:0.3"
+          "t": "never leave your seat...",
+          "speed": 0.8,
+          "pause": 0.13,
+          "emo": "intense:0.7"
+        },
+        {
+          "t": "while the film is running.",
+          "speed": 0.88,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
         }
       ],
       "sfx": [
@@ -365,7 +393,8 @@
           "at": 0.8,
           "dur": 2.5
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s07_rule2",
@@ -376,21 +405,21 @@
       "chunks": [
         {
           "t": "Rule two:",
-          "speed": 0.9,
-          "pause": 0.15,
+          "speed": 0.86,
+          "pause": 0.26,
           "emo": "intense:0.4"
         },
         {
           "t": "if your feet get wet...",
-          "speed": 0.9,
-          "pause": 0.15,
-          "emo": "whisper:0.5"
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.6"
         },
         {
           "t": "don't look down.",
-          "speed": 0.84,
-          "pause": 0.33,
-          "emo": "whisper:0.8"
+          "speed": 0.76,
+          "pause": 0.39,
+          "emo": "whisper:1.0"
         }
       ],
       "sfx": [
@@ -402,7 +431,8 @@
           "type": "drip",
           "at": "highlight"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s08_dark",
@@ -413,14 +443,15 @@
       "chunks": [
         {
           "t": "The lights go out...",
-          "speed": 0.9,
-          "pause": 0.15
+          "speed": 0.86,
+          "pause": 0.36,
+          "emo": "whisper:0.4"
         },
         {
           "t": "and the film begins.",
-          "speed": 0.88,
-          "pause": 0.28,
-          "emo": "whisper:0.4"
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.6"
         }
       ],
       "sfx": [
@@ -433,7 +464,8 @@
           "at": 0.9,
           "dur": 3
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s09_screen",
@@ -444,15 +476,21 @@
       "chunks": [
         {
           "t": "On screen...",
-          "speed": 0.86,
-          "pause": 0.23,
+          "speed": 0.82,
+          "pause": 0.45,
           "emo": "tremble:0.4"
         },
         {
-          "t": "it's this cinema, flooded to the ceiling.",
-          "speed": 0.92,
+          "t": "it's this cinema...",
+          "speed": 0.86,
+          "pause": 0.16,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "flooded to the ceiling.",
+          "speed": 0.8,
           "pause": 0.33,
-          "emo": "tremble:0.6"
+          "emo": "intense:0.6+tremble:0.5"
         }
       ],
       "sfx": [
@@ -466,7 +504,8 @@
           "at": 0,
           "dur": 4
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s10_drip",
@@ -477,15 +516,15 @@
       "chunks": [
         {
           "t": "Somewhere in the dark...",
-          "speed": 0.86,
-          "pause": 0.2,
-          "emo": "whisper:0.7"
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "whisper:0.9"
         },
         {
           "t": "water starts to drip.",
-          "speed": 0.86,
-          "pause": 0.33,
-          "emo": "whisper:0.6"
+          "speed": 0.8,
+          "pause": 0.36,
+          "emo": "whisper:0.9"
         }
       ],
       "sfx": [
@@ -501,7 +540,8 @@
           "type": "drip",
           "at": "highlight+1.1"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s11_cold",
@@ -512,14 +552,14 @@
       "chunks": [
         {
           "t": "Something cold...",
-          "speed": 0.84,
-          "pause": 0.2,
-          "emo": "tremble:0.6",
+          "speed": 0.8,
+          "pause": 0.26,
+          "emo": "whisper:0.7+tremble:0.6",
           "breath": true
         },
         {
           "t": "soaks through your shoes.",
-          "speed": 0.88,
+          "speed": 0.84,
           "pause": 0.33,
           "emo": "tremble:0.6"
         }
@@ -530,7 +570,8 @@
           "at": 0.3,
           "dur": 3
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s12_creak",
@@ -541,15 +582,21 @@
       "chunks": [
         {
           "t": "One by one...",
-          "speed": 0.86,
-          "pause": 0.2,
-          "emo": "whisper:0.6"
+          "speed": 0.82,
+          "pause": 0.29,
+          "emo": "whisper:0.7"
         },
         {
-          "t": "the empty seats around you creak.",
-          "speed": 0.9,
+          "t": "the empty seats around you...",
+          "speed": 0.86,
+          "pause": 0.13,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "creak.",
+          "speed": 0.76,
           "pause": 0.33,
-          "emo": "tremble:0.5"
+          "emo": "intense:0.6"
         }
       ],
       "sfx": [
@@ -565,7 +612,8 @@
           "type": "creak",
           "at": "highlight+0.9"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s13_hand",
@@ -576,16 +624,16 @@
       "chunks": [
         {
           "t": "A wet hand...",
-          "speed": 0.82,
-          "pause": 0.2,
-          "emo": "whisper:0.8+tremble:0.6",
+          "speed": 0.78,
+          "pause": 0.29,
+          "emo": "whisper:1.0+tremble:0.6",
           "breath": true
         },
         {
           "t": "rests on your shoulder.",
-          "speed": 0.84,
-          "pause": 0.38,
-          "emo": "whisper:0.8"
+          "speed": 0.8,
+          "pause": 0.39,
+          "emo": "whisper:0.9"
         }
       ],
       "sfx": [
@@ -598,7 +646,8 @@
           "at": 0,
           "dur": 3
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s14_voice",
@@ -609,14 +658,14 @@
       "chunks": [
         {
           "t": "A voice whispers...",
-          "speed": 0.9,
-          "pause": 0.2,
+          "speed": 0.86,
+          "pause": 0.29,
           "emo": "tremble:0.4"
         },
         {
           "t": "let me show you to a better seat.",
-          "speed": 0.86,
-          "pause": 0.38,
+          "speed": 0.8,
+          "pause": 0.39,
           "emo": "whisper:1.0"
         }
       ],
@@ -625,7 +674,8 @@
           "type": "whisper",
           "at": 0.6
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s15_still",
@@ -636,15 +686,16 @@
       "chunks": [
         {
           "t": "You stare at the screen...",
-          "speed": 0.88,
-          "pause": 0.15,
-          "emo": "whisper:0.5"
+          "speed": 0.84,
+          "pause": 0.26,
+          "emo": "whisper:0.6"
         },
         {
           "t": "and don't look down.",
-          "speed": 0.8,
-          "pause": 0.33,
-          "emo": "whisper:1.0+tremble:0.6"
+          "speed": 0.74,
+          "pause": 0.45,
+          "emo": "whisper:1.0+tremble:0.6",
+          "breath": true
         }
       ],
       "sfx": [
@@ -652,7 +703,8 @@
           "type": "heartbeat",
           "at": 0.1
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s16_lights",
@@ -663,14 +715,14 @@
       "chunks": [
         {
           "t": "The credits roll...",
-          "speed": 0.9,
-          "pause": 0.15,
+          "speed": 0.86,
+          "pause": 0.29,
           "emo": "whisper:0.4"
         },
         {
           "t": "and the lights come up.",
-          "speed": 0.9,
-          "pause": 0.28
+          "speed": 0.88,
+          "pause": 0.36
         }
       ],
       "sfx": [
@@ -682,7 +734,8 @@
           "type": "warm",
           "at": "highlight"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s17_empty",
@@ -693,15 +746,15 @@
       "chunks": [
         {
           "t": "Every other seat is empty...",
-          "speed": 0.88,
-          "pause": 0.2,
+          "speed": 0.84,
+          "pause": 0.45,
           "emo": "tremble:0.3"
         },
         {
           "t": "and bone dry.",
-          "speed": 0.84,
-          "pause": 0.33,
-          "emo": "whisper:0.5"
+          "speed": 0.78,
+          "pause": 0.39,
+          "emo": "whisper:0.6"
         }
       ],
       "sfx": [
@@ -709,7 +762,8 @@
           "type": "creak",
           "at": 0.6
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s18_lobby",
@@ -720,14 +774,20 @@
       "chunks": [
         {
           "t": "In the lobby...",
-          "speed": 0.9,
-          "pause": 0.15
+          "speed": 0.86,
+          "pause": 0.23
         },
         {
-          "t": "hangs a staff photo from nineteen fifty-two.",
-          "speed": 0.92,
-          "pause": 0.33,
+          "t": "hangs a staff photo...",
+          "speed": 0.86,
+          "pause": 0.16,
           "emo": "tremble:0.3"
+        },
+        {
+          "t": "from nineteen fifty-two.",
+          "speed": 0.82,
+          "pause": 0.36,
+          "emo": "whisper:0.5"
         }
       ],
       "sfx": [
@@ -735,7 +795,8 @@
           "type": "rewind",
           "at": 0.4
         }
-      ]
+      ],
+      "leadIn": 0.2
     },
     {
       "id": "s19_usher",
@@ -746,15 +807,15 @@
       "chunks": [
         {
           "t": "The usher is in it...",
-          "speed": 0.86,
-          "pause": 0.25,
+          "speed": 0.82,
+          "pause": 0.8,
           "emo": "tremble:0.5"
         },
         {
           "t": "soaking wet.",
-          "speed": 0.8,
-          "pause": 0.38,
-          "emo": "intense:0.7"
+          "speed": 0.76,
+          "pause": 0.36,
+          "emo": "intense:0.8"
         }
       ],
       "sfx": [
@@ -766,7 +827,8 @@
           "type": "sting",
           "at": "highlight-0.1"
         }
-      ]
+      ],
+      "leadIn": 0.1
     },
     {
       "id": "s20_you",
@@ -776,16 +838,22 @@
       "plan": "Pan along the photo to a figure beside the usher — the protagonist's silhouette; red circle on the key word.",
       "chunks": [
         {
-          "t": "And standing beside him, in Row M...",
-          "speed": 0.86,
-          "pause": 0.28,
-          "emo": "whisper:0.7+tremble:0.6",
+          "t": "And standing beside him...",
+          "speed": 0.82,
+          "pause": 0.2,
+          "emo": "whisper:0.8",
           "breath": true
         },
         {
+          "t": "in Row M...",
+          "speed": 0.8,
+          "pause": 1.2,
+          "emo": "whisper:0.9+tremble:0.6"
+        },
+        {
           "t": "is you.",
-          "speed": 0.72,
-          "pause": 0.53,
+          "speed": 0.7,
+          "pause": 0.8,
           "emo": "intense:1.0"
         }
       ],
@@ -799,7 +867,8 @@
           "at": 0,
           "dur": 3
         }
-      ]
+      ],
+      "leadIn": 0.2
     },
     {
       "id": "s21_seat",
@@ -810,15 +879,15 @@
       "chunks": [
         {
           "t": "You never...",
-          "speed": 0.82,
-          "pause": 0.25,
+          "speed": 0.8,
+          "pause": 0.9,
           "emo": "whisper:0.6"
         },
         {
           "t": "left your seat.",
-          "speed": 0.76,
-          "pause": 1.8,
-          "emo": "whisper:0.8+tremble:0.5"
+          "speed": 0.72,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
         }
       ],
       "sfx": [
@@ -831,7 +900,8 @@
           "at": 0.4,
           "dur": 4
         }
-      ]
+      ],
+      "leadIn": 0.1
     }
   ]
 }

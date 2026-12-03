@@ -73,9 +73,9 @@ def emo_whisper(x, amount=1.0):
     r = rms(x)
     air = fft_band(RNG.standard_normal(len(x)).astype(np.float32), 1200, 6500) * envelope(fft_band(x, 900))
     air *= (r * 0.9) / rms(air)
-    thin = fft_band(x, 160)  # drop chest resonance
-    y = (1 - 0.45 * amount) * thin + 0.55 * amount * air
-    return y * (r / rms(y)) * (1 - 0.35 * amount)  # softer, but compressor keeps it audible
+    thin = fft_band(x, 140)  # drop some chest resonance
+    y = (1 - 0.3 * amount) * thin + 0.28 * amount * air  # breathy, but little hiss
+    return y * (r / rms(y)) * (1 - 0.42 * amount)  # close and soft
 
 
 def emo_tremble(x, amount=1.0):
@@ -93,7 +93,7 @@ def emo_intense(x, amount=1.0):
     r = rms(x)
     y = np.tanh(x / (np.abs(x).max() + 1e-9) * (1.6 + 1.4 * amount))
     y = y + 0.25 * amount * fft_band(y, 1800, 5000)  # presence: pushed delivery
-    return y * (r * (1 + 0.35 * amount) / rms(y))
+    return y * (r * (1 + 0.65 * amount) / rms(y))  # sudden emotional surge
 
 
 def breath(ref_rms: float, d=0.42) -> np.ndarray:

@@ -1,10 +1,10 @@
 {
   "fps": 30,
-  "totalFrames": 2399,
+  "totalFrames": 2945,
   "wheel": {
     "spinStart": 15,
-    "spinEnd": 270,
-    "lockFrame": 279,
+    "spinEnd": 335,
+    "lockFrame": 344,
     "turns": 6,
     "winnerIndex": 7
   },
@@ -13,441 +13,481 @@
       "id": "s00_wheel_intro",
       "visual": "wheel",
       "start": 0,
-      "duration": 97,
-      "highlightFrame": 68,
+      "duration": 101,
+      "highlightFrame": 69,
       "chunks": [
         {
           "text": "The wheel turns...",
-          "start": 0.3,
-          "end": 1.542
+          "start": 0.2,
+          "end": 1.462
         },
         {
           "text": "for the third time.",
           "start": 1.692,
-          "end": 2.989
+          "end": 3.073
         }
       ]
     },
     {
       "id": "s01_wheel_spin",
       "visual": "wheel",
-      "start": 97,
-      "duration": 101,
-      "highlightFrame": 72,
+      "start": 101,
+      "duration": 139,
+      "highlightFrame": 102,
       "chunks": [
         {
           "text": "Ten monsters...",
           "start": 0.1,
-          "end": 1.148
+          "end": 1.233
         },
         {
-          "text": "and one cage is dripping wet.",
-          "start": 1.378,
-          "end": 3.09
+          "text": "and one cage...",
+          "start": 1.563,
+          "end": 2.79
+        },
+        {
+          "text": "is dripping wet.",
+          "start": 3.02,
+          "end": 4.312
         }
       ]
     },
     {
       "id": "s02_wheel_lock",
       "visual": "wheel",
-      "start": 198,
-      "duration": 99,
-      "highlightFrame": 81,
+      "start": 240,
+      "duration": 124,
+      "highlightFrame": 104,
       "chunks": [
         {
           "text": "Tonight...",
           "start": 0.57,
-          "end": 1.19
+          "end": 1.217
         },
         {
           "text": "it's the Drowned Usher.",
-          "start": 1.52,
-          "end": 3.071
+          "start": 2.217,
+          "end": 3.865
         }
       ]
     },
     {
       "id": "s02b_fried",
       "visual": "wheel",
-      "start": 297,
-      "duration": 70,
-      "highlightFrame": 35,
+      "start": 364,
+      "duration": 87,
+      "highlightFrame": 45,
       "chunks": [
         {
           "text": "You are...",
           "start": 0.05,
-          "end": 0.763
+          "end": 0.798
         },
         {
           "text": "fried.",
-          "start": 0.883,
-          "end": 1.698
+          "start": 1.218,
+          "end": 1.999
         }
       ]
     },
     {
       "id": "s03_marquee",
       "visual": "uh_marquee",
-      "start": 367,
-      "duration": 115,
-      "highlightFrame": 84,
+      "start": 451,
+      "duration": 124,
+      "highlightFrame": 90,
       "chunks": [
         {
           "text": "The old Bijou Cinema reopens...",
           "start": 0.1,
-          "end": 2.069
+          "end": 2.158
         },
         {
           "text": "for one night only.",
-          "start": 2.219,
-          "end": 3.546
+          "start": 2.358,
+          "end": 3.795
         }
       ]
     },
     {
       "id": "s04_ticket",
       "visual": "uh_ticket",
-      "start": 482,
-      "duration": 97,
-      "highlightFrame": 72,
+      "start": 575,
+      "duration": 129,
+      "highlightFrame": 101,
       "chunks": [
         {
           "text": "Your ticket says...",
           "start": 0.1,
-          "end": 1.235
+          "end": 1.277
         },
         {
-          "text": "Row M, Seat thirteen.",
-          "start": 1.385,
-          "end": 2.952
+          "text": "Row M.",
+          "start": 1.507,
+          "end": 2.383
+        },
+        {
+          "text": "Seat... thirteen.",
+          "start": 2.583,
+          "end": 3.928
         }
       ]
     },
     {
       "id": "s05_usher",
       "visual": "uh_usher",
-      "start": 579,
-      "duration": 110,
-      "highlightFrame": 69,
+      "start": 704,
+      "duration": 137,
+      "highlightFrame": 77,
       "chunks": [
         {
           "text": "A pale usher...",
           "start": 0.1,
-          "end": 1.217
+          "end": 1.308
         },
         {
-          "text": "with a dripping flashlight shows you in.",
-          "start": 1.417,
-          "end": 3.389
+          "text": "with a dripping flashlight...",
+          "start": 1.568,
+          "end": 3.087
+        },
+        {
+          "text": "shows you in.",
+          "start": 3.217,
+          "end": 4.27
         }
       ]
     },
     {
       "id": "s06_rule1",
       "visual": "uh_rule1",
-      "start": 689,
-      "duration": 110,
-      "highlightFrame": 34,
+      "start": 841,
+      "duration": 139,
+      "highlightFrame": 42,
       "chunks": [
         {
           "text": "Rule one:",
           "start": 0.1,
-          "end": 0.912
+          "end": 1.03
         },
         {
-          "text": "never leave your seat while the film is running.",
-          "start": 1.062,
-          "end": 3.392
+          "text": "never leave your seat...",
+          "start": 1.29,
+          "end": 2.784
+        },
+        {
+          "text": "while the film is running.",
+          "start": 2.914,
+          "end": 4.315
         }
       ]
     },
     {
       "id": "s07_rule2",
       "visual": "uh_rule2",
-      "start": 799,
-      "duration": 123,
-      "highlightFrame": 104,
+      "start": 980,
+      "duration": 147,
+      "highlightFrame": 123,
       "chunks": [
         {
           "text": "Rule two:",
           "start": 0.1,
-          "end": 1.023
+          "end": 1.095
         },
         {
           "text": "if your feet get wet...",
-          "start": 1.173,
-          "end": 2.498
+          "start": 1.355,
+          "end": 2.795
         },
         {
           "text": "don't look down.",
-          "start": 2.648,
-          "end": 3.786
+          "start": 3.125,
+          "end": 4.501
         }
       ]
     },
     {
       "id": "s08_dark",
       "visual": "uh_film",
-      "start": 922,
-      "duration": 88,
-      "highlightFrame": 55,
+      "start": 1127,
+      "duration": 103,
+      "highlightFrame": 68,
       "chunks": [
         {
           "text": "The lights go out...",
           "start": 0.1,
-          "end": 1.144
+          "end": 1.321
         },
         {
           "text": "and the film begins.",
-          "start": 1.294,
-          "end": 2.638
+          "start": 1.681,
+          "end": 3.094
         }
       ]
     },
     {
       "id": "s09_screen",
       "visual": "uh_screen",
-      "start": 1010,
-      "duration": 113,
-      "highlightFrame": 69,
+      "start": 1230,
+      "duration": 147,
+      "highlightFrame": 97,
       "chunks": [
         {
           "text": "On screen...",
           "start": 0.1,
-          "end": 1.102
+          "end": 1.234
         },
         {
-          "text": "it's this cinema, flooded to the ceiling.",
-          "start": 1.332,
-          "end": 3.444
+          "text": "it's this cinema...",
+          "start": 1.684,
+          "end": 2.926
+        },
+        {
+          "text": "flooded to the ceiling.",
+          "start": 3.086,
+          "end": 4.584
         }
       ]
     },
     {
       "id": "s10_drip",
       "visual": "uh_drip",
-      "start": 1123,
-      "duration": 100,
-      "highlightFrame": 81,
+      "start": 1377,
+      "duration": 114,
+      "highlightFrame": 92,
       "chunks": [
         {
           "text": "Somewhere in the dark...",
           "start": 0.1,
-          "end": 1.418
+          "end": 1.535
         },
         {
           "text": "water starts to drip.",
-          "start": 1.618,
-          "end": 3.016
+          "start": 1.865,
+          "end": 3.434
         }
       ]
     },
     {
       "id": "s11_cold",
       "visual": "uh_feet",
-      "start": 1223,
-      "duration": 110,
-      "highlightFrame": 40,
+      "start": 1491,
+      "duration": 121,
+      "highlightFrame": 43,
       "chunks": [
         {
           "text": "Something cold...",
           "start": 0.52,
-          "end": 1.754
+          "end": 1.913
         },
         {
           "text": "soaks through your shoes.",
-          "start": 1.954,
-          "end": 3.345
+          "start": 2.173,
+          "end": 3.718
         }
       ]
     },
     {
       "id": "s12_creak",
       "visual": "uh_rows",
-      "start": 1333,
-      "duration": 101,
-      "highlightFrame": 82,
+      "start": 1612,
+      "duration": 130,
+      "highlightFrame": 107,
       "chunks": [
         {
           "text": "One by one...",
           "start": 0.1,
-          "end": 1.051
+          "end": 1.242
         },
         {
-          "text": "the empty seats around you creak.",
-          "start": 1.251,
-          "end": 3.029
+          "text": "the empty seats around you...",
+          "start": 1.532,
+          "end": 3.218
+        },
+        {
+          "text": "creak.",
+          "start": 3.348,
+          "end": 4.005
         }
       ]
     },
     {
       "id": "s13_hand",
       "visual": "uh_hand",
-      "start": 1434,
-      "duration": 104,
-      "highlightFrame": 32,
+      "start": 1742,
+      "duration": 115,
+      "highlightFrame": 34,
       "chunks": [
         {
           "text": "A wet hand...",
           "start": 0.52,
-          "end": 1.512
+          "end": 1.632
         },
         {
           "text": "rests on your shoulder.",
-          "start": 1.712,
-          "end": 3.086
+          "start": 1.922,
+          "end": 3.456
         }
       ]
     },
     {
       "id": "s14_voice",
       "visual": "uh_voice",
-      "start": 1538,
-      "duration": 108,
-      "highlightFrame": 78,
+      "start": 1857,
+      "duration": 121,
+      "highlightFrame": 89,
       "chunks": [
         {
           "text": "A voice whispers...",
           "start": 0.1,
-          "end": 1.287
+          "end": 1.445
         },
         {
           "text": "let me show you to a better seat.",
-          "start": 1.487,
-          "end": 3.212
+          "start": 1.735,
+          "end": 3.643
         }
       ]
     },
     {
       "id": "s15_still",
       "visual": "uh_still",
-      "start": 1646,
-      "duration": 100,
-      "highlightFrame": 59,
+      "start": 1978,
+      "duration": 128,
+      "highlightFrame": 78,
       "chunks": [
         {
           "text": "You stare at the screen...",
           "start": 0.1,
-          "end": 1.485
+          "end": 1.57
         },
         {
           "text": "and don't look down.",
-          "start": 1.635,
-          "end": 3.016
+          "start": 2.25,
+          "end": 3.805
         }
       ]
     },
     {
       "id": "s16_lights",
       "visual": "uh_lights",
-      "start": 1746,
-      "duration": 84,
-      "highlightFrame": 54,
+      "start": 2106,
+      "duration": 97,
+      "highlightFrame": 63,
       "chunks": [
         {
           "text": "The credits roll...",
           "start": 0.1,
-          "end": 1.19
+          "end": 1.359
         },
         {
           "text": "and the lights come up.",
-          "start": 1.34,
-          "end": 2.51
+          "start": 1.649,
+          "end": 2.866
         }
       ]
     },
     {
       "id": "s17_empty",
       "visual": "uh_empty",
-      "start": 1830,
-      "duration": 100,
-      "highlightFrame": 39,
+      "start": 2203,
+      "duration": 121,
+      "highlightFrame": 43,
       "chunks": [
         {
           "text": "Every other seat is empty...",
           "start": 0.1,
-          "end": 1.684
+          "end": 1.849
         },
         {
           "text": "and bone dry.",
-          "start": 1.884,
-          "end": 3.015
+          "start": 2.299,
+          "end": 3.65
         }
       ]
     },
     {
       "id": "s18_lobby",
       "visual": "uh_lobby",
-      "start": 1930,
-      "duration": 120,
-      "highlightFrame": 60,
+      "start": 2324,
+      "duration": 155,
+      "highlightFrame": 73,
       "chunks": [
         {
           "text": "In the lobby...",
-          "start": 0.1,
-          "end": 1.057
+          "start": 0.2,
+          "end": 1.194
         },
         {
-          "text": "hangs a staff photo from nineteen fifty-two.",
-          "start": 1.207,
-          "end": 3.682
+          "text": "hangs a staff photo...",
+          "start": 1.424,
+          "end": 2.888
+        },
+        {
+          "text": "from nineteen fifty-two.",
+          "start": 3.048,
+          "end": 4.806
         }
       ]
     },
     {
       "id": "s19_usher",
       "visual": "uh_photo",
-      "start": 2050,
-      "duration": 93,
-      "highlightFrame": 71,
+      "start": 2479,
+      "duration": 114,
+      "highlightFrame": 92,
       "chunks": [
         {
           "text": "The usher is in it...",
           "start": 0.1,
-          "end": 1.352
+          "end": 1.485
         },
         {
           "text": "soaking wet.",
-          "start": 1.602,
-          "end": 2.71
+          "start": 2.285,
+          "end": 3.442
         }
       ]
     },
     {
       "id": "s20_you",
       "visual": "uh_you",
-      "start": 2143,
-      "duration": 130,
-      "highlightFrame": 99,
+      "start": 2593,
+      "duration": 195,
+      "highlightFrame": 157,
       "chunks": [
         {
-          "text": "And standing beside him, in Row M...",
-          "start": 0.52,
-          "end": 2.604
+          "text": "And standing beside him...",
+          "start": 0.62,
+          "end": 2.22
+        },
+        {
+          "text": "in Row M...",
+          "start": 2.42,
+          "end": 3.612
         },
         {
           "text": "is you.",
-          "start": 2.884,
-          "end": 3.794
+          "start": 4.812,
+          "end": 5.703
         }
       ]
     },
     {
       "id": "s21_seat",
       "visual": "uh_end",
-      "start": 2273,
-      "duration": 126,
-      "highlightFrame": 61,
+      "start": 2788,
+      "duration": 157,
+      "highlightFrame": 84,
       "chunks": [
         {
           "text": "You never...",
           "start": 0.1,
-          "end": 0.906
+          "end": 0.93
         },
         {
           "text": "left your seat.",
-          "start": 1.156,
-          "end": 2.397
+          "start": 1.83,
+          "end": 3.222
         }
       ]
     }
