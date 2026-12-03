@@ -9,5 +9,6 @@
   "deacon": { "comp": "RainDeacon", "out": "out/deacon.mp4" },
   "choir": { "comp": "SaltChoir", "out": "out/choir.mp4" },
   "tallow": { "comp": "TallowMan", "out": "out/tallow.mp4" },
-  "tokoloshe": { "comp": "Tokoloshe", "out": "out/tokoloshe.mp4" }
+  "tokoloshe": { "comp": "Tokoloshe", "out": "out/tokoloshe.mp4" },
+  "kappa": { "comp": "Kappa", "out": "out/kappa.mp4" }
 }

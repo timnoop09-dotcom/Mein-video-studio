@@ -1,0 +1,1228 @@
+{
+  "fps": 30,
+  "totalFrames": 2323,
+  "scenes": [
+    {
+      "id": "s01_escaped",
+      "visual": "kp_lab",
+      "start": 0,
+      "duration": 88,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "One of these monsters has escaped.",
+          "start": 0.35,
+          "end": 2.519,
+          "words": [
+            {
+              "w": "One",
+              "start": 0.35,
+              "end": 0.614
+            },
+            {
+              "w": "of",
+              "start": 0.614,
+              "end": 0.819
+            },
+            {
+              "w": "these",
+              "start": 0.819,
+              "end": 1.2
+            },
+            {
+              "w": "monsters",
+              "start": 1.2,
+              "end": 1.757
+            },
+            {
+              "w": "has",
+              "start": 1.757,
+              "end": 2.021
+            },
+            {
+              "w": "escaped.",
+              "start": 2.021,
+              "end": 2.519
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02_tonight",
+      "visual": "kp_lab",
+      "start": 88,
+      "duration": 78,
+      "highlightFrame": 38,
+      "chunks": [
+        {
+          "text": "Let's see who takes you tonight.",
+          "start": 0.05,
+          "end": 1.603,
+          "words": [
+            {
+              "w": "Let's",
+              "start": 0.05,
+              "end": 0.338
+            },
+            {
+              "w": "see",
+              "start": 0.338,
+              "end": 0.538
+            },
+            {
+              "w": "who",
+              "start": 0.538,
+              "end": 0.738
+            },
+            {
+              "w": "takes",
+              "start": 0.738,
+              "end": 1.026
+            },
+            {
+              "w": "you",
+              "start": 1.026,
+              "end": 1.226
+            },
+            {
+              "w": "tonight.",
+              "start": 1.226,
+              "end": 1.603
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03_title",
+      "visual": "kp_title",
+      "start": 166,
+      "duration": 54,
+      "highlightFrame": 10,
+      "chunks": [
+        {
+          "text": "Kappa.",
+          "start": 0.1,
+          "end": 0.802,
+          "words": [
+            {
+              "w": "Kappa.",
+              "start": 0.1,
+              "end": 0.802
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04_village",
+      "visual": "kp_aerial",
+      "start": 220,
+      "duration": 90,
+      "highlightFrame": 66,
+      "chunks": [
+        {
+          "text": "Japan, a small village by a river.",
+          "start": 0.2,
+          "end": 2.594,
+          "words": [
+            {
+              "w": "Japan,",
+              "start": 0.2,
+              "end": 0.626
+            },
+            {
+              "w": "a",
+              "start": 0.626,
+              "end": 0.79
+            },
+            {
+              "w": "small",
+              "start": 0.79,
+              "end": 1.217
+            },
+            {
+              "w": "village",
+              "start": 1.217,
+              "end": 1.774
+            },
+            {
+              "w": "by",
+              "start": 1.774,
+              "end": 2.004
+            },
+            {
+              "w": "a",
+              "start": 2.004,
+              "end": 2.168
+            },
+            {
+              "w": "river.",
+              "start": 2.168,
+              "end": 2.594
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05_grandpa",
+      "visual": "kp_front",
+      "start": 310,
+      "duration": 88,
+      "highlightFrame": 60,
+      "chunks": [
+        {
+          "text": "You're spending the summer with your grandfather.",
+          "start": 0.1,
+          "end": 2.507,
+          "words": [
+            {
+              "w": "You're",
+              "start": 0.1,
+              "end": 0.444
+            },
+            {
+              "w": "spending",
+              "start": 0.444,
+              "end": 0.879
+            },
+            {
+              "w": "the",
+              "start": 0.879,
+              "end": 1.086
+            },
+            {
+              "w": "summer",
+              "start": 1.086,
+              "end": 1.43
+            },
+            {
+              "w": "with",
+              "start": 1.43,
+              "end": 1.682
+            },
+            {
+              "w": "your",
+              "start": 1.682,
+              "end": 1.934
+            },
+            {
+              "w": "grandfather.",
+              "start": 1.934,
+              "end": 2.507
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06_cucumber",
+      "visual": "kp_cucumber",
+      "start": 398,
+      "duration": 110,
+      "highlightFrame": 54,
+      "chunks": [
+        {
+          "text": "Every evening, he leaves a cucumber on the riverbank.",
+          "start": 0.1,
+          "end": 3.26,
+          "words": [
+            {
+              "w": "Every",
+              "start": 0.1,
+              "end": 0.464
+            },
+            {
+              "w": "evening,",
+              "start": 0.464,
+              "end": 0.939
+            },
+            {
+              "w": "he",
+              "start": 0.939,
+              "end": 1.135
+            },
+            {
+              "w": "leaves",
+              "start": 1.135,
+              "end": 1.554
+            },
+            {
+              "w": "a",
+              "start": 1.554,
+              "end": 1.694
+            },
+            {
+              "w": "cucumber",
+              "start": 1.694,
+              "end": 2.226
+            },
+            {
+              "w": "on",
+              "start": 2.226,
+              "end": 2.421
+            },
+            {
+              "w": "the",
+              "start": 2.421,
+              "end": 2.673
+            },
+            {
+              "w": "riverbank.",
+              "start": 2.673,
+              "end": 3.261
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07_ask",
+      "visual": "kp_ask",
+      "start": 508,
+      "duration": 50,
+      "highlightFrame": 25,
+      "chunks": [
+        {
+          "text": "You ask why.",
+          "start": 0.1,
+          "end": 1.129,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.443
+            },
+            {
+              "w": "ask",
+              "start": 0.443,
+              "end": 0.786
+            },
+            {
+              "w": "why.",
+              "start": 0.786,
+              "end": 1.129
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08_smile",
+      "visual": "kp_serious",
+      "start": 558,
+      "duration": 66,
+      "highlightFrame": 26,
+      "chunks": [
+        {
+          "text": "He doesn't smile.",
+          "start": 0.05,
+          "end": 1.191,
+          "words": [
+            {
+              "w": "He",
+              "start": 0.05,
+              "end": 0.266
+            },
+            {
+              "w": "doesn't",
+              "start": 0.266,
+              "end": 0.79
+            },
+            {
+              "w": "smile.",
+              "start": 0.79,
+              "end": 1.191
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09_for",
+      "visual": "kp_river",
+      "start": 624,
+      "duration": 55,
+      "highlightFrame": 28,
+      "chunks": [
+        {
+          "text": "It's for the Kappa.",
+          "start": 0.1,
+          "end": 1.235,
+          "words": [
+            {
+              "w": "It's",
+              "start": 0.1,
+              "end": 0.397
+            },
+            {
+              "w": "for",
+              "start": 0.397,
+              "end": 0.64
+            },
+            {
+              "w": "the",
+              "start": 0.64,
+              "end": 0.884
+            },
+            {
+              "w": "Kappa.",
+              "start": 0.884,
+              "end": 1.235
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10_lives",
+      "visual": "kp_reveal",
+      "start": 679,
+      "duration": 216,
+      "highlightFrame": 133,
+      "chunks": [
+        {
+          "text": "It lives in the river, small, green, with a shell on its back and a dish of water on its head.",
+          "start": 0.1,
+          "end": 6.197,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.1,
+              "end": 0.31
+            },
+            {
+              "w": "lives",
+              "start": 0.31,
+              "end": 0.701
+            },
+            {
+              "w": "in",
+              "start": 0.701,
+              "end": 0.911
+            },
+            {
+              "w": "the",
+              "start": 0.911,
+              "end": 1.181
+            },
+            {
+              "w": "river,",
+              "start": 1.181,
+              "end": 1.572
+            },
+            {
+              "w": "small,",
+              "start": 1.572,
+              "end": 1.962
+            },
+            {
+              "w": "green,",
+              "start": 1.962,
+              "end": 2.353
+            },
+            {
+              "w": "with",
+              "start": 2.353,
+              "end": 2.683
+            },
+            {
+              "w": "a",
+              "start": 2.683,
+              "end": 2.833
+            },
+            {
+              "w": "shell",
+              "start": 2.833,
+              "end": 3.224
+            },
+            {
+              "w": "on",
+              "start": 3.224,
+              "end": 3.434
+            },
+            {
+              "w": "its",
+              "start": 3.434,
+              "end": 3.704
+            },
+            {
+              "w": "back",
+              "start": 3.704,
+              "end": 4.034
+            },
+            {
+              "w": "and",
+              "start": 4.034,
+              "end": 4.305
+            },
+            {
+              "w": "a",
+              "start": 4.305,
+              "end": 4.455
+            },
+            {
+              "w": "dish",
+              "start": 4.455,
+              "end": 4.785
+            },
+            {
+              "w": "of",
+              "start": 4.785,
+              "end": 4.995
+            },
+            {
+              "w": "water",
+              "start": 4.995,
+              "end": 5.386
+            },
+            {
+              "w": "on",
+              "start": 5.386,
+              "end": 5.596
+            },
+            {
+              "w": "its",
+              "start": 5.596,
+              "end": 5.866
+            },
+            {
+              "w": "head.",
+              "start": 5.866,
+              "end": 6.197
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11_strength",
+      "visual": "kp_dish",
+      "start": 895,
+      "duration": 80,
+      "highlightFrame": 37,
+      "chunks": [
+        {
+          "text": "That water is its strength.",
+          "start": 0.1,
+          "end": 1.679,
+          "words": [
+            {
+              "w": "That",
+              "start": 0.1,
+              "end": 0.394
+            },
+            {
+              "w": "water",
+              "start": 0.394,
+              "end": 0.742
+            },
+            {
+              "w": "is",
+              "start": 0.742,
+              "end": 0.93
+            },
+            {
+              "w": "its",
+              "start": 0.93,
+              "end": 1.17
+            },
+            {
+              "w": "strength.",
+              "start": 1.17,
+              "end": 1.679
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12_bow",
+      "visual": "kp_bow",
+      "start": 975,
+      "duration": 74,
+      "highlightFrame": 48,
+      "chunks": [
+        {
+          "text": "So if you ever meet one, bow.",
+          "start": 0.1,
+          "end": 1.862,
+          "words": [
+            {
+              "w": "So",
+              "start": 0.1,
+              "end": 0.296
+            },
+            {
+              "w": "if",
+              "start": 0.296,
+              "end": 0.492
+            },
+            {
+              "w": "you",
+              "start": 0.492,
+              "end": 0.743
+            },
+            {
+              "w": "ever",
+              "start": 0.743,
+              "end": 1.051
+            },
+            {
+              "w": "meet",
+              "start": 1.051,
+              "end": 1.359
+            },
+            {
+              "w": "one,",
+              "start": 1.359,
+              "end": 1.611
+            },
+            {
+              "w": "bow.",
+              "start": 1.611,
+              "end": 1.862
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13_deeply",
+      "visual": "kp_deep",
+      "start": 1049,
+      "duration": 54,
+      "highlightFrame": 9,
+      "chunks": [
+        {
+          "text": "Deeply.",
+          "start": 0.05,
+          "end": 0.801,
+          "words": [
+            {
+              "w": "Deeply.",
+              "start": 0.05,
+              "end": 0.801
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14_spills",
+      "visual": "kp_spill",
+      "start": 1103,
+      "duration": 152,
+      "highlightFrame": 106,
+      "chunks": [
+        {
+          "text": "A Kappa always bows back, the water spills, and it's helpless.",
+          "start": 0.1,
+          "end": 4.082,
+          "words": [
+            {
+              "w": "A",
+              "start": 0.1,
+              "end": 0.252
+            },
+            {
+              "w": "Kappa",
+              "start": 0.252,
+              "end": 0.647
+            },
+            {
+              "w": "always",
+              "start": 0.647,
+              "end": 1.103
+            },
+            {
+              "w": "bows",
+              "start": 1.103,
+              "end": 1.437
+            },
+            {
+              "w": "back,",
+              "start": 1.437,
+              "end": 1.772
+            },
+            {
+              "w": "the",
+              "start": 1.772,
+              "end": 2.045
+            },
+            {
+              "w": "water",
+              "start": 2.045,
+              "end": 2.44
+            },
+            {
+              "w": "spills,",
+              "start": 2.44,
+              "end": 2.896
+            },
+            {
+              "w": "and",
+              "start": 2.896,
+              "end": 3.17
+            },
+            {
+              "w": "it's",
+              "start": 3.17,
+              "end": 3.504
+            },
+            {
+              "w": "helpless.",
+              "start": 3.504,
+              "end": 4.082
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15_forget",
+      "visual": "kp_forget",
+      "start": 1255,
+      "duration": 93,
+      "highlightFrame": 31,
+      "chunks": [
+        {
+          "text": "That night, you forget the cucumber.",
+          "start": 0.1,
+          "end": 2.093,
+          "words": [
+            {
+              "w": "That",
+              "start": 0.1,
+              "end": 0.389
+            },
+            {
+              "w": "night,",
+              "start": 0.389,
+              "end": 0.729
+            },
+            {
+              "w": "you",
+              "start": 0.729,
+              "end": 0.966
+            },
+            {
+              "w": "forget",
+              "start": 0.966,
+              "end": 1.359
+            },
+            {
+              "w": "the",
+              "start": 1.359,
+              "end": 1.595
+            },
+            {
+              "w": "cucumber.",
+              "start": 1.595,
+              "end": 2.093
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16_rain",
+      "visual": "kp_rain",
+      "start": 1348,
+      "duration": 71,
+      "highlightFrame": 32,
+      "chunks": [
+        {
+          "text": "It starts to rain.",
+          "start": 0.1,
+          "end": 1.368,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.1,
+              "end": 0.322
+            },
+            {
+              "w": "starts",
+              "start": 0.322,
+              "end": 0.798
+            },
+            {
+              "w": "to",
+              "start": 0.798,
+              "end": 1.019
+            },
+            {
+              "w": "rain.",
+              "start": 1.019,
+              "end": 1.368
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17_knock",
+      "visual": "kp_knock",
+      "start": 1419,
+      "duration": 66,
+      "highlightFrame": 25,
+      "chunks": [
+        {
+          "text": "Something knocks at the door.",
+          "start": 0.1,
+          "end": 1.771,
+          "words": [
+            {
+              "w": "Something",
+              "start": 0.1,
+              "end": 0.657
+            },
+            {
+              "w": "knocks",
+              "start": 0.657,
+              "end": 1.055
+            },
+            {
+              "w": "at",
+              "start": 1.055,
+              "end": 1.24
+            },
+            {
+              "w": "the",
+              "start": 1.24,
+              "end": 1.479
+            },
+            {
+              "w": "door.",
+              "start": 1.479,
+              "end": 1.771
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18_wet",
+      "visual": "kp_wet",
+      "start": 1485,
+      "duration": 87,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "Wet.",
+          "start": 0.1,
+          "end": 0.707,
+          "words": [
+            {
+              "w": "Wet.",
+              "start": 0.1,
+              "end": 0.707
+            }
+          ]
+        },
+        {
+          "text": "Slow.",
+          "start": 1.207,
+          "end": 1.896,
+          "words": [
+            {
+              "w": "Slow.",
+              "start": 1.207,
+              "end": 1.896
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19_open",
+      "visual": "kp_open",
+      "start": 1572,
+      "duration": 62,
+      "highlightFrame": 15,
+      "chunks": [
+        {
+          "text": "You open it.",
+          "start": 0.1,
+          "end": 1.072,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.424
+            },
+            {
+              "w": "open",
+              "start": 0.424,
+              "end": 0.82
+            },
+            {
+              "w": "it.",
+              "start": 0.82,
+              "end": 1.072
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s20_figure",
+      "visual": "kp_figure",
+      "start": 1634,
+      "duration": 138,
+      "highlightFrame": 81,
+      "chunks": [
+        {
+          "text": "A small green figure stands in the rain, staring at you.",
+          "start": 0.1,
+          "end": 3.593,
+          "words": [
+            {
+              "w": "A",
+              "start": 0.1,
+              "end": 0.244
+            },
+            {
+              "w": "small",
+              "start": 0.244,
+              "end": 0.62
+            },
+            {
+              "w": "green",
+              "start": 0.62,
+              "end": 0.995
+            },
+            {
+              "w": "figure",
+              "start": 0.995,
+              "end": 1.428
+            },
+            {
+              "w": "stands",
+              "start": 1.428,
+              "end": 1.861
+            },
+            {
+              "w": "in",
+              "start": 1.861,
+              "end": 2.063
+            },
+            {
+              "w": "the",
+              "start": 2.063,
+              "end": 2.323
+            },
+            {
+              "w": "rain,",
+              "start": 2.323,
+              "end": 2.64
+            },
+            {
+              "w": "staring",
+              "start": 2.64,
+              "end": 3.131
+            },
+            {
+              "w": "at",
+              "start": 3.131,
+              "end": 3.333
+            },
+            {
+              "w": "you.",
+              "start": 3.333,
+              "end": 3.593
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21_youbow",
+      "visual": "kp_youbow",
+      "start": 1772,
+      "duration": 43,
+      "highlightFrame": 17,
+      "chunks": [
+        {
+          "text": "You bow.",
+          "start": 0.1,
+          "end": 0.87,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.485
+            },
+            {
+              "w": "bow.",
+              "start": 0.485,
+              "end": 0.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22_bowsback",
+      "visual": "kp_bowsback",
+      "start": 1815,
+      "duration": 50,
+      "highlightFrame": 24,
+      "chunks": [
+        {
+          "text": "It bows back.",
+          "start": 0.05,
+          "end": 1.128,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.05,
+              "end": 0.31
+            },
+            {
+              "w": "bows",
+              "start": 0.31,
+              "end": 0.719
+            },
+            {
+              "w": "back.",
+              "start": 0.719,
+              "end": 1.128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s23_out",
+      "visual": "kp_spillout",
+      "start": 1865,
+      "duration": 69,
+      "highlightFrame": 22,
+      "chunks": [
+        {
+          "text": "The water spills out.",
+          "start": 0.05,
+          "end": 1.293,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.05,
+              "end": 0.293
+            },
+            {
+              "w": "water",
+              "start": 0.293,
+              "end": 0.644
+            },
+            {
+              "w": "spills",
+              "start": 0.644,
+              "end": 1.05
+            },
+            {
+              "w": "out.",
+              "start": 1.05,
+              "end": 1.293
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s24_keeps",
+      "visual": "kp_keeps",
+      "start": 1934,
+      "duration": 65,
+      "highlightFrame": 37,
+      "chunks": [
+        {
+          "text": "But the rain keeps falling.",
+          "start": 0.05,
+          "end": 1.616,
+          "words": [
+            {
+              "w": "But",
+              "start": 0.05,
+              "end": 0.289
+            },
+            {
+              "w": "the",
+              "start": 0.289,
+              "end": 0.528
+            },
+            {
+              "w": "rain",
+              "start": 0.528,
+              "end": 0.82
+            },
+            {
+              "w": "keeps",
+              "start": 0.82,
+              "end": 1.165
+            },
+            {
+              "w": "falling.",
+              "start": 1.165,
+              "end": 1.616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s25_fills",
+      "visual": "kp_fills",
+      "start": 1999,
+      "duration": 76,
+      "highlightFrame": 20,
+      "chunks": [
+        {
+          "text": "The dish fills up again.",
+          "start": 0.05,
+          "end": 1.528,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.05,
+              "end": 0.301
+            },
+            {
+              "w": "dish",
+              "start": 0.301,
+              "end": 0.608
+            },
+            {
+              "w": "fills",
+              "start": 0.608,
+              "end": 0.97
+            },
+            {
+              "w": "up",
+              "start": 0.97,
+              "end": 1.166
+            },
+            {
+              "w": "again.",
+              "start": 1.166,
+              "end": 1.528
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_smiles",
+      "visual": "kp_smile",
+      "start": 2075,
+      "duration": 60,
+      "highlightFrame": 15,
+      "chunks": [
+        {
+          "text": "It smiles.",
+          "start": 0.05,
+          "end": 0.994,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.05,
+              "end": 0.35
+            },
+            {
+              "w": "smiles.",
+              "start": 0.35,
+              "end": 0.994
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s27_again",
+      "visual": "kp_again",
+      "start": 2135,
+      "duration": 55,
+      "highlightFrame": 21,
+      "chunks": [
+        {
+          "text": "You bow again.",
+          "start": 0.05,
+          "end": 1.03,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.05,
+              "end": 0.334
+            },
+            {
+              "w": "bow",
+              "start": 0.334,
+              "end": 0.619
+            },
+            {
+              "w": "again.",
+              "start": 0.619,
+              "end": 1.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s28_end",
+      "visual": "kp_end",
+      "start": 2190,
+      "duration": 133,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "This time,",
+          "start": 0.1,
+          "end": 0.953,
+          "words": [
+            {
+              "w": "This",
+              "start": 0.1,
+              "end": 0.527
+            },
+            {
+              "w": "time,",
+              "start": 0.527,
+              "end": 0.953
+            }
+          ]
+        },
+        {
+          "text": "it doesn't bow back.",
+          "start": 1.753,
+          "end": 3.039,
+          "words": [
+            {
+              "w": "it",
+              "start": 1.753,
+              "end": 1.958
+            },
+            {
+              "w": "doesn't",
+              "start": 1.958,
+              "end": 2.455
+            },
+            {
+              "w": "bow",
+              "start": 2.455,
+              "end": 2.718
+            },
+            {
+              "w": "back.",
+              "start": 2.718,
+              "end": 3.039
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

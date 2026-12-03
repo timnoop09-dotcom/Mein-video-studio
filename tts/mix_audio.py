@@ -612,6 +612,28 @@ def s_scrape(d=1.7):
     return norm(reverb(x, 1.0, 0.3), 1)
 
 
+def s_cicadas(d):
+    """summer evening cicadas: pulsing high buzz chorus."""
+    t = tt(d)
+    x = np.zeros(len(t))
+    for k in range(3):
+        f0 = rng.uniform(3600, 5200)
+        am = (0.5 + 0.5 * np.sin(2 * np.pi * rng.uniform(0.15, 0.4) * t + rng.uniform(0, 6))) ** 2
+        buzz = np.sin(2 * np.pi * f0 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * rng.uniform(70, 110) * t)))
+        x += buzz * am
+    return norm(fade(band(x, 2500, 8000), 0.6, 0.8), 0.5)
+
+
+def s_splash():
+    """water poured/spilled onto a floor: gurgle then splatter."""
+    d = 1.6
+    t = tt(d)
+    pour = band(noise(d), 300, 3000) * np.clip(t / 0.15, 0, 1) * np.exp(-np.maximum(0, t - 0.6) * 5)
+    pour *= 0.7 + 0.3 * np.sin(2 * np.pi * 13 * t)
+    spl = band(noise(d), 1000, 7000) * np.exp(-np.maximum(0, t - 0.55) * 9) * (t > 0.55)
+    return norm(reverb(pour + 0.8 * spl, 1.0, 0.3), 1)
+
+
 def s_outro_pulse():
     d = 3.0
     t = tt(d)
@@ -690,6 +712,7 @@ MAKERS = {
     "door": lambda c: (s_door(), 0.7), "crickets": lambda c: (s_crickets(c.get("dur", 3), c.get("cut", 2)), 0.25),
     "scratch": lambda c: (s_scratch(c.get("dur", 1.8)), 0.5), "scrape": lambda c: (s_scrape(c.get("dur", 1.7)), 0.7),
     "outro": lambda c: (s_outro_pulse(), 0.5),
+    "cicadas": lambda c: (s_cicadas(c.get("dur", 5)), 0.16), "splash": lambda c: (s_splash(), 0.6),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):

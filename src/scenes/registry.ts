@@ -13,6 +13,7 @@ import * as RD from "./DeaconScenes";
 import * as CH from "./ChoirScenes";
 import * as TM from "./TallowScenes";
 import * as TK from "./TokolosheScenes";
+import * as KP from "./KappaScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -216,4 +217,9 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   tk_door: TK.TkDoor, tk_outside: TK.TkOutside, tk_awake: TK.TkAwake, tk_ripple: TK.TkRipple, tk_prints: TK.TkPrints, tk_stop: TK.TkStop,
   tk_scratch: TK.TkScratch, tk_tense: TK.TkTense, tk_stops: TK.TkStops, tk_listen: TK.TkListen, tk_scrape: TK.TkScrape, tk_brick: TK.TkBrick,
   tk_tip: TK.TkTip, tk_slide: TK.TkSlide, tk_eyes: TK.TkEyes, tk_hand: TK.TkHand, tk_face: TK.TkFace, tk_outro: TK.TkOutro,
+  kp_lab: TK.TkLab, kp_title: KP.KpTitle, kp_aerial: KP.KpAerial, kp_front: KP.KpFront, kp_cucumber: KP.KpCucumber, kp_ask: KP.KpAsk,
+  kp_serious: KP.KpSerious, kp_river: KP.KpRiver, kp_reveal: KP.KpReveal, kp_dish: KP.KpDish, kp_bow: KP.KpBow, kp_deep: KP.KpDeep,
+  kp_spill: KP.KpSpill, kp_forget: KP.KpForget, kp_rain: KP.KpRain, kp_knock: KP.KpKnock, kp_wet: KP.KpWet, kp_open: KP.KpOpen,
+  kp_figure: KP.KpFigure, kp_youbow: KP.KpYouBow, kp_bowsback: KP.KpBowsBack, kp_spillout: KP.KpSpillOut, kp_keeps: KP.KpKeeps,
+  kp_fills: KP.KpFills, kp_smile: KP.KpSmile, kp_again: KP.KpAgain, kp_end: KP.KpEnd,
 };

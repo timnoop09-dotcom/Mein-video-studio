@@ -1,0 +1,860 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "style": "tiktok",
+  "brand": "HORRORLORE",
+  "handle": "@nullnuclearbr",
+  "voice": {
+    "engine": "kokoro",
+    "name": "am_michael",
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "pitch": 1.0,
+    "natural": true,
+    "room": "light",
+    "direction": "deep, calm, controlled narrator; clear pauses after short sentences; insistent stress on rules and dangers; slow menacing weight at the end"
+  },
+  "title": "Kappa",
+  "redWords": [
+    "escaped",
+    "tonight",
+    "kappa",
+    "river",
+    "cucumber",
+    "green",
+    "shell",
+    "dish",
+    "strength",
+    "bow",
+    "deeply",
+    "helpless",
+    "forget",
+    "rain",
+    "knocks",
+    "wet",
+    "slow",
+    "staring",
+    "spills",
+    "falling",
+    "fills",
+    "smiles",
+    "again"
+  ],
+  "scan": {
+    "start": 4,
+    "pick": 40,
+    "lock": 126,
+    "power": 2.6,
+    "cell": "ZELLE 112"
+  },
+  "tagline": "ALWAYS BOW",
+  "dread": [
+    [
+      "s01_escaped",
+      0.6
+    ],
+    [
+      "s03_title",
+      0.9
+    ],
+    [
+      "s04_village",
+      0.3
+    ],
+    [
+      "s08_smile",
+      0.5
+    ],
+    [
+      "s09_for",
+      0.8
+    ],
+    [
+      "s15_forget",
+      0.6
+    ],
+    [
+      "s16_rain",
+      0.9
+    ],
+    [
+      "s20_figure",
+      1.2
+    ],
+    [
+      "s24_keeps",
+      1.3
+    ],
+    [
+      "s28_end",
+      1.7
+    ],
+    [
+      "END",
+      0.4
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s01_escaped",
+      "visual": "kp_lab",
+      "text": "One of these monsters has escaped.",
+      "highlight": "escaped",
+      "plan": "Reel of containment capsules races past, selector marker",
+      "chunks": [
+        {
+          "t": "One of these monsters has escaped.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": "intense:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "alarm",
+          "at": 0.0,
+          "dur": 2.8
+        },
+        {
+          "type": "scanticks",
+          "at": 0.0
+        }
+      ],
+      "leadIn": 0.35
+    },
+    {
+      "id": "s02_tonight",
+      "visual": "kp_lab",
+      "text": "Let's see who takes you tonight.",
+      "highlight": "tonight",
+      "plan": "Reel brakes and locks on KAPPA, capsule flares blue-white",
+      "chunks": [
+        {
+          "t": "Let's see who takes you tonight.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "boom",
+          "at": "highlight+0.0"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_title",
+      "visual": "kp_title",
+      "text": "Kappa.",
+      "highlight": "Kappa",
+      "plan": "Red speedlines, Kappa crouched in lit capsule, title KAPPA / ALWAYS BOW",
+      "chunks": [
+        {
+          "t": "Kappa.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "hit",
+          "at": "highlight-0.3"
+        },
+        {
+          "type": "whoosh",
+          "at": 0.0
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_village",
+      "visual": "kp_aerial",
+      "text": "Japan, a small village by a river.",
+      "highlight": "river",
+      "plan": "Aerial over green mountains at dusk, tiled-roof houses, rice paddies, a river",
+      "chunks": [
+        {
+          "t": "Japan,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": ""
+        },
+        {
+          "t": "a small village by a river.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0.0,
+          "dur": 5.0
+        },
+        {
+          "type": "cicadas",
+          "at": 0.0,
+          "dur": 7.0
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s05_grandpa",
+      "visual": "kp_front",
+      "text": "You're spending the summer with your grandfather.",
+      "highlight": "grandfather",
+      "plan": "Grandfather and child in front of a wooden house, paper lanterns",
+      "chunks": [
+        {
+          "t": "You're spending the summer with your grandfather.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "cicadas",
+          "at": 0.0,
+          "dur": 3.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_cucumber",
+      "visual": "kp_cucumber",
+      "text": "Every evening, he leaves a cucumber on the riverbank.",
+      "highlight": "cucumber",
+      "plan": "Grandfather crouches at the river and lays a cucumber on a flat stone",
+      "chunks": [
+        {
+          "t": "Every evening,",
+          "speed": 0.95,
+          "pause": 0.25,
+          "emo": ""
+        },
+        {
+          "t": "he leaves a cucumber on the riverbank.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "river",
+          "at": 0.0,
+          "dur": 4.5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_ask",
+      "visual": "kp_ask",
+      "text": "You ask why.",
+      "highlight": "why",
+      "plan": "Child close-up, curious",
+      "chunks": [
+        {
+          "t": "You ask why.",
+          "speed": 0.95,
+          "pause": 0.55,
+          "emo": ""
+        }
+      ],
+      "sfx": [],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_smile",
+      "visual": "kp_serious",
+      "text": "He doesn't smile.",
+      "highlight": "smile",
+      "plan": "Grandfather close-up, unsmiling",
+      "chunks": [
+        {
+          "t": "He doesn't smile.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0.0,
+          "dur": 2.2
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s09_for",
+      "visual": "kp_river",
+      "text": "It's for the Kappa.",
+      "highlight": "Kappa",
+      "plan": "Dark river at dusk, ripples, reeds, lantern light on the water",
+      "chunks": [
+        {
+          "t": "It's for the Kappa.",
+          "speed": 0.95,
+          "pause": 0.6,
+          "emo": "intense:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "river",
+          "at": 0.0,
+          "dur": 3.0
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_lives",
+      "visual": "kp_reveal",
+      "text": "It lives in the river, small, green, with a shell on its back and a dish of water on its head.",
+      "highlight": "dish",
+      "plan": "Kappa rises from the river; callouts for shell, dish, beak",
+      "chunks": [
+        {
+          "t": "It lives in the river,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": ""
+        },
+        {
+          "t": "small, green,",
+          "speed": 0.95,
+          "pause": 0.25,
+          "emo": "whisper:0.3"
+        },
+        {
+          "t": "with a shell on its back",
+          "speed": 0.95,
+          "pause": 0.2,
+          "emo": ""
+        },
+        {
+          "t": "and a dish of water on its head.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "squelch",
+          "at": 0.8
+        },
+        {
+          "type": "growl",
+          "at": "highlight-0.5",
+          "dur": 1.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_strength",
+      "visual": "kp_dish",
+      "text": "That water is its strength.",
+      "highlight": "strength",
+      "plan": "Close-up of the dish on its head, water shimmering",
+      "chunks": [
+        {
+          "t": "That water is its strength.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "intense:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_bow",
+      "visual": "kp_bow",
+      "text": "So if you ever meet one, bow.",
+      "highlight": "bow",
+      "plan": "Grandfather shows the child how to bow",
+      "chunks": [
+        {
+          "t": "So if you ever meet one,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": ""
+        },
+        {
+          "t": "bow.",
+          "speed": 0.95,
+          "pause": 0.6,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_deeply",
+      "visual": "kp_deep",
+      "text": "Deeply.",
+      "highlight": "Deeply",
+      "plan": "Side view: grandfather and child bow deeply",
+      "chunks": [
+        {
+          "t": "Deeply.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brush",
+          "at": 0.1
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s14_spills",
+      "visual": "kp_spill",
+      "text": "A Kappa always bows back, the water spills, and it's helpless.",
+      "highlight": "helpless",
+      "plan": "Kappa bows back, water pours from its dish, it slumps",
+      "chunks": [
+        {
+          "t": "A Kappa always bows back,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": ""
+        },
+        {
+          "t": "the water spills,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": ""
+        },
+        {
+          "t": "and it's helpless.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "splash",
+          "at": "highlight-1.4"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_forget",
+      "visual": "kp_forget",
+      "text": "That night, you forget the cucumber.",
+      "highlight": "forget",
+      "plan": "The cucumber lies forgotten on the kitchen table; the stone by the river is empty",
+      "chunks": [
+        {
+          "t": "That night,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": ""
+        },
+        {
+          "t": "you forget the cucumber.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "crickets",
+          "at": 0.0,
+          "dur": 4.0,
+          "cut": 3.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_rain",
+      "visual": "kp_rain",
+      "text": "It starts to rain.",
+      "highlight": "rain",
+      "plan": "Rain hits the tiled roof and the window",
+      "chunks": [
+        {
+          "t": "It starts to rain.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0.0,
+          "dur": 30.0
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_knock",
+      "visual": "kp_knock",
+      "text": "Something knocks at the door.",
+      "highlight": "knocks",
+      "plan": "Sliding door with paper panes; a small shadow behind it",
+      "chunks": [
+        {
+          "t": "Something knocks at the door.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": "intense:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight-0.1",
+          "count": 3,
+          "interval": 0.42
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_wet",
+      "visual": "kp_wet",
+      "text": "Wet. Slow.",
+      "highlight": "Slow",
+      "plan": "Water seeps under the door; slow knock",
+      "chunks": [
+        {
+          "t": "Wet.",
+          "speed": 0.95,
+          "pause": 0.5,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "Slow.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.2
+        },
+        {
+          "type": "knock",
+          "at": "highlight+0.2",
+          "count": 1,
+          "interval": 0.5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_open",
+      "visual": "kp_open",
+      "text": "You open it.",
+      "highlight": "open",
+      "plan": "Child's hand slides the door open",
+      "chunks": [
+        {
+          "t": "You open it.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "door",
+          "at": "highlight-0.4"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_figure",
+      "visual": "kp_figure",
+      "text": "A small green figure stands in the rain, staring at you.",
+      "highlight": "staring",
+      "plan": "Kappa in the rain in the doorway, glowing eyes",
+      "chunks": [
+        {
+          "t": "A small green figure stands in the rain,",
+          "speed": 0.95,
+          "pause": 0.25,
+          "emo": ""
+        },
+        {
+          "t": "staring at you.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight-0.2"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s21_youbow",
+      "visual": "kp_youbow",
+      "text": "You bow.",
+      "highlight": "bow",
+      "plan": "Child bows, trembling",
+      "chunks": [
+        {
+          "t": "You bow.",
+          "speed": 0.95,
+          "pause": 0.55,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brush",
+          "at": 0.1
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s22_bowsback",
+      "visual": "kp_bowsback",
+      "text": "It bows back.",
+      "highlight": "back",
+      "plan": "Kappa bows back",
+      "chunks": [
+        {
+          "t": "It bows back.",
+          "speed": 0.95,
+          "pause": 0.55,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s23_out",
+      "visual": "kp_spillout",
+      "text": "The water spills out.",
+      "highlight": "spills",
+      "plan": "Water pours out of the dish onto the floor",
+      "chunks": [
+        {
+          "t": "The water spills out.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "splash",
+          "at": "highlight-0.2"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s24_keeps",
+      "visual": "kp_keeps",
+      "text": "But the rain keeps falling.",
+      "highlight": "falling",
+      "plan": "Rain pours past the doorway, heavy",
+      "chunks": [
+        {
+          "t": "But the rain keeps falling.",
+          "speed": 0.95,
+          "pause": 0.55,
+          "emo": "whisper:0.3"
+        }
+      ],
+      "sfx": [],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s25_fills",
+      "visual": "kp_fills",
+      "text": "The dish fills up again.",
+      "highlight": "fills",
+      "plan": "Close-up: raindrops refill the dish",
+      "chunks": [
+        {
+          "t": "The dish fills up again.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.3
+        },
+        {
+          "type": "drip",
+          "at": 1.0
+        },
+        {
+          "type": "drone_swell",
+          "at": 0.2,
+          "dur": 2.4
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s26_smiles",
+      "visual": "kp_smile",
+      "text": "It smiles.",
+      "highlight": "smiles",
+      "plan": "Kappa face close-up, a slow wide smile",
+      "chunks": [
+        {
+          "t": "It smiles.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "growl",
+          "at": 0.3,
+          "dur": 1.4
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s27_again",
+      "visual": "kp_again",
+      "text": "You bow again.",
+      "highlight": "again",
+      "plan": "Child bows again, shaking",
+      "chunks": [
+        {
+          "t": "You bow again.",
+          "speed": 0.95,
+          "pause": 0.8,
+          "emo": ""
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s28_end",
+      "visual": "kp_end",
+      "text": "This time, it doesn't bow back.",
+      "highlight": "doesn't",
+      "plan": "Kappa stands upright, steps in, webbed hand reaches; to black",
+      "chunks": [
+        {
+          "t": "This time,",
+          "speed": 0.95,
+          "pause": 0.8,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "it doesn't bow back.",
+          "speed": 0.95,
+          "pause": 1.4,
+          "emo": "intense:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "hit",
+          "at": "highlight-0.05"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ],
+  "scanSteps": [
+    1.36,
+    2.74,
+    4.15,
+    5.58,
+    7.04,
+    8.53,
+    10.05,
+    11.61,
+    13.2,
+    14.82,
+    16.49,
+    18.19,
+    19.94,
+    21.74,
+    23.59,
+    25.49,
+    27.46,
+    29.49,
+    31.58,
+    33.76,
+    36.02,
+    38.38,
+    40.84,
+    43.42,
+    46.14,
+    49.01,
+    52.07,
+    55.35,
+    58.88,
+    62.75,
+    67.03,
+    71.88,
+    77.55,
+    84.55,
+    94.25,
+    126.0
+  ]
+}

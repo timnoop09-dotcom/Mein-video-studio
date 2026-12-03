@@ -40,19 +40,19 @@ import { SceneProps } from "./types";
 
 /* ------------------------------------------------------------------ helpers */
 
-const flashAt = (f: number, at: number, k = 5) => (f >= at ? Math.exp(-(f - at) / k) : 0);
+export const flashAt = (f: number, at: number, k = 5) => (f >= at ? Math.exp(-(f - at) / k) : 0);
 /** opacity of a sub-shot living in [a, b) with short crossfades */
-const seg = (f: number, a: number, b: number, k = 5) => Math.min(a <= 0 ? 1 : tw(f, [a - k / 2, a + k / 2], [0, 1]), b >= 9999 ? 1 : tw(f, [b - k / 2, b + k / 2], [1, 0]));
-const Shot: React.FC<{ o: number; children: React.ReactNode }> = ({ o, children }) => (o <= 0.001 ? null : <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>);
-const Flash: React.FC<{ a: number; color?: string }> = ({ a, color = "#FFFFFF" }) => (a <= 0.01 ? null : <AbsoluteFill style={{ background: color, opacity: a }} />);
-const Dark: React.FC<{ a: number }> = ({ a }) => (a <= 0.001 ? null : <AbsoluteFill style={{ background: "#020308", opacity: a }} />);
+export const seg = (f: number, a: number, b: number, k = 5) => Math.min(a <= 0 ? 1 : tw(f, [a - k / 2, a + k / 2], [0, 1]), b >= 9999 ? 1 : tw(f, [b - k / 2, b + k / 2], [1, 0]));
+export const Shot: React.FC<{ o: number; children: React.ReactNode }> = ({ o, children }) => (o <= 0.001 ? null : <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>);
+export const Flash: React.FC<{ a: number; color?: string }> = ({ a, color = "#FFFFFF" }) => (a <= 0.01 ? null : <AbsoluteFill style={{ background: color, opacity: a }} />);
+export const Dark: React.FC<{ a: number }> = ({ a }) => (a <= 0.001 ? null : <AbsoluteFill style={{ background: "#020308", opacity: a }} />);
 /** cold blue night tint over a whole shot */
-const NightTint: React.FC<{ a?: number }> = ({ a = 1 }) => (
+export const NightTint: React.FC<{ a?: number }> = ({ a = 1 }) => (
   <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,34,80,0.35), rgba(5,8,20,0.55))", opacity: a, mixBlendMode: "multiply" }} />
 );
 
-const HORROR_RED = "#DC2626";
-const Brand: React.FC<{ o?: number }> = ({ o = 1 }) => {
+export const HORROR_RED = "#DC2626";
+export const Brand: React.FC<{ o?: number }> = ({ o = 1 }) => {
   const f = useCurrentFrame();
   return (
     <div
@@ -135,7 +135,7 @@ const FloorTop: React.FC<{ light?: number }> = ({ light = 0.4 }) => (
   </g>
 );
 
-const MoonBeam: React.FC<{ x: number; y: number; w?: number; o?: number }> = ({ x, y, w = 260, o = 1 }) => {
+export const MoonBeam: React.FC<{ x: number; y: number; w?: number; o?: number }> = ({ x, y, w = 260, o = 1 }) => {
   const f = useCurrentFrame();
   return (
     <g opacity={o}>
@@ -185,7 +185,7 @@ const RowFigure: React.FC<{ kind: string; i: number; lit: number }> = ({ kind, i
   }
 };
 
-type Scan = { start: number; pick: number; lock: number; power: number };
+type Scan = { start: number; pick: number; lock: number; power: number; cell?: string };
 
 /** reel position (capsule index under the centre marker) at frame f: launches at full speed, brakes, stops on `pick` */
 const reelIdx = (f: number, sc: Scan) => {
@@ -193,6 +193,7 @@ const reelIdx = (f: number, sc: Scan) => {
   return sc.start + (sc.pick - sc.start) * (1 - Math.pow(1 - p, sc.power));
 };
 
+/** HORRORLORE intro reel; reads scan config (pick, lock, cell) from the episode script */
 export const TkLab: React.FC<SceneProps> = ({ dur }) => {
   const f = useCurrentFrame();
   const { script } = useEpisode();
@@ -246,7 +247,7 @@ export const TkLab: React.FC<SceneProps> = ({ dur }) => {
                   label={c.label}
                   glow={isT && f >= lock ? TK.ice : c.glow}
                   lit={lit}
-                  cell={isT ? "ZELLE 104" : `ZELLE ${String(65 + i).padStart(3, "0")}`}
+                  cell={isT ? sc.cell ?? "ZELLE 104" : `ZELLE ${String(65 + i).padStart(3, "0")}`}
                   warnSign={isT}
                   dim={isT ? 0 : lockK}
                 >
@@ -280,7 +281,8 @@ export const TkLab: React.FC<SceneProps> = ({ dur }) => {
 
 /* ================================================================== 3  TITLE */
 
-export const TkTitle: React.FC<SceneProps> = ({ dur, hl }) => {
+/** title card: red speedlines, the monster in its lit capsule, big title + tagline */
+export const TitleCard: React.FC<SceneProps & { title: string; tagline: string; cell: string; figure: React.ReactNode }> = ({ dur, hl, title, tagline, cell, figure }) => {
   const f = useCurrentFrame();
   const slam = tw(f, [hl - 4, hl + 3], [1.8, 1]);
   const o = tw(f, [hl - 4, hl], [0, 1]);
@@ -291,10 +293,8 @@ export const TkTitle: React.FC<SceneProps> = ({ dur, hl }) => {
         <Stage>
           <Speedlines cx={540} cy={1080} amount={tw(f, [0, 6], [0, 1])} />
           <ellipse cx={540} cy={1150} rx={340} ry={560} fill={ice(0.18)} filter="url(#blur30)" />
-          <Cylinder x={540} y={1560} w={300} h={620} label="TOKOLOSHE" cell="ZELLE 104" glow={TK.ice} lit={1}>
-            <g transform="translate(0 -80)">
-              <Tokoloshe x={0} y={0} scale={0.82} eyes={1} mouth={0.3} rim="rimR" wet={0.5} />
-            </g>
+          <Cylinder x={540} y={1560} w={300} h={620} label={title} cell={cell} glow={TK.ice} lit={1}>
+            <g transform="translate(0 -80)">{figure}</g>
           </Cylinder>
         </Stage>
       </CameraRig>
@@ -310,7 +310,7 @@ export const TkTitle: React.FC<SceneProps> = ({ dur, hl }) => {
             textShadow: "0 12px 0 #000, 0 0 60px rgba(220,38,38,0.6)",
           }}
         >
-          TOKOLOSHE
+          {title}
         </div>
       </div>
       <div
@@ -330,13 +330,17 @@ export const TkTitle: React.FC<SceneProps> = ({ dur, hl }) => {
           textShadow: "0 4px 0 #000, 0 0 20px #000",
         }}
       >
-        STAY OUT OF REACH
+        {tagline}
       </div>
       <Flash a={0.7 * flashAt(f, hl, 4)} color="#FFFFFF" />
       <Grade vignette={0.7} />
     </AbsoluteFill>
   );
 };
+
+export const TkTitle: React.FC<SceneProps> = (p) => (
+  <TitleCard {...p} title="TOKOLOSHE" tagline="STAY OUT OF REACH" cell="ZELLE 104" figure={<Tokoloshe x={0} y={0} scale={0.82} eyes={1} mouth={0.3} rim="rimR" wet={0.5} />} />
+);
 
 /* ================================================================== 4  AERIAL */
 
