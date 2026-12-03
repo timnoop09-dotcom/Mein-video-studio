@@ -94,6 +94,37 @@ export const Defs: React.FC<{ id?: string }> = ({ id = "" }) => (
       <stop offset="55%" stopColor={C.magenta} stopOpacity="0.75" />
       <stop offset="100%" stopColor={C.amber} stopOpacity="0.85" />
     </linearGradient>
+    {/* episode 3: light from the cinema screen in front (top edge rim, cyan) */}
+    <filter id={`rimScreen${id}`} x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="0" dy="7" result="o" />
+      <feComposite in="SourceAlpha" in2="o" operator="out" result="edge" />
+      <feGaussianBlur in="edge" stdDeviation="1.4" result="edgeb" />
+      <feFlood floodColor={C.cyan} floodOpacity="0.9" />
+      <feComposite in2="edgeb" operator="in" result="rim" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="rim" />
+      </feMerge>
+    </filter>
+    <radialGradient id={`haloTeal${id}`}>
+      <stop offset="0%" stopColor={C.teal} stopOpacity="0.75" />
+      <stop offset="35%" stopColor={C.teal} stopOpacity="0.22" />
+      <stop offset="100%" stopColor={C.teal} stopOpacity="0" />
+    </radialGradient>
+    <linearGradient id={`waterGrad${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor={C.cyan} stopOpacity="0.55" />
+      <stop offset="25%" stopColor={C.teal} stopOpacity="0.45" />
+      <stop offset="100%" stopColor={C.bg} stopOpacity="0.95" />
+    </linearGradient>
+    <linearGradient id={`velvet${id}`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stopColor={C.red} stopOpacity="0.28" />
+      <stop offset="50%" stopColor={C.red} stopOpacity="0.62" />
+      <stop offset="100%" stopColor={C.red} stopOpacity="0.28" />
+    </linearGradient>
+    <linearGradient id={`beamGrad${id}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor={C.cyan} stopOpacity="0.32" />
+      <stop offset="100%" stopColor={C.fg} stopOpacity="0.04" />
+    </linearGradient>
     <linearGradient id={`sky${id}`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stopColor={C.bg} />
       <stop offset="55%" stopColor={C.moon} stopOpacity="0.13" />

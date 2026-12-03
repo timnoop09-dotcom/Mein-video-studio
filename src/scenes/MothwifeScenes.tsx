@@ -62,7 +62,7 @@ const Flashback: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 /** Small voice-waveform panel (screen space). */
-const VoicePanel: React.FC<{ y: number; label: string; color: string; appear: number }> = ({ y, label, color, appear }) => {
+export const VoicePanel: React.FC<{ y: number; label: string; color: string; appear: number }> = ({ y, label, color, appear }) => {
   const f = useCurrentFrame();
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>

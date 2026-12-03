@@ -14,6 +14,8 @@ export const C = {
   cyan: "#22D3EE",
   violet: "#A855F7",
   dawn: "#FB923C",
+  /** episode 3 (Drowned Usher): flood water */
+  teal: "#14B8A6",
 } as const;
 
 export const fg = (a: number) => `rgba(248,250,252,${a})`;
@@ -25,6 +27,7 @@ export const magenta = (a: number) => `rgba(236,72,153,${a})`;
 export const cyan = (a: number) => `rgba(34,211,238,${a})`;
 export const violet = (a: number) => `rgba(168,85,247,${a})`;
 export const dawn = (a: number) => `rgba(251,146,60,${a})`;
+export const teal = (a: number) => `rgba(20,184,166,${a})`;
 
 export const FONT = "Inter";
 for (const w of [400, 600, 700, 800, 900]) {

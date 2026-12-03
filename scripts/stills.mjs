@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // usage: node scripts/stills.mjs <episode> [filter,filter]
-const EP = { echowick: "Lanternwake", mothwife: "Mothwife" };
+const EP = { echowick: "Lanternwake", mothwife: "Mothwife", usher: "DrownedUsher" };
 const ep = process.argv[2] ?? "echowick";
 const timing = JSON.parse(fs.readFileSync(`src/videos/${ep}/timing.json`, "utf8"));
 const only = process.argv[3];

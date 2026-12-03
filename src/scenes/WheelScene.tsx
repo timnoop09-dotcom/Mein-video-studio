@@ -10,6 +10,7 @@ import { kf, tw } from "../lib/anim";
 import { wheelAngle, wheelVelocity } from "../lib/wheel";
 import { Script, useEpisode } from "../lib/episode";
 import { Mothwife } from "../components/characters/Mothwife";
+import { Usher } from "../components/characters/Usher";
 
 /** per-segment hues for colourful episodes */
 const HUES = ["#22D3EE", "#F59E0B", "#A855F7", "#10B981", "#EC4899", "#84CC16", "#F97316", "#3B82F6", "#E879F9", "#14B8A6"];
@@ -109,6 +110,8 @@ export const WheelScene: React.FC<SceneProps> = ({ dur, abs, sub }) => {
           <g opacity={tw(f, [riseL, riseL + 20], [0, 0.9]) * (1 - vOn)}>
             {id === "mothwife" ? (
               <Mothwife x={540} y={2000 - tw(f, [riseL, riseL + 40], [0, 300])} scale={1.3} spread={0.9} />
+            ) : id === "usher" ? (
+              <Usher x={540} y={2050 - tw(f, [riseL, riseL + 40], [0, 300])} scale={1.4} eyes={1} puddle={0} />
             ) : (
               <Echowick x={540 - 160 * 0.75} y={1980 - tw(f, [riseL, riseL + 40], [0, 260])} scale={1.35} ember={1} />
             )}
@@ -138,6 +141,8 @@ export const WheelScene: React.FC<SceneProps> = ({ dur, abs, sub }) => {
               <ellipse cx={540} cy={1250} rx={620} ry={760} fill="url(#haloRed)" opacity={0.7} />
               {id === "mothwife" ? (
                 <Mothwife x={540} y={1960 - 40 * vOn} scale={1.22 + 0.08 * vOn} spread={1} eyes={1} />
+              ) : id === "usher" ? (
+                <Usher x={540} y={1990 - 30 * vOn} scale={1.3 + 0.08 * vOn} eyes={1} beam={1} beamAngle={-30} reach={0.6} puddle={1.4} />
               ) : (
                 <Echowick x={540 - 160 * 0.75} y={1960} scale={1.4} ember={1} />
               )}

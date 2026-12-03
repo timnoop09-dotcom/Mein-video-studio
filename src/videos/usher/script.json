@@ -1,0 +1,837 @@
+{
+  "title": "The Drowned Usher",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "michael60_onyx40",
+    "blend": {
+      "am_michael": 0.6,
+      "am_onyx": 0.4
+    },
+    "lang": "en-us",
+    "speedScale": 1.2,
+    "pitch": 0.917
+  },
+  "wheel": {
+    "winnerIndex": 7,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_marquee",
+      0.3
+    ],
+    [
+      "s08_dark",
+      0.5
+    ],
+    [
+      "s10_drip",
+      0.7
+    ],
+    [
+      "s13_hand",
+      0.95
+    ],
+    [
+      "s16_lights",
+      0.3
+    ],
+    [
+      "s17_empty",
+      0.5
+    ],
+    [
+      "s19_usher",
+      0.85
+    ],
+    [
+      "s20_you",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the third time.",
+      "highlight": "third",
+      "plan": "Colourful containment wheel fades in from fog and starts to spin.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.15,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "for the third time.",
+          "speed": 0.84,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage is dripping wet.",
+      "highlight": "dripping",
+      "plan": "Wheel blur, heartbeat; a drip sound on 'dripping'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.92,
+          "pause": 0.23
+        },
+        {
+          "t": "and one cage is dripping wet.",
+          "speed": 0.88,
+          "pause": 0.28,
+          "emo": "tremble:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "drip",
+          "at": "highlight"
+        }
+      ]
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Drowned Usher.",
+      "highlight": "Usher",
+      "plan": "Wheel crawls and locks on M-08; segment turns red; the usher rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "tremble:0.5",
+          "breath": true
+        },
+        {
+          "t": "it's the Drowned Usher.",
+          "speed": 0.78,
+          "pause": 0.23,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: wheel dims, the usher steps out in front, red flash, embers.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.82,
+          "pause": 0.12,
+          "emo": "intense:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.72,
+          "pause": 0.63,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_marquee",
+      "visual": "uh_marquee",
+      "text": "The old Bijou Cinema reopens for one night only.",
+      "highlight": "night",
+      "plan": "Rainy street, art-deco marquee: bulbs chase in gold, BIJOU in magenta neon, 'ONE NIGHT ONLY'; protagonist walks in under umbrella. TimelineHeader 23:40 / Map pin.",
+      "chunks": [
+        {
+          "t": "The old Bijou Cinema reopens...",
+          "speed": 0.94,
+          "pause": 0.15
+        },
+        {
+          "t": "for one night only.",
+          "speed": 0.86,
+          "pause": 0.28,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "bulbs",
+          "at": 0.2
+        },
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 4
+        }
+      ]
+    },
+    {
+      "id": "s04_ticket",
+      "visual": "uh_ticket",
+      "text": "Your ticket says Row M, Seat thirteen.",
+      "highlight": "thirteen",
+      "plan": "Close-up ticket stub in a gloved hand; ROW M / SEAT 13 punched in red on the key word; counter.",
+      "chunks": [
+        {
+          "t": "Your ticket says...",
+          "speed": 0.92,
+          "pause": 0.15
+        },
+        {
+          "t": "Row M, Seat thirteen.",
+          "speed": 0.86,
+          "pause": 0.28,
+          "emo": "tremble:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": "highlight"
+        }
+      ]
+    },
+    {
+      "id": "s05_usher",
+      "visual": "uh_usher",
+      "text": "A pale usher with a dripping flashlight shows you in.",
+      "highlight": "flashlight",
+      "plan": "Lobby doorway: the usher (pillbox hat, gold buttons, soaked uniform) lifts a cyan flashlight beam into the dark auditorium; drips fall.",
+      "chunks": [
+        {
+          "t": "A pale usher...",
+          "speed": 0.88,
+          "pause": 0.2,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "with a dripping flashlight shows you in.",
+          "speed": 0.94,
+          "pause": 0.28
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.6
+        },
+        {
+          "type": "drip",
+          "at": 1.5
+        },
+        {
+          "type": "squelch",
+          "at": 2.2
+        }
+      ]
+    },
+    {
+      "id": "s06_rule1",
+      "visual": "uh_rule1",
+      "text": "Rule one: never leave your seat while the film is running.",
+      "highlight": "never",
+      "plan": "RuleChip 01; seat M13 lit by a spotlight, glowing outline, chain of red X's on the aisle.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.9,
+          "pause": 0.15,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never leave your seat while the film is running.",
+          "speed": 0.94,
+          "pause": 0.28,
+          "emo": "intense:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.25
+        },
+        {
+          "type": "projector",
+          "at": 0.8,
+          "dur": 2.5
+        }
+      ]
+    },
+    {
+      "id": "s07_rule2",
+      "visual": "uh_rule2",
+      "text": "Rule two: if your feet get wet, don't look down.",
+      "highlight": "down",
+      "plan": "RuleChip 02; shoes on the carpet, a water line creeping in; arrow DOWN crossed out.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.9,
+          "pause": 0.15,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "if your feet get wet...",
+          "speed": 0.9,
+          "pause": 0.15,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "don't look down.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.25
+        },
+        {
+          "type": "drip",
+          "at": "highlight"
+        }
+      ]
+    },
+    {
+      "id": "s08_dark",
+      "visual": "uh_film",
+      "text": "The lights go out, and the film begins.",
+      "highlight": "film",
+      "plan": "Auditorium from behind the protagonist: house lights die, curtains open, projector beam cuts the dark with dust.",
+      "chunks": [
+        {
+          "t": "The lights go out...",
+          "speed": 0.9,
+          "pause": 0.15
+        },
+        {
+          "t": "and the film begins.",
+          "speed": 0.88,
+          "pause": 0.28,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "switch",
+          "at": 0.3
+        },
+        {
+          "type": "projector",
+          "at": 0.9,
+          "dur": 3
+        }
+      ]
+    },
+    {
+      "id": "s09_screen",
+      "visual": "uh_screen",
+      "text": "On screen… it's this cinema, flooded to the ceiling.",
+      "highlight": "flooded",
+      "plan": "The screen shows the same auditorium under water: teal light, floating seats, film grain flicker.",
+      "chunks": [
+        {
+          "t": "On screen...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "it's this cinema, flooded to the ceiling.",
+          "speed": 0.92,
+          "pause": 0.33,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "water",
+          "at": 0.5,
+          "dur": 3
+        },
+        {
+          "type": "crackle",
+          "at": 0,
+          "dur": 4
+        }
+      ]
+    },
+    {
+      "id": "s10_drip",
+      "visual": "uh_drip",
+      "text": "Somewhere in the dark, water starts to drip.",
+      "highlight": "drip",
+      "plan": "Dark close-up of the ceiling and armrest; drops fall through the projector beam, ripples on the floor.",
+      "chunks": [
+        {
+          "t": "Somewhere in the dark...",
+          "speed": 0.86,
+          "pause": 0.2,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "water starts to drip.",
+          "speed": 0.86,
+          "pause": 0.33,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": "highlight"
+        },
+        {
+          "type": "drip",
+          "at": "highlight+0.6"
+        },
+        {
+          "type": "drip",
+          "at": "highlight+1.1"
+        }
+      ]
+    },
+    {
+      "id": "s11_cold",
+      "visual": "uh_feet",
+      "text": "Something cold soaks through your shoes.",
+      "highlight": "cold",
+      "plan": "Low shot at the shoes: teal water rises around them; AnimatedCounter WATER LEVEL cm.",
+      "chunks": [
+        {
+          "t": "Something cold...",
+          "speed": 0.84,
+          "pause": 0.2,
+          "emo": "tremble:0.6",
+          "breath": true
+        },
+        {
+          "t": "soaks through your shoes.",
+          "speed": 0.88,
+          "pause": 0.33,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "water",
+          "at": 0.3,
+          "dur": 3
+        }
+      ]
+    },
+    {
+      "id": "s12_creak",
+      "visual": "uh_rows",
+      "text": "One by one, the empty seats around you creak.",
+      "highlight": "creak",
+      "plan": "Rows from behind: seats fold down one by one, wet silhouettes appear, dripping.",
+      "chunks": [
+        {
+          "t": "One by one...",
+          "speed": 0.86,
+          "pause": 0.2,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "the empty seats around you creak.",
+          "speed": 0.9,
+          "pause": 0.33,
+          "emo": "tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": "highlight-0.4"
+        },
+        {
+          "type": "creak",
+          "at": "highlight+0.3"
+        },
+        {
+          "type": "creak",
+          "at": "highlight+0.9"
+        }
+      ]
+    },
+    {
+      "id": "s13_hand",
+      "visual": "uh_hand",
+      "text": "A wet hand rests on your shoulder.",
+      "highlight": "hand",
+      "plan": "Close-up: protagonist face lit by the screen; a pale pruned hand with water weed lands on the shoulder.",
+      "chunks": [
+        {
+          "t": "A wet hand...",
+          "speed": 0.82,
+          "pause": 0.2,
+          "emo": "whisper:0.8+tremble:0.6",
+          "breath": true
+        },
+        {
+          "t": "rests on your shoulder.",
+          "speed": 0.84,
+          "pause": 0.38,
+          "emo": "whisper:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "squelch",
+          "at": "highlight"
+        },
+        {
+          "type": "drone_swell",
+          "at": 0,
+          "dur": 3
+        }
+      ]
+    },
+    {
+      "id": "s14_voice",
+      "visual": "uh_voice",
+      "text": "A voice whispers: let me show you to a better seat.",
+      "highlight": "better",
+      "plan": "Flashlight beam swings beside the face; voice waveform panel 'USHER?'.",
+      "chunks": [
+        {
+          "t": "A voice whispers...",
+          "speed": 0.9,
+          "pause": 0.2,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "let me show you to a better seat.",
+          "speed": 0.86,
+          "pause": 0.38,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "id": "s15_still",
+      "visual": "uh_still",
+      "text": "You stare at the screen and don't look down.",
+      "highlight": "don't",
+      "plan": "Protagonist from behind, frozen; water at ankle height glows teal; RuleChip 02 KEPT.",
+      "chunks": [
+        {
+          "t": "You stare at the screen...",
+          "speed": 0.88,
+          "pause": 0.15,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "and don't look down.",
+          "speed": 0.8,
+          "pause": 0.33,
+          "emo": "whisper:1.0+tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s16_lights",
+      "visual": "uh_lights",
+      "text": "The credits roll, and the lights come up.",
+      "highlight": "lights",
+      "plan": "Credits scroll on screen; warm house lights fade up; relief.",
+      "chunks": [
+        {
+          "t": "The credits roll...",
+          "speed": 0.9,
+          "pause": 0.15,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "and the lights come up.",
+          "speed": 0.9,
+          "pause": 0.28
+        }
+      ],
+      "sfx": [
+        {
+          "type": "switch",
+          "at": "highlight"
+        },
+        {
+          "type": "warm",
+          "at": "highlight"
+        }
+      ]
+    },
+    {
+      "id": "s17_empty",
+      "visual": "uh_empty",
+      "text": "Every other seat is empty… and bone dry.",
+      "highlight": "empty",
+      "plan": "Lit auditorium wide shot: dry red carpet, all seats up and empty — only M13 is occupied.",
+      "chunks": [
+        {
+          "t": "Every other seat is empty...",
+          "speed": 0.88,
+          "pause": 0.2,
+          "emo": "tremble:0.3"
+        },
+        {
+          "t": "and bone dry.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "id": "s18_lobby",
+      "visual": "uh_lobby",
+      "text": "In the lobby hangs a staff photo from 1952.",
+      "highlight": "photo",
+      "plan": "Lobby wall: framed sepia photo, TimelineHeader '1952 · BIJOU FLOOD'; camera pushes in.",
+      "chunks": [
+        {
+          "t": "In the lobby...",
+          "speed": 0.9,
+          "pause": 0.15
+        },
+        {
+          "t": "hangs a staff photo from nineteen fifty-two.",
+          "speed": 0.92,
+          "pause": 0.33,
+          "emo": "tremble:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rewind",
+          "at": 0.4
+        }
+      ]
+    },
+    {
+      "id": "s19_usher",
+      "visual": "uh_photo",
+      "text": "The usher is in it… soaking wet.",
+      "highlight": "wet",
+      "plan": "Inside the photo: the usher, drops running down the glass; callout 'USHER · DROWNED 1952'.",
+      "chunks": [
+        {
+          "t": "The usher is in it...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "soaking wet.",
+          "speed": 0.8,
+          "pause": 0.38,
+          "emo": "intense:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": "highlight"
+        },
+        {
+          "type": "sting",
+          "at": "highlight-0.1"
+        }
+      ]
+    },
+    {
+      "id": "s20_you",
+      "visual": "uh_you",
+      "text": "And standing beside him, in Row M… is you.",
+      "highlight": "you",
+      "plan": "Pan along the photo to a figure beside the usher — the protagonist's silhouette; red circle on the key word.",
+      "chunks": [
+        {
+          "t": "And standing beside him, in Row M...",
+          "speed": 0.86,
+          "pause": 0.28,
+          "emo": "whisper:0.7+tremble:0.6",
+          "breath": true
+        },
+        {
+          "t": "is you.",
+          "speed": 0.72,
+          "pause": 0.53,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "drone_swell",
+          "at": 0,
+          "dur": 3
+        }
+      ]
+    },
+    {
+      "id": "s21_seat",
+      "visual": "uh_end",
+      "text": "You never left your seat.",
+      "highlight": "seat",
+      "plan": "Back in the empty auditorium: M13 is wet, a ticket stub on it; projector flickers; end title THE DROWNED USHER / M-08 · STILL LOOSE; fade.",
+      "chunks": [
+        {
+          "t": "You never...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "left your seat.",
+          "speed": 0.76,
+          "pause": 1.8,
+          "emo": "whisper:0.8+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_end",
+          "at": 0.1
+        },
+        {
+          "type": "projector",
+          "at": 0.4,
+          "dur": 4
+        }
+      ]
+    }
+  ]
+}

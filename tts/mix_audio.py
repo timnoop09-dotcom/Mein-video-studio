@@ -268,6 +268,86 @@ def s_sizzle(d=1.6):
     return norm(fade(x, 0.002, 0.3), 1)
 
 
+def s_drip():
+    """single water drop: falling sine blip + tiny splash, roomy."""
+    d = 0.5
+    t = tt(d)
+    f0 = 1400 * np.exp(-t * 18) + 600
+    x = np.sin(2 * np.pi * np.cumsum(f0) / SR) * np.exp(-t * 40)
+    x += 0.25 * band(noise(d), 2000, 7000) * np.exp(-t * 60)
+    return norm(reverb(x, 1.2, 0.4), 1)
+
+
+def s_squelch():
+    d = 0.45
+    t = tt(d)
+    x = band(noise(d), 120, 900) * env(d, 0.02, 0.25)
+    bub = sum(np.sin(2 * np.pi * (300 + 140 * k) * t * (1 + 0.6 * t)) * np.exp(-((t - 0.05 * k) * 30) ** 2) for k in range(5))
+    return norm(x + 0.5 * bub, 1)
+
+
+def s_rain(d):
+    t = tt(d)
+    x = band(noise(d), 800, 9000) * 0.6 + band(noise(d), 200, 1200) * 0.4
+    for _ in range(int(d * 40)):
+        i = int(rng.uniform(0, len(t) - 400))
+        x[i:i + 300] += band(rng.standard_normal(300), 1500, 6000) * np.exp(-np.arange(300) / 60) * 2
+    return norm(fade(x, 0.4, 0.8), 1)
+
+
+def s_bulbs():
+    """marquee bulbs clicking on in a chase."""
+    d = 1.6
+    x = np.zeros(int(d * SR))
+    for k in range(12):
+        i = int((0.05 + k * 0.11) * SR)
+        c = band(rng.standard_normal(500), 1500, 6000) * np.exp(-np.arange(500) / 80)
+        x[i:i + 500] += c * (0.6 + 0.4 * (k % 2))
+    t = tt(d)
+    x += 0.15 * np.sin(2 * np.pi * 120 * t) * np.minimum(1, t / 1.2) * np.exp(-np.maximum(0, t - 1.2) * 4)
+    return norm(x, 1)
+
+
+def s_projector(d):
+    """film projector: 24 fps shutter clatter over a motor hum."""
+    t = tt(d)
+    hum = 0.4 * np.sin(2 * np.pi * 96 * t) + 0.2 * np.sin(2 * np.pi * 192 * t)
+    clat = band(noise(d), 1500, 6000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 24 * t))) ** 6
+    x = 0.4 * hum + 0.8 * clat
+    return norm(fade(x, 0.3, 0.5), 1)
+
+
+def s_water(d):
+    """rising water: gurgling low band with slow swells."""
+    t = tt(d)
+    x = band(noise(d), 150, 1400) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.6 * t) ** 2)
+    for _ in range(int(d * 6)):
+        i = int(rng.uniform(0, len(t) - 3000))
+        k = np.arange(3000) / SR
+        x[i:i + 3000] += 0.5 * np.sin(2 * np.pi * (220 + rng.uniform(0, 300)) * k * (1 + 3 * k)) * np.exp(-k * 25)
+    return norm(fade(x, 0.5, 0.6), 1)
+
+
+def s_crackle(d):
+    """old film optical-track crackle."""
+    x = band(noise(d), 2000, 8000) * 0.05
+    for _ in range(int(d * 25)):
+        i = int(rng.uniform(0, len(x) - 80))
+        x[i:i + 80] += rng.uniform(-1, 1) * np.exp(-np.arange(80) / 12)
+    return norm(fade(x, 0.2, 0.4), 1)
+
+
+def s_creak():
+    """old theatre seat hinge: jittery friction tone that bends."""
+    d = 0.7
+    t = tt(d)
+    f0 = 170 + 90 * np.sin(np.pi * t / d) + 25 * rng.standard_normal(len(t)).cumsum() / np.sqrt(len(t))
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    x = sum(np.sin(k * ph) / k for k in range(1, 9))
+    x *= (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 23 * t))) * np.sin(np.pi * t / d) ** 0.7
+    return norm(band(x, 150, 4000), 1)
+
+
 def s_drone_end():
     d = TOTAL - TIMING["scenes"][-1]["start"] / FPS + 0.5
     t = tt(d)
@@ -424,6 +504,10 @@ MAKERS = {
     "brush": lambda c: (s_brush(), 0.6), "birds": lambda c: (s_birds(), 0.5),
     "dust": lambda c: (s_dust(c.get("dur", 3)), 0.4),
     "sizzle": lambda c: (s_sizzle(), 0.45),
+    "drip": lambda c: (s_drip(), 0.45), "squelch": lambda c: (s_squelch(), 0.5),
+    "rain": lambda c: (s_rain(c.get("dur", 4)), 0.22), "bulbs": lambda c: (s_bulbs(), 0.35),
+    "projector": lambda c: (s_projector(c.get("dur", 3)), 0.16), "water": lambda c: (s_water(c.get("dur", 3)), 0.3),
+    "crackle": lambda c: (s_crackle(c.get("dur", 3)), 0.18), "creak": lambda c: (s_creak(), 0.45),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):

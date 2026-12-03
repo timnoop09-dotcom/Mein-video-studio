@@ -4,6 +4,7 @@ import { WheelScene } from "./WheelScene";
 import * as S from "./StoryScenes";
 import * as T from "./TwistScenes";
 import * as M from "./MothwifeScenes";
+import * as U from "./UsherScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -47,4 +48,24 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   mw_above: M.AboveScene,
   mw_twist: M.TwistMwScene,
   mw_real: M.RealScene,
+  // episode 3 · The Drowned Usher
+  uh_marquee: U.MarqueeScene,
+  uh_ticket: U.TicketScene,
+  uh_usher: U.UsherScene,
+  uh_rule1: U.Rule1UhScene,
+  uh_rule2: U.Rule2UhScene,
+  uh_film: U.FilmScene,
+  uh_screen: U.ScreenScene,
+  uh_drip: U.DripScene,
+  uh_feet: U.FeetScene,
+  uh_rows: U.RowsScene,
+  uh_hand: U.HandScene,
+  uh_voice: U.VoiceUhScene,
+  uh_still: U.StillUhScene,
+  uh_lights: U.LightsScene,
+  uh_empty: U.EmptyScene,
+  uh_lobby: U.LobbyScene,
+  uh_photo: U.PhotoScene,
+  uh_you: U.YouScene,
+  uh_end: U.EndUhScene,
 };

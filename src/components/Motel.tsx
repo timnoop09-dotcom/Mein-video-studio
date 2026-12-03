@@ -10,7 +10,7 @@ const letterOn = (f: number, i: number, flick: boolean) => {
   return r < 0.22 ? 0.08 : 1;
 };
 
-const NeonText: React.FC<{ text: string; x: number; y: number; size: number; color: string; on: number; flick?: boolean; seed?: number; spacing?: number }> = ({
+export const NeonText: React.FC<{ text: string; x: number; y: number; size: number; color: string; on: number; flick?: boolean; seed?: number; spacing?: number }> = ({
   text, x, y, size, color, on, flick = false, seed = 0, spacing = 0.68,
 }) => {
   const f = useCurrentFrame();
