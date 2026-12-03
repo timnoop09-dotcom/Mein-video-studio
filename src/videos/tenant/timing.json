@@ -1,10 +1,10 @@
 {
   "fps": 30,
-  "totalFrames": 2250,
+  "totalFrames": 2587,
   "wheel": {
     "spinStart": 15,
-    "spinEnd": 272,
-    "lockFrame": 281,
+    "spinEnd": 294,
+    "lockFrame": 303,
     "turns": 6,
     "winnerIndex": 4
   },
@@ -13,381 +13,381 @@
       "id": "s00_wheel_intro",
       "visual": "wheel",
       "start": 0,
-      "duration": 76,
-      "highlightFrame": 50,
+      "duration": 83,
+      "highlightFrame": 55,
       "chunks": [
         {
           "text": "The wheel turns... for the fifth time.",
           "start": 0.2,
-          "end": 2.243
+          "end": 2.476
         }
       ]
     },
     {
       "id": "s01_wheel_spin",
       "visual": "wheel",
-      "start": 76,
-      "duration": 123,
-      "highlightFrame": 103,
+      "start": 83,
+      "duration": 122,
+      "highlightFrame": 98,
       "chunks": [
         {
           "text": "Ten monsters... and one cage... holds only a mirror.",
           "start": 0.1,
-          "end": 3.78
+          "end": 3.729
         }
       ]
     },
     {
       "id": "s02_wheel_lock",
       "visual": "wheel",
-      "start": 199,
-      "duration": 99,
-      "highlightFrame": 82,
+      "start": 205,
+      "duration": 117,
+      "highlightFrame": 98,
       "chunks": [
         {
           "text": "Tonight...",
           "start": 0.57,
-          "end": 0.976
+          "end": 1.345
         },
         {
           "text": "it's the Pale Tenant.",
-          "start": 1.976,
-          "end": 3.033
+          "start": 2.345,
+          "end": 3.626
         }
       ]
     },
     {
       "id": "s02b_fried",
       "visual": "wheel",
-      "start": 298,
-      "duration": 67,
-      "highlightFrame": 32,
+      "start": 322,
+      "duration": 86,
+      "highlightFrame": 44,
       "chunks": [
         {
           "text": "You are...",
           "start": 0.05,
-          "end": 0.503
+          "end": 0.793
         },
         {
           "text": "fried.",
-          "start": 0.923,
-          "end": 1.329
+          "start": 1.213,
+          "end": 1.954
         }
       ]
     },
     {
       "id": "s03_city",
       "visual": "pt_city",
-      "start": 365,
-      "duration": 90,
-      "highlightFrame": 72,
+      "start": 408,
+      "duration": 113,
+      "highlightFrame": 89,
       "chunks": [
         {
           "text": "You rent a tiny flat in the city... for almost nothing.",
           "start": 0.1,
-          "end": 2.654
+          "end": 3.435
         }
       ]
     },
     {
       "id": "s04_landlord",
       "visual": "pt_landlord",
-      "start": 455,
-      "duration": 109,
-      "highlightFrame": 43,
+      "start": 521,
+      "duration": 143,
+      "highlightFrame": 59,
       "chunks": [
         {
           "text": "The landlord hands you the keys to 5B... without looking at you.",
           "start": 0.1,
-          "end": 3.316
+          "end": 4.435
         }
       ]
     },
     {
       "id": "s05_rule1",
       "visual": "pt_rule1",
-      "start": 564,
-      "duration": 113,
-      "highlightFrame": 32,
+      "start": 664,
+      "duration": 128,
+      "highlightFrame": 34,
       "chunks": [
         {
           "text": "Rule one: say goodnight out loud... before the lights go off.",
           "start": 0.1,
-          "end": 3.432
+          "end": 3.945
         }
       ]
     },
     {
       "id": "s06_rule2",
       "visual": "pt_rule2",
-      "start": 677,
-      "duration": 102,
-      "highlightFrame": 84,
+      "start": 792,
+      "duration": 123,
+      "highlightFrame": 102,
       "chunks": [
         {
           "text": "Rule two: if anything says it back... keep the lights off.",
           "start": 0.1,
-          "end": 2.991
+          "end": 3.709
         }
       ]
     },
     {
       "id": "s07_room",
       "visual": "pt_room",
-      "start": 779,
-      "duration": 102,
-      "highlightFrame": 83,
+      "start": 915,
+      "duration": 114,
+      "highlightFrame": 91,
       "chunks": [
         {
           "text": "The flat is bare...",
           "start": 0.1,
-          "end": 1.157
+          "end": 1.358
         },
         {
           "text": "except for one tall mirror.",
-          "start": 1.557,
-          "end": 2.996
+          "start": 1.758,
+          "end": 3.385
         }
       ]
     },
     {
       "id": "s08_goodnight",
       "visual": "pt_goodnight",
-      "start": 881,
-      "duration": 74,
-      "highlightFrame": 51,
+      "start": 1029,
+      "duration": 92,
+      "highlightFrame": 65,
       "chunks": [
         {
           "text": "At midnight...",
           "start": 0.1,
-          "end": 0.715
+          "end": 1.137
         },
         {
           "text": "you say goodnight.",
-          "start": 1.115,
-          "end": 2.056
+          "start": 1.537,
+          "end": 2.651
         }
       ]
     },
     {
       "id": "s09_back",
       "visual": "pt_back",
-      "start": 955,
-      "duration": 121,
-      "highlightFrame": 102,
+      "start": 1121,
+      "duration": 127,
+      "highlightFrame": 106,
       "chunks": [
         {
           "text": "From the dark...",
           "start": 0.52,
-          "end": 1.644
+          "end": 1.617
         },
         {
           "text": "something says it back.",
-          "start": 2.444,
-          "end": 3.579
+          "start": 2.417,
+          "end": 3.796
         }
       ]
     },
     {
       "id": "s10_slow",
       "visual": "pt_slow",
-      "start": 1076,
-      "duration": 100,
-      "highlightFrame": 80,
+      "start": 1248,
+      "duration": 115,
+      "highlightFrame": 93,
       "chunks": [
         {
           "text": "In the mirror... your reflection moves a second too late.",
           "start": 0.1,
-          "end": 2.921
+          "end": 3.433
         }
       ]
     },
     {
       "id": "s11_bed",
       "visual": "pt_bed",
-      "start": 1176,
-      "duration": 80,
-      "highlightFrame": 61,
+      "start": 1363,
+      "duration": 100,
+      "highlightFrame": 78,
       "chunks": [
         {
           "text": "Something sits down... on the end of your bed.",
           "start": 0.1,
-          "end": 2.225
+          "end": 2.868
         }
       ]
     },
     {
       "id": "s12_neck",
       "visual": "pt_neck",
-      "start": 1256,
-      "duration": 99,
-      "highlightFrame": 81,
+      "start": 1463,
+      "duration": 115,
+      "highlightFrame": 95,
       "chunks": [
         {
           "text": "Cold breath...",
           "start": 0.52,
-          "end": 1.17
+          "end": 1.501
         },
         {
           "text": "touches the back of your neck.",
-          "start": 1.57,
-          "end": 2.861
+          "start": 1.901,
+          "end": 3.394
         }
       ]
     },
     {
       "id": "s13_switch",
       "visual": "pt_switch",
-      "start": 1355,
-      "duration": 75,
-      "highlightFrame": 53,
+      "start": 1578,
+      "duration": 86,
+      "highlightFrame": 62,
       "chunks": [
         {
           "text": "Your fingers find... the light switch.",
           "start": 0.1,
-          "end": 2.085
+          "end": 2.468
         }
       ]
     },
     {
       "id": "s14_dont",
       "visual": "pt_dont",
-      "start": 1430,
-      "duration": 65,
-      "highlightFrame": 26,
+      "start": 1664,
+      "duration": 82,
+      "highlightFrame": 37,
       "chunks": [
         {
           "text": "You...",
           "start": 0.1,
-          "end": 0.367
+          "end": 0.688
         },
         {
           "text": "don't flip it.",
-          "start": 0.767,
-          "end": 1.452
+          "start": 1.088,
+          "end": 2.05
         }
       ]
     },
     {
       "id": "s15_alike",
       "visual": "pt_alike",
-      "start": 1495,
-      "duration": 88,
-      "highlightFrame": 57,
+      "start": 1746,
+      "duration": 103,
+      "highlightFrame": 67,
       "chunks": [
         {
           "text": "It whispers...",
           "start": 0.1,
-          "end": 0.82
+          "end": 1.071
         },
         {
           "text": "we look so alike now.",
-          "start": 1.22,
-          "end": 2.346
+          "start": 1.471,
+          "end": 2.85
         }
       ]
     },
     {
       "id": "s16_morning",
       "visual": "pt_morning",
-      "start": 1583,
-      "duration": 100,
-      "highlightFrame": 79,
+      "start": 1849,
+      "duration": 109,
+      "highlightFrame": 87,
       "chunks": [
         {
           "text": "Morning comes...",
           "start": 0.2,
-          "end": 1.164
+          "end": 1.268
         },
         {
           "text": "and the flat is empty.",
-          "start": 1.664,
-          "end": 2.929
+          "start": 1.768,
+          "end": 3.238
         }
       ]
     },
     {
       "id": "s17_leave",
       "visual": "pt_leave",
-      "start": 1683,
-      "duration": 80,
-      "highlightFrame": 62,
+      "start": 1958,
+      "duration": 95,
+      "highlightFrame": 74,
       "chunks": [
         {
           "text": "You grab your suitcase... and leave for good.",
           "start": 0.1,
-          "end": 2.271
+          "end": 2.761
         }
       ]
     },
     {
       "id": "s18_up",
       "visual": "pt_up",
-      "start": 1763,
-      "duration": 87,
-      "highlightFrame": 60,
+      "start": 2053,
+      "duration": 103,
+      "highlightFrame": 81,
       "chunks": [
         {
           "text": "On the street... you look up at window 5B.",
           "start": 0.1,
-          "end": 2.41
+          "end": 2.947
         }
       ]
     },
     {
       "id": "s19_wave",
       "visual": "pt_wave",
-      "start": 1850,
-      "duration": 124,
-      "highlightFrame": 84,
+      "start": 2156,
+      "duration": 132,
+      "highlightFrame": 88,
       "chunks": [
         {
           "text": "Someone in the window...",
           "start": 0.52,
-          "end": 1.727
+          "end": 1.896
         },
         {
           "text": "waves goodbye.",
-          "start": 2.627,
-          "end": 3.649
+          "start": 2.796,
+          "end": 3.891
         }
       ]
     },
     {
       "id": "s20_face",
       "visual": "pt_face",
-      "start": 1974,
-      "duration": 104,
-      "highlightFrame": 72,
+      "start": 2288,
+      "duration": 119,
+      "highlightFrame": 85,
       "chunks": [
         {
           "text": "It's wearing...",
           "start": 0.3,
-          "end": 0.927
+          "end": 1.201
         },
         {
           "text": "your face.",
-          "start": 2.027,
-          "end": 2.654
+          "start": 2.301,
+          "end": 3.165
         }
       ]
     },
     {
       "id": "s21_end",
       "visual": "pt_end",
-      "start": 2078,
-      "duration": 172,
-      "highlightFrame": 99,
+      "start": 2407,
+      "duration": 180,
+      "highlightFrame": 104,
       "chunks": [
         {
           "text": "And in the shop window beside you...",
           "start": 0.1,
-          "end": 1.841
+          "end": 1.998
         },
         {
           "text": "you have no reflection.",
-          "start": 2.441,
-          "end": 3.73
+          "start": 2.598,
+          "end": 4.002
         }
       ]
     }

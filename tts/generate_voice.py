@@ -1,11 +1,11 @@
 """Audio-first step 1: synthesize every sentence locally and derive frame-exact scene timing for Remotion.
 
 Engine (script.json voice.engine):
+  "kokoro" (default) -- Kokoro ONNX (local tts/models), CLAUDE.md narrator am_michael at speed 0.95
   "edge"             -- edge-tts, fixed narrator en-US-AndrewMultilingualNeural (rate -5%, pitch -2Hz) with exact
                         word boundaries; also writes public/audio/<ep>/voiceover.mp3 (CLAUDE.md default)
   "piper" -- Piper VITS with the pre-installed voices/en_US-ryan-medium.onnx (onnxruntime + espeak-ng
                         phonemes; nothing is downloaded)
-  "kokoro"           -- legacy Kokoro ONNX blend
 
 Output:
   public/audio/voice.wav   -- full narration track (24 kHz mono)
@@ -27,7 +27,7 @@ AUDIO.mkdir(parents=True, exist_ok=True)
 SCRIPT = json.loads((DATA / "script.json").read_text())
 FPS = SCRIPT["fps"]
 VCFG = SCRIPT["voice"]
-ENGINE = VCFG.get("engine", "edge")
+ENGINE = VCFG.get("engine", "kokoro")
 WORDS = None  # engines that report word timing set synth_words
 SPEED_SCALE = VCFG.get("speedScale", 1.0)
 LANG = VCFG.get("lang", "en-us")
@@ -246,7 +246,8 @@ def norm_word(w: str) -> str:
     return re.sub(r"[^a-z']", "", w.lower())
 
 
-NATURAL = ENGINE in ("piper", "edge") and VCFG.get("natural", True)
+NATURAL = VCFG.get("natural", ENGINE in ("piper", "edge"))
+FIXED_SPEED = VCFG.get("fixedSpeed")  # one constant narrator speed (e.g. Kokoro am_michael 0.95)
 
 
 def merge_phrases(chunks: list) -> list:
@@ -290,7 +291,10 @@ for scene in SCRIPT["scenes"]:
     hl = norm_word(scene["highlight"])
     chunks = merge_phrases(scene["chunks"]) if NATURAL else scene["chunks"]
     for ci, ch in enumerate(chunks):
-        spd = round(natural_speed(ch["speed"]) if NATURAL else ch["speed"] * SPEED_SCALE, 3)
+        if FIXED_SPEED:
+            spd = float(FIXED_SPEED)
+        else:
+            spd = round(natural_speed(ch["speed"]) if NATURAL else ch["speed"] * SPEED_SCALE, 3)
         key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{spd}_{ch['t']}".lower())[:120]
         if ENGINE == "piper":
             key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{INF['noise_scale']}_{INF['noise_w']}_{spd}_{ch['t']}".lower())[:140]
@@ -363,7 +367,9 @@ for scene in SCRIPT["scenes"]:
 
 voice = np.concatenate(voice_parts)
 sf.write(AUDIO / "voice.wav", voice, SR)
-if ENGINE == "edge":
+if ENGINE in ("edge", "kokoro"):
+    import subprocess
+
     # the narration master the timing is synced to
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(AUDIO / "voice.wav"), "-c:a", "libmp3lame", "-b:a", "192k",
                     str(AUDIO / "voiceover.mp3")], check=True)

@@ -1,10 +1,10 @@
 {
   "fps": 30,
-  "totalFrames": 2084,
+  "totalFrames": 2362,
   "wheel": {
     "spinStart": 15,
-    "spinEnd": 261,
-    "lockFrame": 270,
+    "spinEnd": 288,
+    "lockFrame": 297,
     "turns": 6,
     "winnerIndex": 5
   },
@@ -13,366 +13,366 @@
       "id": "s00_wheel_intro",
       "visual": "wheel",
       "start": 0,
-      "duration": 78,
-      "highlightFrame": 50,
+      "duration": 84,
+      "highlightFrame": 56,
       "chunks": [
         {
           "text": "The wheel turns... for the sixth time.",
           "start": 0.2,
-          "end": 2.301
+          "end": 2.503
         }
       ]
     },
     {
       "id": "s01_wheel_spin",
       "visual": "wheel",
-      "start": 78,
-      "duration": 110,
-      "highlightFrame": 88,
+      "start": 84,
+      "duration": 112,
+      "highlightFrame": 90,
       "chunks": [
         {
           "text": "Ten monsters... and one cage... is full of roots.",
           "start": 0.1,
-          "end": 3.351
+          "end": 3.394
         }
       ]
     },
     {
       "id": "s02_wheel_lock",
       "visual": "wheel",
-      "start": 188,
-      "duration": 96,
-      "highlightFrame": 82,
+      "start": 196,
+      "duration": 117,
+      "highlightFrame": 101,
       "chunks": [
         {
           "text": "Tonight...",
           "start": 0.57,
-          "end": 0.976
+          "end": 1.345
         },
         {
           "text": "it's the Gullet Tree.",
-          "start": 1.976,
-          "end": 2.94
+          "start": 2.345,
+          "end": 3.645
         }
       ]
     },
     {
       "id": "s02b_fried",
       "visual": "wheel",
-      "start": 284,
-      "duration": 67,
-      "highlightFrame": 32,
+      "start": 313,
+      "duration": 86,
+      "highlightFrame": 44,
       "chunks": [
         {
           "text": "You are...",
           "start": 0.05,
-          "end": 0.503
+          "end": 0.793
         },
         {
           "text": "fried.",
-          "start": 0.923,
-          "end": 1.329
+          "start": 1.213,
+          "end": 1.954
         }
       ]
     },
     {
       "id": "s03_village",
       "visual": "gt_village",
-      "start": 351,
-      "duration": 98,
-      "highlightFrame": 81,
+      "start": 399,
+      "duration": 110,
+      "highlightFrame": 91,
       "chunks": [
         {
           "text": "Your hike ends in a village... that isn't on any map.",
           "start": 0.1,
-          "end": 2.921
+          "end": 3.329
         }
       ]
     },
     {
       "id": "s04_elder",
       "visual": "gt_elder",
-      "start": 449,
-      "duration": 106,
-      "highlightFrame": 71,
+      "start": 509,
+      "duration": 111,
+      "highlightFrame": 72,
       "chunks": [
         {
           "text": "An old woman points... at the hollow oak on the hill.",
           "start": 0.1,
-          "end": 3.188
+          "end": 3.385
         }
       ]
     },
     {
       "id": "s05_rule1",
       "visual": "gt_rule1",
-      "start": 555,
-      "duration": 100,
-      "highlightFrame": 56,
+      "start": 620,
+      "duration": 110,
+      "highlightFrame": 59,
       "chunks": [
         {
           "text": "Rule one: never stand in its shadow... after sunset.",
           "start": 0.1,
-          "end": 3.002
+          "end": 3.334
         }
       ]
     },
     {
       "id": "s06_rule2",
       "visual": "gt_rule2",
-      "start": 655,
-      "duration": 100,
-      "highlightFrame": 73,
+      "start": 730,
+      "duration": 107,
+      "highlightFrame": 81,
       "chunks": [
         {
           "text": "Rule two: if it calls your name... stay silent.",
           "start": 0.1,
-          "end": 2.886
+          "end": 3.119
         }
       ]
     },
     {
       "id": "s07_wind",
       "visual": "gt_wind",
-      "start": 755,
-      "duration": 100,
-      "highlightFrame": 82,
+      "start": 837,
+      "duration": 122,
+      "highlightFrame": 102,
       "chunks": [
         {
           "text": "That night... the branches move...",
           "start": 0.1,
-          "end": 1.574
+          "end": 2.07
         },
         {
           "text": "without any wind.",
-          "start": 2.024,
-          "end": 2.942
+          "start": 2.52,
+          "end": 3.675
         }
       ]
     },
     {
       "id": "s08_lanterns",
       "visual": "gt_lanterns",
-      "start": 855,
-      "duration": 90,
-      "highlightFrame": 71,
+      "start": 959,
+      "duration": 102,
+      "highlightFrame": 81,
       "chunks": [
         {
           "text": "One by one... the village lanterns go out.",
           "start": 0.1,
-          "end": 2.608
+          "end": 3.006
         }
       ]
     },
     {
       "id": "s09_roots",
       "visual": "gt_roots",
-      "start": 945,
-      "duration": 96,
-      "highlightFrame": 73,
+      "start": 1061,
+      "duration": 108,
+      "highlightFrame": 81,
       "chunks": [
         {
           "text": "Roots crawl between the houses... like fingers.",
           "start": 0.1,
-          "end": 2.805
+          "end": 3.186
         }
       ]
     },
     {
       "id": "s10_call",
       "visual": "gt_call",
-      "start": 1041,
-      "duration": 60,
-      "highlightFrame": 39,
+      "start": 1169,
+      "duration": 79,
+      "highlightFrame": 56,
       "chunks": [
         {
           "text": "Then the tree... calls your name.",
           "start": 0.1,
-          "end": 1.493
+          "end": 2.144
         }
       ]
     },
     {
       "id": "s11_mother",
       "visual": "gt_mother",
-      "start": 1101,
-      "duration": 73,
-      "highlightFrame": 36,
+      "start": 1248,
+      "duration": 80,
+      "highlightFrame": 37,
       "chunks": [
         {
           "text": "It uses... your mother's voice.",
           "start": 0.1,
-          "end": 1.876
+          "end": 2.115
         }
       ]
     },
     {
       "id": "s12_bite",
       "visual": "gt_bite",
-      "start": 1174,
-      "duration": 71,
-      "highlightFrame": 47,
+      "start": 1328,
+      "duration": 89,
+      "highlightFrame": 63,
       "chunks": [
         {
           "text": "You bite your tongue... until it bleeds.",
           "start": 0.1,
-          "end": 1.876
+          "end": 2.475
         }
       ]
     },
     {
       "id": "s13_throat",
       "visual": "gt_throat",
-      "start": 1245,
-      "duration": 100,
-      "highlightFrame": 78,
+      "start": 1417,
+      "duration": 114,
+      "highlightFrame": 87,
       "chunks": [
         {
           "text": "The hollow opens wider...",
           "start": 0.1,
-          "end": 1.586
+          "end": 1.805
         },
         {
           "text": "like a throat.",
-          "start": 2.086,
-          "end": 2.844
+          "start": 2.305,
+          "end": 3.316
         }
       ]
     },
     {
       "id": "s14_answer",
       "visual": "gt_answer",
-      "start": 1345,
-      "duration": 100,
-      "highlightFrame": 77,
+      "start": 1531,
+      "duration": 114,
+      "highlightFrame": 87,
       "chunks": [
         {
           "text": "Behind you...",
           "start": 0.52,
-          "end": 1.182
+          "end": 1.534
         },
         {
           "text": "a villager answers.",
-          "start": 1.682,
-          "end": 2.878
+          "start": 2.034,
+          "end": 3.345
         }
       ]
     },
     {
       "id": "s15_whole",
       "visual": "gt_whole",
-      "start": 1445,
-      "duration": 78,
-      "highlightFrame": 52,
+      "start": 1645,
+      "duration": 82,
+      "highlightFrame": 54,
       "chunks": [
         {
           "text": "And the tree... swallows him whole.",
           "start": 0.1,
-          "end": 2.016
+          "end": 2.124
         }
       ]
     },
     {
       "id": "s16_dawn",
       "visual": "gt_dawn",
-      "start": 1523,
-      "duration": 81,
-      "highlightFrame": 62,
+      "start": 1727,
+      "duration": 98,
+      "highlightFrame": 78,
       "chunks": [
         {
           "text": "At dawn...",
           "start": 0.2,
-          "end": 0.676
+          "end": 1.091
         },
         {
           "text": "you leave the valley alone.",
-          "start": 1.076,
-          "end": 2.307
+          "start": 1.491,
+          "end": 2.861
         }
       ]
     },
     {
       "id": "s17_back",
       "visual": "gt_back",
-      "start": 1604,
-      "duration": 73,
-      "highlightFrame": 36,
+      "start": 1825,
+      "duration": 89,
+      "highlightFrame": 45,
       "chunks": [
         {
           "text": "The morning sun... is warm on your back.",
           "start": 0.1,
-          "end": 2.027
+          "end": 2.577
         }
       ]
     },
     {
       "id": "s18_down",
       "visual": "gt_down",
-      "start": 1677,
-      "duration": 71,
-      "highlightFrame": 39,
+      "start": 1914,
+      "duration": 82,
+      "highlightFrame": 46,
       "chunks": [
         {
           "text": "But when you look down...",
           "start": 0.52,
-          "end": 1.472
+          "end": 1.839
         }
       ]
     },
     {
       "id": "s19_shadow",
       "visual": "gt_shadow",
-      "start": 1748,
-      "duration": 78,
-      "highlightFrame": 47,
+      "start": 1996,
+      "duration": 89,
+      "highlightFrame": 53,
       "chunks": [
         {
           "text": "You have...",
           "start": 0.1,
-          "end": 0.669
+          "end": 0.929
         },
         {
           "text": "no shadow.",
-          "start": 1.069,
-          "end": 1.916
+          "start": 1.329,
+          "end": 2.272
         }
       ]
     },
     {
       "id": "s20_under",
       "visual": "gt_under",
-      "start": 1826,
-      "duration": 112,
-      "highlightFrame": 84,
+      "start": 2085,
+      "duration": 115,
+      "highlightFrame": 86,
       "chunks": [
         {
           "text": "It's still standing...",
           "start": 0.3,
-          "end": 1.635
+          "end": 1.504
         },
         {
           "text": "under the tree.",
-          "start": 2.235,
-          "end": 3.036
+          "start": 2.104,
+          "end": 3.132
         }
       ]
     },
     {
       "id": "s21_end",
       "visual": "gt_end",
-      "start": 1938,
-      "duration": 146,
-      "highlightFrame": 79,
+      "start": 2200,
+      "duration": 162,
+      "highlightFrame": 94,
       "chunks": [
         {
           "text": "And tonight...",
           "start": 0.1,
-          "end": 0.739
+          "end": 1.027
         },
         {
           "text": "it will answer to your name.",
-          "start": 1.539,
-          "end": 2.85
+          "start": 1.827,
+          "end": 3.385
         }
       ]
     }
