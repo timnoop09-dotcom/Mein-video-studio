@@ -8,13 +8,15 @@
     "name": "ryan",
     "model": "voices/en_US-ryan-medium.onnx",
     "lang": "en-us",
-    "speedScale": 0.98,
-    "pitch": 0.94,
+    "speedScale": 1.0,
+    "pitch": 1.0,
     "inference": {
-      "noise_scale": 0.62,
-      "noise_w": 0.7
+      "noise_scale": 0.667,
+      "noise_w": 0.8
     },
-    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words",
+    "natural": true,
+    "room": "light"
   },
   "wheel": {
     "winnerIndex": 4,

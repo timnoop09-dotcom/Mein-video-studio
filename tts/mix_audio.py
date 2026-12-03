@@ -604,10 +604,13 @@ PITCH = SCRIPT["voice"].get("pitch", 1.0)  # <1 = deeper; tempo is restored so t
 # narrator chain: deep + dark (chest up, less glare), gentle compression so surges stay big, longer dark room
 pre = (
     f"[0:a]asetrate={int(VSR * PITCH)},aresample={VSR},atempo={1 / PITCH:.4f},"
-    "aresample=48000,highpass=f=50,equalizer=f=120:t=q:w=1:g=3.5,"
+    "aresample=48000,highpass=f=50,"
+    + ("equalizer=f=120:t=q:w=1:g=1.5," if SCRIPT["voice"].get("room") == "light" else "equalizer=f=120:t=q:w=1:g=3.5,")
+    + 
     "equalizer=f=2800:t=q:w=1.2:g=1.2,equalizer=f=420:t=q:w=1:g=-2,highshelf=f=7500:g=-3,"
     "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160:makeup=1.6,"
-    "aecho=0.8:0.55:45|95|170:0.17|0.11|0.06,volume=1.25,asplit=2[v][vsc];"
+    + ("aecho=0.8:0.6:38|80:0.07|0.035," if SCRIPT["voice"].get("room") == "light" else "aecho=0.8:0.55:45|95|170:0.17|0.11|0.06,")
+    + "volume=1.25,asplit=2[v][vsc];"
     "[1:a]volume=0.5,lowpass=f=9000[b];"
     "[b][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=400[bd];"
     "[v][bd]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.89"

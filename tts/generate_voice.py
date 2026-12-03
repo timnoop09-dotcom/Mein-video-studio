@@ -160,7 +160,22 @@ def breath(ref_rms: float, d=0.42) -> np.ndarray:
     return (b * (ref_rms * 0.22) / rms(b)).astype(np.float32)
 
 
+def emo_soft(x, amount=1.0):
+    """natural whisper-ish delivery: quieter and a little less chest, no synthetic noise"""
+    return fft_band(x, 90 + 60 * amount) * (1 - 0.3 * amount)
+
+
 def perform(audio: np.ndarray, ch: dict) -> np.ndarray:
+    if NATURAL:
+        # Piper already carries real prosody; only shape loudness so it never sounds processed
+        for tag in ch.get("emo", "").split("+"):
+            name, _, amt = tag.partition(":")
+            a = float(amt) if amt else 1.0
+            if name == "whisper":
+                audio = emo_soft(audio, a)
+            elif name == "intense":
+                audio = audio * (1 + 0.25 * a)
+        return audio.astype(np.float32)
     for tag in ch.get("emo", "").split("+"):
         name, _, amt = tag.partition(":")
         a = float(amt) if amt else 1.0
@@ -177,6 +192,34 @@ def norm_word(w: str) -> str:
     return re.sub(r"[^a-z']", "", w.lower())
 
 
+NATURAL = ENGINE == "piper" and VCFG.get("natural", True)
+
+
+def merge_phrases(chunks: list) -> list:
+    """Piper sounds most human on whole phrases: join chunks separated by short pauses,
+    keep the long dramatic pauses as real breaks."""
+    out = []
+    for ch in chunks:
+        if out and out[-1]["pause"] < 0.36 and not ch.get("breath"):
+            prev = out[-1]
+            prev["t"] = prev["t"] + " " + ch["t"]
+            prev["speeds"].append(ch["speed"])
+            prev["pause"] = ch.get("pause", 0.3)
+            emos = [e for e in (prev.get("emo", ""), ch.get("emo", "")) if e]
+            prev["emo"] = max(emos, key=lambda e: ("whisper" in e, e)) if emos else ""
+        else:
+            out.append({**ch, "pause": ch.get("pause", 0.3), "speeds": [ch["speed"]]})
+    for ph in out:
+        ph["speed"] = sum(ph["speeds"]) / len(ph["speeds"])
+    return out
+
+
+def natural_speed(speed: float) -> float:
+    """compress the script's dramatic speed range: VITS gets robotic when stretched hard"""
+    ls = min(1.16, max(0.98, 1.0 + (0.86 - speed) * 0.8)) / SPEED_SCALE
+    return 1.0 / ls
+
+
 cache_dir = ROOT / "tts/cache"
 cache_dir.mkdir(exist_ok=True)
 
@@ -191,8 +234,9 @@ for scene in SCRIPT["scenes"]:
     chunks_out = []
     highlight_at = None
     hl = norm_word(scene["highlight"])
-    for ci, ch in enumerate(scene["chunks"]):
-        spd = round(ch["speed"] * SPEED_SCALE, 3)
+    chunks = merge_phrases(scene["chunks"]) if NATURAL else scene["chunks"]
+    for ci, ch in enumerate(chunks):
+        spd = round(natural_speed(ch["speed"]) if NATURAL else ch["speed"] * SPEED_SCALE, 3)
         key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{spd}_{ch['t']}".lower())[:120]
         if ENGINE == "piper":
             key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{INF['noise_scale']}_{INF['noise_w']}_{spd}_{ch['t']}".lower())[:140]

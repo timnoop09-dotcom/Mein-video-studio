@@ -1,10 +1,10 @@
 {
   "fps": 30,
-  "totalFrames": 2444,
+  "totalFrames": 2176,
   "wheel": {
     "spinStart": 15,
-    "spinEnd": 273,
-    "lockFrame": 282,
+    "spinEnd": 259,
+    "lockFrame": 268,
     "turns": 6,
     "winnerIndex": 0
   },
@@ -13,365 +13,290 @@
       "id": "s00_wheel_intro",
       "visual": "wheel",
       "start": 0,
-      "duration": 82,
-      "highlightFrame": 58,
+      "duration": 74,
+      "highlightFrame": 47,
       "chunks": [
         {
-          "text": "The wheel turns...",
+          "text": "The wheel turns... for the ninth time.",
           "start": 0.2,
-          "end": 1.175
-        },
-        {
-          "text": "for the ninth time.",
-          "start": 1.425,
-          "end": 2.435
+          "end": 2.162
         }
       ]
     },
     {
       "id": "s01_wheel_spin",
       "visual": "wheel",
-      "start": 82,
-      "duration": 113,
-      "highlightFrame": 91,
+      "start": 74,
+      "duration": 108,
+      "highlightFrame": 83,
       "chunks": [
         {
-          "text": "Ten monsters...",
+          "text": "Ten monsters... and one cage... is singing.",
           "start": 0.1,
-          "end": 1.145
-        },
-        {
-          "text": "and one cage...",
-          "start": 1.475,
-          "end": 2.427
-        },
-        {
-          "text": "is singing.",
-          "start": 2.657,
-          "end": 3.354
+          "end": 3.211
         }
       ]
     },
     {
       "id": "s02_wheel_lock",
       "visual": "wheel",
-      "start": 195,
-      "duration": 105,
-      "highlightFrame": 87,
+      "start": 182,
+      "duration": 103,
+      "highlightFrame": 86,
       "chunks": [
         {
           "text": "Tonight...",
           "start": 0.57,
-          "end": 0.918
+          "end": 0.976
         },
         {
           "text": "it's the Salt Choir.",
-          "start": 1.918,
-          "end": 3.253
+          "start": 1.976,
+          "end": 3.184
         }
       ]
     },
     {
       "id": "s02b_fried",
       "visual": "wheel",
-      "start": 300,
-      "duration": 59,
-      "highlightFrame": 26,
+      "start": 285,
+      "duration": 67,
+      "highlightFrame": 32,
       "chunks": [
         {
           "text": "You are...",
           "start": 0.05,
-          "end": 0.352
+          "end": 0.503
         },
         {
           "text": "fried.",
-          "start": 0.772,
-          "end": 1.08
+          "start": 0.923,
+          "end": 1.329
         }
       ]
     },
     {
       "id": "s03_coast",
       "visual": "ch_coast",
-      "start": 359,
-      "duration": 102,
-      "highlightFrame": 84,
+      "start": 352,
+      "duration": 77,
+      "highlightFrame": 61,
       "chunks": [
         {
-          "text": "You rent a cottage on a cliff...",
+          "text": "You rent a cottage on a cliff... above the sea.",
           "start": 0.1,
-          "end": 1.656
-        },
-        {
-          "text": "above the sea.",
-          "start": 1.856,
-          "end": 3.086
+          "end": 2.225
         }
       ]
     },
     {
       "id": "s04_chapel",
       "visual": "ch_chapel",
-      "start": 461,
-      "duration": 108,
-      "highlightFrame": 82,
+      "start": 429,
+      "duration": 90,
+      "highlightFrame": 67,
       "chunks": [
         {
-          "text": "Below it stands a chapel...",
+          "text": "Below it stands a chapel... with no doors.",
           "start": 0.1,
-          "end": 1.54
-        },
-        {
-          "text": "with no doors.",
-          "start": 1.84,
-          "end": 3.14
+          "end": 2.55
         }
       ]
     },
     {
       "id": "s05_rule1",
       "visual": "ch_rule1",
-      "start": 569,
-      "duration": 115,
-      "highlightFrame": 89,
+      "start": 519,
+      "duration": 102,
+      "highlightFrame": 76,
       "chunks": [
         {
-          "text": "Rule one:",
+          "text": "Rule one: keep the salt line at your door... unbroken.",
           "start": 0.1,
-          "end": 0.714
-        },
-        {
-          "text": "keep the salt line at your door...",
-          "start": 0.974,
-          "end": 2.483
-        },
-        {
-          "text": "unbroken.",
-          "start": 2.683,
-          "end": 3.473
+          "end": 3.061
         }
       ]
     },
     {
       "id": "s06_rule2",
       "visual": "ch_rule2",
-      "start": 684,
-      "duration": 136,
-      "highlightFrame": 113,
+      "start": 621,
+      "duration": 106,
+      "highlightFrame": 83,
       "chunks": [
         {
-          "text": "Rule two:",
+          "text": "Rule two: when the choir sings... never sing along.",
           "start": 0.1,
-          "end": 0.855
-        },
-        {
-          "text": "when the choir sings...",
-          "start": 1.115,
-          "end": 2.554
-        },
-        {
-          "text": "never sing along.",
-          "start": 2.854,
-          "end": 4.067
+          "end": 3.084
         }
       ]
     },
     {
       "id": "s07_midnight",
       "visual": "ch_midnight",
-      "start": 820,
-      "duration": 83,
-      "highlightFrame": 44,
+      "start": 727,
+      "duration": 84,
+      "highlightFrame": 47,
       "chunks": [
         {
           "text": "At midnight...",
           "start": 0.1,
-          "end": 0.715
+          "end": 0.866
         },
         {
           "text": "the singing begins.",
-          "start": 1.115,
-          "end": 2.369
+          "start": 1.266,
+          "end": 2.392
         }
       ]
     },
     {
       "id": "s08_voices",
       "visual": "ch_voices",
-      "start": 903,
-      "duration": 109,
-      "highlightFrame": 87,
+      "start": 811,
+      "duration": 88,
+      "highlightFrame": 67,
       "chunks": [
         {
-          "text": "Dozens of voices...",
+          "text": "Dozens of voices... rising from the water.",
           "start": 0.1,
-          "end": 1.435
-        },
-        {
-          "text": "rising from the water.",
-          "start": 1.735,
-          "end": 3.233
+          "end": 2.55
         }
       ]
     },
     {
       "id": "s09_figures",
       "visual": "ch_figures",
-      "start": 1012,
-      "duration": 120,
-      "highlightFrame": 97,
+      "start": 899,
+      "duration": 100,
+      "highlightFrame": 78,
       "chunks": [
         {
-          "text": "Pale figures walk out of the waves...",
+          "text": "Pale figures walk out of the waves... in white robes.",
           "start": 0.1,
-          "end": 2.246
-        },
-        {
-          "text": "in white robes.",
-          "start": 2.496,
-          "end": 3.587
+          "end": 2.933
         }
       ]
     },
     {
       "id": "s10_hum",
       "visual": "ch_hum",
-      "start": 1132,
-      "duration": 115,
-      "highlightFrame": 96,
+      "start": 999,
+      "duration": 105,
+      "highlightFrame": 87,
       "chunks": [
         {
           "text": "The melody is so beautiful...",
           "start": 0.1,
-          "end": 1.853
+          "end": 1.656
         },
         {
           "text": "you start to hum.",
-          "start": 2.303,
-          "end": 3.383
+          "start": 2.106,
+          "end": 3.046
         }
       ]
     },
     {
       "id": "s11_cover",
       "visual": "ch_cover",
-      "start": 1247,
-      "duration": 88,
-      "highlightFrame": 67,
+      "start": 1104,
+      "duration": 75,
+      "highlightFrame": 55,
       "chunks": [
         {
-          "text": "You clamp your mouth shut...",
+          "text": "You clamp your mouth shut... just in time.",
           "start": 0.1,
-          "end": 1.331
-        },
-        {
-          "text": "just in time.",
-          "start": 1.581,
-          "end": 2.475
+          "end": 2.062
         }
       ]
     },
     {
       "id": "s12_wind",
       "visual": "ch_wind",
-      "start": 1335,
-      "duration": 87,
-      "highlightFrame": 65,
+      "start": 1179,
+      "duration": 73,
+      "highlightFrame": 51,
       "chunks": [
         {
-          "text": "Then the wind...",
+          "text": "Then the wind... blows across your doorstep.",
           "start": 0.1,
-          "end": 0.727
-        },
-        {
-          "text": "blows across your doorstep.",
-          "start": 1.027,
-          "end": 2.564
+          "end": 2.068
         }
       ]
     },
     {
       "id": "s13_gap",
       "visual": "ch_gap",
-      "start": 1422,
-      "duration": 107,
-      "highlightFrame": 29,
+      "start": 1252,
+      "duration": 96,
+      "highlightFrame": 26,
       "chunks": [
         {
           "text": "A single gap...",
           "start": 0.1,
-          "end": 1.204
+          "end": 1.078
         },
         {
           "text": "opens in the salt line.",
-          "start": 1.604,
-          "end": 3.102
+          "start": 1.478,
+          "end": 2.767
         }
       ]
     },
     {
       "id": "s14_steps",
       "visual": "ch_steps",
-      "start": 1529,
-      "duration": 110,
-      "highlightFrame": 81,
+      "start": 1348,
+      "duration": 86,
+      "highlightFrame": 58,
       "chunks": [
         {
-          "text": "Wet footsteps...",
+          "text": "Wet footsteps... stop right outside.",
           "start": 0.1,
-          "end": 1.307
-        },
-        {
-          "text": "stop right outside.",
-          "start": 1.607,
-          "end": 3.175
+          "end": 2.376
         }
       ]
     },
     {
       "id": "s15_silence",
       "visual": "ch_silence",
-      "start": 1639,
-      "duration": 117,
-      "highlightFrame": 90,
+      "start": 1434,
+      "duration": 112,
+      "highlightFrame": 87,
       "chunks": [
         {
           "text": "Then...",
           "start": 0.52,
-          "end": 0.717
+          "end": 0.764
         },
         {
           "text": "silence, until morning.",
-          "start": 1.717,
-          "end": 3.436
+          "start": 1.764,
+          "end": 3.296
         }
       ]
     },
     {
       "id": "s16_record",
       "visual": "ch_record",
-      "start": 1756,
-      "duration": 94,
-      "highlightFrame": 54,
+      "start": 1546,
+      "duration": 82,
+      "highlightFrame": 42,
       "chunks": [
         {
-          "text": "At dawn...",
+          "text": "At dawn... you play back the recording on your phone.",
           "start": 0.1,
-          "end": 0.588
-        },
-        {
-          "text": "you play back the recording on your phone.",
-          "start": 0.888,
-          "end": 2.78
+          "end": 2.399
         }
       ]
     },
     {
       "id": "s17_choir",
       "visual": "ch_choir",
-      "start": 1850,
-      "duration": 123,
-      "highlightFrame": 99,
+      "start": 1628,
+      "duration": 116,
+      "highlightFrame": 93,
       "chunks": [
         {
           "text": "The choir sings...",
@@ -381,83 +306,83 @@
         {
           "text": "and one of the voices is yours.",
           "start": 1.688,
-          "end": 3.615
+          "end": 3.371
         }
       ]
     },
     {
       "id": "s18_lips",
       "visual": "ch_lips",
-      "start": 1973,
-      "duration": 84,
-      "highlightFrame": 59,
+      "start": 1744,
+      "duration": 77,
+      "highlightFrame": 54,
       "chunks": [
         {
           "text": "Your lips...",
           "start": 0.1,
-          "end": 0.611
+          "end": 0.564
         },
         {
           "text": "taste of salt.",
-          "start": 1.011,
-          "end": 2.311
+          "start": 0.964,
+          "end": 2.079
         }
       ]
     },
     {
       "id": "s19_mirror",
       "visual": "ch_mirror",
-      "start": 2057,
-      "duration": 105,
-      "highlightFrame": 81,
+      "start": 1821,
+      "duration": 95,
+      "highlightFrame": 72,
       "chunks": [
         {
           "text": "In the mirror...",
           "start": 0.1,
-          "end": 0.692
+          "end": 0.634
         },
         {
           "text": "your mouth is crusted white.",
-          "start": 1.092,
-          "end": 3.008
+          "start": 1.034,
+          "end": 2.671
         }
       ]
     },
     {
       "id": "s20_beach",
       "visual": "ch_beach",
-      "start": 2162,
-      "duration": 135,
-      "highlightFrame": 111,
+      "start": 1916,
+      "duration": 126,
+      "highlightFrame": 103,
       "chunks": [
         {
           "text": "Down on the beach...",
           "start": 0.3,
-          "end": 1.159
+          "end": 1.148
         },
         {
           "text": "a white robe is waiting with your name.",
-          "start": 1.559,
-          "end": 3.986
+          "start": 1.548,
+          "end": 3.684
         }
       ]
     },
     {
       "id": "s21_end",
       "visual": "ch_end",
-      "start": 2297,
-      "duration": 147,
-      "highlightFrame": 79,
+      "start": 2042,
+      "duration": 134,
+      "highlightFrame": 68,
       "chunks": [
         {
           "text": "Tonight...",
           "start": 0.1,
-          "end": 0.541
+          "end": 0.495
         },
         {
           "text": "you'll be singing the lead.",
-          "start": 1.341,
-          "end": 2.897
+          "start": 1.295,
+          "end": 2.479
         }
       ]
     }
