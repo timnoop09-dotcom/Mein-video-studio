@@ -1,0 +1,40 @@
+{
+  "title": "Dance with the Devil – Lyric-Visual (no voiceover)",
+  "note": "Text is original, atmospheric story captions (not the song lyrics). t=0 is the first downbeat. Change bpm and re-render to retime everything.",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "bpm": 89,
+  "beatsPerBar": 4,
+  "channelName": "SONG FILES",
+  "channelHandle": "@songfiles",
+  "scenes": [
+    { "id": "s01", "act": "INTRO",  "bars": 2, "type": "scan",      "caption": "Turn the lights down",      "keyword": "SIGNAL",     "meta": "SIGNAL DETECTED // 89 BPM" },
+    { "id": "s02", "act": "INTRO",  "bars": 2, "type": "signal",    "caption": "This one gets dark",        "keyword": "DESCENT",    "meta": "FREQUENCY DROPPING // -12 dB" },
+    { "id": "s03", "act": "INTRO",  "bars": 2, "type": "title",     "caption": "One song. One story.",      "keyword": "",           "meta": "FILE OPENED // CASE 089" },
+
+    { "id": "s04", "act": "STORY",  "bars": 1, "type": "block",     "caption": "It starts on the block",    "keyword": "STREETS",    "meta": "LOC 40.8116° N  73.9465° W" },
+    { "id": "s05", "act": "STORY",  "bars": 1, "type": "kid",       "caption": "A kid who wants more",      "keyword": "HUNGER",     "meta": "SUBJECT 01 // AGE 16" },
+    { "id": "s06", "act": "STORY",  "bars": 1, "type": "money",     "caption": "Fast money. Fast respect.", "keyword": "MONEY",      "meta": "CASH FLOW // +$48,200" },
+    { "id": "s07", "act": "STORY",  "bars": 1, "type": "crew",      "caption": "He runs with the crew",     "keyword": "CREW",       "meta": "KNOWN ASSOCIATES // 5" },
+    { "id": "s08", "act": "STORY",  "bars": 1, "type": "night",     "caption": "Every night gets colder",   "keyword": "NIGHT",      "meta": "TIME 03:12 AM // TEMP 28°F" },
+    { "id": "s09", "act": "STORY",  "bars": 1, "type": "ecg",       "caption": "His heart turns to stone",  "keyword": "STONE",      "meta": "PULSE 52 // EMPATHY 0%" },
+    { "id": "s10", "act": "STORY",  "bars": 1, "type": "rank",      "caption": "He wants to move up",       "keyword": "RANK",       "meta": "STATUS // PROSPECT" },
+    { "id": "s11", "act": "STORY",  "bars": 1, "type": "casefile",  "caption": "But first: one test",       "keyword": "INITIATION", "meta": "REQUIREMENT // NO WAY BACK" },
+    { "id": "s12", "act": "STORY",  "bars": 1, "type": "alley",     "caption": "One night. No witnesses.",  "keyword": "SILENCE",    "meta": "CCTV 04 // OFFLINE" },
+    { "id": "s13", "act": "STORY",  "bars": 1, "type": "mappin",    "caption": "A woman walks alone",       "keyword": "TARGET",     "meta": "TRACKING // 0.3 MI" },
+    { "id": "s14", "act": "STORY",  "bars": 1, "type": "masks",     "caption": "Hoods up. Faces hidden.",   "keyword": "MASKS",      "meta": "IDENTITY // UNKNOWN" },
+    { "id": "s15", "act": "STORY",  "bars": 1, "type": "evidence",  "caption": "He does what they ask",     "keyword": "CRIME",      "meta": "EVIDENCE MARKERS // 4" },
+    { "id": "s16", "act": "STORY",  "bars": 1, "type": "walkaway",  "caption": "He thinks it's over",       "keyword": "GUILT",      "meta": "SUBJECT LEAVING SCENE" },
+
+    { "id": "s17", "act": "TWIST",  "bars": 1, "type": "facescan",  "caption": "Then he sees her face",     "keyword": "FACE",       "meta": "FACIAL SCAN // RUNNING" },
+    { "id": "s18", "act": "TWIST",  "bars": 1, "type": "match",     "caption": "ID match: 100%",            "keyword": "MATCH",      "meta": "WARNING // KNOWN PERSON" },
+    { "id": "s19", "act": "TWIST",  "bars": 2, "type": "mother",    "caption": "It was his mother",         "keyword": "MOTHER",     "meta": "RELATION // MOTHER" },
+    { "id": "s20", "act": "TWIST",  "bars": 1, "type": "roof",      "caption": "He runs to the roof",       "keyword": "ROOF",       "meta": "ALTITUDE // 112 FT" },
+    { "id": "s21", "act": "TWIST",  "bars": 1, "type": "fall",      "caption": "And steps into the dark",   "keyword": "FALL",       "meta": "SIGNAL LOST" },
+    { "id": "s22", "act": "TWIST",  "bars": 2, "type": "devil",     "caption": "The devil keeps dancing",   "keyword": "DEVIL",      "meta": "CASE CLOSED // NOBODY WINS" },
+
+    { "id": "s23", "act": "OUTRO",  "bars": 2, "type": "question",  "caption": "Which song next?",          "keyword": "NEXT",       "meta": "" },
+    { "id": "s24", "act": "OUTRO",  "bars": 2, "type": "channel",   "caption": "",                          "keyword": "",           "meta": "" }
+  ]
+}

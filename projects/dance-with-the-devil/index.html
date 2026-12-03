@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #07070a; }
+  #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #07070a; font-family: 'Inter', sans-serif; }
+  #stage { position: absolute; inset: 0; }
+  #caption {
+    position: absolute; left: 60px; width: 960px; top: 262px;
+    display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.24em; row-gap: 0;
+    font-family: 'Inter'; font-weight: 900; font-size: 92px; line-height: 1.07; letter-spacing: -0.01em;
+    text-transform: uppercase; color: #F2EFEA; text-align: center;
+    text-shadow: 0 4px 28px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9);
+  }
+  #caption span { display: inline-block; transform-origin: 50% 70%; }
+  #caption span.on { color: #FFD21A; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" font-family="Inter"></svg>
+  <div id="caption"></div>
+</div>
+<script src="components.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
