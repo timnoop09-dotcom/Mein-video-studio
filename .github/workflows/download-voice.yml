@@ -12,16 +12,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download Piper Voice
+      - name: Download Kokoro TTS Model & Voices
         run: |
+          rm -rf voices
           mkdir -p voices
-          curl -L "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx" -o voices/en_US-ryan-medium.onnx
-          curl -L "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx.json" -o voices/en_US-ryan-medium.onnx.json
-      - name: Commit Voice to Repo
+          curl -L "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx" -o voices/kokoro-v1.0.onnx
+          curl -L "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin" -o voices/voices-v1.0.bin
+      - name: Commit Kokoro to Repo
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add voices/
-          git commit -m "Add local Piper voice model"
+          git commit -m "Add offline Kokoro TTS voice model"
           git push
+
 
