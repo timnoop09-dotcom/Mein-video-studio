@@ -59,6 +59,7 @@ function Person(x, y, o = {}) {
   if (o.female) inner += `<path d="${HAIR}" fill="${fill}" ${st}/>` + `<circle cx="0" cy="-262" r="22" fill="${fill}"/>`;
   else if (o.hood) inner += `<path d="${HOOD}" fill="${fill}" ${st}/><ellipse cx="0" cy="-260" rx="17" ry="21" fill="#000"/>`;
   else inner += `<circle cx="0" cy="-262" r="25" fill="${fill}" ${st}/>`;
+  if (o.eyes) inner += `<circle cx="-7" cy="-262" r="3.2" fill="${COL.red}" opacity="${o.eyes}"/><circle cx="7" cy="-262" r="3.2" fill="${COL.red}" opacity="${o.eyes}"/>`;
   return `<g transform="translate(${f1(x)},${f1(y)}) rotate(${o.lean || 0}) scale(${s},${s * br})" opacity="${o.op ?? 1}">${inner}</g>`;
 }
 
@@ -199,13 +200,13 @@ function CameraRig(inner, cam) {
 }
 
 // Top HUD: REC dot, case number, timecode, global progress bar with act markers
-function TimelineHeader(T, total, acts, actName, pulse, fps) {
+function TimelineHeader(T, total, acts, actName, pulse, fps, label = 'NOW PLAYING', sub = '') {
   const y = 150;
   const fr = Math.floor(T * fps) % fps, sec = Math.floor(T) % 60, min = Math.floor(T / 60);
-  const tc = `00:${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
+  const tc = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
   let s = circ(78, y - 10, 11, { fill: COL.red, op: 0.45 + 0.55 * pulse });
-  s += txt(100, y, 'REC', { size: 28, weight: 800, anchor: 'start', ls: 3 });
-  s += txt(184, y, '// CASE 089', { size: 28, weight: 600, anchor: 'start', ls: 3, op: 0.55 });
+  s += txt(100, y, label, { size: 28, weight: 800, anchor: 'start', ls: 3 });
+  s += txt(100 + label.length * 21 + 14, y, sub ? '// ' + sub : '', { size: 28, weight: 600, anchor: 'start', ls: 3, op: 0.55 });
   s += txt(1012, y, tc, { size: 28, weight: 700, anchor: 'end', ls: 2, op: 0.75 });
   const x0 = 68, x1 = 1012, by = y + 34;
   s += line(x0, by, x1, by, { sw: 3, op: 0.18 });

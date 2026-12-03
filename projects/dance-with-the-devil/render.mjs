@@ -16,6 +16,64 @@ fs.mkdirSync(out, { recursive: true });
 const data = JSON.parse(fs.readFileSync(path.join(here, 'script.json'), 'utf8'));
 const mode = process.argv[2] || 'video';
 
+// ---- lyrics.txt -> timeline ----
+const POOLS = {
+  GANG: ['block', 'kid', 'money', 'crew', 'night', 'ritual', 'pressure', 'rank'],
+  ESCALATION: ['alley', 'mappin', 'shadows', 'masks', 'ambush', 'evidence', 'walkaway'],
+  TWIST: ['darkroom', 'facescan', 'match', 'mother', 'roof', 'fall', 'devil'],
+};
+function parseTime(str) {
+  const p = str.trim().split(':').map(Number);
+  if (p.some(Number.isNaN)) throw new Error(`bad timestamp "${str}"`);
+  return p.length === 2 ? p[0] * 60 + p[1] : p[0];
+}
+function buildTimeline(txt) {
+  let section = 'GANG', outro = null;
+  const items = [], used = {};
+  txt.split(/\r?\n/).forEach((raw, n) => {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) return;
+    const m = line.match(/^\[(\w+)\]\s*([\d:.]+)?\s*$/);
+    if (m) {
+      const name = m[1].toUpperCase();
+      if (name === 'OUTRO') outro = parseTime(m[2] || '');
+      else if (!POOLS[name]) throw new Error(`line ${n + 1}: unknown section [${m[1]}]`);
+      else section = name;
+      return;
+    }
+    const [t, text = '', kw = '', scene = ''] = line.split('|').map((x) => x.trim());
+    if (scene && !Object.values(POOLS).flat().includes(scene)) throw new Error(`line ${n + 1}: unknown scene "${scene}"`);
+    items.push({ section, start: parseTime(t), text: text === '-' ? '' : text, keyword: kw.toUpperCase(), scene, line: n + 1 });
+  });
+  if (!items.length) throw new Error('lyrics file has no timed lines');
+  if (outro === null) throw new Error('lyrics file needs an [OUTRO] m:ss.xx marker');
+  items.forEach((it, i) => {
+    if (i && it.start <= items[i - 1].start) throw new Error(`line ${it.line}: timestamps must increase`);
+    it.end = i + 1 < items.length ? items[i + 1].start : outro;
+  });
+  if (items[items.length - 1].end <= items[items.length - 1].start) throw new Error('[OUTRO] must come after the last line');
+  const tl = [];
+  for (const it of items) {
+    // instrumental gap without its own scene: keep the previous scene running
+    if (!it.text && !it.scene && tl.length && tl[tl.length - 1].section === it.section) { tl[tl.length - 1].end = it.end; continue; }
+    if (!it.scene) {
+      const pool = POOLS[it.section];
+      used[it.section] = used[it.section] ?? 0;
+      it.scene = pool[used[it.section]++ % pool.length];
+    }
+    if (!it.keyword && it.text) it.keyword = it.text.toUpperCase().replace(/[^A-Z' ]/g, '').split(' ').sort((a, b) => b.length - a.length)[0] || '';
+    tl.push(it);
+  }
+  const half = data.outroSeconds / 2;
+  return [
+    { section: 'INTRO', start: 0, end: items[0].start, text: '', keyword: '', scene: 'capsules' },
+    ...tl,
+    { section: 'OUTRO', start: outro, end: outro + half, text: 'Which song next?', keyword: 'NEXT', scene: 'question' },
+    { section: 'OUTRO', start: outro + half, end: outro + 2 * half, text: '', keyword: '', scene: 'channel' },
+  ].filter((s) => s.end - s.start > 0.05);
+}
+data.timeline = buildTimeline(fs.readFileSync(path.join(here, data.lyricsFile), 'utf8'));
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: data.width, height: data.height }, deviceScaleFactor: 1 });
 await page.goto('file://' + path.join(here, 'index.html'));
@@ -34,13 +92,14 @@ if (mode === 'frame') {
   const dir = path.join(out, 'stills');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  for (const c of info.cues) {
+  for (const [i, c] of info.cues.entries()) {
     const d = c.end - c.start;
+    c.id = `s${String(i + 1).padStart(2, '0')}_${c.scene}`;
     await shot(c.start + d * 0.55, path.join(dir, `${c.id}_a.png`));
     await shot(c.start + d * 0.95, path.join(dir, `${c.id}_b.png`));
   }
   // contact sheets: 4 scenes (a/b) per sheet, small, for review
-  const ids = info.cues.map((c) => c.id);
+  const ids = info.cues.map((c, i) => `s${String(i + 1).padStart(2, '0')}_${c.scene}`);
   for (let i = 0; i < ids.length; i += 4) {
     const files = ids.slice(i, i + 4).flatMap((id) => [`${id}_a.png`, `${id}_b.png`]).map((f) => path.join(dir, f));
     const args = [];
@@ -71,14 +130,13 @@ if (mode === 'frame') {
   await new Promise((r) => ff.on('close', r));
 
   // cue sheet for laying the song on top
-  let md = `# Dance with the Devil – Cue Sheet\n\n` +
-    `Tempo grid: **${data.bpm} BPM**, ${data.beatsPerBar}/4 → 1 beat = ${info.beat.toFixed(4)} s, 1 bar = ${(info.beat * data.beatsPerBar).toFixed(4)} s.\n` +
-    `t = 00:00.00 is beat 1 of bar 1. Total length: ${fmt(info.total)} (${info.frames} frames @ ${data.fps} fps).\n` +
-    `Video has a silent audio track – put the song's first downbeat at 00:00.00 (or shift the song until the first cut lands on a downbeat).\n\n` +
-    `| # | Act | Start | End | Bars | On-screen text | Keyword | Word cues (s) |\n|---|---|---|---|---|---|---|---|\n`;
+  let md = `# Dance with the Devil – Cue Sheet (lyric video, no voiceover)\n\n` +
+    `Source of all timing and text: \`projects/dance-with-the-devil/lyrics.txt\`. t = 00:00.00 is the start of the song.\n` +
+    `Total length: ${fmt(info.total)} (${info.frames} frames @ ${data.fps} fps). Beat pulses use ${data.bpm} BPM.\n` +
+    `The video has a silent audio track – drop the song in at 00:00.00.\n\n` +
+    `| # | Section | Scene | Start | End | On-screen text | Keyword | Word cues (s) |\n|---|---|---|---|---|---|---|---|\n`;
   info.cues.forEach((c, i) => {
-    const bars = Math.round((c.end - c.start) / (info.beat * data.beatsPerBar));
-    md += `| ${i + 1} | ${c.act} | ${fmt(c.start)} | ${fmt(c.end)} | ${bars} | ${c.caption || '(channel outro)'} | ${c.keyword || '–'} | ${c.wStart.map((w) => w.toFixed(2)).join(' · ')} |\n`;
+    md += `| ${i + 1} | ${c.act} | ${c.scene} | ${fmt(c.start)} | ${fmt(c.end)} | ${c.caption || (c.scene === 'capsules' ? '(capsule intro)' : c.scene === 'channel' ? '(channel outro)' : '–')} | ${c.keyword || '–'} | ${c.wStart.map((w) => w.toFixed(2)).join(' · ')} |\n`;
   });
   fs.writeFileSync(path.join(out, 'dance-with-the-devil_cues.md'), md);
   console.log('video done', file);

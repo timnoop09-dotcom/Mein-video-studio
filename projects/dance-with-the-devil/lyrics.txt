@@ -1,0 +1,47 @@
+# LYRICS / ON-SCREEN TEXT – Dance with the Devil
+#
+# Format of a timed line:   m:ss.xx | text | KEYWORD | scene
+#   - m:ss.xx  = moment in the SONG where the line starts (it ends where the next line starts)
+#   - text     = what appears as the big caption (current word is highlighted yellow)
+#   - KEYWORD  = big background word (optional; empty = longest word of the line)
+#   - scene    = background scene (optional; empty = next scene of the section in story order)
+#   - text "-" = instrumental gap: no caption, scene keeps playing
+# [SECTION] markers switch the scene pool. Everything before the first timed line is the capsule intro.
+# [OUTRO] m:ss.xx starts the "Which song next?" + channel outro.
+#
+# Scene pools (story order):
+#   GANG:       block kid money crew night ritual pressure rank
+#   ESCALATION: alley mappin shadows masks ambush evidence walkaway
+#   TWIST:      darkroom facescan match mother roof fall devil
+#
+# The lines below are PLACEHOLDER story captions (not the song lyrics), on an 89 BPM grid.
+# Paste your own licensed, timed lyric lines here and run:  node render.mjs video
+
+[GANG]
+0:10.79 | Cold streets, empty pockets | STREETS | block
+0:13.48 | A kid who wants to be feared | FEARED | kid
+0:16.18 | He chases the fast money | MONEY | money
+0:18.88 | The older boys take him in | CREW | crew
+0:21.57 | Every night he sinks deeper | NIGHT | night
+0:24.27 | They want proof he's one of them | PROOF | ritual
+0:26.97 | Every eye is on him | PRESSURE | pressure
+0:29.66 | There's no way to say no | NO | rank
+
+[ESCALATION]
+0:32.36 | Midnight in a dead-end alley | ALLEY | alley
+0:35.06 | A woman walks home alone | ALONE | mappin
+0:37.75 | Shadows creep along the wall | SHADOWS | shadows
+0:40.45 | Hoods up. Faces hidden. | MASKS | masks
+0:43.15 | The streetlight goes out | DARK | ambush
+0:45.84 | He does what they demand | CRIME | evidence
+0:48.54 | He thinks he's one of them now | GUILT | walkaway
+
+[TWIST]
+0:51.24 | Then the light hits her face | LIGHT | darkroom
+0:53.93 | He knows that face | FACE | facescan
+0:56.63 | It was his own mother | MOTHER | mother
+1:02.02 | He runs up to the rooftop | ROOF | roof
+1:04.72 | And lets himself fall | FALL | fall
+1:07.42 | The devil keeps dancing | DEVIL | devil
+
+[OUTRO] 1:12.81

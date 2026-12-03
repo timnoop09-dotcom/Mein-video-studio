@@ -555,3 +555,158 @@ const SCENES = {
     return s;
   },
 };
+
+// ---------- lyric-video scenes ----------
+Object.assign(SCENES, {
+  // INTRO — long reel of song capsules scrolling until the marker locks on the song
+  capsules(c, data) {
+    const titles = [...data.capsuleTitles, ...data.capsuleTitles.slice().reverse()];
+    const target = titles.length;
+    const list = [...titles, data.songTitle, ...data.capsuleTitles.slice(10, 18)];
+    const gap = 150;
+    const scrollDur = Math.min(c.d * 0.62, 7);
+    const k = clamp(c.t / scrollDur);
+    const dist = target * gap;
+    const pos = dist * eo(k);
+    const vel = (dist * 3 * Math.pow(1 - k, 2)) / scrollDur;       // px per second
+    const locked = c.t >= scrollDur;
+    const lock = prog(c.t, scrollDur, 0.6);
+    const spread = eo(prog(c.t, scrollDur + 0.25, 0.8));
+    let s = '';
+    s += SpeedLines(c.t, clamp(vel / 4000) * 0.7, { dir: 'up', seed: 31, n: 36, speed: 3, redRatio: 0.4 });
+    let reel = '';
+    const i0 = Math.max(0, Math.floor((pos - 800) / gap)), i1 = Math.min(list.length - 1, Math.ceil((pos + 800) / gap));
+    for (let i = i0; i <= i1; i++) {
+      let y = CY + i * gap - pos;
+      const isT = i === target, sel = isT && locked;
+      if (locked && !isT) y += (i < target ? -1 : 1) * spread * 150;
+      const fade = locked && !isT ? lerp(1, 0.22, spread) : 1;
+      const stretch = 1 + Math.min(0.35, vel / 12000);
+      const sc = sel ? lerp(1, 1.05, eo(lock)) + 0.015 * c.pulse : 1;
+      const blur = Math.min(40, vel * 0.01);
+      const cap = (fill, op, dy = 0) =>
+        `<g transform="translate(${CX},${f1(y + dy)}) scale(${sc.toFixed(3)},${(sc * stretch).toFixed(3)})" opacity="${f1(op * 100) / 100}">` +
+        rect(-380, -55, 760, 110, { rx: 55, fill, stroke: sel ? COL.white : COL.white, sw: sel ? 4 : 2, op: 1, extra: `stroke-opacity="${sel ? 1 : 0.35}"` }) +
+        txt(-320, 12, String((i % 99) + 1).padStart(2, '0'), { size: 26, weight: 700, anchor: 'start', op: sel ? 0.9 : 0.4, ls: 2 }) +
+        txt(20, 15, list[i], { size: sel ? 46 : 40, weight: 900, op: sel ? 1 : 0.78, ls: 1 }) + '</g>';
+      if (sel) reel += `<ellipse cx="${CX}" cy="${f1(y)}" rx="${f1(560 * sc)}" ry="${f1(170 * sc)}" fill="url(#glowR)" opacity="${f1((0.6 + 0.4 * c.pulse) * eo(lock) * 100) / 100}"/>`;
+      if (blur > 4) reel += cap(COL.ink, 0.25 * fade, -blur) + cap(COL.ink, 0.25 * fade, blur);
+      reel += cap(sel ? COL.red : COL.ink, fade);
+    }
+    s += `<g mask="url(#reelMask)">${reel}</g>`;
+    // selection marker
+    const m = locked ? spring(lock) : 0;
+    const mo = locked ? 1 : 0.65;
+    s += path(`M${CX - 500 + 14 * m},${CY - 34} L${CX - 450 + 14 * m},${CY} L${CX - 500 + 14 * m},${CY + 34} Z`, { fill: COL.red, op: mo });
+    s += path(`M${CX + 500 - 14 * m},${CY - 34} L${CX + 450 - 14 * m},${CY} L${CX + 500 - 14 * m},${CY + 34} Z`, { fill: COL.red, op: mo });
+    s += line(CX - 470, CY - 78, CX + 470, CY - 78, { stroke: COL.red, sw: 2, op: 0.45 }) + line(CX - 470, CY + 78, CX + 470, CY + 78, { stroke: COL.red, sw: 2, op: 0.45 });
+    s += txt(CX, 520, locked ? 'NOW PLAYING' : 'SELECTING SONG', { size: 30, weight: 800, ls: 10, fill: locked ? COL.red : COL.white, op: 0.85 });
+    s += txt(CX, CY + 135 + (1 - spread) * 20, data.artist, { size: 36, weight: 800, ls: 12, op: 0.85 * spread });
+    const fl = locked ? clamp(1 - (c.t - scrollDur) / 0.18) : 0;
+    if (fl > 0) s += rect(-400, -400, W + 800, H + 800, { fill: COL.white, op: 0.2 * fl });
+    return s;
+  },
+
+  // GANG — initiation ritual: hooded circle closes around the kid under a red light
+  ritual(c) {
+    let s = '';
+    const gy = CY + 300;
+    s += `<polygon points="${CX - 50},620 ${CX + 50},620 ${CX + 230},${gy} ${CX - 230},${gy}" fill="url(#coneR)" opacity="${f1(0.7 + 0.3 * c.pulse)}"/>`;
+    const R = lerp(400, 300, eio(c.p));
+    s += `<ellipse cx="${CX}" cy="${gy}" rx="${f1(R)}" ry="${f1(R * 0.22)}" fill="none" stroke="${COL.red}" stroke-width="3" opacity="0.7" stroke-dasharray="16 12"/>`;
+    const figs = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + c.t * 0.22;
+      figs.push({ x: CX + Math.cos(a) * R, y: gy + Math.sin(a) * R * 0.22, d: Math.sin(a) });
+    }
+    figs.sort((p, q) => p.y - q.y);
+    const back = figs.filter((f) => f.y < gy), front = figs.filter((f) => f.y >= gy);
+    const fig = (f) => Person(f.x, f.y, { s: lerp(0.78, 1.05, (f.d + 1) / 2), hood: true, rimOp: 0.5, eyes: 0.9, breathe: 0.01 * Math.sin(c.t * 2 + f.x) });
+    s += back.map(fig).join('');
+    s += `<ellipse cx="${CX}" cy="${gy}" rx="120" ry="20" fill="url(#glowR)" opacity="0.9"/>`;
+    s += Person(CX, gy, { s: 1.05, rim: COL.red, rimOp: 1, breathe: 0.012 * Math.sin(c.t * 2.4) });
+    s += front.map(fig).join('');
+    return s;
+  },
+
+  // GANG — group pressure: hooded figures close in, all eyes on the kid
+  pressure(c) {
+    let s = '';
+    const kx = CX, ky = CY + 260;
+    s += `<ellipse cx="${kx}" cy="${ky}" rx="160" ry="26" fill="url(#glowW)" opacity="0.45"/>`;
+    const n = 8, R = lerp(520, 330, eio(c.p));
+    const figs = [];
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI + (i / (n - 1)) * Math.PI;           // upper half arc behind + sides
+      figs.push({ i, x: kx + Math.cos(a) * R * 1.05, y: ky + Math.sin(a) * R * 0.32 + 40 });
+    }
+    figs.forEach((f) => {
+      const lp = eo(prog(c.b, 0.3 + f.i * 0.35, 0.5));
+      s += line(f.x, f.y - 240, lerp(f.x, kx, 0.82 * lp), lerp(f.y - 240, ky - 230, 0.82 * lp), { stroke: COL.red, sw: 2.5, op: 0.75 * lp, extra: 'stroke-dasharray="8 10"' });
+    });
+    figs.sort((p, q) => p.y - q.y).forEach((f) => { s += Person(f.x, f.y, { s: 0.9, hood: true, rimOp: 0.45, eyes: 1, breathe: 0.01 * Math.sin(c.t * 2 + f.i) }); });
+    s += Person(kx, ky, { s: 0.95, rim: COL.red, rimOp: 1, breathe: 0.014 * Math.sin(c.t * 3) });
+    s += Reticle(kx, ky - 262 * 0.95, 34, c.t, { op: 0.6 + 0.4 * c.pulse });
+    return s;
+  },
+
+  // ESCALATION — stretched shadows crawl along a brick wall toward a lone figure
+  shadows(c) {
+    let s = '';
+    const wy0 = CY - 400, wy1 = CY + 300;
+    s += rect(40, wy0, 1000, wy1 - wy0, { fill: '#0e0e12' });
+    for (let y = wy0; y < wy1; y += 42) {
+      s += line(40, y, 1040, y, { op: 0.07 });
+      const off = ((y - wy0) / 42) % 2 ? 0 : 50;
+      for (let x = 40 + off; x < 1040; x += 100) s += line(x, y, x, y + 42, { op: 0.06 });
+    }
+    s += circ(860, CY - 160, 420, { fill: 'url(#glowW)', op: 0.35 });
+    s += rect(40, wy1, 1000, 160, { fill: '#09090c' });
+    s += StreetLamp(900, wy1 + 60, 560, 0.9, { noCone: true });
+    for (let k = 0; k < 3; k++) {
+      const x = lerp(1150 + k * 170, 420 + k * 150, eio(prog(c.t, k * 0.25, c.d)));
+      s += `<g transform="translate(${f1(x)},${wy1}) skewX(-24) scale(1.35,1.9)" opacity="0.92">` +
+        `<path d="${MALE}" fill="#000"/><path d="${HOOD}" fill="#000"/></g>`;
+    }
+    s += Person(170, wy1 + 70, { s: 0.7, female: true, rimOp: 0.85 });
+    return s;
+  },
+
+  // ESCALATION — the streetlight dies; only red eyes remain in the dark
+  ambush(c) {
+    let s = '';
+    const gy = CY + 340;
+    const dark = eo(prog(c.b, 3, 0.12));
+    const r = rng(Math.floor(c.t * 20) + 5);
+    const flick = c.b < 2 ? 0.85 + 0.15 * r() : c.b < 3 ? (r() < 0.45 ? 0.15 : 0.9) : 0;
+    s += rect(-60, gy, W + 120, 200, { fill: '#0b0b0e' });
+    s += StreetLamp(430, gy, 560, flick);
+    s += Person(CX + 30, gy, { s: 1.05, female: true, rimOp: 0.85 });
+    const app = eo(prog(c.b, 0, 3));
+    const figs = [[lerp(-120, 200, app), gy + 20, 1.1], [lerp(-260, 70, app), gy + 50, 1.25], [lerp(1200, 860, app), gy + 20, 1.1], [lerp(1340, 1000, app), gy + 50, 1.25]];
+    figs.forEach(([x, y, sc]) => { s += Person(x, y, { s: sc, hood: true, rimOp: 0.4, eyes: 1 }); });
+    if (dark > 0) {
+      s += rect(-400, -400, W + 800, H + 800, { fill: '#000', op: 0.93 * dark });
+      s += circ(CX, CY, 520, { fill: 'url(#glowR)', op: dark * (0.25 + 0.35 * c.pulse) });
+      figs.forEach(([x, y, sc]) => {
+        s += circ(x - 7 * sc, y - 262 * sc, 4.5 * sc, { fill: COL.red, op: dark }) + circ(x + 7 * sc, y - 262 * sc, 4.5 * sc, { fill: COL.red, op: dark });
+      });
+    }
+    return s;
+  },
+
+  // TWIST — a door opens, light floods a dark room and reaches her face
+  darkroom(c) {
+    let s = '';
+    const open = eo(prog(c.b, 0, 1.2));
+    const dx0 = CX - 115, dy0 = CY - 360, dh = 520;
+    s += rect(dx0 - 14, dy0 - 14, 258, dh + 14, { stroke: COL.white, sw: 3, op: 0.35 });
+    s += rect(dx0, dy0, 230 * open, dh, { fill: COL.white, op: 0.95 });
+    s += `<polygon points="${dx0},${dy0 + dh} ${dx0 + 230 * open},${dy0 + dh} ${CX + 420 * open},${CY + 470} ${CX - 420 * open},${CY + 470}" fill="url(#cone)" opacity="${f1(1.4 * open)}"/>`;
+    s += Person(CX, dy0 + dh, { s: 1.35, fill: '#000', rimOp: 0, breathe: 0.01 * Math.sin(c.t * 3) });
+    const lit = eo(prog(c.b, 1, 1.5));
+    s += Bust(CX + 10, CY + 560, { s: 1.15, female: true, rim: COL.red, rimOp: 0.3 + 0.7 * lit, op: 0.4 + 0.6 * lit });
+    s += SpeedLines(c.t, 0.35 * lit, { seed: 41, r0: 470, n: 30 });
+    return s;
+  },
+});

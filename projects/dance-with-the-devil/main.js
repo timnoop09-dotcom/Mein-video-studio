@@ -17,6 +17,9 @@ const DEFS = `
   <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60,0 L0,0 0,60" fill="none" stroke="#F2EFEA" stroke-opacity="0.035" stroke-width="1.5"/></pattern>
   <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" fill-opacity="0.22"/></pattern>
   <linearGradient id="capBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07070a" stop-opacity="0.9"/><stop offset="0.75" stop-color="#07070a" stop-opacity="0.75"/><stop offset="1" stop-color="#07070a" stop-opacity="0"/></linearGradient>
+  <linearGradient id="coneR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3141B" stop-opacity="0.55"/><stop offset="1" stop-color="#E3141B" stop-opacity="0.04"/></linearGradient>
+  <linearGradient id="reelFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.22" stop-color="#fff" stop-opacity="1"/><stop offset="0.78" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="reelMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect x="0" y="560" width="1080" height="900" fill="url(#reelFade)"/></mask>
   <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
 </defs>`;
 
@@ -39,26 +42,22 @@ function keywordSize(k) {
 window.init = function (data) {
   DATA = data;
   BEAT = 60 / data.bpm;
-  const bar = BEAT * data.beatsPerBar;
-  let t = 0;
-  TL = data.scenes.map((s, i) => {
-    const d = s.bars * bar;
-    const words = (s.caption || '').toUpperCase().split(/\s+/).filter(Boolean);
-    const beats = s.bars * data.beatsPerBar;
-    // word i lights up on a half-beat-quantised, evenly spaced position
-    const wStart = words.map((_, k) => Math.round((k * beats * 2) / words.length) / 2);
-    const o = { ...s, i, start: t, end: t + d, d, words, wStart };
-    t += d;
-    return o;
+  TL = data.timeline.map((s, i) => {
+    const d = s.end - s.start;
+    const words = (s.text || '').toUpperCase().split(/\s+/).filter(Boolean);
+    // words light up evenly over the first 90% of the line, snapped to half-beats when there is room
+    const step = (d * 0.9) / Math.max(1, words.length), half = BEAT / 2;
+    const wStart = words.map((_, k) => (step >= half ? Math.round((k * step) / half) * half : k * step));
+    return { ...s, act: s.section, type: s.scene, i, d, words, wStart };
   });
-  TOTAL = t;
+  TOTAL = TL[TL.length - 1].end;
   ACTS = [];
   for (const s of TL) if (!ACTS.length || ACTS[ACTS.length - 1].name !== s.act) ACTS.push({ name: s.act, start: s.start });
   NOISE = makeNoise();
-  return { total: TOTAL, frames: Math.round(TOTAL * data.fps), beat: BEAT, cues: TL.map(s => ({ id: s.id, act: s.act, start: s.start, end: s.end, caption: s.caption, keyword: s.keyword, words: s.words, wStart: s.wStart.map(b => s.start + b * BEAT) })) };
+  return { total: TOTAL, frames: Math.round(TOTAL * data.fps), beat: BEAT, cues: TL.map(s => ({ act: s.act, scene: s.type, start: s.start, end: s.end, caption: s.text, keyword: s.keyword, wStart: s.wStart.map(w => s.start + w) })) };
 };
 
-const ACT_INT = { INTRO: 0.15, STORY: 0.2, TWIST: 0.32, OUTRO: 0.12 };
+const ACT_INT = { INTRO: 0.15, GANG: 0.2, ESCALATION: 0.24, TWIST: 0.32, OUTRO: 0.12 };
 
 window.renderAt = function (T) {
   T = Math.min(T, TOTAL - 1e-6);
@@ -114,13 +113,10 @@ window.renderAt = function (T) {
   }
 
   // darkening band behind the caption keeps text crisp over speedlines
-  if (sc.type !== 'question' && sc.type !== 'channel') svg += `<rect x="0" y="0" width="${W}" height="640" fill="url(#capBand)"/>`;
+  if (sc.words.length && sc.type !== 'question') svg += `<rect x="0" y="0" width="${W}" height="640" fill="url(#capBand)"/>`;
 
   // ---- HUD ----
-  if (sc.act !== 'OUTRO') {
-    svg += TimelineHeader(T, TOTAL, ACTS, sc.act, pulse, DATA.fps);
-    svg += MetaLine(sc.meta, prog(t, 0.1, Math.min(1.6, sc.d * 0.7)));
-  }
+  if (sc.act !== 'OUTRO' && sc.act !== 'INTRO') svg += TimelineHeader(T, TOTAL, ACTS, sc.act, pulse, DATA.fps, 'NOW PLAYING', DATA.songTitle);
 
   // ---- film finish ----
   svg += `<rect width="${W}" height="${H}" fill="url(#scan)" opacity="0.5"/>`;
@@ -138,17 +134,18 @@ window.renderAt = function (T) {
   const cap = document.getElementById('caption');
   if (!sc.words.length) { cap.innerHTML = ''; return; }
   let active = 0;
-  sc.wStart.forEach((wb, k) => { if (b >= wb) active = k; });
+  sc.wStart.forEach((ws, k) => { if (t >= ws) active = k; });
   const isQ = sc.type === 'question';
+  const chars = sc.words.join(' ').length;
   cap.style.top = isQ ? '660px' : '262px';
-  cap.style.fontSize = isQ ? '124px' : '92px';
+  cap.style.fontSize = isQ ? '124px' : (chars <= 28 ? 92 : chars <= 48 ? 78 : chars <= 75 ? 66 : 56) + 'px';
   const inP = eo(prog(t, 0, 0.22));
   const outP = prog(t, sc.d - 0.1, 0.1);
   cap.style.opacity = (inP * (1 - outP) * (1 - eio(fo))).toFixed(3);
   cap.style.transform = `translateY(${f1((1 - inP) * 34)}px)`;
   cap.innerHTML = sc.words.map((w, k) => {
     const on = k === active;
-    const pop = on ? 1 + 0.07 * Math.exp(-(b - sc.wStart[k]) * 6) : 1;
+    const pop = on ? 1 + 0.07 * Math.exp(-((t - sc.wStart[k]) / BEAT) * 6) : 1;
     return `<span class="${on ? 'on' : ''}" style="transform:scale(${pop.toFixed(3)})">${w.replace(/&/g, '&amp;')}</span>`;
   }).join('');
 };
