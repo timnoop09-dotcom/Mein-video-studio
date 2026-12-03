@@ -2,6 +2,8 @@
 //   node render.mjs stills            -> out/stills/<scene>.png (mid + late frame of every scene) + contact sheets
 //   node render.mjs video             -> out/dance-with-the-devil.mp4 + cue sheet
 //   node render.mjs frame <seconds>   -> out/frame.png
+//   node render.mjs mux <song file> [start sec in song]
+//                                     -> out/dance-with-the-devil_with-song.mp4 (adds your own audio file, no re-render)
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -86,7 +88,16 @@ const shot = async (T, file) => {
 
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
 
-if (mode === 'frame') {
+if (mode === 'mux') {
+  const song = process.argv[3] && path.resolve(process.argv[3]);
+  if (!song || !fs.existsSync(song)) throw new Error('usage: node render.mjs mux <path to your song file> [start second in the song]');
+  const offset = parseFloat(process.argv[4] || '0');
+  const src = path.join(out, 'dance-with-the-devil.mp4'), dst = path.join(out, 'dance-with-the-devil_with-song.mp4');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-ss', String(offset), '-i', song,
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k',
+    '-af', `afade=t=out:st=${(info.total - 1.5).toFixed(2)}:d=1.5`, '-t', info.total.toFixed(3), '-movflags', '+faststart', dst]);
+  console.log('muxed', dst);
+} else if (mode === 'frame') {
   await shot(parseFloat(process.argv[3] || '0'), path.join(out, 'frame.png'));
 } else if (mode === 'stills') {
   const dir = path.join(out, 'stills');

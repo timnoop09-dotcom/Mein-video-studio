@@ -600,7 +600,7 @@ Object.assign(SCENES, {
     s += path(`M${CX - 500 + 14 * m},${CY - 34} L${CX - 450 + 14 * m},${CY} L${CX - 500 + 14 * m},${CY + 34} Z`, { fill: COL.red, op: mo });
     s += path(`M${CX + 500 - 14 * m},${CY - 34} L${CX + 450 - 14 * m},${CY} L${CX + 500 - 14 * m},${CY + 34} Z`, { fill: COL.red, op: mo });
     s += line(CX - 470, CY - 78, CX + 470, CY - 78, { stroke: COL.red, sw: 2, op: 0.45 }) + line(CX - 470, CY + 78, CX + 470, CY + 78, { stroke: COL.red, sw: 2, op: 0.45 });
-    s += txt(CX, 520, locked ? 'NOW PLAYING' : 'SELECTING SONG', { size: 30, weight: 800, ls: 10, fill: locked ? COL.red : COL.white, op: 0.85 });
+    s += txt(CX, 520, locked ? 'NOW PLAYING' : 'SELECT SONG', { size: 60, weight: 900, ls: 8, fill: locked ? COL.red : COL.white, op: 0.85 });
     s += txt(CX, CY + 135 + (1 - spread) * 20, data.artist, { size: 36, weight: 800, ls: 12, op: 0.85 * spread });
     const fl = locked ? clamp(1 - (c.t - scrollDur) / 0.18) : 0;
     if (fl > 0) s += rect(-400, -400, W + 800, H + 800, { fill: COL.white, op: 0.2 * fl });
