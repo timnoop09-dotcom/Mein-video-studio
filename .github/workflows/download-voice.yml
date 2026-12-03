@@ -11,17 +11,14 @@ jobs:
   get-voice:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Download Piper Voice
+      - name: Download Kokoro TTS Model & Voices
         run: |
-          mkdir -p voices
-          curl -L "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx" -o voices/en_US-ryan-medium.onnx
-          curl -L "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx.json" -o voices/en_US-ryan-medium.onnx.json
-      - name: Commit Voice to Repo
+          curl -fL "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx" -o kokoro-v1.0.onnx
+          curl -fL "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin" -o voices-v1.0.bin
+          ls -lh kokoro-v1.0.onnx voices-v1.0.bin
+      - name: Upload to GitHub Release
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add voices/
-          git commit -m "Add local Piper voice model"
-          git push
-
+          gh release delete kokoro-voice --yes || true
+          gh release create kokoro-voice kokoro-v1.0.onnx voices-v1.0.bin --title "Kokoro Voice Model" --notes "Offline Kokoro TTS files"
+        env:
+          GH_TOKEN: ${{ github.token }}
