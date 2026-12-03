@@ -29,6 +29,4 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
   1. Erstelle zuerst einen **Szenenplan** (Satz → Zeitstempel → konkrete 2D-Szene mit Personen/Handlung → Kamerabewegung) und prüfe auf Abwechslung.
   2. Implementiere sauberen, modularen Code im bestehenden Repo-Setup.
   3. Rendere **Standbilder jeder Szene**, prüfe Lesbarkeit, Abstände und Kontraste und führe mindestens einen **Polish-Durchlauf** durch, bevor du das finale Video ausgibst.
-## Voiceover / TTS (CRITICAL)
-- Always generate the English voiceover locally using Piper TTS with the pre-installed voice model `voices/en_US-ryan-medium.onnx` (and `voices/en_US-ryan-medium.onnx.json`).
-- NEVER call `update environment` or download models from `huggingface.co`.
+
