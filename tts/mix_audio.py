@@ -706,7 +706,7 @@ for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):
         if typ == "scanticks":  # selector marker stepping through the capsules (frames in SCRIPT["scanSteps"])
             st = SCRIPT["scanSteps"]
             for i, fr in enumerate(st):
-                put(s_tick(), base + fr / FPS, 0.22 + 0.3 * (i / max(1, len(st) - 1)) ** 2)
+                put(s_tick(), base + fr / FPS, 0.12 + 0.4 * (i / max(1, len(st) - 1)) ** 3)
             continue
         if typ in ("knock", "hazard"):
             for i in range(c.get("count", 1)):

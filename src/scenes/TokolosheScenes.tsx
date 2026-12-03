@@ -167,7 +167,6 @@ const ROW: { label: string; glow: string; kind: string }[] = [
   { label: "KAPPA", glow: "#3E9A8A", kind: "kappa" },
   { label: "GOLEM", glow: "#A8743E", kind: "golem" },
 ];
-const PICK = 11;
 const SP = 250;
 const rowX = (i: number) => 150 + i * SP;
 
@@ -186,73 +185,81 @@ const RowFigure: React.FC<{ kind: string; i: number; lit: number }> = ({ kind, i
   }
 };
 
-export const TkLab: React.FC<SceneProps> = ({ dur, sub }) => {
+type Scan = { start: number; pick: number; lock: number; power: number };
+
+/** reel position (capsule index under the centre marker) at frame f: launches at full speed, brakes, stops on `pick` */
+const reelIdx = (f: number, sc: Scan) => {
+  const p = Math.min(1, Math.max(0, f / sc.lock));
+  return sc.start + (sc.pick - sc.start) * (1 - Math.pow(1 - p, sc.power));
+};
+
+export const TkLab: React.FC<SceneProps> = ({ dur }) => {
   const f = useCurrentFrame();
   const { script } = useEpisode();
-  const steps = ((script as unknown as { scanSteps?: number[] }).scanSteps ?? [14, 18, 23, 29, 37, 46, 57, 70, 85, 104, 126]) as number[];
-  const lock = sub?.[1]?.hl ?? steps[steps.length - 1];
-  // marker: snaps capsule to capsule, each hop eased; hops get longer and slower toward the lock
-  let mx = rowX(0);
-  steps.forEach((arr, k) => {
-    const prev = k ? steps[k - 1] : 0;
-    const move = Math.max(3, Math.min(12, (arr - prev) * 0.55));
-    if (f >= arr - move) mx = tw(f, [arr - move, arr], [rowX(k), rowX(k + 1)]);
-  });
-  if (f > lock) mx += 9 * Math.exp(-(f - lock) / 4) * Math.sin((f - lock) * 0.9);
-  const hit = (i: number) => (i === 0 ? flashAt(f, 0, 8) : flashAt(f, steps[i - 1] ?? 9999, 6));
+  const sc = ((script as unknown as { scan?: Scan }).scan ?? { start: 4, pick: 39, lock: 126, power: 2.6 }) as Scan;
+  const lock = sc.lock;
+  const idx = reelIdx(f, sc);
+  const settle = f > lock ? 0.05 * Math.exp(-(f - lock) / 4) * Math.sin((f - lock) * 0.9) : 0;
+  const camX = rowX(idx + settle);
+  const speed = Math.abs(rowX(reelIdx(f + 0.5, sc)) - rowX(reelIdx(f - 0.5, sc)));
+  const s = f <= lock ? kf(f, [0, lock], [0.72, 1.0]) : kf(f, [lock, dur], [1.0, 1.38]);
+  const camY = f <= lock ? kf(f, [0, lock], [900, 880]) : kf(f, [lock, dur], [880, 860]);
+  const blur = Math.min(26, speed * s * 0.16);
+  const N = sc.pick + 4;
   const lockK = tw(f, [lock - 2, lock + 8], [0, 1]);
   const alarm = 0.5 + 0.5 * Math.sin(f * 0.45);
-  const xT = rowX(PICK);
-  const x0 = rowX(-2);
-  const x1 = rowX(ROW.length + 2);
+  const xT = rowX(sc.pick);
+  const half = 540 / s + 320;
+  const x0 = camX - half - 400;
+  const x1 = camX + half + 400;
   return (
     <AbsoluteFill style={{ background: "#07080C" }}>
-      <CameraRig
-        keys={[
-          { f: 0, s: 0.62, x: rowX(3), y: 900 },
-          { f: lock, s: 1.0, x: xT, y: 880 },
-          { f: dur, s: 1.38, x: xT, y: 860 },
-        ]}
-        drift={0.5}
-        shakeAt={lock}
-        shakeAmount={14}
-      >
+      <CameraRig keys={[{ f, s, x: camX, y: camY }]} drift={0.5} shakeAt={lock} shakeAmount={14}>
         <Stage>
-          {/* back wall panels */}
+          <defs>
+            <filter id="tkMotion" x="-20%" y="-5%" width="140%" height="110%">
+              <feGaussianBlur stdDeviation={`${blur.toFixed(2)} 0`} />
+            </filter>
+          </defs>
           <rect x={x0} y={-1200} width={x1 - x0} height={2400} fill="#0E1018" />
-          {Array.from({ length: Math.ceil((x1 - x0) / 170) }).map((_, i) => (
-            <rect key={i} x={x0 + 20 + i * 170} y={-1100} width={150} height={2240} fill="#12151F" stroke="#1B1F2B" strokeWidth={4} />
-          ))}
-          {/* ceiling light strip running along the row */}
-          <rect x={x0} y={60} width={x1 - x0} height={14} fill={ice(0.25)} />
+          <g filter={blur > 0.6 ? "url(#tkMotion)" : undefined}>
+            {Array.from({ length: Math.ceil((x1 - x0) / 170) + 2 }).map((_, i) => {
+              const px = Math.floor(x0 / 170) * 170 + i * 170;
+              return <rect key={px} x={px + 20} y={-1100} width={150} height={2240} fill="#12151F" stroke="#1B1F2B" strokeWidth={4} />;
+            })}
+            <rect x={x0} y={60} width={x1 - x0} height={14} fill={ice(0.25)} />
+            <HazardFloor y0={1180} y1={1920} x0={Math.floor(x0 / 140) * 140} x1={x1} />
+            {Array.from({ length: N }).map((_, i) => {
+              const x = rowX(i);
+              if (Math.abs(x - camX) > half) return null;
+              const c = ROW[i % ROW.length];
+              const isT = i === sc.pick;
+              const near = Math.max(0, 1 - Math.abs(i - idx) * 1.6);
+              const lit = isT ? Math.max(0.45 + 0.55 * lockK, 0.45 + 0.5 * near) : (0.45 + 0.5 * near) * (1 - 0.65 * lockK);
+              return (
+                <Cylinder
+                  key={i}
+                  x={x}
+                  y={1180}
+                  w={200}
+                  h={560}
+                  label={c.label}
+                  glow={isT && f >= lock ? TK.ice : c.glow}
+                  lit={lit}
+                  cell={isT ? "ZELLE 104" : `ZELLE ${String(65 + i).padStart(3, "0")}`}
+                  warnSign={isT}
+                  dim={isT ? 0 : lockK}
+                >
+                  <RowFigure kind={c.kind} i={i} lit={isT ? lockK : 0} />
+                </Cylinder>
+              );
+            })}
+          </g>
           <rect x={x0} y={-1200} width={x1 - x0} height={2400} fill={HORROR_RED} opacity={0.1 * alarm * (1 - lockK * 0.6)} />
-          <HazardFloor y0={1180} y1={1920} x0={x0} x1={x1} />
-          {ROW.map((c, i) => {
-            const isT = i === PICK;
-            const h = hit(i);
-            const lit = isT ? Math.max(0.45 + 0.55 * lockK, 0.45 + 0.5 * h) : (0.45 + 0.5 * h) * (1 - 0.65 * lockK);
-            return (
-              <Cylinder
-                key={c.label}
-                x={rowX(i)}
-                y={1180}
-                w={200}
-                h={560}
-                label={c.label}
-                glow={isT && f >= lock ? TK.ice : c.glow}
-                lit={lit}
-                cell={isT ? "ZELLE 104" : `ZELLE ${String(93 + i).padStart(3, "0")}`}
-                warnSign={isT}
-                dim={isT ? 0 : lockK}
-              >
-                <RowFigure kind={c.kind} i={i} lit={isT ? lockK : 0} />
-              </Cylinder>
-            );
-          })}
           {lockK > 0 && <ellipse cx={xT} cy={900} rx={260} ry={520} fill={ice(0.22 * lockK)} filter="url(#blur30)" />}
-          {/* selector marker: vertical yellow line with two triangles */}
-          <g transform={`translate(${mx} 0)`}>
-            <rect x={-70} y={330} width={140} height={890} fill={warn(0.1)} />
+          {/* selector marker fixed at the centre: vertical yellow line with two triangles */}
+          <g transform={`translate(${camX} 0)`}>
+            <rect x={-70} y={330} width={140} height={890} fill={warn(0.1 + 0.08 * Math.min(1, speed / 60))} />
             <rect x={-4} y={330} width={8} height={890} fill={TK.warn} />
             <path d="M -32 284 L 32 284 L 0 330 Z" fill={TK.warn} />
             <path d="M -32 1266 L 32 1266 L 0 1220 Z" fill={TK.warn} />
