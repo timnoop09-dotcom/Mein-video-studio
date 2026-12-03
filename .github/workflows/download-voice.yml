@@ -1,6 +1,8 @@
 name: Download Voice Model
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/download-voice.yml"
 
 permissions:
   contents: write
@@ -22,3 +24,4 @@ jobs:
           git add voices/
           git commit -m "Add local Piper voice model"
           git push
+
