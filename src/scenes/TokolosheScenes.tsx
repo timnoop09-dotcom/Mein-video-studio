@@ -10,6 +10,7 @@ import {
   AcaciaTree,
   Bucket,
   BucketTop,
+  CreatureSil,
   Cylinder,
   DraugrSil,
   DuskSky,
@@ -28,9 +29,11 @@ import {
   Slippers,
   Speedlines,
   Stars,
+  SilKind,
   ice,
   warn,
 } from "../components/TokoSet";
+import { useEpisode } from "../lib/episode";
 import { Brick, Gogo, GogoHead, Kid, KidHead, TK, TokoEyes, TokoHand, Tokoloshe } from "../components/characters/Tokoloshe";
 import { kf, tw } from "../lib/anim";
 import { SceneProps } from "./types";
@@ -147,67 +150,115 @@ const MoonBeam: React.FC<{ x: number; y: number; w?: number; o?: number }> = ({ 
 
 /* ================================================================== 1–2  LAB */
 
-const CYL = [
-  { x: 150, label: "KUCHISAKE-ONNA", glow: "#8A62C0" },
-  { x: 410, label: "DRAUGR", glow: "#3E8FA8" },
-  { x: 670, label: "TOKOLOSHE", glow: "#5FA8D3" },
-  { x: 930, label: "MOTHMAN", glow: "#B0473E" },
+/** the containment row: 14 capsules, the selector steps through 0 → 11 and locks on TOKOLOSHE */
+const ROW: { label: string; glow: string; kind: string }[] = [
+  { label: "KUCHISAKE-ONNA", glow: "#8A62C0", kind: "kuchisake" },
+  { label: "WENDIGO", glow: "#4F7FA8", kind: "wendigo" },
+  { label: "DRAUGR", glow: "#3E8FA8", kind: "draugr" },
+  { label: "BANSHEE", glow: "#7FA3C8", kind: "banshee" },
+  { label: "KRAMPUS", glow: "#A8463E", kind: "krampus" },
+  { label: "LA LLORONA", glow: "#6E7FB8", kind: "llorona" },
+  { label: "SKINWALKER", glow: "#9A6A3E", kind: "skinwalker" },
+  { label: "BABA YAGA", glow: "#6A8A4E", kind: "babayaga" },
+  { label: "JERSEY DEVIL", glow: "#9A3E5A", kind: "jerseydevil" },
+  { label: "CHUPACABRA", glow: "#5E9A5A", kind: "chupacabra" },
+  { label: "MOTHMAN", glow: "#B0473E", kind: "mothman" },
+  { label: "TOKOLOSHE", glow: "#5FA8D3", kind: "tokoloshe" },
+  { label: "KAPPA", glow: "#3E9A8A", kind: "kappa" },
+  { label: "GOLEM", glow: "#A8743E", kind: "golem" },
 ];
+const PICK = 11;
+const SP = 250;
+const rowX = (i: number) => 150 + i * SP;
+
+const RowFigure: React.FC<{ kind: string; i: number; lit: number }> = ({ kind, i, lit }) => {
+  switch (kind) {
+    case "kuchisake":
+      return <KuchisakeSil x={0} y={-80} s={0.92} />;
+    case "draugr":
+      return <DraugrSil x={0} y={-80} s={0.92} />;
+    case "mothman":
+      return <MothmanSil x={0} y={-80} s={0.9} />;
+    case "tokoloshe":
+      return <Tokoloshe x={0} y={-80} scale={0.58} eyes={0.4 + 0.6 * lit} rim="none" wet={0} />;
+    default:
+      return <CreatureSil kind={kind as SilKind} x={0} y={-80} s={kind === "chupacabra" ? 0.85 : 0.9} seed={i} />;
+  }
+};
 
 export const TkLab: React.FC<SceneProps> = ({ dur, sub }) => {
   const f = useCurrentFrame();
-  const s2 = sub?.[1]?.start ?? 88;
-  const lock = sub?.[1]?.hl ?? 126;
-  const scanX = kf(f, [0, 34, 70, s2 + 10, lock - 4, lock], [60, 1010, 140, 920, 640, 670]);
-  const locked = f >= lock;
+  const { script } = useEpisode();
+  const steps = ((script as unknown as { scanSteps?: number[] }).scanSteps ?? [14, 18, 23, 29, 37, 46, 57, 70, 85, 104, 126]) as number[];
+  const lock = sub?.[1]?.hl ?? steps[steps.length - 1];
+  // marker: snaps capsule to capsule, each hop eased; hops get longer and slower toward the lock
+  let mx = rowX(0);
+  steps.forEach((arr, k) => {
+    const prev = k ? steps[k - 1] : 0;
+    const move = Math.max(3, Math.min(12, (arr - prev) * 0.55));
+    if (f >= arr - move) mx = tw(f, [arr - move, arr], [rowX(k), rowX(k + 1)]);
+  });
+  if (f > lock) mx += 9 * Math.exp(-(f - lock) / 4) * Math.sin((f - lock) * 0.9);
+  const hit = (i: number) => (i === 0 ? flashAt(f, 0, 8) : flashAt(f, steps[i - 1] ?? 9999, 6));
   const lockK = tw(f, [lock - 2, lock + 8], [0, 1]);
   const alarm = 0.5 + 0.5 * Math.sin(f * 0.45);
+  const xT = rowX(PICK);
+  const x0 = rowX(-2);
+  const x1 = rowX(ROW.length + 2);
   return (
     <AbsoluteFill style={{ background: "#07080C" }}>
       <CameraRig
         keys={[
-          { f: 0, s: 1.08, x: 540, y: 980 },
-          { f: s2, s: 1.0, x: 540, y: 960 },
-          { f: lock, s: 1.04, x: 600, y: 940 },
-          { f: dur, s: 1.42, x: 670, y: 880 },
+          { f: 0, s: 0.62, x: rowX(3), y: 900 },
+          { f: lock, s: 1.0, x: xT, y: 880 },
+          { f: dur, s: 1.38, x: xT, y: 860 },
         ]}
-        drift={0.6}
+        drift={0.5}
         shakeAt={lock}
         shakeAmount={14}
       >
         <Stage>
           {/* back wall panels */}
-          <rect x={-600} y={-400} width={2300} height={1600} fill="#0E1018" />
-          {Array.from({ length: 14 }).map((_, i) => (
-            <rect key={i} x={-560 + i * 170} y={-300} width={150} height={1440} fill="#12151F" stroke="#1B1F2B" strokeWidth={4} />
+          <rect x={x0} y={-1200} width={x1 - x0} height={2400} fill="#0E1018" />
+          {Array.from({ length: Math.ceil((x1 - x0) / 170) }).map((_, i) => (
+            <rect key={i} x={x0 + 20 + i * 170} y={-1100} width={150} height={2240} fill="#12151F" stroke="#1B1F2B" strokeWidth={4} />
           ))}
-          {/* red alarm wash */}
-          <rect x={-600} y={-400} width={2300} height={1600} fill={HORROR_RED} opacity={0.1 * alarm * (1 - lockK * 0.6)} />
-          <HazardFloor y0={1180} y1={1920} />
-          {CYL.map((c, i) => {
-            const isT = i === 2;
-            const lit = isT ? 0.4 + 0.6 * lockK : 0.4 * (1 - 0.6 * lockK);
+          {/* ceiling light strip running along the row */}
+          <rect x={x0} y={60} width={x1 - x0} height={14} fill={ice(0.25)} />
+          <rect x={x0} y={-1200} width={x1 - x0} height={2400} fill={HORROR_RED} opacity={0.1 * alarm * (1 - lockK * 0.6)} />
+          <HazardFloor y0={1180} y1={1920} x0={x0} x1={x1} />
+          {ROW.map((c, i) => {
+            const isT = i === PICK;
+            const h = hit(i);
+            const lit = isT ? Math.max(0.45 + 0.55 * lockK, 0.45 + 0.5 * h) : (0.45 + 0.5 * h) * (1 - 0.65 * lockK);
             return (
-              <Cylinder key={c.label} x={c.x} y={1180} w={200} h={560} label={c.label} glow={isT && locked ? TK.ice : c.glow} lit={lit} cell={isT ? "ZELLE 104" : undefined} warnSign={isT} dim={isT ? 0 : lockK}>
-                {i === 0 && <KuchisakeSil x={0} y={-80} s={0.92} />}
-                {i === 1 && <DraugrSil x={0} y={-80} s={0.92} />}
-                {i === 2 && <Tokoloshe x={0} y={-80} scale={0.58} eyes={0.4 + 0.6 * lockK} rim="none" wet={0} />}
-                {i === 3 && <MothmanSil x={0} y={-80} s={0.9} />}
+              <Cylinder
+                key={c.label}
+                x={rowX(i)}
+                y={1180}
+                w={200}
+                h={560}
+                label={c.label}
+                glow={isT && f >= lock ? TK.ice : c.glow}
+                lit={lit}
+                cell={isT ? "ZELLE 104" : `ZELLE ${String(93 + i).padStart(3, "0")}`}
+                warnSign={isT}
+                dim={isT ? 0 : lockK}
+              >
+                <RowFigure kind={c.kind} i={i} lit={isT ? lockK : 0} />
               </Cylinder>
             );
           })}
-          {/* lock glow */}
-          {lockK > 0 && <ellipse cx={670} cy={900} rx={260} ry={520} fill={ice(0.22 * lockK)} filter="url(#blur30)" />}
-          {/* scanner line + triangles */}
-          <g transform={`translate(${scanX} 0)`}>
-            <rect x={-60} y={380} width={120} height={830} fill={warn(0.08)} />
-            <rect x={-3} y={380} width={6} height={830} fill={TK.warn} opacity={0.95} />
-            <path d="M -26 340 L 26 340 L 0 380 Z" fill={TK.warn} />
-            <path d="M -26 1250 L 26 1250 L 0 1210 Z" fill={TK.warn} />
+          {lockK > 0 && <ellipse cx={xT} cy={900} rx={260} ry={520} fill={ice(0.22 * lockK)} filter="url(#blur30)" />}
+          {/* selector marker: vertical yellow line with two triangles */}
+          <g transform={`translate(${mx} 0)`}>
+            <rect x={-70} y={330} width={140} height={890} fill={warn(0.1)} />
+            <rect x={-4} y={330} width={8} height={890} fill={TK.warn} />
+            <path d="M -32 284 L 32 284 L 0 330 Z" fill={TK.warn} />
+            <path d="M -32 1266 L 32 1266 L 0 1220 Z" fill={TK.warn} />
           </g>
-          {/* lock brackets */}
           {lockK > 0 && (
-            <g transform={`translate(670 840) scale(${1.3 - 0.3 * lockK})`} opacity={lockK} stroke={TK.warn} strokeWidth={10} fill="none">
+            <g transform={`translate(${xT} 840) scale(${1.3 - 0.3 * lockK})`} opacity={lockK} stroke={TK.warn} strokeWidth={10} fill="none">
               <path d="M -150 -380 L -150 -330 M -150 -380 L -100 -380 M 150 -380 L 150 -330 M 150 -380 L 100 -380 M -150 380 L -150 330 M -150 380 L -100 380 M 150 380 L 150 330 M 150 380 L 100 380" />
             </g>
           )}
@@ -215,7 +266,7 @@ export const TkLab: React.FC<SceneProps> = ({ dur, sub }) => {
       </CameraRig>
       <Flash a={0.55 * flashAt(f, lock, 4)} color={TK.ice} />
       <Grade vignette={0.8} />
-      <Brand />
+      <Brand o={tw(f, [lock + 4, lock + 16], [1, 0])} />
     </AbsoluteFill>
   );
 };

@@ -1,6 +1,6 @@
 # Scene plan — Tokoloshe (HORRORLORE short)
 
-9:16 · 30 fps · Kokoro `am_michael` @ 0.95 · word-synced TikTok captions (white, red danger words) · total 86.8 s
+9:16 · 30 fps · Kokoro `am_michael` @ 0.95 · word-synced TikTok captions (white, red danger words) · total 82.8 s (no outro card)
 
 | # | Time | Sentence | 2D scene | SFX |
 |---|---|---|---|---|
@@ -34,4 +34,3 @@
 | 28 | 73.33–76.23 s | Two eyes open under the bed. | Deep shadow under the bed between bricks: two yellow eyes | sting |
 | 29 | 76.23–79.00 s | He only takes what he can reach. | Over the blanket edge: wet prints and a dark clawed hand on the floor | growl |
 | 30 | 79.00–82.83 s | And now, he can. | Tokoloshe face rises over the bed edge, yellow eyes | hit |
-| 31 | 82.83–86.83 s | (outro) | Dark end card with logo and handle | outro |

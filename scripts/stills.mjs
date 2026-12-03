@@ -14,6 +14,15 @@ fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const composition = await selectComposition({ serveUrl, id: EP[ep], browserExecutable });
+// optional: node scripts/stills.mjs <episode> frames 0,20,45  -> out/stills/<ep>/f<frame>.png
+if (only === "frames") {
+  for (const frame of process.argv[4].split(",").map(Number)) {
+    const output = `${outDir}/f${String(frame).padStart(4, "0")}.png`;
+    await renderStill({ serveUrl, composition, frame, output, browserExecutable, scale: 0.5, imageFormat: "png" });
+    console.log("still", output);
+  }
+  process.exit(0);
+}
 for (const s of timing.scenes) {
   if (only && !only.split(",").some((o) => s.id.includes(o))) continue;
   const frames = {

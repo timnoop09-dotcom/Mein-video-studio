@@ -11,25 +11,25 @@ const amb = (a: number) => `rgba(255,170,60,${a})`;
 /* ================================================================= LAB */
 
 /** yellow/black hazard floor in perspective: dark tiles + a broad diagonal-striped warning band */
-export const HazardFloor: React.FC<{ y0: number; y1: number; band?: number }> = ({ y0, y1, band = 150 }) => {
+export const HazardFloor: React.FC<{ y0: number; y1: number; band?: number; x0?: number; x1?: number }> = ({ y0, y1, band = 150, x0 = -700, x1 = 1800 }) => {
   const stripes: string[] = [];
-  for (let i = -30; i < 40; i++) {
+  for (let i = Math.floor(x0 / 70) - 4; i < Math.ceil(x1 / 70) + 4; i++) {
     const x = i * 70;
     stripes.push(`M ${x} ${y0} L ${x + 35} ${y0} L ${x + 35 - band * 0.6} ${y0 + band} L ${x - band * 0.6} ${y0 + band} Z`);
   }
   return (
     <g>
-      <rect x={-700} y={y0} width={2500} height={y1 - y0 + 800} fill="#121318" />
+      <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0 + 800} fill="#121318" />
       {Array.from({ length: 9 }).map((_, i) => {
         const yy = y0 + band + 20 + i * i * 16 + i * 40;
-        return <path key={"t" + i} d={`M -700 ${yy} L 1800 ${yy}`} stroke="rgba(255,255,255,0.06)" strokeWidth={3} />;
+        return <path key={"t" + i} d={`M ${x0} ${yy} L ${x1} ${yy}`} stroke="rgba(255,255,255,0.06)" strokeWidth={3} />;
       })}
-      {Array.from({ length: 17 }).map((_, i) => (
-        <path key={"v" + i} d={`M ${540 + (i - 8) * 90} ${y0 + band} L ${540 + (i - 8) * 420} ${y1 + 600}`} stroke="rgba(255,255,255,0.05)" strokeWidth={3} />
+      {Array.from({ length: Math.ceil((x1 - x0) / 180) }).map((_, i) => (
+        <path key={"v" + i} d={`M ${x0 + i * 180} ${y0 + band} L ${x0 + i * 180 + (x0 + i * 180 - 540) * 2.5} ${y1 + 600}`} stroke="rgba(255,255,255,0.05)" strokeWidth={3} />
       ))}
-      <rect x={-700} y={y0} width={2500} height={band} fill={TK.warn} />
+      <rect x={x0} y={y0} width={x1 - x0} height={band} fill={TK.warn} />
       <path d={stripes.join(" ")} fill="#121318" />
-      <rect x={-700} y={y0} width={2500} height={band} fill="url(#hzShade)" />
+      <rect x={x0} y={y0} width={x1 - x0} height={band} fill="url(#hzShade)" />
       <defs>
         <linearGradient id="hzShade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#000" stopOpacity="0.45" />
@@ -154,6 +154,162 @@ export const MothmanSil: React.FC<{ x: number; y: number; s?: number }> = ({ x, 
       <circle cx={0} cy={-374} r={40} fill="rgba(239,68,68,0.15)" filter="url(#blur12)" />
     </g>
   );
+};
+
+/** more dark shapes for the containment row. Origin = feet, ≈ 400–460 tall. */
+export type SilKind = "wendigo" | "banshee" | "krampus" | "llorona" | "skinwalker" | "babayaga" | "jerseydevil" | "chupacabra" | "kappa" | "golem";
+export const CreatureSil: React.FC<{ kind: SilKind; x: number; y: number; s?: number; seed?: number }> = ({ kind, x, y, s = 1, seed = 0 }) => {
+  const f = useCurrentFrame();
+  const bob = Math.sin(f * 0.05 + seed) * 6;
+  const D = "#15141B";
+  const D2 = "#22202A";
+  const eye = (cx: number, cy: number, c: string, r = 5) => (
+    <g>
+      <circle cx={cx} cy={cy} r={r * 3} fill={c} opacity={0.25} filter="url(#blur4)" />
+      <circle cx={cx} cy={cy} r={r} fill={c} />
+    </g>
+  );
+  let body: React.ReactNode = null;
+  switch (kind) {
+    case "wendigo":
+      body = (
+        <g>
+          <path d="M -24 0 L -30 -260 L -56 -300 L -50 -350 L 50 -350 L 56 -300 L 30 -260 L 24 0 Z" fill={D} />
+          <path d="M -50 -340 C -80 -250 -90 -170 -84 -90 M 50 -340 C 80 -250 90 -170 84 -90" stroke={D} strokeWidth={14} fill="none" strokeLinecap="round" />
+          <path d="M -84 -90 l -8 30 M -84 -90 l 4 32 M 84 -90 l 8 30 M 84 -90 l -4 32" stroke="#D9D2C2" strokeWidth={4} />
+          <path d="M -30 -360 C -36 -420 36 -420 30 -360 L 18 -330 L -18 -330 Z" fill="#D9D2C2" />
+          <path d="M -24 -404 L -70 -460 L -96 -450 M -50 -436 L -60 -486 M 24 -404 L 70 -460 L 96 -450 M 50 -436 L 60 -486" stroke="#B9B0A0" strokeWidth={7} fill="none" strokeLinecap="round" />
+          <ellipse cx={-12} cy={-382} rx={7} ry={9} fill="#0A0A0F" />
+          <ellipse cx={12} cy={-382} rx={7} ry={9} fill="#0A0A0F" />
+          {eye(-12, -382, "#E8F4FF", 2.5)}
+          {eye(12, -382, "#E8F4FF", 2.5)}
+        </g>
+      );
+      break;
+    case "banshee":
+      body = (
+        <g opacity={0.9}>
+          <path d={`M -40 -320 C -70 -200 -90 -100 -80 -30 Q -60 -10 -40 -40 Q -20 -10 0 -40 Q 20 -10 40 -40 Q 60 -10 80 -30 C 90 -100 70 -200 40 -320 Z`} fill="#C9D3DE" />
+          <path d="M -46 -400 C -90 -380 -100 -260 -90 -170 L -50 -250 L -40 -380 Z M 46 -400 C 90 -380 100 -260 90 -170 L 50 -250 L 40 -380 Z" fill="#2A2C34" />
+          <ellipse cx={0} cy={-370} rx={32} ry={40} fill="#E6ECF2" />
+          <ellipse cx={-12} cy={-378} rx={6} ry={8} fill="#1A1C24" />
+          <ellipse cx={12} cy={-378} rx={6} ry={8} fill="#1A1C24" />
+          <ellipse cx={0} cy={-348} rx={9} ry={14} fill="#1A1C24" />
+          <path d="M -40 -300 L -110 -230 M 40 -300 L 110 -230" stroke="#C9D3DE" strokeWidth={12} strokeLinecap="round" />
+        </g>
+      );
+      break;
+    case "krampus":
+      body = (
+        <g>
+          <path d="M -60 0 L -50 -160 L -80 -200 L -80 -320 C -60 -350 60 -350 80 -320 L 80 -200 L 50 -160 L 60 0 Z" fill={D} />
+          <path d="M -80 -310 C -110 -240 -120 -170 -110 -100 M 80 -310 C 110 -240 120 -170 110 -100" stroke={D} strokeWidth={24} fill="none" strokeLinecap="round" />
+          <ellipse cx={0} cy={-370} rx={40} ry={44} fill={D2} />
+          <path d="M -30 -400 C -70 -440 -80 -500 -50 -530 C -60 -490 -40 -460 -16 -410 Z M 30 -400 C 70 -440 80 -500 50 -530 C 60 -490 40 -460 16 -410 Z" fill="#3A2E24" />
+          <path d="M -6 -346 C -10 -300 10 -280 4 -240" stroke="#B91C1C" strokeWidth={10} fill="none" strokeLinecap="round" />
+          {eye(-15, -380, "#F5C518", 4)}
+          {eye(15, -380, "#F5C518", 4)}
+          <path d="M -70 -260 Q 0 -200 70 -260" stroke="#7E838C" strokeWidth={5} strokeDasharray="10 6" fill="none" />
+        </g>
+      );
+      break;
+    case "llorona":
+      body = (
+        <g>
+          <path d="M -36 -330 C -60 -220 -100 -80 -110 0 L 110 0 C 100 -80 60 -220 36 -330 Z" fill="#E4E7EC" />
+          <path d="M -36 -330 C -40 -230 -60 -100 -50 0 L -110 0 C -100 -80 -60 -220 -36 -330 Z" fill="#B8BEC8" />
+          <path d="M -44 -410 C -60 -400 -70 -330 -64 -280 L 64 -280 C 70 -330 60 -400 44 -410 C 20 -430 -20 -430 -44 -410 Z" fill="#CDD3DC" opacity={0.9} />
+          <ellipse cx={0} cy={-370} rx={26} ry={32} fill="#1C1D24" />
+          <path d="M -36 -320 L -20 -372 M 36 -320 L 20 -372" stroke="#E4E7EC" strokeWidth={14} strokeLinecap="round" />
+          {eye(-9, -374, "#9FB8E0", 2.5)}
+          {eye(9, -374, "#9FB8E0", 2.5)}
+        </g>
+      );
+      break;
+    case "skinwalker":
+      body = (
+        <g>
+          <path d="M -40 0 L -50 -140 L -90 -220 C -80 -300 40 -330 70 -280 L 60 -150 L 40 0 Z" fill={D} />
+          <path d="M -70 -260 C -120 -200 -130 -120 -120 -30 M 50 -280 C 100 -220 110 -140 100 -40" stroke={D} strokeWidth={16} fill="none" strokeLinecap="round" />
+          <path d="M -120 -30 l -10 30 M -120 -30 l 6 30 M 100 -40 l 10 30 M 100 -40 l -6 30" stroke="#C8BFA8" strokeWidth={4} />
+          <path d="M -60 -300 L 20 -340 L 90 -330 L 120 -300 L 60 -290 L 20 -270 Z" fill="#C9C2B2" />
+          <path d="M -20 -332 L -10 -380 L 10 -334 M 10 -338 L 26 -382 L 34 -336" fill="#C9C2B2" stroke="#C9C2B2" strokeWidth={4} />
+          <path d="M 60 -306 L 110 -302" stroke="#3A3226" strokeWidth={4} />
+          {eye(30, -318, "#E85D3A", 3.5)}
+        </g>
+      );
+      break;
+    case "babayaga":
+      body = (
+        <g>
+          <path d="M -70 0 C -80 -100 -70 -200 -30 -270 C 10 -300 50 -280 60 -240 C 70 -160 80 -80 70 0 Z" fill={D} />
+          <path d="M -40 -270 C -60 -320 -20 -360 20 -350 C 60 -340 70 -300 50 -260 Z" fill="#4A2A2A" />
+          <path d="M 30 -300 L 74 -282 L 36 -290" fill="#B59E86" />
+          {eye(18, -306, "#9FE870", 3)}
+          <path d="M 60 -200 L 110 -150 L 120 0" stroke="#3A2A1C" strokeWidth={10} fill="none" />
+          <path d="M 120 0 L 100 -40 M 120 0 L 140 -40 M 120 0 L 120 -46" stroke="#6E5226" strokeWidth={5} />
+        </g>
+      );
+      break;
+    case "jerseydevil":
+      body = (
+        <g>
+          <path d={`M -10 -280 C -70 -380 -150 -360 -160 -240 C -120 -270 -80 -260 -40 -220 Z M 10 -280 C 70 -380 150 -360 160 -240 C 120 -270 80 -260 40 -220 Z`} fill="#1E1A20" />
+          <path d="M -30 0 L -36 -120 L -50 -150 L -40 -280 L 40 -280 L 50 -150 L 36 -120 L 30 0 Z" fill={D} />
+          <path d="M -36 0 l -10 0 M 36 0 l 10 0" stroke="#2A2A2A" strokeWidth={10} />
+          <path d="M 30 -160 C 90 -120 110 -60 80 -20 L 96 -10 L 70 -12" stroke={D} strokeWidth={8} fill="none" />
+          <path d="M -26 -280 L -10 -330 L 40 -370 L 56 -350 L 20 -300 L 26 -280 Z" fill={D2} />
+          <path d="M -10 -330 L -24 -370 M 6 -340 L 0 -382" stroke={D2} strokeWidth={7} strokeLinecap="round" />
+          {eye(20, -344, "#EF4444", 3.5)}
+        </g>
+      );
+      break;
+    case "chupacabra":
+      body = (
+        <g>
+          <path d="M -110 -60 C -110 -160 -40 -200 30 -190 C 90 -180 110 -120 100 -60 L 80 0 L 50 0 L 60 -60 L -60 -60 L -70 0 L -100 0 Z" fill={D} />
+          {Array.from({ length: 9 }).map((_, i) => (
+            <path key={i} d={`M ${-90 + i * 20} ${-170 - Math.sin((i / 8) * Math.PI) * 30} l 8 -34 l 8 34 Z`} fill="#3A2E3A" />
+          ))}
+          <path d="M 80 -170 C 110 -210 150 -200 160 -170 C 150 -150 110 -140 90 -140 Z" fill={D2} />
+          <ellipse cx={128} cy={-180} rx={12} ry={9} fill="#0A0A0F" />
+          {eye(128, -180, "#B5F23C", 4)}
+          <path d="M -110 -80 C -150 -90 -170 -60 -180 -30" stroke={D} strokeWidth={8} fill="none" />
+        </g>
+      );
+      break;
+    case "kappa":
+      body = (
+        <g>
+          <path d="M -50 0 L -56 -140 C -70 -200 70 -200 56 -140 L 50 0 Z" fill="#1E2A22" />
+          <ellipse cx={30} cy={-140} rx={50} ry={70} fill="#2C3A30" />
+          <ellipse cx={0} cy={-240} rx={50} ry={46} fill="#2A3A2E" />
+          <ellipse cx={0} cy={-282} rx={34} ry={10} fill="#9FC7B8" />
+          <path d="M -48 -260 L -60 -300 L -36 -276 M 48 -260 L 60 -300 L 36 -276" fill="#16201A" stroke="#16201A" strokeWidth={6} />
+          <path d="M -14 -220 L 0 -200 L 14 -220 Z" fill="#C9A43A" />
+          {eye(-18, -244, "#F5C518", 4)}
+          {eye(18, -244, "#F5C518", 4)}
+          <path d="M -56 -140 L -90 -60 M 56 -140 L 90 -60" stroke="#1E2A22" strokeWidth={14} strokeLinecap="round" />
+        </g>
+      );
+      break;
+    case "golem":
+      body = (
+        <g>
+          <path d="M -70 0 L -60 -150 L 60 -150 L 70 0 L 20 0 L 14 -90 L -14 -90 L -20 0 Z" fill="#3A2C24" />
+          <path d="M -90 -150 L -100 -320 L 100 -320 L 90 -150 Z" fill="#4A382C" />
+          <path d="M -100 -310 L -140 -120 L -100 -110 L -76 -280 M 100 -310 L 140 -120 L 100 -110 L 76 -280" fill="#3A2C24" />
+          <rect x={-40} y={-400} width={80} height={80} rx={8} fill="#4A382C" />
+          <path d="M -40 -250 L 20 -230 L -10 -190 M 30 -300 L 60 -270" stroke="#1A120C" strokeWidth={4} fill="none" />
+          <path d="M -24 -350 L 24 -350" stroke="#F59E0B" strokeWidth={5} />
+          {eye(-16, -372, "#F59E0B", 4)}
+          {eye(16, -372, "#F59E0B", 4)}
+          <path d="M -30 -200 L -18 -176 L -6 -200 L 6 -176 L 18 -200 L 30 -176" stroke="#F59E0B" strokeWidth={4} fill="none" opacity={0.8} />
+        </g>
+      );
+      break;
+  }
+  return <g transform={`translate(${x} ${y + bob}) scale(${s})`}>{body}</g>;
 };
 
 /** red radial speedlines (manga-style) around centre (cx,cy) */

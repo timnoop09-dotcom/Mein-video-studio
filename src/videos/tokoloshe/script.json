@@ -86,10 +86,6 @@
       1.7
     ],
     [
-      "s31_outro",
-      0.6
-    ],
-    [
       "END",
       0.2
     ]
@@ -116,8 +112,8 @@
           "dur": 2.8
         },
         {
-          "type": "boom",
-          "at": "highlight-0.10"
+          "type": "scanticks",
+          "at": 0.0
         }
       ],
       "leadIn": 0.35
@@ -137,12 +133,12 @@
       ],
       "sfx": [
         {
-          "type": "whoosh",
-          "at": 0.1
+          "type": "lock",
+          "at": "highlight-0.05"
         },
         {
-          "type": "lock",
-          "at": "highlight-0.10"
+          "type": "boom",
+          "at": "highlight+0.0"
         }
       ],
       "leadIn": 0.05
@@ -863,22 +859,19 @@
         }
       ],
       "leadIn": 0.1
-    },
-    {
-      "id": "s31_outro",
-      "visual": "tk_outro",
-      "text": "",
-      "highlight": "",
-      "plan": "Dark end card with logo and handle",
-      "chunks": [],
-      "sfx": [
-        {
-          "type": "outro",
-          "at": 0.3
-        }
-      ],
-      "leadIn": 0,
-      "hold": 4.0
     }
+  ],
+  "scanSteps": [
+    14,
+    18,
+    23,
+    29,
+    37,
+    46,
+    57,
+    70,
+    85,
+    104,
+    126
   ]
 }
