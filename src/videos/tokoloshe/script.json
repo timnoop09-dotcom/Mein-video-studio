@@ -1,0 +1,884 @@
+{
+  "title": "Tokoloshe",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "style": "tiktok",
+  "brand": "HORRORLORE",
+  "handle": "@nullnuclearbr",
+  "redWords": [
+    "escaped",
+    "tonight",
+    "tokoloshe",
+    "bricks",
+    "river",
+    "hairy",
+    "reach",
+    "hands",
+    "invisible",
+    "lamp",
+    "quiet",
+    "drips",
+    "nothing",
+    "footprints",
+    "stop",
+    "scratches",
+    "high",
+    "heavy",
+    "brick",
+    "tips",
+    "edge",
+    "eyes"
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "name": "am_michael",
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "pitch": 1.0,
+    "natural": true,
+    "room": "light",
+    "direction": "deep, calm, controlled narrator; clear pauses after short sentences; insistent stress on rules and dangers; slow menacing weight at the end"
+  },
+  "dread": [
+    [
+      "s01_escaped",
+      0.6
+    ],
+    [
+      "s03_title",
+      0.9
+    ],
+    [
+      "s04_village",
+      0.3
+    ],
+    [
+      "s08_doesnt",
+      0.5
+    ],
+    [
+      "s09_for",
+      0.8
+    ],
+    [
+      "s12_water",
+      0.7
+    ],
+    [
+      "s13_lamp",
+      0.6
+    ],
+    [
+      "s16_drips",
+      0.9
+    ],
+    [
+      "s22_stops",
+      1.1
+    ],
+    [
+      "s24_scrape",
+      1.4
+    ],
+    [
+      "s30_can",
+      1.7
+    ],
+    [
+      "s31_outro",
+      0.6
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s01_escaped",
+      "visual": "tk_lab",
+      "text": "One of these monsters has escaped.",
+      "highlight": "escaped",
+      "plan": "Dark containment hall: tall glass cylinders, yellow/black warning floor, scanner line sweeps",
+      "chunks": [
+        {
+          "t": "One of these monsters has escaped.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": "intense:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "alarm",
+          "at": 0.0,
+          "dur": 2.8
+        },
+        {
+          "type": "boom",
+          "at": "highlight-0.10"
+        }
+      ],
+      "leadIn": 0.35
+    },
+    {
+      "id": "s02_tonight",
+      "visual": "tk_lab",
+      "text": "Let's see who takes you tonight.",
+      "highlight": "tonight",
+      "plan": "Scanner slows and locks on TOKOLOSHE / ZELLE 104, cylinder flares blue-white",
+      "chunks": [
+        {
+          "t": "Let's see who takes you tonight.",
+          "speed": 0.95,
+          "pause": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 0.1
+        },
+        {
+          "type": "lock",
+          "at": "highlight-0.10"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_title",
+      "visual": "tk_title",
+      "text": "Tokoloshe.",
+      "highlight": "Tokoloshe",
+      "plan": "Red speedlines to centre, creature crouched in lit cylinder, title TOKOLOSHE / STAY OUT OF REACH",
+      "chunks": [
+        {
+          "t": "Tokoloshe.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "hit",
+          "at": "highlight-0.30"
+        },
+        {
+          "type": "whoosh",
+          "at": 0.0
+        }
+      ],
+      "leadIn": 0.1,
+      "noCaption": true
+    },
+    {
+      "id": "s04_village",
+      "visual": "tk_aerial",
+      "text": "South Africa, a village in the hills.",
+      "highlight": "village",
+      "plan": "Aerial over violet dusk hills, round-hut village; camera descends",
+      "chunks": [
+        {
+          "t": "South Africa,",
+          "speed": 0.95,
+          "pause": 0.3
+        },
+        {
+          "t": "a village in the hills.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0.0,
+          "dur": 6.5
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s05_gogo",
+      "visual": "tk_front",
+      "text": "You're staying with Gogo, your grandmother.",
+      "highlight": "Gogo",
+      "plan": "Ground view: red clay path, rondavels, dry grass; Gogo left, child right, stacked red bricks by the door",
+      "chunks": [
+        {
+          "t": "You're staying with Gogo, your grandmother.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "birds",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_bricks",
+      "visual": "tk_bricks",
+      "text": "Every night, she puts bricks under the legs of your bed.",
+      "highlight": "bricks",
+      "plan": "Hut interior, cracked walls, metal bed, slippers; Gogo holds a brick -> close-up bed post on a brick",
+      "chunks": [
+        {
+          "t": "Every night,",
+          "speed": 0.95,
+          "pause": 0.25
+        },
+        {
+          "t": "she puts bricks under the legs of your bed.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brick",
+          "at": "highlight+0.10"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_laugh",
+      "visual": "tk_laugh",
+      "text": "You laugh.",
+      "highlight": "laugh",
+      "plan": "Child on the bed laughing",
+      "chunks": [
+        {
+          "t": "You laugh.",
+          "speed": 0.95,
+          "pause": 0.55
+        }
+      ],
+      "sfx": [],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_doesnt",
+      "visual": "tk_serious",
+      "text": "Gogo doesn't.",
+      "highlight": "doesn't",
+      "plan": "Gogo close-up, unsmiling, lamp light",
+      "chunks": [
+        {
+          "t": "Gogo doesn't.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0.0,
+          "dur": 2.2
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s09_for",
+      "visual": "tk_river",
+      "text": "It's for the Tokoloshe.",
+      "highlight": "Tokoloshe",
+      "plan": "Night river, full moon, stars, reeds, tree on horizon; slow push",
+      "chunks": [
+        {
+          "t": "It's for the Tokoloshe.",
+          "speed": 0.95,
+          "pause": 0.6,
+          "emo": "intense:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "river",
+          "at": 0.0,
+          "dur": 7.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_river",
+      "visual": "tk_reeds",
+      "text": "He lives down by the river, small, hairy, old as the hills.",
+      "highlight": "hairy",
+      "plan": "Tokoloshe rises in the reeds: squat, hairy, pointed ears, yellow eyes, dripping",
+      "chunks": [
+        {
+          "t": "He lives down by the river,",
+          "speed": 0.95,
+          "pause": 0.3
+        },
+        {
+          "t": "small, hairy, old as the hills.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "squelch",
+          "at": 0.6
+        },
+        {
+          "type": "growl",
+          "at": "highlight-0.40",
+          "dur": 2.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_reach",
+      "visual": "tk_warn",
+      "text": "He only takes what he can reach.",
+      "highlight": "reach",
+      "plan": "Gogo and child in the hut, Gogo raises a warning finger",
+      "chunks": [
+        {
+          "t": "He only takes what he can reach.",
+          "speed": 0.95,
+          "pause": 0.6,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_water",
+      "visual": "tk_bucket",
+      "text": "So keep your hands on the bed, and if the water moves by itself, he drank it to turn invisible.",
+      "highlight": "invisible",
+      "plan": "Top-down into a pale bucket of dark water with a light circle; ripple; cut to Gogo close-up",
+      "chunks": [
+        {
+          "t": "So keep your hands on the bed,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "and if the water moves by itself,",
+          "speed": 0.95,
+          "pause": 0.25,
+          "emo": "whisper:0.3"
+        },
+        {
+          "t": "he drank it to turn invisible.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.6
+        },
+        {
+          "type": "drip",
+          "at": 3.2
+        },
+        {
+          "type": "water",
+          "at": 3.1,
+          "dur": 2.4
+        },
+        {
+          "type": "whisper",
+          "at": "highlight-0.20"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_lamp",
+      "visual": "tk_lamp",
+      "text": "That night, Gogo blows out the lamp.",
+      "highlight": "lamp",
+      "plan": "Warm room -> close-up red oil lantern; flame dies on 'lamp'",
+      "chunks": [
+        {
+          "t": "That night,",
+          "speed": 0.95,
+          "pause": 0.3
+        },
+        {
+          "t": "Gogo blows out the lamp.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "crickets",
+          "at": 0.0,
+          "dur": 7.0,
+          "cut": 6.55
+        },
+        {
+          "type": "blow",
+          "at": "highlight-0.25"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_door",
+      "visual": "tk_door",
+      "text": "The door closes behind her.",
+      "highlight": "closes",
+      "plan": "Wooden door swings shut, small window with night sky",
+      "chunks": [
+        {
+          "t": "The door closes behind her.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "door",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s15_crickets",
+      "visual": "tk_outside",
+      "text": "Outside, the crickets go quiet.",
+      "highlight": "quiet",
+      "plan": "Exterior hut under stars, warm window; cricket sound cuts",
+      "chunks": [
+        {
+          "t": "Outside,",
+          "speed": 0.95,
+          "pause": 0.3
+        },
+        {
+          "t": "the crickets go quiet.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": "highlight+0.10",
+          "dur": 3.0
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s16_drips",
+      "visual": "tk_awake",
+      "text": "Then something drips.",
+      "highlight": "drips",
+      "plan": "Top-down: child awake in bed, eyes open",
+      "chunks": [
+        {
+          "t": "Then something drips.",
+          "speed": 0.95,
+          "pause": 0.6,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": "highlight+0.00"
+        },
+        {
+          "type": "drip",
+          "at": "highlight+0.75"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_ripples",
+      "visual": "tk_ripple",
+      "text": "The water bucket ripples, but nothing is there.",
+      "highlight": "nothing",
+      "plan": "Bucket ripples by itself; overview of the dark room",
+      "chunks": [
+        {
+          "t": "The water bucket ripples,",
+          "speed": 0.95,
+          "pause": 0.3
+        },
+        {
+          "t": "but nothing is there.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.2
+        },
+        {
+          "type": "water",
+          "at": 0.3,
+          "dur": 1.8
+        },
+        {
+          "type": "drip",
+          "at": 1.6
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s18_prints",
+      "visual": "tk_prints",
+      "text": "Wet footprints appear on the floor.",
+      "highlight": "footprints",
+      "plan": "Small wet footprints appear one by one toward the bed",
+      "chunks": [
+        {
+          "t": "Wet footprints appear on the floor.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 0.35,
+          "count": 5,
+          "interval": 0.38
+        },
+        {
+          "type": "squelch",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_tiny",
+      "visual": "tk_stop",
+      "text": "Tiny ones, they stop at your bed.",
+      "highlight": "stop",
+      "plan": "Low angle: last prints stop at the bed leg",
+      "chunks": [
+        {
+          "t": "Tiny ones,",
+          "speed": 0.95,
+          "pause": 0.3,
+          "emo": "whisper:0.3"
+        },
+        {
+          "t": "they stop at your bed.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 0.25,
+          "count": 2,
+          "interval": 0.45
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s20_scratch",
+      "visual": "tk_scratch",
+      "text": "Something scratches at the bed leg.",
+      "highlight": "scratches",
+      "plan": "Close-up bed leg on brick, wet print, claw scratches the leg",
+      "chunks": [
+        {
+          "t": "Something scratches at the bed leg.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": "intense:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "scratch",
+          "at": "highlight-0.25",
+          "dur": 1.9
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s21_high",
+      "visual": "tk_tense",
+      "text": "But the bed is high, it can't reach you.",
+      "highlight": "high",
+      "plan": "Child stares at the ceiling, tense; side view shows the gap",
+      "chunks": [
+        {
+          "t": "But the bed is high,",
+          "speed": 0.95,
+          "pause": 0.25
+        },
+        {
+          "t": "it can't reach you.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "scratch",
+          "at": 0.05,
+          "dur": 2.4
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s22_stops",
+      "visual": "tk_stops",
+      "text": "The scratching stops.",
+      "highlight": "stops",
+      "plan": "Dark room overview, still",
+      "chunks": [
+        {
+          "t": "The scratching stops.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.9
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s23_sound",
+      "visual": "tk_listen",
+      "text": "Then a new sound.",
+      "highlight": "sound",
+      "plan": "Child's eyes wide, listening",
+      "chunks": [
+        {
+          "t": "Then a new sound.",
+          "speed": 0.95,
+          "pause": 0.5,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s24_scrape",
+      "visual": "tk_scrape",
+      "text": "Something heavy scrapes across the floor.",
+      "highlight": "heavy",
+      "plan": "A brick is dragged out from under the bed leg",
+      "chunks": [
+        {
+          "t": "Something heavy scrapes across the floor.",
+          "speed": 0.95,
+          "pause": 0.42,
+          "emo": "intense:0.3"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "scrape",
+          "at": "highlight-0.35",
+          "dur": 1.9
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s25_brick",
+      "visual": "tk_brick",
+      "text": "A brick.",
+      "highlight": "brick",
+      "plan": "The displaced brick on the floor",
+      "chunks": [
+        {
+          "t": "A brick.",
+          "speed": 0.95,
+          "pause": 0.55,
+          "emo": "intense:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brick",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s26_tips",
+      "visual": "tk_tip",
+      "text": "Your bed tips.",
+      "highlight": "tips",
+      "plan": "The bed tilts, camera rolls",
+      "chunks": [
+        {
+          "t": "Your bed tips.",
+          "speed": 0.95,
+          "pause": 0.55,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": "highlight-0.35"
+        },
+        {
+          "type": "boom",
+          "at": "highlight+0.00"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s27_slide",
+      "visual": "tk_slide",
+      "text": "You slide to the edge.",
+      "highlight": "edge",
+      "plan": "The child slides to the edge of the mattress",
+      "chunks": [
+        {
+          "t": "You slide to the edge.",
+          "speed": 0.95,
+          "pause": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brush",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s28_eyes",
+      "visual": "tk_eyes",
+      "text": "Two eyes open under the bed.",
+      "highlight": "eyes",
+      "plan": "Deep shadow under the bed between bricks: two yellow eyes",
+      "chunks": [
+        {
+          "t": "Two eyes open under the bed.",
+          "speed": 0.95,
+          "pause": 1.0,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight-0.10"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s29_reach",
+      "visual": "tk_hand",
+      "text": "He only takes what he can reach.",
+      "highlight": "reach",
+      "plan": "Over the blanket edge: wet prints and a dark clawed hand on the floor",
+      "chunks": [
+        {
+          "t": "He only takes what he can reach.",
+          "speed": 0.95,
+          "pause": 0.8,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "growl",
+          "at": 1.0,
+          "dur": 1.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s30_can",
+      "visual": "tk_face",
+      "text": "And now, he can.",
+      "highlight": "can",
+      "plan": "Tokoloshe face rises over the bed edge, yellow eyes",
+      "chunks": [
+        {
+          "t": "And now,",
+          "speed": 0.95,
+          "pause": 0.9,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "he can.",
+          "speed": 0.95,
+          "pause": 1.2,
+          "emo": "intense:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "hit",
+          "at": "highlight-0.05"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s31_outro",
+      "visual": "tk_outro",
+      "text": "",
+      "highlight": "",
+      "plan": "Dark end card with logo and handle",
+      "chunks": [],
+      "sfx": [
+        {
+          "type": "outro",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0,
+      "hold": 4.0
+    }
+  ]
+}

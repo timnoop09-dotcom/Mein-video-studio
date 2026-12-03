@@ -496,6 +496,128 @@ def s_dust(d):
     return norm(fade(x, 0.4, 0.5), 0.5)
 
 
+
+def s_alarm(d=2.6):
+    """containment alarm: two-tone klaxon, slow wail, roomy."""
+    t = tt(d)
+    f0 = 520 + 160 * (np.sin(2 * np.pi * 1.6 * t) > 0)
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    x = sum(np.sin(k * ph) / k for k in range(1, 6))
+    x = band(x, 300, 3500) * (0.6 + 0.4 * np.sin(np.pi * t / d))
+    return norm(reverb(fade(x, 0.08, 0.6), 2.2, 0.45), 1)
+
+
+def s_hit():
+    """cinematic impact: sub drop + noise crack + long tail."""
+    d = 3.2
+    t = tt(d)
+    x = np.sin(2 * np.pi * (34 + 90 * np.exp(-t * 14)) * t) * np.exp(-t * 1.6)
+    x += 0.8 * band(noise(d), 200, 5000) * np.exp(-t * 18)
+    return norm(reverb(x, 2.6, 0.4), 1)
+
+
+def s_brick(drop=True):
+    """clay brick set down on a packed-earth floor: dull thunk + grit."""
+    d = 0.8
+    t = tt(d)
+    x = np.sin(2 * np.pi * (95 + 70 * np.exp(-t * 50)) * t) * np.exp(-t * 22)
+    x += 0.6 * band(noise(d), 500, 3500) * np.exp(-t * 45)
+    x += 0.15 * band(noise(d), 3000, 8000) * np.exp(-t * 12)
+    return norm(reverb(x, 0.8, 0.25), 1)
+
+
+def s_river(d):
+    """night river: soft flowing water, frogs far away."""
+    t = tt(d)
+    x = band(noise(d), 300, 2500) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.3 * t) ** 2) * 0.6
+    for _ in range(int(d * 2)):
+        i = int(rng.uniform(0, len(t) - SR // 3))
+        k = tt(0.25)
+        croak = np.sign(np.sin(2 * np.pi * 26 * k)) * np.sin(2 * np.pi * 380 * k) * np.sin(np.pi * k / 0.25)
+        x[i:i + len(k)] += 0.12 * band(croak, 200, 1500)
+    return norm(fade(x, 0.6, 0.8), 1)
+
+
+def s_growl(d=2.2):
+    """low wet throat growl: rough sub tone with jittered amplitude."""
+    t = tt(d)
+    f0 = 62 + 10 * np.sin(2 * np.pi * 0.7 * t)
+    ph = 2 * np.pi * np.cumsum(f0) / SR
+    x = sum(np.sin(k * ph) / k ** 0.8 for k in range(1, 14))
+    am = 0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 17 * t + rng.uniform(0, 3)))
+    x = band(x * am, 50, 1800) + 0.25 * band(noise(d), 200, 1200) * am
+    x *= np.sin(np.pi * t / d) ** 0.8
+    return norm(reverb(x, 1.6, 0.3), 1)
+
+
+def s_blow():
+    """breath blowing out a lamp + tiny flame pop."""
+    d = 0.9
+    t = tt(d)
+    x = band(noise(d), 400, 3000) * np.sin(np.pi * np.clip(t / 0.55, 0, 1)) ** 1.5
+    x += 0.4 * band(noise(d), 100, 600) * np.exp(-np.maximum(0, t - 0.5) * 30) * (t > 0.5)
+    return norm(reverb(x, 0.9, 0.2), 0.8)
+
+
+def s_door():
+    """wooden hut door: hinge creak then a soft wooden thud + latch."""
+    cr = s_creak()
+    d = 1.6
+    x = np.zeros(int(d * SR))
+    x[:len(cr)] += 0.5 * cr
+    t = tt(0.9)
+    th = np.sin(2 * np.pi * (70 + 50 * np.exp(-t * 30)) * t) * np.exp(-t * 9) + 0.5 * band(noise(0.9), 200, 2000) * np.exp(-t * 40)
+    i = int(0.62 * SR)
+    x[i:i + len(th)] += th[: len(x) - i]
+    return norm(reverb(x, 1.1, 0.3), 1)
+
+
+def s_crickets(d, cut):
+    """cricket chorus that stops abruptly at `cut` seconds."""
+    t = tt(d)
+    x = np.zeros(len(t))
+    for k in range(4):
+        f = rng.uniform(4300, 5200)
+        rate = rng.uniform(2.5, 3.6)
+        gate = (np.sin(2 * np.pi * rate * t + rng.uniform(0, 6)) > 0.3).astype(float)
+        trill = (np.sin(2 * np.pi * 32 * t) > 0).astype(float)
+        x += np.sin(2 * np.pi * f * t) * gate * trill * rng.uniform(0.5, 1)
+    x = band(x, 3000, 7000)
+    x *= np.clip((cut - t) / 0.06, 0, 1)
+    x[: int(0.5 * SR)] *= np.linspace(0, 1, int(0.5 * SR))
+    return norm(x, 0.5)
+
+
+def s_scratch(d=1.8):
+    """claws scratching wood: bursts of filtered noise strokes."""
+    out = np.zeros(int(d * SR))
+    tpos = 0.0
+    while tpos < d - 0.2:
+        sd = rng.uniform(0.09, 0.2)
+        ts = tt(sd)
+        st = band(noise(sd), 1200, 7000) * np.sin(np.pi * ts / sd) ** 0.6
+        st *= 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * rng.uniform(60, 110) * ts))
+        i = int(tpos * SR)
+        out[i:i + len(st)] += st[: len(out) - i] * rng.uniform(0.6, 1)
+        tpos += sd + rng.uniform(0.03, 0.12)
+    return norm(reverb(out, 0.8, 0.25), 0.9)
+
+
+def s_scrape(d=1.7):
+    """heavy brick dragged over earth/concrete: grinding low-mid friction."""
+    t = tt(d)
+    am = (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 9 * t + 2 * np.sin(2 * np.pi * 1.1 * t)))) * np.sin(np.pi * t / d) ** 0.5
+    x = band(noise(d), 150, 2200) * am + 0.4 * band(noise(d), 2000, 6000) * am ** 2
+    x += 0.3 * np.sin(2 * np.pi * (80 + 10 * np.sin(2 * np.pi * 3 * t)) * t) * am
+    return norm(reverb(x, 1.0, 0.3), 1)
+
+
+def s_outro_pulse():
+    d = 3.0
+    t = tt(d)
+    x = np.sin(2 * np.pi * 55 * t) * np.exp(-t * 1.2) + 0.3 * np.sin(2 * np.pi * 110 * t) * np.exp(-t * 2)
+    return norm(reverb(x, 2.0, 0.4), 0.8)
+
 # ---------------------------------------------------------------- wheel ticks
 def wheel_angle(f):
     """MUST mirror src/lib/wheel.ts"""
@@ -511,17 +633,18 @@ def wheel_angle(f):
     return a
 
 
-w = TIMING["wheel"]
-tick = s_tick()
-last_seg = None
-for k in range(int(w["spinStart"] * 20), int((w["spinEnd"] + 6) * 20)):
-    f = k / 20  # sub-frame resolution
-    seg = np.floor((wheel_angle(f) + 18) / 36)
-    if last_seg is not None and seg != last_seg:
-        # softer when the wheel is a blur, louder for the final crawling ticks
-        p = min(1.0, (f - w["spinStart"]) / (w["spinEnd"] - w["spinStart"]))
-        put(tick, f / FPS, 0.10 + 0.3 * p ** 3)
-    last_seg = seg
+if "wheel" in TIMING:
+    w = TIMING["wheel"]
+    tick = s_tick()
+    last_seg = None
+    for k in range(int(w["spinStart"] * 20), int((w["spinEnd"] + 6) * 20)):
+        f = k / 20  # sub-frame resolution
+        seg = np.floor((wheel_angle(f) + 18) / 36)
+        if last_seg is not None and seg != last_seg:
+            # softer when the wheel is a blur, louder for the final crawling ticks
+            p = min(1.0, (f - w["spinStart"]) / (w["spinEnd"] - w["spinStart"]))
+            put(tick, f / FPS, 0.10 + 0.3 * p ** 3)
+        last_seg = seg
 
 # ---------------------------------------------------------------- base ambience
 n = len(bed)
@@ -561,6 +684,12 @@ MAKERS = {
     "rain": lambda c: (s_rain(c.get("dur", 4)), 0.1), "bulbs": lambda c: (s_bulbs(), 0.35),
     "projector": lambda c: (s_projector(c.get("dur", 3)), 0.07), "water": lambda c: (s_water(c.get("dur", 3)), 0.2),
     "crackle": lambda c: (s_crackle(c.get("dur", 3)), 0.07), "creak": lambda c: (s_creak(), 0.45),
+    "alarm": lambda c: (s_alarm(c.get("dur", 2.6)), 0.32), "hit": lambda c: (s_hit(), 0.8),
+    "brick": lambda c: (s_brick(), 0.6), "river": lambda c: (s_river(c.get("dur", 5)), 0.22),
+    "growl": lambda c: (s_growl(c.get("dur", 2.2)), 0.45), "blow": lambda c: (s_blow(), 0.6),
+    "door": lambda c: (s_door(), 0.7), "crickets": lambda c: (s_crickets(c.get("dur", 3), c.get("cut", 2)), 0.25),
+    "scratch": lambda c: (s_scratch(c.get("dur", 1.8)), 0.5), "scrape": lambda c: (s_scrape(c.get("dur", 1.7)), 0.7),
+    "outro": lambda c: (s_outro_pulse(), 0.5),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):

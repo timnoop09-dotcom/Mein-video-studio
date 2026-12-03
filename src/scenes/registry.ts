@@ -12,6 +12,7 @@ import * as SC from "./StillScenes";
 import * as RD from "./DeaconScenes";
 import * as CH from "./ChoirScenes";
 import * as TM from "./TallowScenes";
+import * as TK from "./TokolosheScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -210,4 +211,9 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   tm_cages: TM.CagesTmScene,
   tm_once: TM.OnceTmScene,
   tm_end: TM.EndTmScene,
+  tk_lab: TK.TkLab, tk_title: TK.TkTitle, tk_aerial: TK.TkAerial, tk_front: TK.TkFront, tk_bricks: TK.TkBricks, tk_laugh: TK.TkLaugh,
+  tk_serious: TK.TkSerious, tk_river: TK.TkRiver, tk_reeds: TK.TkReeds, tk_warn: TK.TkWarn, tk_bucket: TK.TkBucket, tk_lamp: TK.TkLamp,
+  tk_door: TK.TkDoor, tk_outside: TK.TkOutside, tk_awake: TK.TkAwake, tk_ripple: TK.TkRipple, tk_prints: TK.TkPrints, tk_stop: TK.TkStop,
+  tk_scratch: TK.TkScratch, tk_tense: TK.TkTense, tk_stops: TK.TkStops, tk_listen: TK.TkListen, tk_scrape: TK.TkScrape, tk_brick: TK.TkBrick,
+  tk_tip: TK.TkTip, tk_slide: TK.TkSlide, tk_eyes: TK.TkEyes, tk_hand: TK.TkHand, tk_face: TK.TkFace, tk_outro: TK.TkOutro,
 };

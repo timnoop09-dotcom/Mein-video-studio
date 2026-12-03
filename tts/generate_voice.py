@@ -284,7 +284,7 @@ cursor_frames = 0
 
 for scene in SCRIPT["scenes"]:
     sid = scene["id"]
-    t = scene.get("leadIn", 0.1)
+    t = scene.get("leadIn", 0.1) + scene.get("hold", 0.0)  # "hold": silent scene (e.g. end card)
     pieces = [np.zeros(int(t * SR), dtype=np.float32)]
     chunks_out = []
     highlight_at = None
@@ -321,6 +321,16 @@ for scene in SCRIPT["scenes"]:
         cdata = {"text": ch["t"], "start": round(t, 3), "end": round(t + dur, 3)}
         if words_t:
             cdata["words"] = [{"w": w, "start": round(t + w0, 3), "end": round(t + w1, 3)} for w, w0, w1 in words_t]
+        else:
+            # estimated word timing (by spoken length) for word-synced captions
+            ws = ch["t"].split()
+            wt = [len(re.sub(r"[^A-Za-z0-9']", "", x)) + 1.5 for x in ws]
+            tot, acc, est = sum(wt), 0.0, []
+            for x, wgt in zip(ws, wt):
+                a0 = t + dur * acc / tot
+                acc += wgt
+                est.append({"w": x, "start": round(a0, 3), "end": round(t + dur * acc / tot, 3)})
+            cdata["words"] = est
         chunks_out.append(cdata)
         # highlight: exact word boundary when the engine reports it
         if highlight_at is None and words_t:
@@ -344,6 +354,8 @@ for scene in SCRIPT["scenes"]:
         pause = ch.get("pause", 0.3)
         pieces.append(np.zeros(int(pause * SR), dtype=np.float32))
         t += pause
+    if highlight_at is None and not scene["chunks"]:
+        highlight_at = 0.0
     if highlight_at is None:
         print(f"!! highlight '{scene['highlight']}' not found in {sid}", file=sys.stderr)
         highlight_at = 0.5
@@ -375,23 +387,19 @@ if ENGINE in ("edge", "kokoro"):
                     str(AUDIO / "voiceover.mp3")], check=True)
 
 # Wheel timing: spin starts shortly into the intro and creeps to a stop just before the name is spoken
-w = SCRIPT["wheel"]
+w = SCRIPT.get("wheel")
 by_id = {s["id"]: s for s in scenes_out}
-spin_start = by_id[w["spinStartScene"]]["start"] + int(w["spinStartOffset"] * FPS)
-lock = by_id[w["spinEndScene"]]
-spin_end = lock["start"] + lock["highlightFrame"] - int(0.3 * FPS)
-
-timing = {
-    "fps": FPS,
-    "totalFrames": cursor_frames,
-    "wheel": {
+timing = {"fps": FPS, "totalFrames": cursor_frames, "scenes": scenes_out}
+if w:
+    spin_start = by_id[w["spinStartScene"]]["start"] + int(w["spinStartOffset"] * FPS)
+    lock = by_id[w["spinEndScene"]]
+    spin_end = lock["start"] + lock["highlightFrame"] - int(0.3 * FPS)
+    timing["wheel"] = {
         "spinStart": spin_start,
         "spinEnd": spin_end,
         "lockFrame": lock["start"] + lock["highlightFrame"],
         "turns": w["turns"],
         "winnerIndex": w["winnerIndex"],
-    },
-    "scenes": scenes_out,
-}
+    }
 (DATA / "timing.json").write_text(json.dumps(timing, indent=2))
 print(f"TOTAL {cursor_frames/FPS:.2f}s ({cursor_frames} frames)")

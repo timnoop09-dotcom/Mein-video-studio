@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remo
 import { C } from "./theme";
 import "./theme";
 import { Headline } from "./components/Headline";
+import { Captions } from "./components/Captions";
 import { SCENES } from "./scenes/registry";
 import { tw } from "./lib/anim";
 import { EPISODES, Episode, EpisodeProvider } from "./lib/episode";
@@ -46,11 +47,26 @@ export const Video: React.FC<{ episode: string }> = ({ episode }) => {
         </Sequence>
       );
     })}
-    {timing.scenes.map((s, i) => (
-      <Sequence key={s.id} from={s.start} durationInFrames={s.duration}>
-        <Headline text={script.scenes[i].text} highlight={script.scenes[i].highlight} highlightFrame={s.highlightFrame} duration={s.duration} />
-      </Sequence>
-    ))}
+    {timing.scenes.map((s, i) => {
+      const sc = script.scenes[i] as { text: string; highlight: string; noCaption?: boolean };
+      if (!sc.text || sc.noCaption) return null;
+      const tiktok = (script as { style?: string }).style === "tiktok";
+      return (
+        <Sequence key={s.id} from={s.start} durationInFrames={s.duration}>
+          {tiktok ? (
+            <Captions
+              words={(s.chunks as { words?: { w: string; start: number; end: number }[] }[]).flatMap((c) => c.words ?? [])}
+              fps={timing.fps}
+              duration={s.duration}
+              highlight={sc.highlight}
+              redWords={(script as { redWords?: string[] }).redWords ?? []}
+            />
+          ) : (
+            <Headline text={sc.text} highlight={sc.highlight} highlightFrame={s.highlightFrame} duration={s.duration} />
+          )}
+        </Sequence>
+      );
+    })}
     <Audio src={staticFile(ep.audio)} />
   </AbsoluteFill>
   </EpisodeProvider>
