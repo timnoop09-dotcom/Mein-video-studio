@@ -1,32 +1,32 @@
-# Dance with the Devil – Cue Sheet
+# Dance with the Devil – Cue Sheet (lyric video, no voiceover)
 
-Tempo grid: **89 BPM**, 4/4 → 1 beat = 0.6742 s, 1 bar = 2.6966 s.
-t = 00:00.00 is beat 1 of bar 1. Total length: 01:23.60 (2508 frames @ 30 fps).
-Video has a silent audio track – put the song's first downbeat at 00:00.00 (or shift the song until the first cut lands on a downbeat).
+Source of all timing and text: `projects/dance-with-the-devil/lyrics.txt`. t = 00:00.00 is the start of the song.
+Total length: 01:23.60 (2508 frames @ 30 fps). Beat pulses use 89 BPM.
+The video has a silent audio track – drop the song in at 00:00.00.
 
-| # | Act | Start | End | Bars | On-screen text | Keyword | Word cues (s) |
+| # | Section | Scene | Start | End | On-screen text | Keyword | Word cues (s) |
 |---|---|---|---|---|---|---|---|
-| 1 | INTRO | 00:00.00 | 00:05.39 | 2 | Turn the lights down | SIGNAL | 0.00 · 1.35 · 2.70 · 4.04 |
-| 2 | INTRO | 00:05.39 | 00:10.79 | 2 | This one gets dark | DESCENT | 5.39 · 6.74 · 8.09 · 9.44 |
-| 3 | INTRO | 00:10.79 | 00:16.18 | 2 | One song. One story. | – | 10.79 · 12.13 · 13.48 · 14.83 |
-| 4 | STORY | 00:16.18 | 00:18.88 | 1 | It starts on the block | STREETS | 16.18 · 16.85 · 17.19 · 17.87 · 18.20 |
-| 5 | STORY | 00:18.88 | 00:21.57 | 1 | A kid who wants more | HUNGER | 18.88 · 19.55 · 19.89 · 20.56 · 20.90 |
-| 6 | STORY | 00:21.57 | 00:24.27 | 1 | Fast money. Fast respect. | MONEY | 21.57 · 22.25 · 22.92 · 23.60 |
-| 7 | STORY | 00:24.27 | 00:26.97 | 1 | He runs with the crew | CREW | 24.27 · 24.94 · 25.28 · 25.96 · 26.29 |
-| 8 | STORY | 00:26.97 | 00:29.66 | 1 | Every night gets colder | NIGHT | 26.97 · 27.64 · 28.31 · 28.99 |
-| 9 | STORY | 00:29.66 | 00:32.36 | 1 | His heart turns to stone | STONE | 29.66 · 30.34 · 30.67 · 31.35 · 31.69 |
-| 10 | STORY | 00:32.36 | 00:35.06 | 1 | He wants to move up | RANK | 32.36 · 33.03 · 33.37 · 34.04 · 34.38 |
-| 11 | STORY | 00:35.06 | 00:37.75 | 1 | But first: one test | INITIATION | 35.06 · 35.73 · 36.40 · 37.08 |
-| 12 | STORY | 00:37.75 | 00:40.45 | 1 | One night. No witnesses. | SILENCE | 37.75 · 38.43 · 39.10 · 39.78 |
-| 13 | STORY | 00:40.45 | 00:43.15 | 1 | A woman walks alone | TARGET | 40.45 · 41.12 · 41.80 · 42.47 |
-| 14 | STORY | 00:43.15 | 00:45.84 | 1 | Hoods up. Faces hidden. | MASKS | 43.15 · 43.82 · 44.49 · 45.17 |
-| 15 | STORY | 00:45.84 | 00:48.54 | 1 | He does what they ask | CRIME | 45.84 · 46.52 · 46.85 · 47.53 · 47.87 |
-| 16 | STORY | 00:48.54 | 00:51.24 | 1 | He thinks it's over | GUILT | 48.54 · 49.21 · 49.89 · 50.56 |
-| 17 | TWIST | 00:51.24 | 00:53.93 | 1 | Then he sees her face | FACE | 51.24 · 51.91 · 52.25 · 52.92 · 53.26 |
-| 18 | TWIST | 00:53.93 | 00:56.63 | 1 | ID match: 100% | MATCH | 53.93 · 54.94 · 55.62 |
-| 19 | TWIST | 00:56.63 | 01:02.02 | 2 | It was his mother | MOTHER | 56.63 · 57.98 · 59.33 · 60.67 |
-| 20 | TWIST | 01:02.02 | 01:04.72 | 1 | He runs to the roof | ROOF | 62.02 · 62.70 · 63.03 · 63.71 · 64.04 |
-| 21 | TWIST | 01:04.72 | 01:07.42 | 1 | And steps into the dark | FALL | 64.72 · 65.39 · 65.73 · 66.40 · 66.74 |
-| 22 | TWIST | 01:07.42 | 01:12.81 | 2 | The devil keeps dancing | DEVIL | 67.42 · 68.76 · 70.11 · 71.46 |
-| 23 | OUTRO | 01:12.81 | 01:18.20 | 2 | Which song next? | NEXT | 72.81 · 74.49 · 76.52 |
-| 24 | OUTRO | 01:18.20 | 01:23.60 | 2 | (channel outro) | – |  |
+| 1 | INTRO | capsules | 00:00.00 | 00:10.79 | (capsule intro) | – |  |
+| 2 | GANG | block | 00:10.79 | 00:13.48 | Cold streets, empty pockets | STREETS | 10.79 · 11.46 · 12.14 · 12.48 |
+| 3 | GANG | kid | 00:13.48 | 00:16.18 | A kid who wants to be feared | FEARED | 13.48 · 13.82 · 14.15 · 14.49 · 14.83 · 15.17 · 15.50 |
+| 4 | GANG | money | 00:16.18 | 00:18.88 | He chases the fast money | MONEY | 16.18 · 16.52 · 17.19 · 17.53 · 18.20 |
+| 5 | GANG | crew | 00:18.88 | 00:21.57 | The older boys take him in | CREW | 18.88 · 19.22 · 19.55 · 20.23 · 20.57 · 20.90 |
+| 6 | GANG | night | 00:21.57 | 00:24.27 | Every night he sinks deeper | NIGHT | 21.57 · 21.91 · 22.58 · 22.92 · 23.59 |
+| 7 | GANG | ritual | 00:24.27 | 00:26.97 | They want proof he's one of them | PROOF | 24.27 · 24.61 · 24.94 · 25.28 · 25.62 · 25.96 · 26.29 |
+| 8 | GANG | pressure | 00:26.97 | 00:29.66 | Every eye is on him | PRESSURE | 26.97 · 27.31 · 27.98 · 28.32 · 28.99 |
+| 9 | GANG | rank | 00:29.66 | 00:32.36 | There's no way to say no | NO | 29.66 · 30.00 · 30.33 · 31.01 · 31.35 · 31.68 |
+| 10 | ESCALATION | alley | 00:32.36 | 00:35.06 | Midnight in a dead-end alley | ALLEY | 32.36 · 32.70 · 33.37 · 33.71 · 34.38 |
+| 11 | ESCALATION | mappin | 00:35.06 | 00:37.75 | A woman walks home alone | ALONE | 35.06 · 35.40 · 36.07 · 36.41 · 37.08 |
+| 12 | ESCALATION | shadows | 00:37.75 | 00:40.45 | Shadows creep along the wall | SHADOWS | 37.75 · 38.09 · 38.76 · 39.10 · 39.77 |
+| 13 | ESCALATION | masks | 00:40.45 | 00:43.15 | Hoods up. Faces hidden. | MASKS | 40.45 · 41.12 · 41.80 · 42.14 |
+| 14 | ESCALATION | ambush | 00:43.15 | 00:45.84 | The streetlight goes out | DARK | 43.15 · 43.82 · 44.50 · 44.84 |
+| 15 | ESCALATION | evidence | 00:45.84 | 00:48.54 | He does what they demand | CRIME | 45.84 · 46.18 · 46.85 · 47.19 · 47.86 |
+| 16 | ESCALATION | walkaway | 00:48.54 | 00:51.24 | He thinks he's one of them now | GUILT | 48.54 · 48.88 · 49.21 · 49.55 · 49.89 · 50.23 · 50.56 |
+| 17 | TWIST | darkroom | 00:51.24 | 00:53.93 | Then the light hits her face | LIGHT | 51.24 · 51.58 · 51.91 · 52.59 · 52.93 · 53.26 |
+| 18 | TWIST | facescan | 00:53.93 | 00:56.63 | He knows that face | FACE | 53.93 · 54.60 · 55.28 · 55.62 |
+| 19 | TWIST | mother | 00:56.63 | 01:02.02 | It was his own mother | MOTHER | 56.63 · 57.64 · 58.65 · 59.66 · 60.67 |
+| 20 | TWIST | roof | 01:02.02 | 01:04.72 | He runs up to the rooftop | ROOF | 62.02 · 62.36 · 62.69 · 63.37 · 63.71 · 64.04 |
+| 21 | TWIST | fall | 01:04.72 | 01:07.42 | And lets himself fall | FALL | 64.72 · 65.39 · 66.07 · 66.41 |
+| 22 | TWIST | devil | 01:07.42 | 01:12.81 | The devil keeps dancing | DEVIL | 67.42 · 68.77 · 69.78 · 71.13 |
+| 23 | OUTRO | question | 01:12.81 | 01:18.20 | Which song next? | NEXT | 72.81 · 74.50 · 76.18 |
+| 24 | OUTRO | channel | 01:18.20 | 01:23.60 | (channel outro) | – |  |
