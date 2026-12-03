@@ -1,0 +1,842 @@
+{
+  "title": "The Tallow Man",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 1,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.6
+    ],
+    [
+      "s02b_fried",
+      0.8
+    ],
+    [
+      "s03_shop",
+      0.3
+    ],
+    [
+      "s08_door",
+      0.7
+    ],
+    [
+      "s10_unlit",
+      0.9
+    ],
+    [
+      "s14_out",
+      1.0
+    ],
+    [
+      "s16_dawn",
+      0.3
+    ],
+    [
+      "s17_newest",
+      0.7
+    ],
+    [
+      "s19_cages",
+      0.9
+    ],
+    [
+      "s20_once",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns… for the last time.",
+      "highlight": "last",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.84,
+          "pause": 0.6,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "for the last time.",
+          "speed": 0.78,
+          "pause": 0.35,
+          "emo": "whisper:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage smells of smoke.",
+      "highlight": "smoke",
+      "plan": "Wheel blur, heartbeat; a match flares on 'smoke'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "smells of smoke.",
+          "speed": 0.8,
+          "pause": 0.35,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "match",
+          "at": "highlight-0.1"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Tallow Man.",
+      "highlight": "Man",
+      "plan": "Wheel locks on M-02; the Tallow Man rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Tallow Man.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: the wax giant leans in, wax dripping, his wick reaching; red flash.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_shop",
+      "visual": "tm_shop",
+      "text": "You take a night job in an old candle shop.",
+      "highlight": "candle",
+      "plan": "Narrow cobbled street; a crooked shop front glowing with hundreds of candles.",
+      "chunks": [
+        {
+          "t": "You take a night job...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "in an old candle shop.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 3
+        },
+        {
+          "type": "creak",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_owner",
+      "visual": "tm_owner",
+      "text": "The owner hands you one candle and a single match.",
+      "highlight": "match",
+      "plan": "Behind the counter: a bent old owner with spectacles holds out a candle and one match.",
+      "chunks": [
+        {
+          "t": "The owner hands you one candle...",
+          "speed": 0.86,
+          "pause": 0.2
+        },
+        {
+          "t": "and a single match.",
+          "speed": 0.8,
+          "pause": 0.35,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "fire",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "tm_rule1",
+      "text": "Rule one: keep your candle lit until dawn.",
+      "highlight": "dawn",
+      "plan": "Your candle on the counter, a clock behind it; rule chip.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "keep your candle lit...",
+          "speed": 0.82,
+          "pause": 0.2
+        },
+        {
+          "t": "until dawn.",
+          "speed": 0.78,
+          "pause": 0.35,
+          "emo": "intense:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "tm_rule2",
+      "text": "Rule two: never let him light his wick from yours.",
+      "highlight": "wick",
+      "plan": "Diagram: two wicks, a red cross between your flame and a black wick.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never let him...",
+          "speed": 0.8,
+          "pause": 0.25,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "light his wick from yours.",
+          "speed": 0.78,
+          "pause": 0.45,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_shelves",
+      "visual": "tm_shelves",
+      "text": "The shelves hold thousands of candles shaped like faces.",
+      "highlight": "faces",
+      "plan": "Slow pan along shelves of unlit candles, each carved as a human face with closed eyes.",
+      "chunks": [
+        {
+          "t": "The shelves hold thousands of candles...",
+          "speed": 0.84,
+          "pause": 0.2,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "shaped like faces.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "fire",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_door",
+      "visual": "tm_door",
+      "text": "At three o'clock, the back door creaks open.",
+      "highlight": "three",
+      "plan": "The back door swings open into darkness; the clock reads 03:00.",
+      "chunks": [
+        {
+          "t": "At three o'clock...",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "the back door creaks open.",
+          "speed": 0.8,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": "highlight"
+        },
+        {
+          "type": "creak",
+          "at": "end-1.0"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_arrives",
+      "visual": "tm_arrives",
+      "text": "A tall figure of melting wax steps inside.",
+      "highlight": "wax",
+      "plan": "The Tallow Man ducks through the doorway: a towering body of dripping wax.",
+      "chunks": [
+        {
+          "t": "A tall figure of melting wax...",
+          "speed": 0.8,
+          "pause": 0.3,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "steps inside.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 1.0,
+          "count": 3,
+          "interval": 0.6
+        },
+        {
+          "type": "squelch",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_unlit",
+      "visual": "tm_unlit",
+      "text": "His head is a wick… and it's not burning.",
+      "highlight": "burning",
+      "plan": "Close-up: a blackened wick rising from his skull, smoke-free, waiting.",
+      "chunks": [
+        {
+          "t": "His head is a wick...",
+          "speed": 0.78,
+          "pause": 0.5,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "and it's not burning.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_lean",
+      "visual": "tm_lean",
+      "text": "He leans closer to your flame.",
+      "highlight": "flame",
+      "plan": "He bends down; his black wick inches toward your little flame.",
+      "chunks": [
+        {
+          "t": "He leans closer...",
+          "speed": 0.78,
+          "pause": 0.3,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "to your flame.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_cup",
+      "visual": "tm_cup",
+      "text": "You cup your hand around it and back away.",
+      "highlight": "away",
+      "plan": "Your hand curls around the flame; you step back between the shelves.",
+      "chunks": [
+        {
+          "t": "You cup your hand around it...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "and back away.",
+          "speed": 0.8,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 1.2,
+          "count": 3,
+          "interval": 0.35
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_draft",
+      "visual": "tm_draft",
+      "text": "A cold draft makes your candle flicker.",
+      "highlight": "flicker",
+      "plan": "The flame bends and gutters; shadows jump on the faces of the candles.",
+      "chunks": [
+        {
+          "t": "A cold draft...",
+          "speed": 0.8,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "makes your candle flicker.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0.2,
+          "dur": 2.5
+        },
+        {
+          "type": "sputter",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_out",
+      "visual": "tm_out",
+      "text": "For one second… it goes out.",
+      "highlight": "out",
+      "plan": "Total black; only his two pale eyes and the sound of a match.",
+      "chunks": [
+        {
+          "t": "For one second...",
+          "speed": 0.76,
+          "pause": 0.7,
+          "emo": "whisper:0.9",
+          "breath": true
+        },
+        {
+          "t": "it goes out.",
+          "speed": 0.7,
+          "pause": 0.8,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "snuff",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "boom",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_relight",
+      "visual": "tm_relight",
+      "text": "You strike the match and light it again, shaking.",
+      "highlight": "shaking",
+      "plan": "Flare: the match catches, your shaking hand relights the candle; he's right in front of you.",
+      "chunks": [
+        {
+          "t": "You strike the match...",
+          "speed": 0.84,
+          "pause": 0.2,
+          "emo": "intense:0.6"
+        },
+        {
+          "t": "and light it again, shaking.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "tremble:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "match",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_dawn",
+      "visual": "tm_dawn",
+      "text": "At dawn, he's gone… and the owner smiles.",
+      "highlight": "smiles",
+      "plan": "Grey morning light; the owner's smile in the doorway; your candle burned to a stub.",
+      "chunks": [
+        {
+          "t": "At dawn, he's gone...",
+          "speed": 0.84,
+          "pause": 0.45
+        },
+        {
+          "t": "and the owner smiles.",
+          "speed": 0.8,
+          "pause": 0.45,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "birds",
+          "at": 0.2
+        },
+        {
+          "type": "warm",
+          "at": 0
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_newest",
+      "visual": "tm_newest",
+      "text": "On the shelf stands a new candle… with your face.",
+      "highlight": "face",
+      "plan": "The shelf: among the faces, a fresh candle carved with your face, wick lit.",
+      "chunks": [
+        {
+          "t": "On the shelf stands a new candle...",
+          "speed": 0.8,
+          "pause": 0.5,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "with your face.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "tremble:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_warm",
+      "visual": "tm_warm",
+      "text": "And its wick is still warm.",
+      "highlight": "warm",
+      "plan": "Extreme close-up of the wick of your candle, a thin thread of smoke; your body is wax.",
+      "chunks": [
+        {
+          "t": "And its wick...",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "is still warm.",
+          "speed": 0.74,
+          "pause": 0.6,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "fire",
+          "at": 0,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_cages",
+      "visual": "tm_cages",
+      "text": "Back at the wheel… every cage is open.",
+      "highlight": "open",
+      "plan": "The containment wheel: ten cages, every door hanging open, empty.",
+      "chunks": [
+        {
+          "t": "Back at the wheel...",
+          "speed": 0.8,
+          "pause": 0.5,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "every cage is open.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "intense:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": "highlight-0.2"
+        },
+        {
+          "type": "slam",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s20_once",
+      "visual": "tm_once",
+      "text": "Because every monster on it… was once someone like you.",
+      "highlight": "you",
+      "plan": "Ten silhouettes become ten wanderers in raincoats, one by one.",
+      "chunks": [
+        {
+          "t": "Because every monster on it...",
+          "speed": 0.78,
+          "pause": 0.5,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "was once someone like you.",
+          "speed": 0.72,
+          "pause": 0.7,
+          "emo": "whisper:1.0+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0,
+          "dur": 4
+        },
+        {
+          "type": "boom",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "tm_end",
+      "text": "And now… the wheel is spinning for you.",
+      "highlight": "you",
+      "plan": "The wheel spins again; an eleventh slot appears with a question mark; end title.",
+      "chunks": [
+        {
+          "t": "And now...",
+          "speed": 0.8,
+          "pause": 0.9,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "the wheel is spinning for you.",
+          "speed": 0.72,
+          "pause": 2.2,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": "highlight-0.5"
+        },
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

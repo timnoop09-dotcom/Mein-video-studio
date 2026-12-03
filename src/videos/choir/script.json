@@ -1,0 +1,847 @@
+{
+  "title": "The Salt Choir",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 0,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_coast",
+      0.3
+    ],
+    [
+      "s07_midnight",
+      0.6
+    ],
+    [
+      "s09_figures",
+      0.9
+    ],
+    [
+      "s13_gap",
+      1.0
+    ],
+    [
+      "s15_silence",
+      0.4
+    ],
+    [
+      "s16_record",
+      0.5
+    ],
+    [
+      "s17_choir",
+      0.9
+    ],
+    [
+      "s20_beach",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the ninth time.",
+      "highlight": "ninth",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "intense:0.3"
+        },
+        {
+          "t": "for the ninth time.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage is singing.",
+      "highlight": "singing",
+      "plan": "Wheel blur, heartbeat; a distant choir chord on 'singing'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "is singing.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "choir",
+          "at": "highlight-0.2",
+          "dur": 2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Salt Choir.",
+      "highlight": "Choir",
+      "plan": "Wheel locks on M-01; the Salt Choir rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Salt Choir.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: three singers open hollow mouths; salt spray; red flash.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_coast",
+      "visual": "ch_coast",
+      "text": "You rent a cottage on a cliff above the sea.",
+      "highlight": "sea",
+      "plan": "Night coast: a lone cottage on a cliff, moonlit sea, the wanderer with a suitcase.",
+      "chunks": [
+        {
+          "t": "You rent a cottage on a cliff...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "above the sea.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "waves",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_chapel",
+      "visual": "ch_chapel",
+      "text": "Below it stands a chapel with no doors.",
+      "highlight": "doors",
+      "plan": "Down on the rocks: a small white chapel; where the door should be, solid wall.",
+      "chunks": [
+        {
+          "t": "Below it stands a chapel...",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "with no doors.",
+          "speed": 0.78,
+          "pause": 0.45,
+          "emo": "whisper:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "waves",
+          "at": 0,
+          "dur": 5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "ch_rule1",
+      "text": "Rule one: keep the salt line at your door unbroken.",
+      "highlight": "unbroken",
+      "plan": "A line of white salt across the cottage threshold; rule chip.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "keep the salt line at your door...",
+          "speed": 0.82,
+          "pause": 0.2
+        },
+        {
+          "t": "unbroken.",
+          "speed": 0.76,
+          "pause": 0.35,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        },
+        {
+          "type": "dust",
+          "at": 1.0
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "ch_rule2",
+      "text": "Rule two: when the choir sings, never sing along.",
+      "highlight": "along",
+      "plan": "Close-up: your mouth; a red bar across the waveform of your voice.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "when the choir sings...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "never sing along.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_midnight",
+      "visual": "ch_midnight",
+      "text": "At midnight, the singing begins.",
+      "highlight": "singing",
+      "plan": "Inside the cottage: the clock hits 00:00; you sit up in bed; the window glows.",
+      "chunks": [
+        {
+          "t": "At midnight...",
+          "speed": 0.82,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "the singing begins.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "tremble:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": 0.1
+        },
+        {
+          "type": "choir",
+          "at": "highlight-0.3",
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_voices",
+      "visual": "ch_voices",
+      "text": "Dozens of voices, rising from the water.",
+      "highlight": "water",
+      "plan": "The black sea under the moon; light and sound rings rising from the surface.",
+      "chunks": [
+        {
+          "t": "Dozens of voices...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "rising from the water.",
+          "speed": 0.8,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "waves",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "choir",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_figures",
+      "visual": "ch_figures",
+      "text": "Pale figures walk out of the waves in white robes.",
+      "highlight": "robes",
+      "plan": "A line of salt-white singers in robes wades out of the surf, mouths open.",
+      "chunks": [
+        {
+          "t": "Pale figures walk out of the waves...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "in white robes.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "waves",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "choir",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_hum",
+      "visual": "ch_hum",
+      "text": "The melody is so beautiful… you start to hum.",
+      "highlight": "hum",
+      "plan": "Close-up: your eyes half-closed, lips parting; tiny notes slip out.",
+      "chunks": [
+        {
+          "t": "The melody is so beautiful...",
+          "speed": 0.82,
+          "pause": 0.45,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "you start to hum.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "choir",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_cover",
+      "visual": "ch_cover",
+      "text": "You clamp your mouth shut just in time.",
+      "highlight": "time",
+      "plan": "Your hand slams over your mouth; the notes shatter; red flash.",
+      "chunks": [
+        {
+          "t": "You clamp your mouth shut...",
+          "speed": 0.84,
+          "pause": 0.25,
+          "emo": "intense:0.6"
+        },
+        {
+          "t": "just in time.",
+          "speed": 0.78,
+          "pause": 0.45,
+          "emo": "whisper:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "slam",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_wind",
+      "visual": "ch_wind",
+      "text": "Then the wind blows across your doorstep.",
+      "highlight": "doorstep",
+      "plan": "Doorstep close-up: wind gusts sand and salt grains sideways.",
+      "chunks": [
+        {
+          "t": "Then the wind...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "blows across your doorstep.",
+          "speed": 0.8,
+          "pause": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0.2,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_gap",
+      "visual": "ch_gap",
+      "text": "A single gap opens in the salt line.",
+      "highlight": "gap",
+      "plan": "The salt line breaks: a dark gap; red ring.",
+      "chunks": [
+        {
+          "t": "A single gap...",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "tremble:0.6"
+        },
+        {
+          "t": "opens in the salt line.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "intense:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_steps",
+      "visual": "ch_steps",
+      "text": "Wet footsteps stop right outside.",
+      "highlight": "outside",
+      "plan": "Under the door: wet footprints approach and stop; water seeps under the door.",
+      "chunks": [
+        {
+          "t": "Wet footsteps...",
+          "speed": 0.8,
+          "pause": 0.3,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "stop right outside.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 0.2,
+          "count": 5,
+          "interval": 0.38
+        },
+        {
+          "type": "squelch",
+          "at": "highlight-0.1"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_silence",
+      "visual": "ch_silence",
+      "text": "Then… silence, until morning.",
+      "highlight": "morning",
+      "plan": "Time-lapse: the door, the night fading to grey dawn; a clock spins.",
+      "chunks": [
+        {
+          "t": "Then...",
+          "speed": 0.8,
+          "pause": 1.0,
+          "emo": "whisper:0.8",
+          "breath": true
+        },
+        {
+          "t": "silence, until morning.",
+          "speed": 0.82,
+          "pause": 0.45
+        }
+      ],
+      "sfx": [
+        {
+          "type": "birds",
+          "at": "highlight-0.4"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_record",
+      "visual": "ch_record",
+      "text": "At dawn, you play back the recording on your phone.",
+      "highlight": "recording",
+      "plan": "Phone in your hand: a voice memo 00:00–05:12, waveform, play button.",
+      "chunks": [
+        {
+          "t": "At dawn...",
+          "speed": 0.86,
+          "pause": 0.3
+        },
+        {
+          "t": "you play back the recording on your phone.",
+          "speed": 0.84,
+          "pause": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "type": "switch",
+          "at": "highlight"
+        },
+        {
+          "type": "choir",
+          "at": "highlight+0.3",
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_choir",
+      "visual": "ch_choir",
+      "text": "The choir sings… and one of the voices is yours.",
+      "highlight": "yours",
+      "plan": "Waveform stacked: dozens of voice lanes, one lane lights red labelled YOU.",
+      "chunks": [
+        {
+          "t": "The choir sings...",
+          "speed": 0.8,
+          "pause": 0.45,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "and one of the voices is yours.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "tremble:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "choir",
+          "at": 0,
+          "dur": 4
+        },
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_lips",
+      "visual": "ch_lips",
+      "text": "Your lips taste of salt.",
+      "highlight": "salt",
+      "plan": "Extreme close-up: your lips, cracked, salt crystals glinting.",
+      "chunks": [
+        {
+          "t": "Your lips...",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "taste of salt.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "dust",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_mirror",
+      "visual": "ch_mirror",
+      "text": "In the mirror, your mouth is crusted white.",
+      "highlight": "white",
+      "plan": "Bathroom mirror: your face, mouth rimmed with white salt crust; hollow, like theirs.",
+      "chunks": [
+        {
+          "t": "In the mirror...",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "your mouth is crusted white.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_beach",
+      "visual": "ch_beach",
+      "text": "Down on the beach, a white robe is waiting with your name.",
+      "highlight": "name",
+      "plan": "The beach at dusk: a folded white robe on a rock, a name tag stitched in red.",
+      "chunks": [
+        {
+          "t": "Down on the beach...",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "a white robe is waiting with your name.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "waves",
+          "at": 0,
+          "dur": 5
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "ch_end",
+      "text": "Tonight… you'll be singing the lead.",
+      "highlight": "lead",
+      "plan": "The choir in the surf parts; an empty place at the front, glowing; end title.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.8,
+          "pause": 0.8,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "you'll be singing the lead.",
+          "speed": 0.74,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "choir",
+          "at": "highlight-0.2",
+          "dur": 5
+        },
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "fps": 30,
+  "totalFrames": 2876,
+  "wheel": {
+    "spinStart": 15,
+    "spinEnd": 347,
+    "lockFrame": 356,
+    "turns": 6,
+    "winnerIndex": 1
+  },
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "start": 0,
+      "duration": 113,
+      "highlightFrame": 81,
+      "chunks": [
+        {
+          "text": "The wheel turns...",
+          "start": 0.2,
+          "end": 1.479
+        },
+        {
+          "text": "for the last time.",
+          "start": 2.079,
+          "end": 3.426
+        }
+      ]
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "start": 113,
+      "duration": 142,
+      "highlightFrame": 118,
+      "chunks": [
+        {
+          "text": "Ten monsters...",
+          "start": 0.1,
+          "end": 1.233
+        },
+        {
+          "text": "and one cage...",
+          "start": 1.563,
+          "end": 2.79
+        },
+        {
+          "text": "smells of smoke.",
+          "start": 3.02,
+          "end": 4.37
+        }
+      ]
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "start": 255,
+      "duration": 117,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "Tonight...",
+          "start": 0.57,
+          "end": 1.217
+        },
+        {
+          "text": "it's the Tallow Man.",
+          "start": 2.217,
+          "end": 3.656
+        }
+      ]
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "start": 372,
+      "duration": 87,
+      "highlightFrame": 45,
+      "chunks": [
+        {
+          "text": "You are...",
+          "start": 0.05,
+          "end": 0.798
+        },
+        {
+          "text": "fried.",
+          "start": 1.218,
+          "end": 1.999
+        }
+      ]
+    },
+    {
+      "id": "s03_shop",
+      "visual": "tm_shop",
+      "start": 459,
+      "duration": 115,
+      "highlightFrame": 80,
+      "chunks": [
+        {
+          "text": "You take a night job...",
+          "start": 0.1,
+          "end": 1.64
+        },
+        {
+          "text": "in an old candle shop.",
+          "start": 1.84,
+          "end": 3.507
+        }
+      ]
+    },
+    {
+      "id": "s04_owner",
+      "visual": "tm_owner",
+      "start": 574,
+      "duration": 116,
+      "highlightFrame": 95,
+      "chunks": [
+        {
+          "text": "The owner hands you one candle...",
+          "start": 0.1,
+          "end": 2.02
+        },
+        {
+          "text": "and a single match.",
+          "start": 2.22,
+          "end": 3.516
+        }
+      ]
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "tm_rule1",
+      "start": 690,
+      "duration": 135,
+      "highlightFrame": 109,
+      "chunks": [
+        {
+          "text": "Rule one:",
+          "start": 0.1,
+          "end": 1.03
+        },
+        {
+          "text": "keep your candle lit...",
+          "start": 1.29,
+          "end": 2.714
+        },
+        {
+          "text": "until dawn.",
+          "start": 2.914,
+          "end": 4.142
+        }
+      ]
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "tm_rule2",
+      "start": 825,
+      "duration": 151,
+      "highlightFrame": 103,
+      "chunks": [
+        {
+          "text": "Rule two:",
+          "start": 0.1,
+          "end": 1.095
+        },
+        {
+          "text": "never let him...",
+          "start": 1.355,
+          "end": 2.474
+        },
+        {
+          "text": "light his wick from yours.",
+          "start": 2.724,
+          "end": 4.568
+        }
+      ]
+    },
+    {
+      "id": "s07_shelves",
+      "visual": "tm_shelves",
+      "start": 976,
+      "duration": 137,
+      "highlightFrame": 112,
+      "chunks": [
+        {
+          "text": "The shelves hold thousands of candles...",
+          "start": 0.1,
+          "end": 2.522
+        },
+        {
+          "text": "shaped like faces.",
+          "start": 2.722,
+          "end": 4.152
+        }
+      ]
+    },
+    {
+      "id": "s08_door",
+      "visual": "tm_door",
+      "start": 1113,
+      "duration": 119,
+      "highlightFrame": 11,
+      "chunks": [
+        {
+          "text": "At three o'clock...",
+          "start": 0.1,
+          "end": 1.474
+        },
+        {
+          "text": "the back door creaks open.",
+          "start": 1.874,
+          "end": 3.583
+        }
+      ]
+    },
+    {
+      "id": "s09_arrives",
+      "visual": "tm_arrives",
+      "start": 1232,
+      "duration": 131,
+      "highlightFrame": 57,
+      "chunks": [
+        {
+          "text": "A tall figure of melting wax...",
+          "start": 0.1,
+          "end": 2.309
+        },
+        {
+          "text": "steps inside.",
+          "start": 2.609,
+          "end": 3.982
+        }
+      ]
+    },
+    {
+      "id": "s10_unlit",
+      "visual": "tm_unlit",
+      "start": 1363,
+      "duration": 117,
+      "highlightFrame": 90,
+      "chunks": [
+        {
+          "text": "His head is a wick...",
+          "start": 0.1,
+          "end": 1.556
+        },
+        {
+          "text": "and it's not burning.",
+          "start": 2.056,
+          "end": 3.459
+        }
+      ]
+    },
+    {
+      "id": "s11_lean",
+      "visual": "tm_lean",
+      "start": 1480,
+      "duration": 108,
+      "highlightFrame": 79,
+      "chunks": [
+        {
+          "text": "He leans closer...",
+          "start": 0.1,
+          "end": 1.547
+        },
+        {
+          "text": "to your flame.",
+          "start": 1.847,
+          "end": 3.117
+        }
+      ]
+    },
+    {
+      "id": "s12_cup",
+      "visual": "tm_cup",
+      "start": 1588,
+      "duration": 101,
+      "highlightFrame": 78,
+      "chunks": [
+        {
+          "text": "You cup your hand around it...",
+          "start": 0.1,
+          "end": 1.622
+        },
+        {
+          "text": "and back away.",
+          "start": 1.872,
+          "end": 2.959
+        }
+      ]
+    },
+    {
+      "id": "s13_draft",
+      "visual": "tm_draft",
+      "start": 1689,
+      "duration": 117,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "A cold draft...",
+          "start": 0.1,
+          "end": 1.476
+        },
+        {
+          "text": "makes your candle flicker.",
+          "start": 1.776,
+          "end": 3.488
+        }
+      ]
+    },
+    {
+      "id": "s14_out",
+      "visual": "tm_out",
+      "start": 1806,
+      "duration": 140,
+      "highlightFrame": 104,
+      "chunks": [
+        {
+          "text": "For one second...",
+          "start": 0.52,
+          "end": 1.881
+        },
+        {
+          "text": "it goes out.",
+          "start": 2.581,
+          "end": 3.868
+        }
+      ]
+    },
+    {
+      "id": "s15_relight",
+      "visual": "tm_relight",
+      "start": 1946,
+      "duration": 117,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "You strike the match...",
+          "start": 0.1,
+          "end": 1.446
+        },
+        {
+          "text": "and light it again, shaking.",
+          "start": 1.645,
+          "end": 3.501
+        }
+      ]
+    },
+    {
+      "id": "s16_dawn",
+      "visual": "tm_dawn",
+      "start": 2063,
+      "duration": 119,
+      "highlightFrame": 92,
+      "chunks": [
+        {
+          "text": "At dawn, he's gone...",
+          "start": 0.1,
+          "end": 1.507
+        },
+        {
+          "text": "and the owner smiles.",
+          "start": 1.957,
+          "end": 3.506
+        }
+      ]
+    },
+    {
+      "id": "s17_newest",
+      "visual": "tm_newest",
+      "start": 2182,
+      "duration": 132,
+      "highlightFrame": 106,
+      "chunks": [
+        {
+          "text": "On the shelf stands a new candle...",
+          "start": 0.1,
+          "end": 2.195
+        },
+        {
+          "text": "with your face.",
+          "start": 2.695,
+          "end": 3.913
+        }
+      ]
+    },
+    {
+      "id": "s18_warm",
+      "visual": "tm_warm",
+      "start": 2314,
+      "duration": 106,
+      "highlightFrame": 75,
+      "chunks": [
+        {
+          "text": "And its wick...",
+          "start": 0.1,
+          "end": 1.195
+        },
+        {
+          "text": "is still warm.",
+          "start": 1.595,
+          "end": 2.949
+        }
+      ]
+    },
+    {
+      "id": "s19_cages",
+      "visual": "tm_cages",
+      "start": 2420,
+      "duration": 125,
+      "highlightFrame": 97,
+      "chunks": [
+        {
+          "text": "Back at the wheel...",
+          "start": 0.2,
+          "end": 1.399
+        },
+        {
+          "text": "every cage is open.",
+          "start": 1.899,
+          "end": 3.678
+        }
+      ]
+    },
+    {
+      "id": "s20_once",
+      "visual": "tm_once",
+      "start": 2545,
+      "duration": 151,
+      "highlightFrame": 121,
+      "chunks": [
+        {
+          "text": "Because every monster on it...",
+          "start": 0.3,
+          "end": 2.032
+        },
+        {
+          "text": "was once someone like you.",
+          "start": 2.532,
+          "end": 4.348
+        }
+      ]
+    },
+    {
+      "id": "s21_end",
+      "visual": "tm_end",
+      "start": 2696,
+      "duration": 180,
+      "highlightFrame": 106,
+      "chunks": [
+        {
+          "text": "And now...",
+          "start": 0.1,
+          "end": 0.944
+        },
+        {
+          "text": "the wheel is spinning for you.",
+          "start": 1.844,
+          "end": 3.809
+        }
+      ]
+    }
+  ]
+}

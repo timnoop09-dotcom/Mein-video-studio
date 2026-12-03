@@ -87,7 +87,7 @@ export const DeaconRdScene: React.FC<SceneProps> = ({ dur, hl }) => {
         </Stage>
       </CameraRig>
       <Rain n={110} />
-      <CalloutLabel at={hl + 2} x={60} y={1480} tx={330} ty={640} label="THE DEACON" sub="NO FACE · ALWAYS DRY" accent />
+      <CalloutLabel at={hl + 2} x={60} y={900} tx={690} ty={724} label="THE DEACON" sub="NO FACE · ALWAYS DRY" accent />
       <Grade vignette={0.84} />
     </AbsoluteFill>
   );
@@ -156,7 +156,7 @@ export const WalkRdScene: React.FC<SceneProps> = ({ dur, hl }) => {
             <FloodTown wy={1700} lit={0.7} />
           </g>
           <RainDeacon x={700} y={1960} scale={0.82} />
-          <Wanderer x={460} y={1960} scale={0.95} phase={f * 0.15} stride={0.6} rim="rimR" />
+          <Wanderer x={540} y={1960} scale={0.95} phase={f * 0.15} stride={0.6} rim="rimR" />
           <WaterOver y={1760} />
           <Water y={1760} rings={30} seed="wk" tint="transparent" />
           <StageRain x0={-600} x1={1700} y0={-200} y1={1760} n={90} seed="wk" />
@@ -240,7 +240,7 @@ export const HissRdScene: React.FC<SceneProps> = ({ dur, hl }) => {
         <Stage>
           <rect x={-600} y={-300} width={2300} height={2600} fill="#121820" />
           <StageRain n={80} seed="h" />
-          <Umbrella x={540} y={520} r={760} open={1} under hiss={tw(f, [hl - 10, hl], [0, 1])} shaft={1400} />
+          <Umbrella x={540} y={640} r={760} open={1} under hiss={tw(f, [hl - 10, hl], [0, 1])} shaft={1400} />
           <Viewer x={480} y={1920} scale={1.7} turn={0.2} rim="rimR" />
         </Stage>
       </CameraRig>
@@ -258,11 +258,11 @@ export const HolesRdScene: React.FC<SceneProps> = ({ dur, hl }) => {
         <Stage>
           <rect x={-600} y={-300} width={2300} height={2600} fill="#121820" />
           <StageRain n={80} seed="h" />
-          <Umbrella x={540} y={520} r={760} open={1} under hiss={1} holes={tw(f, [hl - 8, dur], [0, 1])} shaft={1400} />
+          <Umbrella x={540} y={640} r={760} open={1} under hiss={1} holes={tw(f, [hl - 8, dur], [0, 1])} shaft={1400} />
           <Viewer x={480} y={1920} scale={1.7} turn={0.2} rim="rimR" />
         </Stage>
       </CameraRig>
-      <AnimatedCounter label="HOLES" steps={[0, 1, 3, 6, 9, 14].map((v, i) => ({ f: hl - 8 + i * 16, v }))} x={64} y={1700} at={hl - 8} danger={6} />
+      <AnimatedCounter label="HOLES" steps={[0, 2, 4, 7, 10, 14].map((v, i) => ({ f: hl - 8 + i * 8, v }))} x={64} y={1700} at={hl - 8} danger={6} />
       <Grade vignette={0.86} pulse={flashAt(f, hl, 12) * 0.3} />
     </AbsoluteFill>
   );
@@ -313,12 +313,12 @@ export const StationRdScene: React.FC<SceneProps> = ({ dur, hl }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <CameraRig keys={[{ f: 0, s: 1.0, x: 460, y: 1250 }, { f: dur, s: 1.04, x: 600, y: 1250 }]}>
+      <CameraRig keys={[{ f: 0, s: 1.0, x: 420, y: 1250 }, { f: dur, s: 1.04, x: 520, y: 1250 }]}>
         <Stage>
           <Station y={1560} />
           <StageRain x0={780} x1={1700} y0={-300} y1={1560} n={70} seed="st" />
           <Wanderer x={200} y={1560} scale={1.0} breath={Math.sin(f * 0.15) * 3} rim="rimR" />
-          <RainDeacon x={kf(f, [0, dur], [900, 1180])} y={1560} scale={0.78} eyes={0.3} opacity={kf(f, [0, dur], [1, 0.6])} />
+          <RainDeacon x={kf(f, [0, dur], [640, 900])} y={1560} scale={0.78} eyes={0.3} opacity={kf(f, [0, dur], [1, 0.6])} />
         </Stage>
       </CameraRig>
       <TimelineHeader time="23:58" place="MARROWFEN STATION" at={4} y={1720} />

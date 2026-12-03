@@ -238,6 +238,29 @@ def s_shutter():
     return norm(out, 0.8)
 
 
+def s_choir(d=3.0):
+    """Distant eerie choir: detuned 'ooh' voices on a minor chord, formant-filtered, with reverb."""
+    t = tt(d)
+    x = np.zeros_like(t)
+    for f0 in (220.0, 261.6, 329.6, 440.0, 196.0):
+        for v in range(4):
+            det = f0 * (1 + rng.uniform(-0.006, 0.006))
+            vib = 1 + 0.004 * np.sin(2 * np.pi * (5 + rng.uniform(-.6, .6)) * t + rng.uniform(0, 6))
+            ph = 2 * np.pi * np.cumsum(det * vib) / SR
+            x += sum(np.sin(k * ph) / k ** 1.4 for k in range(1, 7))
+    x = band(x, 250, 1300)
+    e = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.9).clip(0, 1)
+    return norm(reverb(x * e, 3.0, 0.55), 0.7)
+
+
+def s_match():
+    """Match strike: scratch + flare whoosh."""
+    a = band(noise(0.18), 1500, 7000) * env(0.18, 0.003, 0.08)
+    b = band(noise(0.9), 300, 3000) * env(0.9, 0.02, 0.5)
+    out = np.zeros(int(1.2 * SR)); out[: len(a)] += a; k = int(0.12 * SR); out[k:k + len(b)] += 0.6 * b
+    return norm(out, 0.8)
+
+
 def s_drone_swell(d):
     t = tt(d)
     x = sum(np.sin(2 * np.pi * f * t + p) for f, p in [(55, 0), (58.3, 1), (110.4, 2), (164.0, .5)])
@@ -516,6 +539,8 @@ bed += (0.025 * brown + 0.07 * drone) * curve  # rumble bed kept low: no audible
 
 # ---------------------------------------------------------------- cue sheet
 MAKERS = {
+    "match": lambda c: (s_match(), 0.55),
+    "choir": lambda c: (s_choir(c.get("dur", 3)), 0.38),
     "musicbox": lambda c: (s_musicbox(c.get("dur", 4), c.get("slow", 0)), 0.42), "shutter": lambda c: (s_shutter(), 0.5),
     "boom": lambda c: (s_boom(), 0.7), "whoosh": lambda c: (s_whoosh(), 0.45),
     "lock": lambda c: (s_lock(), 0.85), "heartbeat": lambda c: (s_heartbeat(), 0.75),

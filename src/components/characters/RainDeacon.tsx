@@ -24,10 +24,10 @@ export const Umbrella: React.FC<{ x: number; y: number; r?: number; open?: numbe
       <path d={`M 0 -30 L 0 ${shaft}`} stroke="#18161C" strokeWidth={12} />
       <path d={`M 0 ${shaft} q 0 50 -40 50 q -30 0 -34 -30`} stroke="#3A2A20" strokeWidth={16} fill="none" strokeLinecap="round" />
       <g filter="url(#rim)">
-        <path d={`M 0 0 C ${-w * 0.5} ${h * 0.05} ${-w * 0.95} ${h * 0.5} ${-w} ${h} ${scallop.replace(/^M [^ ]+ [^ ]+/, "")} C ${w * 0.95} ${h * 0.5} ${w * 0.5} ${h * 0.05} 0 0 Z`} fill="#0E0D12" />
+        <path d={`M 0 0 C ${-w * 0.5} ${h * 0.05} ${-w * 0.95} ${h * 0.5} ${-w} ${h} ${scallop.replace(/^M [^ ]+ [^ ]+/, "")} C ${w * 0.95} ${h * 0.5} ${w * 0.5} ${h * 0.05} 0 0 Z`} fill={under ? "#1E1C28" : "#0E0D12"} />
       </g>
       {under &&
-        edge.map((p, i) => <path key={i} d={`M 0 ${h * 0.25} L ${p.x} ${p.y}`} stroke={fg(0.12)} strokeWidth={4} />)}
+        edge.map((p, i) => <path key={i} d={`M 0 ${h * 0.25} L ${p.x} ${p.y}`} stroke={fg(0.22)} strokeWidth={5} />)}
       {!under &&
         edge.slice(1, -1).map((p, i) => <path key={i} d={`M 0 0 Q ${p.x * 0.6} ${h * 0.25} ${p.x} ${p.y}`} stroke={fg(0.1)} strokeWidth={3} fill="none" />)}
       <path d="M 0 0 L 0 -46" stroke="#18161C" strokeWidth={10} strokeLinecap="round" />
@@ -55,7 +55,8 @@ export const Umbrella: React.FC<{ x: number; y: number; r?: number; open?: numbe
           const hy = h * 0.15 + Math.abs(hx / w) * h * 0.6 - 10;
           return (
             <g key={i} opacity={hiss * (1 - ph)}>
-              <circle cx={hx} cy={hy} r={4 + ph * 10} fill="none" stroke={red(0.8)} strokeWidth={2} />
+              <circle cx={hx} cy={hy} r={6 + ph * 18} fill="none" stroke={red(0.9)} strokeWidth={4} />
+              <circle cx={hx} cy={hy} r={5 * (1 - ph)} fill={red(0.9)} />
               <path d={`M ${hx} ${hy} q ${8 - ph * 16} ${-30 * ph} ${0} ${-60 * ph}`} stroke={fg(0.35)} strokeWidth={4} fill="none" />
             </g>
           );

@@ -7,6 +7,7 @@ import { PaleTenant } from "./PaleTenant";
 import { GulletTree } from "./GulletTree";
 import { StillChild } from "./StillChild";
 import { RainDeacon } from "./RainDeacon";
+import { SaltChoir } from "./SaltChoir";
 
 /**
  * The selected monster on the wheel, per episode id.
@@ -45,6 +46,8 @@ export const MonsterFigure: React.FC<{ id: string; mode: "rise" | "verdict"; t: 
       ) : (
         <RainDeacon x={540} y={2020 - 20 * t} scale={1.05 + 0.05 * t} eyes={1} reach={1} smoke={1} umbrella={0.85} />
       );
+    case "choir":
+      return rise ? <SaltChoir x={540} y={2150 - 360 * t} scale={1.05} mouth={0.8} /> : <SaltChoir x={540} y={2010 - 20 * t} scale={1.1 + 0.06 * t} mouth={1} eyes="hollow" />;
     default:
       return rise ? <Echowick x={420} y={1980 - 260 * t} scale={1.35} ember={1} /> : <Echowick x={420} y={1960} scale={1.4} ember={1} />;
   }

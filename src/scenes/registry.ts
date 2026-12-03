@@ -10,6 +10,7 @@ import * as P from "./TenantScenes";
 import * as G from "./GulletScenes";
 import * as SC from "./StillScenes";
 import * as RD from "./DeaconScenes";
+import * as CH from "./ChoirScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -170,4 +171,23 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   rd_corner: RD.CornerRdScene,
   rd_open: RD.OpenRdScene,
   rd_end: RD.EndRdScene,
+  ch_coast: CH.CoastChScene,
+  ch_chapel: CH.ChapelChScene,
+  ch_rule1: CH.Rule1ChScene,
+  ch_rule2: CH.Rule2ChScene,
+  ch_midnight: CH.MidnightChScene,
+  ch_voices: CH.VoicesChScene,
+  ch_figures: CH.FiguresChScene,
+  ch_hum: CH.HumChScene,
+  ch_cover: CH.CoverChScene,
+  ch_wind: CH.WindChScene,
+  ch_gap: CH.GapChScene,
+  ch_steps: CH.StepsChScene,
+  ch_silence: CH.SilenceChScene,
+  ch_record: CH.RecordChScene,
+  ch_choir: CH.ChoirChScene,
+  ch_lips: CH.LipsChScene,
+  ch_mirror: CH.MirrorChScene,
+  ch_beach: CH.BeachChScene,
+  ch_end: CH.EndChScene,
 };

@@ -15,6 +15,8 @@ import stillchildScript from "../videos/stillchild/script.json";
 import stillchildTiming from "../videos/stillchild/timing.json";
 import deaconScript from "../videos/deacon/script.json";
 import deaconTiming from "../videos/deacon/timing.json";
+import choirScript from "../videos/choir/script.json";
+import choirTiming from "../videos/choir/timing.json";
 
 export type Timing = typeof echowickTiming;
 export type Script = typeof echowickScript & { wheel: { colorful?: boolean } };
@@ -30,6 +32,7 @@ export const EPISODES: Record<string, Episode> = {
   gullet: { id: "gullet", compId: "GulletTree", script: gulletScript as unknown as Script, timing: gulletTiming as Timing, audio: "audio/gullet/mix.wav" },
   stillchild: { id: "stillchild", compId: "StillChild", script: stillchildScript as unknown as Script, timing: stillchildTiming as Timing, audio: "audio/stillchild/mix.wav" },
   deacon: { id: "deacon", compId: "RainDeacon", script: deaconScript as unknown as Script, timing: deaconTiming as Timing, audio: "audio/deacon/mix.wav" },
+  choir: { id: "choir", compId: "SaltChoir", script: choirScript as unknown as Script, timing: choirTiming as Timing, audio: "audio/choir/mix.wav" },
 };
 
 const Ctx = createContext<Episode>(EPISODES.echowick);
