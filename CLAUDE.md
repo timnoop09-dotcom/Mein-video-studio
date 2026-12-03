@@ -31,6 +31,7 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
   3. Rendere **Standbilder jeder Szene**, prüfe Lesbarkeit, Abstände und Kontraste und führe mindestens einen **Polish-Durchlauf** durch, bevor du das finale Video ausgibst.
 
 ## Voiceover / TTS (CRITICAL)
-- Always generate the English voiceover using `edge-tts` (`pip install edge-tts` if needed) with the fixed narrator voice `en-US-AndrewMultilingualNeural` (`--rate="-5%" --pitch="-2Hz"`) so every video uses the exact same deep, natural documentary voice.
-- NEVER use Piper TTS, NEVER call `update environment`, and NEVER download models from `huggingface.co`.
-- Sync all scene durations and subtitles directly to the generated `voiceover.mp3`.
+- Always generate the English voiceover using `kokoro-onnx` with the fixed deep male narrator voice `am_michael` (speed `0.95`, lang `"en-us"`) so every video uses the exact same realistic documentary voice.
+- Check for `kokoro-v1.0.onnx` and `voices-v1.0.bin` locally first; if missing, download them from the repository release tag `kokoro-voice` (`https://github.com/timnoop09-dotcom/Mein-video-studio/releases/download/kokoro-voice/kokoro-v1.0.onnx` and `https://github.com/timnoop09-dotcom/Mein-video-studio/releases/download/kokoro-voice/voices-v1.0.bin`).
+- NEVER use `edge-tts`, NEVER use Piper TTS, NEVER call `update environment`, and NEVER connect to `bing.com` or `huggingface.co`.
+- Sync all scene durations and subtitles directly to the generated voiceover track.
