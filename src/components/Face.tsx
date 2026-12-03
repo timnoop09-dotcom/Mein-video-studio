@@ -10,18 +10,32 @@ export type Expression = {
   cornerDown: number; // px
   tremble: number; // 0..1
   tear: number; // 0..1
+  gazeX?: number; // iris sideways (px)
+};
+
+/** Light setup for the face: skin ramp (lit -> dark), far-cheek rim and hood rim colours. */
+export type FaceLight = {skin: [string, string, string, string]; rim: string; hoodRim: string; shoulderRim?: string};
+export const COLD_LIGHT: FaceLight = {
+  skin: ['#a1958e', '#6c615c', '#2a2425', '#0d0b0c'],
+  rim: '#5f86c4',
+  hoodRim: '#b4c8e2',
+  shoulderRim: '#8fa6c4',
 };
 
 /**
  * Hooded young man, close-up, three-quarter front. Local origin between the eyes-ish.
  * `orbit` (-1..1) fakes a camera orbit: features slide over the head volume, light wraps.
  */
-export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; flash?: number}> = ({
-  frame,
-  e,
-  orbit,
-  flash = 0,
-}) => {
+export const HoodedFace: React.FC<{
+  frame: number;
+  e: Expression;
+  orbit: number;
+  flash?: number;
+  light?: FaceLight;
+  lookUp?: number; // 0..1 – head tipped back: features slide up
+  wet?: number; // rain on skin & hood, 0 = dry
+}> = ({frame, e, orbit, flash = 0, light = COLD_LIGHT, lookUp = 0, wet = 1}) => {
+  const gx = e.gazeX ?? 0;
   const fx = orbit * 30; // features
   const hx = orbit * 12; // head outline
   const lightX = -140 - orbit * 40; // key light (cold, from the left)
@@ -53,10 +67,10 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
         </clipPath>
         <path d={shape} fill="#80858b" />
         <g clipPath={`url(#${id})`}>
-          <circle cx={orbit * 6} cy={e.irisY} r={20} fill="#3b4149" />
-          <circle cx={orbit * 6} cy={e.irisY} r={20} fill="none" stroke="#14171b" strokeWidth={3} />
-          <circle cx={orbit * 6} cy={e.irisY} r={8 + (e.eye > 36 ? 0 : 1.5)} fill="#040405" />
-          <circle cx={orbit * 6 - 7} cy={e.irisY - 8} r={4} fill="#ffffff" opacity={0.9} />
+          <circle cx={orbit * 6 + gx} cy={e.irisY} r={20} fill="#3b4149" />
+          <circle cx={orbit * 6 + gx} cy={e.irisY} r={20} fill="none" stroke="#14171b" strokeWidth={3} />
+          <circle cx={orbit * 6 + gx} cy={e.irisY} r={8 + (e.eye > 36 ? 0 : 1.5)} fill="#040405" />
+          <circle cx={orbit * 6 + gx - 7} cy={e.irisY - 8} r={4} fill="#ffffff" opacity={0.9} />
           {/* upper lid shadow on the eyeball */}
           <path d={`M ${-w} -40 L ${w} -40 L ${w} ${-a + 10} C ${w * 0.5} ${-a + 12}, ${-w * 0.5} ${-a + 12}, ${-w} -2 Z`} fill="#1b1819" opacity={0.6} />
           {/* wet red rim when he breaks */}
@@ -106,10 +120,10 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
           <feGaussianBlur stdDeviation="24" />
         </filter>
         <radialGradient id="face-skin" cx={lightX} cy={-40} r={430} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#a1958e" />
-          <stop offset="0.38" stopColor="#6c615c" />
-          <stop offset="0.7" stopColor="#2a2425" />
-          <stop offset="1" stopColor="#0d0b0c" />
+          <stop offset="0" stopColor={light.skin[0]} />
+          <stop offset="0.38" stopColor={light.skin[1]} />
+          <stop offset="0.7" stopColor={light.skin[2]} />
+          <stop offset="1" stopColor={light.skin[3]} />
         </radialGradient>
         <linearGradient id="face-hood" x1="0" y1="-420" x2="0" y2="600" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#262d38" />
@@ -131,7 +145,7 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
       {/* shoulders / hoodie */}
       <path d="M -600 960 C -590 640, -470 450, -250 380 L 250 380 C 470 450, 590 640, 600 960 Z" fill="url(#face-hood)" />
       <path d="M 540 760 C 500 600, 400 490, 240 420" stroke="#4f74ad" strokeWidth={4} fill="none" opacity={0.35} />
-      <path d="M -540 760 C -500 600, -400 490, -240 420" stroke="#8fa6c4" strokeWidth={4} fill="none" opacity={0.35 + flash * 0.4} />
+      <path d="M -540 760 C -500 600, -400 490, -240 420" stroke={light.shoulderRim ?? light.hoodRim} strokeWidth={4} fill="none" opacity={0.35 + flash * 0.4} />
       {/* chain */}
       {Array.from({length: 16}).map((_, i) => {
         const u = i / 15;
@@ -159,13 +173,14 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
           fill="url(#face-skin)"
         />
         <g clipPath="url(#face-clip)">
+          <g transform={`translate(0 ${-lookUp * 52})`}>
           {/* shadow side (chiaroscuro) */}
           <path d={`M ${40 + fx} -320 C ${70 + fx} -100, ${60 + fx} 120, ${30 + fx} 320 L 300 320 L 300 -320 Z`} fill="#0a0809" opacity={0.55 - orbit * 0.15} filter="url(#face-b24)" />
           {/* cheekbones + jaw */}
           <ellipse cx={-110 + fx} cy={60} rx={60} ry={34} fill="#b3a79f" opacity={0.18} filter="url(#face-b24)" />
           <path d={`M ${-150 + hx} 170 C ${-110 + hx} 250, ${-55 + hx} 290, ${0 + hx} 296`} stroke="#c6d4e6" strokeWidth={5} fill="none" opacity={0.25 + flash * 0.4} filter="url(#face-b4)" />
           {/* city rim light on the far cheek */}
-          <path d={`M ${190 + hx} -120 C ${200 + hx} -20, ${185 + hx} 90, ${150 + hx} 170`} stroke="#5f86c4" strokeWidth={10} fill="none" opacity={0.45 + orbit * 0.2} filter="url(#face-b4)" />
+          <path d={`M ${190 + hx} -120 C ${200 + hx} -20, ${185 + hx} 90, ${150 + hx} 170`} stroke={light.rim} strokeWidth={10} fill="none" opacity={0.45 + orbit * 0.2} filter="url(#face-b4)" />
           {/* nasolabial folds */}
           <path d={`M ${-46 + fx} 104 C ${-70 + fx} 130, ${-76 + fx} 150, ${-74 + fx + tr} ${170 + cd}`} stroke="#1c1717" strokeWidth={4} fill="none" opacity={0.3 + o * 0.4 + cd / 60} filter="url(#face-b4)" />
           <path d={`M ${46 + fx} 104 C ${70 + fx} 130, ${76 + fx} 150, ${74 + fx + tr} ${170 + cd}`} stroke="#0f0c0c" strokeWidth={4} fill="none" opacity={0.3 + o * 0.4 + cd / 60} filter="url(#face-b4)" />
@@ -210,7 +225,7 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
           <ellipse cx={mx} cy={my + o * 52 + 64} rx={44} ry={14} fill="#0b0909" opacity={0.4} filter="url(#face-b10)" />
 
           {/* rain running down the skin */}
-          {rivulets.map((x0, i) => {
+          {wet > 0 && rivulets.map((x0, i) => {
             const x = x0 + orbit * 22;
             const d = `M ${x} -200 C ${x + 8} -80, ${x - 10} 40, ${x + 4} 300`;
             const p = ((frame * (2.2 + i * 0.3) + i * 70) % 520) - 200;
@@ -221,7 +236,7 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
               </g>
             );
           })}
-          {beads}
+          {wet > 0 ? beads : null}
           {/* tear from the inner corner of the left eye */}
           <path
             d={`M ${-58 + fx} -8 C ${-62 + fx} 40, ${-70 + fx} 90, ${-76 + fx} ${-8 + e.tear * 190}`}
@@ -231,6 +246,7 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
             opacity={e.tear * 0.85}
           />
           <circle cx={-76 + fx} cy={-8 + e.tear * 190} r={6} fill="#f4f8fd" opacity={e.tear} />
+          </g>
         </g>
       </g>
 
@@ -243,13 +259,13 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
       />
       {/* shadow the hood throws over the forehead */}
       <g clipPath="url(#face-clip)">
-        <rect x={-260} y={-300} width={520} height={260} fill="url(#face-hoodshade)" />
+        <rect x={-260} y={-300} width={520} height={260} fill="url(#face-hoodshade)" transform={`translate(0 ${-lookUp * 90})`} />
       </g>
       {/* wet rim light on the hood */}
       <path
         transform={`translate(${hx * 0.4} 0)`}
         d="M -340 470 C -380 260, -350 -110, -265 -270 C -200 -385, -100 -425, 0 -425"
-        stroke="#b4c8e2"
+        stroke={light.hoodRim}
         strokeWidth={5}
         fill="none"
         opacity={0.45 + flash * 0.4}
@@ -278,7 +294,7 @@ export const HoodedFace: React.FC<{frame: number; e: Expression; orbit: number; 
       ))}
       {/* hoodie front seam + pouch */}
       <path d="M -260 820 Q 0 780 260 820" stroke="#05060a" strokeWidth={6} fill="none" opacity={0.8} />
-      {Array.from({length: 22}).map((_, i) => {
+      {wet > 0 && Array.from({length: 22}).map((_, i) => {
         const a = -2.6 + random(`hb${i}`) * 2.2;
         const r = 300 + random(`hr${i}`) * 90;
         const x = Math.cos(a) * r * 0.85 + hx * 0.4;
