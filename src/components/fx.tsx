@@ -47,7 +47,12 @@ export const CameraRig: React.FC<{
 );
 
 /** Animated 35 mm film grain + vignette + gentle exposure flicker. */
-export const FilmLook: React.FC<{vignette?: number}> = ({vignette = 0.75}) => {
+export const FilmLook: React.FC<{vignette?: number; grade?: string; gradeOpacity?: number; grain?: number}> = ({
+  vignette = 0.75,
+  grade = PALETTE.navy,
+  gradeOpacity = 0.35,
+  grain = 0.55,
+}) => {
   const frame = useCurrentFrame();
   const seed = frame % 24;
   const flicker = 0.035 * (random(`flk${frame}`) - 0.5);
@@ -63,7 +68,7 @@ export const FilmLook: React.FC<{vignette?: number}> = ({vignette = 0.75}) => {
       <svg
         width={WIDTH}
         height={HEIGHT}
-        style={{position: 'absolute', inset: 0, mixBlendMode: 'overlay', opacity: 0.55}}
+        style={{position: 'absolute', inset: 0, mixBlendMode: 'overlay', opacity: grain}}
       >
         <filter id={`grain${seed}`} x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={seed} stitchTiles="stitch" />
@@ -76,7 +81,7 @@ export const FilmLook: React.FC<{vignette?: number}> = ({vignette = 0.75}) => {
       </svg>
       <AbsoluteFill style={{background: flicker > 0 ? '#fff' : '#000', opacity: Math.abs(flicker)}} />
       {/* cold teal-navy grade */}
-      <AbsoluteFill style={{background: PALETTE.navy, mixBlendMode: 'soft-light', opacity: 0.35}} />
+      <AbsoluteFill style={{background: grade, mixBlendMode: 'soft-light', opacity: gradeOpacity}} />
     </AbsoluteFill>
   );
 };

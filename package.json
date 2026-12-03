@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts DrownedInIce out/video.mp4 --muted --browser-executable=/opt/pw-browsers/chromium_headless_shell",
-    "still": "remotion still src/index.ts DrownedInIce --browser-executable=/opt/pw-browsers/chromium_headless_shell"
+    "render": "remotion render src/index.ts GoldenEmpire out/video.mp4 --muted --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "render:drowned": "remotion render src/index.ts DrownedInIce out/drowned-in-ice.mp4 --muted --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "still": "remotion still src/index.ts --browser-executable=/opt/pw-browsers/chromium_headless_shell"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",
