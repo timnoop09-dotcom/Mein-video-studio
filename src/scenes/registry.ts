@@ -11,6 +11,7 @@ import * as G from "./GulletScenes";
 import * as SC from "./StillScenes";
 import * as RD from "./DeaconScenes";
 import * as CH from "./ChoirScenes";
+import * as TM from "./TallowScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -190,4 +191,23 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   ch_mirror: CH.MirrorChScene,
   ch_beach: CH.BeachChScene,
   ch_end: CH.EndChScene,
+  tm_shop: TM.ShopTmScene,
+  tm_owner: TM.OwnerTmScene,
+  tm_rule1: TM.Rule1TmScene,
+  tm_rule2: TM.Rule2TmScene,
+  tm_shelves: TM.ShelvesTmScene,
+  tm_door: TM.DoorTmScene,
+  tm_arrives: TM.ArrivesTmScene,
+  tm_unlit: TM.UnlitTmScene,
+  tm_lean: TM.LeanTmScene,
+  tm_cup: TM.CupTmScene,
+  tm_draft: TM.DraftTmScene,
+  tm_out: TM.OutTmScene,
+  tm_relight: TM.RelightTmScene,
+  tm_dawn: TM.DawnTmScene,
+  tm_newest: TM.NewestTmScene,
+  tm_warm: TM.WarmTmScene,
+  tm_cages: TM.CagesTmScene,
+  tm_once: TM.OnceTmScene,
+  tm_end: TM.EndTmScene,
 };

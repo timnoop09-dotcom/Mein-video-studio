@@ -136,9 +136,10 @@ export const WallClock: React.FC<{ x: number; y: number; r?: number; h: number; 
 
 /** The containment wheel as ten cages. open 0..1 swings doors open; human 0..1 turns each silhouette into a wanderer (staggered). spin degrees. extra 0..1 shows an 11th slot. */
 export const CageWheel: React.FC<{ x: number; y: number; r?: number; open?: number; human?: number; spin?: number; empty?: number; extra?: number; icons: string[]; names: string[] }> = ({
-  x, y, r = 380, open = 0, human = 0, spin = 0, empty = 0, extra = 0, icons, names,
+  x, y, r = 380, open = 0, human = 0, spin = 0, empty = 0, extra, icons, names,
 }) => {
-  const n = 10 + (extra > 0 ? 1 : 0);
+  const n = extra === undefined ? 10 : 11;
+  const ex = extra ?? 0;
   return (
     <g transform={`translate(${x} ${y}) rotate(${spin})`}>
       <circle cx={0} cy={0} r={r + 70} fill="none" stroke={fg(0.25)} strokeWidth={4} />
@@ -151,9 +152,10 @@ export const CageWheel: React.FC<{ x: number; y: number; r?: number; open?: numb
         const isExtra = i === 10;
         const hu = Math.max(0, Math.min(1, human * 10 - i));
         return (
-          <g key={i} transform={`translate(${cx} ${cy}) rotate(${-spin})`} opacity={isExtra ? extra : 1}>
+          <g key={i} transform={`translate(${cx} ${cy}) rotate(${-spin})`} opacity={isExtra ? ex : 1}>
             <path d={`M 0 ${-60} L ${-Math.sin(a) * (r - 120)} ${Math.cos(a) * (r - 120) - 60}`} stroke={fg(0.12)} strokeWidth={3} transform={`rotate(${spin})`} />
-            <rect x={-62} y={-130} width={124} height={150} rx={8} fill={isExtra ? red(0.18) : bg(0.85)} stroke={isExtra ? C.red : fg(0.5)} strokeWidth={4} />
+            <rect x={-62} y={-130} width={124} height={150} rx={8} fill={isExtra ? red(0.18) : open > 0 ? "#2A1A1C" : bg(0.85)} stroke={isExtra ? C.red : fg(0.5)} strokeWidth={4} />
+            {!isExtra && hu > 0 && <rect x={-58} y={-126} width={116} height={142} rx={6} fill={moon(0.28 * hu)} />}
             {!isExtra && empty < 1 && hu < 1 && (
               <g transform="translate(0 -56) scale(0.5)" opacity={(1 - empty) * (1 - hu)}>
                 <MonsterIcon kind={icons[i]} color={fg(0.85)} hole={C.bg} />
@@ -161,7 +163,7 @@ export const CageWheel: React.FC<{ x: number; y: number; r?: number; open?: numb
             )}
             {!isExtra && hu > 0 && (
               <g opacity={hu}>
-                <Wanderer x={0} y={14} scale={0.24} rim="none" />
+                <Wanderer x={0} y={14} scale={0.24} rim="rimR" />
               </g>
             )}
             {isExtra && (
@@ -173,15 +175,15 @@ export const CageWheel: React.FC<{ x: number; y: number; r?: number; open?: numb
             {[-40, -14, 14, 40].map((bx) => (
               <path key={bx} d={`M ${bx} -128 L ${bx} 18`} stroke={fg(0.55)} strokeWidth={4} opacity={1 - open} />
             ))}
-            {/* swung door */}
+            {/* swung door: hinged on the right, swinging outward */}
             {open > 0 && (
-              <g transform={`translate(62 -55) scale(${Math.max(0.05, 1 - open)} 1) translate(-62 55)`}>
-                {[-40, -14, 14, 40].map((bx) => (
-                  <path key={bx} d={`M ${bx} -128 L ${bx} 18`} stroke={fg(0.55)} strokeWidth={4} />
+              <g>
+                <path d={`M 62 -130 L ${62 + 70 * open} ${-140 + 4 * open} L ${62 + 70 * open} ${30 - 4 * open} L 62 20 Z`} fill={bg(0.5)} stroke={fg(0.6)} strokeWidth={4} />
+                {[0.3, 0.6].map((k) => (
+                  <path key={k} d={`M ${62 + 70 * open * k} ${-132 - 8 * k} L ${62 + 70 * open * k} ${22 + 8 * k}`} stroke={fg(0.55)} strokeWidth={4} />
                 ))}
               </g>
             )}
-            {open > 0 && <path d={`M 62 -130 L ${62 + 60 * open} -120 L ${62 + 60 * open} 10 L 62 20`} fill="none" stroke={fg(0.5)} strokeWidth={4} />}
             <text x={0} y={52} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={18} letterSpacing={1.5} fill={isExtra ? C.red : fg(0.7)}>
               {isExtra ? "M-11 · YOU" : names[i]}
             </text>
