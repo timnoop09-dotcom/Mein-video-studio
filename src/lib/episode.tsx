@@ -5,6 +5,10 @@ import mothwifeScript from "../videos/mothwife/script.json";
 import mothwifeTiming from "../videos/mothwife/timing.json";
 import usherScript from "../videos/usher/script.json";
 import usherTiming from "../videos/usher/timing.json";
+import knockbackScript from "../videos/knockback/script.json";
+import knockbackTiming from "../videos/knockback/timing.json";
+import tenantScript from "../videos/tenant/script.json";
+import tenantTiming from "../videos/tenant/timing.json";
 
 export type Timing = typeof echowickTiming;
 export type Script = typeof echowickScript & { wheel: { colorful?: boolean } };
@@ -15,6 +19,8 @@ export const EPISODES: Record<string, Episode> = {
   echowick: { id: "echowick", compId: "Lanternwake", script: echowickScript as Script, timing: echowickTiming, audio: "audio/echowick/mix.wav" },
   mothwife: { id: "mothwife", compId: "Mothwife", script: mothwifeScript as unknown as Script, timing: mothwifeTiming as Timing, audio: "audio/mothwife/mix.wav" },
   usher: { id: "usher", compId: "DrownedUsher", script: usherScript as unknown as Script, timing: usherTiming as Timing, audio: "audio/usher/mix.wav" },
+  knockback: { id: "knockback", compId: "KnockBack", script: knockbackScript as unknown as Script, timing: knockbackTiming as Timing, audio: "audio/knockback/mix.wav" },
+  tenant: { id: "tenant", compId: "PaleTenant", script: tenantScript as unknown as Script, timing: tenantTiming as Timing, audio: "audio/tenant/mix.wav" },
 };
 
 const Ctx = createContext<Episode>(EPISODES.echowick);

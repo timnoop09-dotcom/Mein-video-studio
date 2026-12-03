@@ -1,0 +1,904 @@
+{
+  "title": "The Knock-Back",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 3,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_storm",
+      0.35
+    ],
+    [
+      "s07_alone",
+      0.5
+    ],
+    [
+      "s08_knock",
+      0.7
+    ],
+    [
+      "s13_count",
+      0.95
+    ],
+    [
+      "s14_silence",
+      0.25
+    ],
+    [
+      "s15_voice",
+      0.85
+    ],
+    [
+      "s17_dawn",
+      0.25
+    ],
+    [
+      "s19_never",
+      0.8
+    ],
+    [
+      "s20_yours",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the fourth time.",
+      "highlight": "fourth",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "intense:0.3"
+        },
+        {
+          "t": "for the fourth time.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage is knocking from inside.",
+      "highlight": "knocking",
+      "plan": "Wheel blur, heartbeat; three knocks on 'knocking'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "is knocking from inside.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "knock",
+          "at": "highlight",
+          "count": 3,
+          "interval": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Knock-Back.",
+      "highlight": "Knock-Back",
+      "plan": "Wheel locks on M-04; the Knock-Back rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Knock-Back.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: wheel dims, the Knock-Back steps out raising its fist; red flash, embers.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_storm",
+      "visual": "kb_storm",
+      "text": "A storm strands you at a farmhouse at the end of the road.",
+      "highlight": "storm",
+      "plan": "Night storm, lightning, farmhouse with one lit window, windmill; the wanderer trudges up the road. TimelineHeader 22:47.",
+      "chunks": [
+        {
+          "t": "A storm strands you...",
+          "speed": 0.86,
+          "pause": 0.2,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "at a farmhouse at the end of the road.",
+          "speed": 0.9,
+          "pause": 0.33
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 4.5
+        },
+        {
+          "type": "boom",
+          "at": "highlight-0.1"
+        },
+        {
+          "type": "wind",
+          "at": 0.3,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_farmer",
+      "visual": "kb_farmer",
+      "text": "An old farmer lets you in and hands you a folded note.",
+      "highlight": "note",
+      "plan": "Doorway: old farmer with a lantern holds out a folded note; rain behind the wanderer.",
+      "chunks": [
+        {
+          "t": "An old farmer lets you in...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "and hands you a folded note.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": 0.2
+        },
+        {
+          "type": "brush",
+          "at": "highlight-0.2"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "kb_rule1",
+      "text": "Rule one: when something knocks, knock back the same number.",
+      "highlight": "same",
+      "plan": "The note close-up: rule written line by line; knuckle icons 3 = 3.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "when something knocks...",
+          "speed": 0.84,
+          "pause": 0.2,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "knock back the same number.",
+          "speed": 0.8,
+          "pause": 0.33,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        },
+        {
+          "type": "knock",
+          "at": "highlight",
+          "count": 3,
+          "interval": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "kb_rule2",
+      "text": "Rule two: never open the door before sunrise.",
+      "highlight": "never",
+      "plan": "The bolted front door; sun icon, red bar across the door.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never open the door...",
+          "speed": 0.78,
+          "pause": 0.2,
+          "emo": "intense:0.7"
+        },
+        {
+          "t": "before sunrise.",
+          "speed": 0.84,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        },
+        {
+          "type": "lock",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_alone",
+      "visual": "kb_alone",
+      "text": "At midnight, the farmer goes to bed… and you're alone.",
+      "highlight": "alone",
+      "plan": "Guest room: wanderer on a chair by a candle; farmer's lantern disappears up the stairs. TimelineHeader 00:00.",
+      "chunks": [
+        {
+          "t": "At midnight...",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "the farmer goes to bed...",
+          "speed": 0.88,
+          "pause": 0.55
+        },
+        {
+          "t": "and you're alone.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": 0.1
+        },
+        {
+          "type": "creak",
+          "at": 1.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_knock",
+      "visual": "kb_knock",
+      "text": "Then… three knocks on the front door.",
+      "highlight": "three",
+      "plan": "Front door close-up shakes with three heavy knocks; counter KNOCKS 3.",
+      "chunks": [
+        {
+          "t": "Then...",
+          "speed": 0.82,
+          "pause": 0.8,
+          "emo": "whisper:0.7",
+          "breath": true
+        },
+        {
+          "t": "three knocks on the front door.",
+          "speed": 0.84,
+          "pause": 0.4,
+          "emo": "tremble:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight+0.15",
+          "count": 3,
+          "interval": 0.35
+        },
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_answer",
+      "visual": "kb_answer",
+      "text": "Shaking, you knock back three times.",
+      "highlight": "back",
+      "plan": "Close-up of the wanderer's fist knocking on the inside of the door: one, two, three.",
+      "chunks": [
+        {
+          "t": "Shaking...",
+          "speed": 0.8,
+          "pause": 0.3,
+          "emo": "tremble:0.7"
+        },
+        {
+          "t": "you knock back three times.",
+          "speed": 0.84,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight+0.1",
+          "count": 3,
+          "interval": 0.35
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_walls",
+      "visual": "kb_walls",
+      "text": "Now the knocking moves… into the walls.",
+      "highlight": "walls",
+      "plan": "Cross-section of the house: red rings travel through the hollow walls; a thin silhouette crawls inside.",
+      "chunks": [
+        {
+          "t": "Now the knocking moves...",
+          "speed": 0.84,
+          "pause": 0.5,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "into the walls.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "intense:0.6+tremble:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": 0.3,
+          "count": 2,
+          "interval": 0.5
+        },
+        {
+          "type": "knock",
+          "at": "highlight",
+          "count": 3,
+          "interval": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_floor",
+      "visual": "kb_floor",
+      "text": "Five knocks… right under your feet.",
+      "highlight": "feet",
+      "plan": "Low shot: floorboards jump, dust rises around the wanderer's boots; counter 5.",
+      "chunks": [
+        {
+          "t": "Five knocks...",
+          "speed": 0.82,
+          "pause": 0.45,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "right under your feet.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": 0.1,
+          "count": 5,
+          "interval": 0.28
+        },
+        {
+          "type": "dust",
+          "at": 0.3,
+          "dur": 2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_window",
+      "visual": "kb_window",
+      "text": "Seven… on the window behind you.",
+      "highlight": "window",
+      "plan": "Rainy window behind the wanderer; a long bandaged fist knocks on the glass; lightning shows the Knock-Back.",
+      "chunks": [
+        {
+          "t": "Seven...",
+          "speed": 0.78,
+          "pause": 0.5,
+          "emo": "whisper:0.9",
+          "breath": true
+        },
+        {
+          "t": "on the window behind you.",
+          "speed": 0.82,
+          "pause": 0.4,
+          "emo": "whisper:1.0+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight-0.2",
+          "count": 7,
+          "interval": 0.22
+        },
+        {
+          "type": "boom",
+          "at": "highlight+1.2"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_count",
+      "visual": "kb_count",
+      "text": "You lose count.",
+      "highlight": "count",
+      "plan": "Close-up face, terror; numbers spin and glitch in the counter; knock rings everywhere.",
+      "chunks": [
+        {
+          "t": "You lose...",
+          "speed": 0.78,
+          "pause": 0.3,
+          "emo": "tremble:0.7"
+        },
+        {
+          "t": "count.",
+          "speed": 0.72,
+          "pause": 0.5,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": 0.0,
+          "count": 9,
+          "interval": 0.17
+        },
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_silence",
+      "visual": "kb_silence",
+      "text": "And then… total silence.",
+      "highlight": "silence",
+      "plan": "Everything freezes: the candle flame stands perfectly still; slow push-in.",
+      "chunks": [
+        {
+          "t": "And then...",
+          "speed": 0.8,
+          "pause": 0.9,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "total silence.",
+          "speed": 0.76,
+          "pause": 0.7,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_swell",
+          "at": 0.2,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_voice",
+      "visual": "kb_voice",
+      "text": "The farmer's voice whispers through the door: it's over, let me in.",
+      "highlight": "over",
+      "plan": "The front door; voice waveform 'FARMER?'; light under the door, long fingers creep under it.",
+      "chunks": [
+        {
+          "t": "The farmer's voice whispers through the door...",
+          "speed": 0.86,
+          "pause": 0.3,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "it's over...",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:1.0"
+        },
+        {
+          "t": "let me in.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight-0.2",
+          "dur": 1.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_once",
+      "visual": "kb_once",
+      "text": "You don't open… you knock back once.",
+      "highlight": "once",
+      "plan": "Fist hovers, knocks once; scraping answer, the door shudders.",
+      "chunks": [
+        {
+          "t": "You don't open...",
+          "speed": 0.8,
+          "pause": 0.55,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "you knock back...",
+          "speed": 0.82,
+          "pause": 0.2,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "once.",
+          "speed": 0.74,
+          "pause": 0.6,
+          "emo": "intense:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight+0.1",
+          "count": 1
+        },
+        {
+          "type": "slam",
+          "at": "highlight+0.9"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_dawn",
+      "visual": "kb_dawn",
+      "text": "At sunrise, the farmer finds you asleep by the door.",
+      "highlight": "sunrise",
+      "plan": "Warm dawn light through the window; farmer with a coffee mug looks down at the wanderer slumped by the door.",
+      "chunks": [
+        {
+          "t": "At sunrise...",
+          "speed": 0.86,
+          "pause": 0.4
+        },
+        {
+          "t": "the farmer finds you asleep by the door.",
+          "speed": 0.9,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "birds",
+          "at": 0.2
+        },
+        {
+          "type": "warm",
+          "at": 0
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s18_show",
+      "visual": "kb_show",
+      "text": "You show him the note.",
+      "highlight": "note",
+      "plan": "Over-the-shoulder: the wanderer holds up the note; the farmer leans in.",
+      "chunks": [
+        {
+          "t": "You show him...",
+          "speed": 0.86,
+          "pause": 0.25
+        },
+        {
+          "t": "the note.",
+          "speed": 0.82,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brush",
+          "at": "highlight-0.2"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_never",
+      "visual": "kb_never",
+      "text": "He frowns: I never gave you a note.",
+      "highlight": "never",
+      "plan": "Farmer face close-up, deep frown; red ring.",
+      "chunks": [
+        {
+          "t": "He frowns...",
+          "speed": 0.84,
+          "pause": 0.5,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "I never gave you a note.",
+          "speed": 0.78,
+          "pause": 0.5,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_yours",
+      "visual": "kb_yours",
+      "text": "The handwriting… is yours.",
+      "highlight": "yours",
+      "plan": "The note beside the wanderer's own journal: identical handwriting; callout MATCH.",
+      "chunks": [
+        {
+          "t": "The handwriting...",
+          "speed": 0.8,
+          "pause": 1.2,
+          "emo": "whisper:0.9+tremble:0.6",
+          "breath": true
+        },
+        {
+          "t": "is yours.",
+          "speed": 0.7,
+          "pause": 0.8,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "stamp",
+          "at": "highlight+0.4"
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "kb_end",
+      "text": "And somewhere in the walls… something knocks back.",
+      "highlight": "back",
+      "plan": "Farmhouse at dawn in cross-section, three red rings pulse in the wall; end title.",
+      "chunks": [
+        {
+          "t": "And somewhere in the walls...",
+          "speed": 0.8,
+          "pause": 0.7,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "something knocks back.",
+          "speed": 0.74,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "knock",
+          "at": "highlight+0.3",
+          "count": 3,
+          "interval": 0.4
+        },
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

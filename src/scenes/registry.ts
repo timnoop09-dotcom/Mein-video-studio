@@ -5,6 +5,8 @@ import * as S from "./StoryScenes";
 import * as T from "./TwistScenes";
 import * as M from "./MothwifeScenes";
 import * as U from "./UsherScenes";
+import * as K from "./KnockScenes";
+import * as P from "./TenantScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -68,4 +70,44 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   uh_photo: U.PhotoScene,
   uh_you: U.YouScene,
   uh_end: U.EndUhScene,
+  // episode 4 · The Knock-Back
+  kb_storm: K.StormKbScene,
+  kb_farmer: K.FarmerKbScene,
+  kb_rule1: K.Rule1KbScene,
+  kb_rule2: K.Rule2KbScene,
+  kb_alone: K.AloneKbScene,
+  kb_knock: K.KnockKbScene,
+  kb_answer: K.AnswerKbScene,
+  kb_walls: K.WallsKbScene,
+  kb_floor: K.FloorKbScene,
+  kb_window: K.WindowKbScene,
+  kb_count: K.CountKbScene,
+  kb_silence: K.SilenceKbScene,
+  kb_voice: K.VoiceKbScene,
+  kb_once: K.OnceKbScene,
+  kb_dawn: K.DawnKbScene,
+  kb_show: K.ShowKbScene,
+  kb_never: K.NeverKbScene,
+  kb_yours: K.YoursKbScene,
+  kb_end: K.EndKbScene,
+  // episode 5 · The Pale Tenant
+  pt_city: P.CityPtScene,
+  pt_landlord: P.LandlordPtScene,
+  pt_rule1: P.Rule1PtScene,
+  pt_rule2: P.Rule2PtScene,
+  pt_room: P.RoomPtScene,
+  pt_goodnight: P.GoodnightPtScene,
+  pt_back: P.BackPtScene,
+  pt_slow: P.SlowPtScene,
+  pt_bed: P.BedPtScene,
+  pt_neck: P.NeckPtScene,
+  pt_switch: P.SwitchPtScene,
+  pt_dont: P.DontPtScene,
+  pt_alike: P.AlikePtScene,
+  pt_morning: P.MorningPtScene,
+  pt_leave: P.LeavePtScene,
+  pt_up: P.UpPtScene,
+  pt_wave: P.WavePtScene,
+  pt_face: P.FacePtScene,
+  pt_end: P.EndPtScene,
 };

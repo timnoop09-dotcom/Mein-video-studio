@@ -1,0 +1,830 @@
+{
+  "title": "The Pale Tenant",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 4,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_city",
+      0.3
+    ],
+    [
+      "s07_room",
+      0.4
+    ],
+    [
+      "s09_back",
+      0.8
+    ],
+    [
+      "s12_neck",
+      0.95
+    ],
+    [
+      "s16_morning",
+      0.25
+    ],
+    [
+      "s18_up",
+      0.5
+    ],
+    [
+      "s19_wave",
+      0.85
+    ],
+    [
+      "s20_face",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the fifth time.",
+      "highlight": "fifth",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "intense:0.3"
+        },
+        {
+          "t": "for the fifth time.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage holds only a mirror.",
+      "highlight": "mirror",
+      "plan": "Wheel blur, heartbeat; glass chime on 'mirror'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "holds only a mirror.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "chime",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Pale Tenant.",
+      "highlight": "Tenant",
+      "plan": "Wheel locks on M-05; the Pale Tenant rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Pale Tenant.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: wheel dims, the Pale Tenant steps out reaching; red flash, embers.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_city",
+      "visual": "pt_city",
+      "text": "You rent a tiny flat in the city… for almost nothing.",
+      "highlight": "nothing",
+      "plan": "Rainy night, brick tenement No. 55, neon ROOMS; the wanderer with a suitcase. TimelineHeader 21:30.",
+      "chunks": [
+        {
+          "t": "You rent a tiny flat in the city...",
+          "speed": 0.88,
+          "pause": 0.3
+        },
+        {
+          "t": "for almost nothing.",
+          "speed": 0.8,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 4.5
+        },
+        {
+          "type": "neon",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_landlord",
+      "visual": "pt_landlord",
+      "text": "The landlord hands you the keys to 5B… without looking at you.",
+      "highlight": "keys",
+      "plan": "Hallway: heavy landlord in an undershirt holds out the keys, eyes averted; door 5B in red.",
+      "chunks": [
+        {
+          "t": "The landlord hands you the keys to 5B...",
+          "speed": 0.88,
+          "pause": 0.3
+        },
+        {
+          "t": "without looking at you.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "key",
+          "at": "highlight-0.1"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "pt_rule1",
+      "text": "Rule one: say goodnight out loud before the lights go off.",
+      "highlight": "goodnight",
+      "plan": "House rules sheet taped to the door; line by line; moon icon.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "say goodnight out loud...",
+          "speed": 0.8,
+          "pause": 0.2,
+          "emo": "intense:0.6"
+        },
+        {
+          "t": "before the lights go off.",
+          "speed": 0.86,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "pt_rule2",
+      "text": "Rule two: if anything says it back, keep the lights off.",
+      "highlight": "off",
+      "plan": "Light switch close-up; red bar 'KEEP OFF'.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "if anything says it back...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "keep the lights off.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        },
+        {
+          "type": "switch",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_room",
+      "visual": "pt_room",
+      "text": "The flat is bare… except for one tall mirror.",
+      "highlight": "mirror",
+      "plan": "Flat 5B interior; the wanderer stands before a tall antique mirror; reflection matches.",
+      "chunks": [
+        {
+          "t": "The flat is bare...",
+          "speed": 0.86,
+          "pause": 0.4
+        },
+        {
+          "t": "except for one tall mirror.",
+          "speed": 0.82,
+          "pause": 0.4,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_goodnight",
+      "visual": "pt_goodnight",
+      "text": "At midnight, you say goodnight.",
+      "highlight": "goodnight",
+      "plan": "Wanderer at the switch; voice panel 'YOU: GOODNIGHT.' TimelineHeader 00:00.",
+      "chunks": [
+        {
+          "t": "At midnight...",
+          "speed": 0.84,
+          "pause": 0.4,
+          "emo": "whisper:0.4"
+        },
+        {
+          "t": "you say goodnight.",
+          "speed": 0.84,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": 0.1
+        },
+        {
+          "type": "switch",
+          "at": "end-0.4"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_back",
+      "visual": "pt_back",
+      "text": "From the dark… something says it back.",
+      "highlight": "back",
+      "plan": "Pitch-dark room, moonlight; pale voice panel '???: GOODNIGHT.'; two pale eyes in the mirror.",
+      "chunks": [
+        {
+          "t": "From the dark...",
+          "speed": 0.8,
+          "pause": 0.8,
+          "emo": "whisper:0.8",
+          "breath": true
+        },
+        {
+          "t": "something says it back.",
+          "speed": 0.8,
+          "pause": 0.45,
+          "emo": "whisper:1.0+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight-0.3",
+          "dur": 1.3
+        },
+        {
+          "type": "sting",
+          "at": "highlight+0.3"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_slow",
+      "visual": "pt_slow",
+      "text": "In the mirror, your reflection moves a second too late.",
+      "highlight": "late",
+      "plan": "Mirror: you turn, the reflection follows a beat later; ghost trail.",
+      "chunks": [
+        {
+          "t": "In the mirror...",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "your reflection moves a second too late.",
+          "speed": 0.82,
+          "pause": 0.4,
+          "emo": "tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_bed",
+      "visual": "pt_bed",
+      "text": "Something sits down on the end of your bed.",
+      "highlight": "bed",
+      "plan": "Dark bed; the mattress sinks under nothing; the wanderer under the blanket.",
+      "chunks": [
+        {
+          "t": "Something sits down...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "on the end of your bed.",
+          "speed": 0.82,
+          "pause": 0.45,
+          "emo": "whisper:0.8+tremble:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "creak",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_neck",
+      "visual": "pt_neck",
+      "text": "Cold breath touches the back of your neck.",
+      "highlight": "neck",
+      "plan": "Close-up face, eyes wide, frost creeping from the edge; a pale hand behind.",
+      "chunks": [
+        {
+          "t": "Cold breath...",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:1.0+tremble:0.6",
+          "breath": true
+        },
+        {
+          "t": "touches the back of your neck.",
+          "speed": 0.82,
+          "pause": 0.45,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0.2,
+          "dur": 2.5
+        },
+        {
+          "type": "heartbeat",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_switch",
+      "visual": "pt_switch",
+      "text": "Your fingers find the light switch.",
+      "highlight": "switch",
+      "plan": "Close-up: trembling hand creeps up the wall to the switch.",
+      "chunks": [
+        {
+          "t": "Your fingers find...",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "tremble:0.6"
+        },
+        {
+          "t": "the light switch.",
+          "speed": 0.82,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "brush",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_dont",
+      "visual": "pt_dont",
+      "text": "You don't flip it.",
+      "highlight": "don't",
+      "plan": "The hand freezes, pulls away; RuleChip 02 KEPT.",
+      "chunks": [
+        {
+          "t": "You...",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "don't flip it.",
+          "speed": 0.74,
+          "pause": 0.7,
+          "emo": "intense:0.7"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_alike",
+      "visual": "pt_alike",
+      "text": "It whispers: we look so alike now.",
+      "highlight": "alike",
+      "plan": "Mirror close-up: a pale face leans beside yours; its features become yours.",
+      "chunks": [
+        {
+          "t": "It whispers...",
+          "speed": 0.84,
+          "pause": 0.4,
+          "emo": "tremble:0.4"
+        },
+        {
+          "t": "we look so alike now.",
+          "speed": 0.76,
+          "pause": 0.6,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight-0.5",
+          "dur": 1.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_morning",
+      "visual": "pt_morning",
+      "text": "Morning comes… and the flat is empty.",
+      "highlight": "empty",
+      "plan": "Warm daylight; the bed, the mirror, nobody else; dust in the beams.",
+      "chunks": [
+        {
+          "t": "Morning comes...",
+          "speed": 0.86,
+          "pause": 0.5
+        },
+        {
+          "t": "and the flat is empty.",
+          "speed": 0.86,
+          "pause": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "type": "birds",
+          "at": 0.2
+        },
+        {
+          "type": "warm",
+          "at": 0
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s17_leave",
+      "visual": "pt_leave",
+      "text": "You grab your suitcase and leave for good.",
+      "highlight": "good",
+      "plan": "Hallway: the wanderer hurries past 5B with the suitcase; door 5B left ajar.",
+      "chunks": [
+        {
+          "t": "You grab your suitcase...",
+          "speed": 0.9,
+          "pause": 0.2
+        },
+        {
+          "t": "and leave for good.",
+          "speed": 0.86,
+          "pause": 0.4,
+          "emo": "intense:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "slam",
+          "at": "highlight+0.2"
+        },
+        {
+          "type": "steps",
+          "at": 0.1,
+          "count": 6,
+          "interval": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_up",
+      "visual": "pt_up",
+      "text": "On the street, you look up at window 5B.",
+      "highlight": "5B",
+      "plan": "Street level: the wanderer looks up; tenement towering; 5B window lit pale.",
+      "chunks": [
+        {
+          "t": "On the street...",
+          "speed": 0.86,
+          "pause": 0.3
+        },
+        {
+          "t": "you look up at window 5B.",
+          "speed": 0.84,
+          "pause": 0.5,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_wave",
+      "visual": "pt_wave",
+      "text": "Someone in the window… waves goodbye.",
+      "highlight": "waves",
+      "plan": "Zoom to 5B: a pale figure in your bleached raincoat waves slowly.",
+      "chunks": [
+        {
+          "t": "Someone in the window...",
+          "speed": 0.8,
+          "pause": 0.9,
+          "emo": "whisper:0.8",
+          "breath": true
+        },
+        {
+          "t": "waves goodbye.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_face",
+      "visual": "pt_face",
+      "text": "It's wearing your face.",
+      "highlight": "face",
+      "plan": "Extreme close-up of the figure: your features on chalk-white porcelain; red ring.",
+      "chunks": [
+        {
+          "t": "It's wearing...",
+          "speed": 0.78,
+          "pause": 1.1,
+          "emo": "whisper:0.9+tremble:0.6"
+        },
+        {
+          "t": "your face.",
+          "speed": 0.7,
+          "pause": 0.8,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "pt_end",
+      "text": "And in the shop window beside you… you have no reflection.",
+      "highlight": "reflection",
+      "plan": "Shop window: the street reflected, but no wanderer; end title.",
+      "chunks": [
+        {
+          "t": "And in the shop window beside you...",
+          "speed": 0.82,
+          "pause": 0.6,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "you have no reflection.",
+          "speed": 0.74,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

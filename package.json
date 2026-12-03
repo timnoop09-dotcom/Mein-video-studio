@@ -8,7 +8,14 @@
     "render": "remotion render src/index.ts Lanternwake out/video.mp4 --codec h264 --crf 18 --audio-codec aac --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency 4",
     "still": "remotion still src/index.ts",
     "render:mothwife": "remotion render src/index.ts Mothwife out/mothwife.mp4 --codec h264 --crf 18 --audio-codec aac --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency 4",
-    "render:usher": "remotion render src/index.ts DrownedUsher out/usher.mp4 --codec h264 --crf 18 --audio-codec aac --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency 4"
+    "render:usher": "remotion render src/index.ts DrownedUsher out/usher.mp4 --codec h264 --crf 18 --audio-codec aac --browser-executable /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency 4",
+    "render:knockback": "scripts/render.sh knockback",
+    "render:tenant": "scripts/render.sh tenant",
+    "render:gullet": "scripts/render.sh gullet",
+    "render:stillchild": "scripts/render.sh stillchild",
+    "render:deacon": "scripts/render.sh deacon",
+    "render:choir": "scripts/render.sh choir",
+    "render:tallow": "scripts/render.sh tallow"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

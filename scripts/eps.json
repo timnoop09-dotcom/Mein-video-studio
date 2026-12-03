@@ -1,0 +1,12 @@
+{
+  "echowick": { "comp": "Lanternwake", "out": "out/video.mp4" },
+  "mothwife": { "comp": "Mothwife", "out": "out/mothwife.mp4" },
+  "usher": { "comp": "DrownedUsher", "out": "out/usher.mp4" },
+  "knockback": { "comp": "KnockBack", "out": "out/knockback.mp4" },
+  "tenant": { "comp": "PaleTenant", "out": "out/tenant.mp4" },
+  "gullet": { "comp": "GulletTree", "out": "out/gullet.mp4" },
+  "stillchild": { "comp": "StillChild", "out": "out/stillchild.mp4" },
+  "deacon": { "comp": "RainDeacon", "out": "out/deacon.mp4" },
+  "choir": { "comp": "SaltChoir", "out": "out/choir.mp4" },
+  "tallow": { "comp": "TallowMan", "out": "out/tallow.mp4" }
+}
