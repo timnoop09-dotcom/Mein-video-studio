@@ -1,7 +1,9 @@
 """Audio-first step 1: synthesize every sentence locally and derive frame-exact scene timing for Remotion.
 
 Engine (script.json voice.engine):
-  "piper"  (default) -- Piper VITS with the pre-installed voices/en_US-ryan-medium.onnx (onnxruntime + espeak-ng
+  "edge"             -- edge-tts, fixed narrator en-US-AndrewMultilingualNeural (rate -5%, pitch -2Hz) with exact
+                        word boundaries; also writes public/audio/<ep>/voiceover.mp3 (CLAUDE.md default)
+  "piper" -- Piper VITS with the pre-installed voices/en_US-ryan-medium.onnx (onnxruntime + espeak-ng
                         phonemes; nothing is downloaded)
   "kokoro"           -- legacy Kokoro ONNX blend
 
@@ -25,11 +27,63 @@ AUDIO.mkdir(parents=True, exist_ok=True)
 SCRIPT = json.loads((DATA / "script.json").read_text())
 FPS = SCRIPT["fps"]
 VCFG = SCRIPT["voice"]
-ENGINE = VCFG.get("engine", "piper")
+ENGINE = VCFG.get("engine", "edge")
+WORDS = None  # engines that report word timing set synth_words
 SPEED_SCALE = VCFG.get("speedScale", 1.0)
 LANG = VCFG.get("lang", "en-us")
 
-if ENGINE == "piper":
+if ENGINE == "edge":
+    import asyncio
+    import os
+    import subprocess
+
+    import edge_tts
+
+    SR = 24000
+    VOICE = VCFG.get("name", "en-US-AndrewMultilingualNeural")
+    RATE = VCFG.get("rate", "-5%")
+    PITCH_HZ = VCFG.get("pitchHz", "-2Hz")
+    PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+    async def _edge(text: str):
+        com = edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH_HZ, boundary="WordBoundary", proxy=PROXY)
+        mp3, words = bytearray(), []
+        async for c in com.stream():
+            if c["type"] == "audio":
+                mp3 += c["data"]
+            elif c["type"] == "WordBoundary":
+                words.append([c["text"], c["offset"] / 1e7, (c["offset"] + c["duration"]) / 1e7])
+        return bytes(mp3), words
+
+    def decode_mp3(mp3: bytes) -> np.ndarray:
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+                             input=mp3, capture_output=True, check=True).stdout
+        return np.frombuffer(pcm, dtype=np.float32).copy()
+
+    def synth_words(text: str, cache_key: str):
+        """returns (trimmed audio, [[word, start_s, end_s], ...]) relative to the trimmed audio"""
+        mp3p, wp = cache_dir / f"{cache_key}.mp3", cache_dir / f"{cache_key}.words.json"
+        if mp3p.exists() and wp.exists():
+            mp3, words = mp3p.read_bytes(), json.loads(wp.read_text())
+        else:
+            mp3, words = asyncio.run(_edge(text))
+            if not mp3:
+                raise RuntimeError(f"edge-tts returned no audio for: {text}")
+            mp3p.write_bytes(mp3)
+            wp.write_text(json.dumps(words))
+        x = decode_mp3(mp3)
+        idx = np.where(np.abs(x) > 0.01)[0]
+        a = max(0, idx[0] - int(0.03 * SR)) if len(idx) else 0
+        b = min(len(x), idx[-1] + int(0.06 * SR)) if len(idx) else len(x)
+        off = a / SR
+        return x[a:b], [[w, max(0.0, s0 - off), max(0.0, s1 - off)] for w, s0, s1 in words]
+
+    def synth(text: str, speed: float) -> np.ndarray:
+        raise NotImplementedError
+
+    def word_weight(w: str) -> int:
+        return max(1, len(w))
+elif ENGINE == "piper":
     import os
 
     import espeakng_loader
@@ -192,7 +246,7 @@ def norm_word(w: str) -> str:
     return re.sub(r"[^a-z']", "", w.lower())
 
 
-NATURAL = ENGINE == "piper" and VCFG.get("natural", True)
+NATURAL = ENGINE in ("piper", "edge") and VCFG.get("natural", True)
 
 
 def merge_phrases(chunks: list) -> list:
@@ -241,7 +295,11 @@ for scene in SCRIPT["scenes"]:
         if ENGINE == "piper":
             key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{INF['noise_scale']}_{INF['noise_w']}_{spd}_{ch['t']}".lower())[:140]
         cpath = cache_dir / f"{key}.wav"
-        if cpath.exists():
+        words_t = None
+        if ENGINE == "edge":
+            key = re.sub(r"[^a-z0-9]+", "_", f"edge_{VOICE}_{RATE}_{PITCH_HZ}_{ch['t']}".lower())[:150]
+            audio, words_t = synth_words(ch["t"], key)
+        elif cpath.exists():
             audio, _ = sf.read(cpath, dtype="float32")
         else:
             audio = trim(synth(ch["t"], spd))
@@ -256,8 +314,17 @@ for scene in SCRIPT["scenes"]:
                 pieces.append(b)
                 t += len(b) / SR
         dur = len(audio) / SR
-        chunks_out.append({"text": ch["t"], "start": round(t, 3), "end": round(t + dur, 3)})
-        # highlight word timing: proportional position of the word's centre inside the chunk
+        cdata = {"text": ch["t"], "start": round(t, 3), "end": round(t + dur, 3)}
+        if words_t:
+            cdata["words"] = [{"w": w, "start": round(t + w0, 3), "end": round(t + w1, 3)} for w, w0, w1 in words_t]
+        chunks_out.append(cdata)
+        # highlight: exact word boundary when the engine reports it
+        if highlight_at is None and words_t:
+            for w, w0, w1 in words_t:
+                if norm_word(w) == hl:
+                    highlight_at = t + w0 + 0.25 * (w1 - w0)
+                    break
+        # otherwise: proportional position of the word's centre inside the chunk
         if highlight_at is None:
             words = ch["t"].split()
             norm = [norm_word(w) for w in words]
@@ -296,6 +363,10 @@ for scene in SCRIPT["scenes"]:
 
 voice = np.concatenate(voice_parts)
 sf.write(AUDIO / "voice.wav", voice, SR)
+if ENGINE == "edge":
+    # the narration master the timing is synced to
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(AUDIO / "voice.wav"), "-c:a", "libmp3lame", "-b:a", "192k",
+                    str(AUDIO / "voiceover.mp3")], check=True)
 
 # Wheel timing: spin starts shortly into the intro and creeps to a stop just before the name is spoken
 w = SCRIPT["wheel"]

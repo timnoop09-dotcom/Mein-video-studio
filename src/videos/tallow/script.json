@@ -4,19 +4,15 @@
   "width": 1080,
   "height": 1920,
   "voice": {
-    "engine": "piper",
-    "name": "ryan",
-    "model": "voices/en_US-ryan-medium.onnx",
+    "engine": "edge",
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "-5%",
+    "pitchHz": "-2Hz",
     "lang": "en-us",
-    "speedScale": 1.0,
     "pitch": 1.0,
-    "inference": {
-      "noise_scale": 0.667,
-      "noise_w": 0.8
-    },
-    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words",
     "natural": true,
-    "room": "light"
+    "room": "light",
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
   },
   "wheel": {
     "winnerIndex": 1,
