@@ -1,0 +1,24 @@
+name: Download Voice Model
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  get-voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Piper Voice
+        run: |
+          mkdir -p voices
+          curl -L "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx" -o voices/en_US-ryan-medium.onnx
+          curl -L "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/medium/en_US-ryan-medium.onnx.json" -o voices/en_US-ryan-medium.onnx.json
+      - name: Commit Voice to Repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add voices/
+          git commit -m "Add local Piper voice model"
+          git push
