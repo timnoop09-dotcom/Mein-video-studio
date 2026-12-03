@@ -1,10 +1,10 @@
 {
   "fps": 30,
-  "totalFrames": 2836,
+  "totalFrames": 2471,
   "wheel": {
     "spinStart": 15,
-    "spinEnd": 334,
-    "lockFrame": 343,
+    "spinEnd": 290,
+    "lockFrame": 299,
     "turns": 6,
     "winnerIndex": 3
   },
@@ -13,466 +13,466 @@
       "id": "s00_wheel_intro",
       "visual": "wheel",
       "start": 0,
-      "duration": 101,
-      "highlightFrame": 69,
+      "duration": 84,
+      "highlightFrame": 59,
       "chunks": [
         {
           "text": "The wheel turns...",
           "start": 0.2,
-          "end": 1.462
+          "end": 1.175
         },
         {
           "text": "for the fourth time.",
-          "start": 1.712,
-          "end": 3.066
+          "start": 1.425,
+          "end": 2.491
         }
       ]
     },
     {
       "id": "s01_wheel_spin",
       "visual": "wheel",
-      "start": 101,
-      "duration": 153,
-      "highlightFrame": 101,
+      "start": 84,
+      "duration": 138,
+      "highlightFrame": 90,
       "chunks": [
         {
           "text": "Ten monsters...",
           "start": 0.1,
-          "end": 1.233
+          "end": 1.145
         },
         {
           "text": "and one cage...",
-          "start": 1.563,
-          "end": 2.79
+          "start": 1.475,
+          "end": 2.427
         },
         {
           "text": "is knocking from inside.",
-          "start": 3.02,
-          "end": 4.767
+          "start": 2.657,
+          "end": 4.282
         }
       ]
     },
     {
       "id": "s02_wheel_lock",
       "visual": "wheel",
-      "start": 254,
-      "duration": 114,
-      "highlightFrame": 89,
+      "start": 222,
+      "duration": 98,
+      "highlightFrame": 77,
       "chunks": [
         {
           "text": "Tonight...",
           "start": 0.57,
-          "end": 1.217
+          "end": 0.918
         },
         {
           "text": "it's the Knock-Back.",
-          "start": 2.217,
-          "end": 3.54
+          "start": 1.918,
+          "end": 2.992
         }
       ]
     },
     {
       "id": "s02b_fried",
       "visual": "wheel",
-      "start": 368,
-      "duration": 87,
-      "highlightFrame": 45,
+      "start": 320,
+      "duration": 59,
+      "highlightFrame": 26,
       "chunks": [
         {
           "text": "You are...",
           "start": 0.05,
-          "end": 0.798
+          "end": 0.352
         },
         {
           "text": "fried.",
-          "start": 1.218,
-          "end": 1.999
+          "start": 0.772,
+          "end": 1.08
         }
       ]
     },
     {
       "id": "s03_storm",
       "visual": "kb_storm",
-      "start": 455,
-      "duration": 127,
-      "highlightFrame": 8,
+      "start": 379,
+      "duration": 124,
+      "highlightFrame": 12,
       "chunks": [
         {
           "text": "A storm strands you...",
           "start": 0.1,
-          "end": 1.578
+          "end": 1.493
         },
         {
           "text": "at a farmhouse at the end of the road.",
-          "start": 1.778,
-          "end": 3.887
+          "start": 1.693,
+          "end": 3.806
         }
       ]
     },
     {
       "id": "s04_farmer",
       "visual": "kb_farmer",
-      "start": 582,
-      "duration": 121,
-      "highlightFrame": 102,
+      "start": 503,
+      "duration": 107,
+      "highlightFrame": 91,
       "chunks": [
         {
           "text": "An old farmer lets you in...",
           "start": 0.1,
-          "end": 1.749
+          "end": 1.574
         },
         {
           "text": "and hands you a folded note.",
-          "start": 1.949,
-          "end": 3.698
+          "start": 1.774,
+          "end": 3.249
         }
       ]
     },
     {
       "id": "s05_rule1",
       "visual": "kb_rule1",
-      "start": 703,
-      "duration": 146,
-      "highlightFrame": 113,
+      "start": 610,
+      "duration": 133,
+      "highlightFrame": 102,
       "chunks": [
         {
           "text": "Rule one:",
           "start": 0.1,
-          "end": 1.03
+          "end": 0.714
         },
         {
           "text": "when something knocks...",
-          "start": 1.29,
-          "end": 2.635
+          "start": 0.974,
+          "end": 2.309
         },
         {
           "text": "knock back the same number.",
-          "start": 2.835,
-          "end": 4.541
+          "start": 2.509,
+          "end": 4.1
         }
       ]
     },
     {
       "id": "s06_rule2",
       "visual": "kb_rule2",
-      "start": 849,
-      "duration": 146,
-      "highlightFrame": 44,
+      "start": 743,
+      "duration": 129,
+      "highlightFrame": 37,
       "chunks": [
         {
           "text": "Rule two:",
           "start": 0.1,
-          "end": 1.095
+          "end": 0.855
         },
         {
           "text": "never open the door...",
-          "start": 1.355,
-          "end": 2.92
+          "start": 1.115,
+          "end": 2.519
         },
         {
           "text": "before sunrise.",
-          "start": 3.12,
-          "end": 4.482
+          "start": 2.719,
+          "end": 3.892
         }
       ]
     },
     {
       "id": "s07_alone",
       "visual": "kb_alone",
-      "start": 995,
-      "duration": 151,
-      "highlightFrame": 129,
+      "start": 872,
+      "duration": 130,
+      "highlightFrame": 110,
       "chunks": [
         {
           "text": "At midnight...",
           "start": 0.1,
-          "end": 1.156
+          "end": 0.797
         },
         {
           "text": "the farmer goes to bed...",
-          "start": 1.456,
-          "end": 3.019
+          "start": 1.097,
+          "end": 2.525
         },
         {
           "text": "and you're alone.",
-          "start": 3.569,
-          "end": 4.621
+          "start": 3.075,
+          "end": 3.922
         }
       ]
     },
     {
       "id": "s08_knock",
       "visual": "kb_knock",
-      "start": 1146,
-      "duration": 125,
-      "highlightFrame": 61,
+      "start": 1002,
+      "duration": 101,
+      "highlightFrame": 49,
       "chunks": [
         {
           "text": "Then...",
           "start": 0.52,
-          "end": 1.12
+          "end": 0.729
         },
         {
           "text": "three knocks on the front door.",
-          "start": 1.92,
-          "end": 3.754
+          "start": 1.529,
+          "end": 2.957
         }
       ]
     },
     {
       "id": "s09_answer",
       "visual": "kb_answer",
-      "start": 1271,
-      "duration": 102,
-      "highlightFrame": 57,
+      "start": 1103,
+      "duration": 92,
+      "highlightFrame": 49,
       "chunks": [
         {
           "text": "Shaking...",
           "start": 0.1,
-          "end": 0.915
+          "end": 0.622
         },
         {
           "text": "you knock back three times.",
-          "start": 1.216,
-          "end": 3.01
+          "start": 0.922,
+          "end": 2.676
         }
       ]
     },
     {
       "id": "s10_walls",
       "visual": "kb_walls",
-      "start": 1373,
-      "duration": 116,
-      "highlightFrame": 90,
+      "start": 1195,
+      "duration": 109,
+      "highlightFrame": 87,
       "chunks": [
         {
           "text": "Now the knocking moves...",
           "start": 0.1,
-          "end": 1.666
+          "end": 1.679
         },
         {
           "text": "into the walls.",
-          "start": 2.166,
-          "end": 3.456
+          "start": 2.179,
+          "end": 3.247
         }
       ]
     },
     {
       "id": "s11_floor",
       "visual": "kb_floor",
-      "start": 1489,
-      "duration": 104,
-      "highlightFrame": 83,
+      "start": 1304,
+      "duration": 88,
+      "highlightFrame": 70,
       "chunks": [
         {
           "text": "Five knocks...",
           "start": 0.1,
-          "end": 1.211
+          "end": 1.029
         },
         {
           "text": "right under your feet.",
-          "start": 1.661,
-          "end": 3.058
+          "start": 1.479,
+          "end": 2.547
         }
       ]
     },
     {
       "id": "s12_window",
       "visual": "kb_window",
-      "start": 1593,
-      "duration": 115,
-      "highlightFrame": 68,
+      "start": 1392,
+      "duration": 104,
+      "highlightFrame": 58,
       "chunks": [
         {
           "text": "Seven...",
           "start": 0.52,
-          "end": 1.221
+          "end": 0.938
         },
         {
           "text": "on the window behind you.",
-          "start": 1.721,
-          "end": 3.428
+          "start": 1.438,
+          "end": 3.075
         }
       ]
     },
     {
       "id": "s13_count",
       "visual": "kb_count",
-      "start": 1708,
-      "duration": 73,
-      "highlightFrame": 45,
+      "start": 1496,
+      "duration": 51,
+      "highlightFrame": 31,
       "chunks": [
         {
           "text": "You lose...",
           "start": 0.1,
-          "end": 0.981
+          "end": 0.669
         },
         {
           "text": "count.",
-          "start": 1.281,
-          "end": 1.933
+          "start": 0.969,
+          "end": 1.189
         }
       ]
     },
     {
       "id": "s14_silence",
       "visual": "kb_silence",
-      "start": 1781,
-      "duration": 111,
-      "highlightFrame": 73,
+      "start": 1547,
+      "duration": 96,
+      "highlightFrame": 63,
       "chunks": [
         {
           "text": "And then...",
           "start": 0.1,
-          "end": 0.878
+          "end": 0.53
         },
         {
           "text": "total silence.",
-          "start": 1.778,
-          "end": 3.0
+          "start": 1.43,
+          "end": 2.486
         }
       ]
     },
     {
       "id": "s15_voice",
       "visual": "kb_voice",
-      "start": 1892,
-      "duration": 169,
-      "highlightFrame": 98,
+      "start": 1643,
+      "duration": 150,
+      "highlightFrame": 93,
       "chunks": [
         {
           "text": "The farmer's voice whispers through the door...",
           "start": 0.1,
-          "end": 2.473
+          "end": 2.457
         },
         {
           "text": "it's over...",
-          "start": 2.773,
-          "end": 3.738
+          "start": 2.757,
+          "end": 3.326
         },
         {
           "text": "let me in.",
-          "start": 4.138,
-          "end": 5.133
+          "start": 3.726,
+          "end": 4.515
         }
       ]
     },
     {
       "id": "s16_once",
       "visual": "kb_once",
-      "start": 2061,
-      "duration": 131,
-      "highlightFrame": 99,
+      "start": 1793,
+      "duration": 109,
+      "highlightFrame": 80,
       "chunks": [
         {
           "text": "You don't open...",
           "start": 0.1,
-          "end": 1.2
+          "end": 0.82
         },
         {
           "text": "you knock back...",
-          "start": 1.75,
-          "end": 2.845
+          "start": 1.37,
+          "end": 2.287
         },
         {
           "text": "once.",
-          "start": 3.045,
-          "end": 3.781
+          "start": 2.487,
+          "end": 3.021
         }
       ]
     },
     {
       "id": "s17_dawn",
       "visual": "kb_dawn",
-      "start": 2192,
-      "duration": 129,
+      "start": 1902,
+      "duration": 123,
       "highlightFrame": 19,
       "chunks": [
         {
           "text": "At sunrise...",
           "start": 0.2,
-          "end": 1.278
+          "end": 1.129
         },
         {
           "text": "the farmer finds you asleep by the door.",
-          "start": 1.678,
-          "end": 3.897
+          "start": 1.529,
+          "end": 3.7
         }
       ]
     },
     {
       "id": "s18_show",
       "visual": "kb_show",
-      "start": 2321,
-      "duration": 74,
-      "highlightFrame": 53,
+      "start": 2025,
+      "duration": 54,
+      "highlightFrame": 37,
       "chunks": [
         {
           "text": "You show him...",
           "start": 0.1,
-          "end": 1.194
+          "end": 0.762
         },
         {
           "text": "the note.",
-          "start": 1.444,
-          "end": 2.062
+          "start": 1.012,
+          "end": 1.407
         }
       ]
     },
     {
       "id": "s19_never",
       "visual": "kb_never",
-      "start": 2395,
-      "duration": 111,
-      "highlightFrame": 53,
+      "start": 2079,
+      "duration": 90,
+      "highlightFrame": 42,
       "chunks": [
         {
           "text": "He frowns...",
           "start": 0.1,
-          "end": 1.085
+          "end": 0.68
         },
         {
           "text": "I never gave you a note.",
-          "start": 1.585,
-          "end": 3.201
+          "start": 1.18,
+          "end": 2.504
         }
       ]
     },
     {
       "id": "s20_yours",
       "visual": "kb_yours",
-      "start": 2506,
-      "duration": 149,
-      "highlightFrame": 106,
+      "start": 2169,
+      "duration": 132,
+      "highlightFrame": 97,
       "chunks": [
         {
           "text": "The handwriting...",
           "start": 0.72,
-          "end": 1.822
+          "end": 1.626
         },
         {
           "text": "is yours.",
-          "start": 3.022,
-          "end": 4.156
+          "start": 2.826,
+          "end": 3.615
         }
       ]
     },
     {
       "id": "s21_end",
       "visual": "kb_end",
-      "start": 2655,
-      "duration": 181,
-      "highlightFrame": 111,
+      "start": 2301,
+      "duration": 170,
+      "highlightFrame": 103,
       "chunks": [
         {
           "text": "And somewhere in the walls...",
           "start": 0.1,
-          "end": 1.75
+          "end": 1.54
         },
         {
           "text": "something knocks back.",
-          "start": 2.45,
-          "end": 4.047
+          "start": 2.24,
+          "end": 3.668
         }
       ]
     }

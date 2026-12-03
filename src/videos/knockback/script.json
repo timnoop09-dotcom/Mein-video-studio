@@ -4,14 +4,16 @@
   "width": 1080,
   "height": 1920,
   "voice": {
-    "name": "onyx55_michael45",
-    "blend": {
-      "am_onyx": 0.55,
-      "am_michael": 0.45
-    },
+    "engine": "piper",
+    "name": "ryan",
+    "model": "voices/en_US-ryan-medium.onnx",
     "lang": "en-us",
-    "speedScale": 1.15,
-    "pitch": 0.9,
+    "speedScale": 0.98,
+    "pitch": 0.94,
+    "inference": {
+      "noise_scale": 0.62,
+      "noise_w": 0.7
+    },
     "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
   },
   "wheel": {

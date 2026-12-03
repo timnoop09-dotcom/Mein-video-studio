@@ -599,10 +599,11 @@ bed = np.tanh(bed * 1.2) / 1.2  # soft clip
 sf.write(AUDIO / "sfx.wav", bed.astype(np.float32), SR)
 
 # ---------------------------------------------------------------- final mix (ffmpeg)
+VSR = sf.info(str(AUDIO / "voice.wav")).samplerate  # 24 kHz (Kokoro) or 22.05 kHz (Piper)
 PITCH = SCRIPT["voice"].get("pitch", 1.0)  # <1 = deeper; tempo is restored so timing is unchanged
 # narrator chain: deep + dark (chest up, less glare), gentle compression so surges stay big, longer dark room
 pre = (
-    f"[0:a]asetrate={int(24000 * PITCH)},aresample=24000,atempo={1 / PITCH:.4f},"
+    f"[0:a]asetrate={int(VSR * PITCH)},aresample={VSR},atempo={1 / PITCH:.4f},"
     "aresample=48000,highpass=f=50,equalizer=f=120:t=q:w=1:g=3.5,"
     "equalizer=f=2800:t=q:w=1.2:g=1.2,equalizer=f=420:t=q:w=1:g=-2,highshelf=f=7500:g=-3,"
     "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=160:makeup=1.6,"

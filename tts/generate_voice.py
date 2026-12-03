@@ -1,5 +1,9 @@
-"""Audio-first step 1: synthesize every sentence with Kokoro (local ONNX, af_heart)
-and derive frame-exact scene timing for Remotion.
+"""Audio-first step 1: synthesize every sentence locally and derive frame-exact scene timing for Remotion.
+
+Engine (script.json voice.engine):
+  "piper"  (default) -- Piper VITS with the pre-installed voices/en_US-ryan-medium.onnx (onnxruntime + espeak-ng
+                        phonemes; nothing is downloaded)
+  "kokoro"           -- legacy Kokoro ONNX blend
 
 Output:
   public/audio/voice.wav   -- full narration track (24 kHz mono)
@@ -12,7 +16,6 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
 EP = sys.argv[1] if len(sys.argv) > 1 else "echowick"
@@ -21,19 +24,70 @@ AUDIO = ROOT / "public/audio" / EP
 AUDIO.mkdir(parents=True, exist_ok=True)
 SCRIPT = json.loads((DATA / "script.json").read_text())
 FPS = SCRIPT["fps"]
-SR = 24000
-
-kokoro = Kokoro(str(ROOT / "tts/models/kokoro-v1.0.onnx"), str(ROOT / "tts/models/voices-v1.0.bin"))
 VCFG = SCRIPT["voice"]
-VOICE = VCFG["name"]
-LANG = VCFG["lang"]
+ENGINE = VCFG.get("engine", "piper")
 SPEED_SCALE = VCFG.get("speedScale", 1.0)
-# optional blend of several Kokoro voices (style vectors are mixed linearly)
-STYLE = sum(w * kokoro.get_voice_style(n) for n, w in VCFG["blend"].items()) if "blend" in VCFG else VOICE
+LANG = VCFG.get("lang", "en-us")
+
+if ENGINE == "piper":
+    import os
+
+    import espeakng_loader
+    import onnxruntime as ort
+    from phonemizer.backend.espeak.wrapper import EspeakWrapper
+
+    EspeakWrapper.set_library(espeakng_loader.get_library_path())
+    os.environ["ESPEAK_DATA_PATH"] = espeakng_loader.get_data_path()
+    from phonemizer.backend import EspeakBackend
+
+    MODEL = ROOT / VCFG.get("model", "voices/en_US-ryan-medium.onnx")
+    PCFG = json.loads(Path(str(MODEL) + ".json").read_text())
+    SR = PCFG["audio"]["sample_rate"]
+    PMAP = PCFG["phoneme_id_map"]
+    INF = {**PCFG["inference"], **VCFG.get("inference", {})}
+    SESSION = ort.InferenceSession(str(MODEL), providers=["CPUExecutionProvider"])
+    ESPEAK = EspeakBackend(PCFG["espeak"]["voice"], preserve_punctuation=True, with_stress=True)
+    VOICE = MODEL.stem
+
+    def phonemes(text: str) -> str:
+        return ESPEAK.phonemize([text.replace("…", "...")], strip=True)[0]
+
+    def piper_ids(ph: str) -> list:
+        ids = [PMAP["^"][0], PMAP["_"][0]]
+        for c in ph:
+            if c in PMAP:
+                ids += [PMAP[c][0], PMAP["_"][0]]
+        return ids + [PMAP["$"][0]]
+
+    def synth(text: str, speed: float) -> np.ndarray:
+        ids = np.array([piper_ids(phonemes(text))], dtype=np.int64)
+        scales = np.array([INF["noise_scale"], 1.0 / speed, INF["noise_w"]], dtype=np.float32)
+        out = SESSION.run(None, {"input": ids, "input_lengths": np.array([ids.shape[1]], dtype=np.int64), "scales": scales})[0]
+        return out.squeeze().astype(np.float32)
+
+    def word_weight(w: str) -> int:
+        """phoneme count of a word (for placing the highlight inside a chunk)"""
+        return max(1, len(re.sub(r"[ˈˌ.,!?;:…'\"-]", "", phonemes(w))))
+else:
+    from kokoro_onnx import Kokoro
+
+    SR = 24000
+    kokoro = Kokoro(str(ROOT / "tts/models/kokoro-v1.0.onnx"), str(ROOT / "tts/models/voices-v1.0.bin"))
+    VOICE = VCFG["name"]
+    # optional blend of several Kokoro voices (style vectors are mixed linearly)
+    STYLE = sum(w * kokoro.get_voice_style(n) for n, w in VCFG["blend"].items()) if "blend" in VCFG else VOICE
+
+    def synth(text: str, speed: float) -> np.ndarray:
+        audio, sr = kokoro.create(text, voice=STYLE, speed=speed, lang=LANG)
+        assert sr == SR
+        return audio.astype(np.float32)
+
+    def word_weight(w: str) -> int:
+        return max(1, len(w))
 
 
 def trim(x: np.ndarray, thresh=0.012, pad=0.03) -> np.ndarray:
-    """Cut Kokoro's leading/trailing silence so our own pauses are exact."""
+    """Cut the engine's leading/trailing silence so our own pauses are exact."""
     idx = np.where(np.abs(x) > thresh)[0]
     if len(idx) == 0:
         return x
@@ -140,13 +194,13 @@ for scene in SCRIPT["scenes"]:
     for ci, ch in enumerate(scene["chunks"]):
         spd = round(ch["speed"] * SPEED_SCALE, 3)
         key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{spd}_{ch['t']}".lower())[:120]
+        if ENGINE == "piper":
+            key = re.sub(r"[^a-z0-9]+", "_", f"{VOICE}_{INF['noise_scale']}_{INF['noise_w']}_{spd}_{ch['t']}".lower())[:140]
         cpath = cache_dir / f"{key}.wav"
         if cpath.exists():
             audio, _ = sf.read(cpath, dtype="float32")
         else:
-            audio, sr = kokoro.create(ch["t"], voice=STYLE, speed=spd, lang=LANG)
-            assert sr == SR
-            audio = trim(audio.astype(np.float32))
+            audio = trim(synth(ch["t"], spd))
             sf.write(cpath, audio, SR)
         audio = perform(audio, ch)
         if ch.get("breath"):
@@ -165,9 +219,9 @@ for scene in SCRIPT["scenes"]:
             norm = [norm_word(w) for w in words]
             if hl in norm:
                 wi = norm.index(hl)
-                before = len(" ".join(words[:wi]))
-                centre = before + len(words[wi]) * 0.35
-                frac = centre / max(1, len(ch["t"]))
+                ww = [word_weight(w) for w in words]
+                centre = sum(ww[:wi]) + ww[wi] * 0.35
+                frac = centre / max(1, sum(ww))
                 # speech is front-loaded slightly; bias a touch earlier
                 highlight_at = t + dur * frac * 0.97
         pieces.append(audio)
