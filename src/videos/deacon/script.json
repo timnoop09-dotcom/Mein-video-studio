@@ -1,0 +1,856 @@
+{
+  "title": "The Rain Deacon",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 9,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_village",
+      0.35
+    ],
+    [
+      "s08_bells",
+      0.6
+    ],
+    [
+      "s11_holes",
+      0.9
+    ],
+    [
+      "s13_hand",
+      1.0
+    ],
+    [
+      "s15_home",
+      0.2
+    ],
+    [
+      "s16_drip2",
+      0.6
+    ],
+    [
+      "s17_ceiling",
+      0.9
+    ],
+    [
+      "s20_open",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the eighth time.",
+      "highlight": "eighth",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "intense:0.3"
+        },
+        {
+          "t": "for the eighth time.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage is always wet.",
+      "highlight": "wet",
+      "plan": "Wheel blur, heartbeat; drip on 'wet'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "is always wet.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "drip",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Rain Deacon.",
+      "highlight": "Deacon",
+      "plan": "Wheel locks on M-10; the Rain Deacon rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Rain Deacon.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: the deacon lowers the umbrella, rain hisses; red flash.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_village",
+      "visual": "rd_village",
+      "text": "Your car breaks down in a village half under water.",
+      "highlight": "water",
+      "plan": "Flooded village street, church spire, your car stalled in the water, heavy rain.",
+      "chunks": [
+        {
+          "t": "Your car breaks down...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "in a village half under water.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "water",
+          "at": 0.3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_deacon",
+      "visual": "rd_deacon",
+      "text": "A tall deacon offers you his black umbrella.",
+      "highlight": "umbrella",
+      "plan": "A very tall figure in a black cassock and wide hat, face in shadow, holds out a huge umbrella.",
+      "chunks": [
+        {
+          "t": "A tall deacon...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "offers you his black umbrella.",
+          "speed": 0.82,
+          "pause": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 4.5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "rd_rule1",
+      "text": "Rule one: never step out from under the umbrella.",
+      "highlight": "step",
+      "plan": "Top-down: the umbrella's dry circle; a red boundary ring on the water.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never step out...",
+          "speed": 0.8,
+          "pause": 0.2,
+          "emo": "intense:0.6"
+        },
+        {
+          "t": "from under the umbrella.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "rd_rule2",
+      "text": "Rule two: never let the rain touch your face.",
+      "highlight": "face",
+      "plan": "Close-up: your face under the umbrella edge; drops stop a hair away; red guard line.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never let the rain...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "touch your face.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_walk",
+      "visual": "rd_walk",
+      "text": "You walk together through the drowned streets.",
+      "highlight": "drowned",
+      "plan": "Side view: the two of you wading under one umbrella past sunken doorways.",
+      "chunks": [
+        {
+          "t": "You walk together...",
+          "speed": 0.86,
+          "pause": 0.25
+        },
+        {
+          "t": "through the drowned streets.",
+          "speed": 0.82,
+          "pause": 0.35,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "water",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_bells",
+      "visual": "rd_bells",
+      "text": "Somewhere beneath the water, church bells ring.",
+      "highlight": "bells",
+      "plan": "Cross-section below the waterline: a sunken bell tower, the bell swinging, bubbles.",
+      "chunks": [
+        {
+          "t": "Somewhere beneath the water...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "church bells ring.",
+          "speed": 0.78,
+          "pause": 0.45,
+          "emo": "tremble:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "at": "highlight-0.1"
+        },
+        {
+          "type": "chime",
+          "at": "highlight+0.9"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_faces",
+      "visual": "rd_faces",
+      "text": "In the puddles, you see faces looking up.",
+      "highlight": "faces",
+      "plan": "Looking down at the water: pale faces under the surface, eyes open, rain rings.",
+      "chunks": [
+        {
+          "t": "In the puddles...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "you see faces looking up.",
+          "speed": 0.78,
+          "pause": 0.45,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_hiss",
+      "visual": "rd_hiss",
+      "text": "The rain hisses where it hits the umbrella.",
+      "highlight": "hisses",
+      "plan": "Underside of the umbrella: each drop leaves a glowing hiss and steam.",
+      "chunks": [
+        {
+          "t": "The rain hisses...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "where it hits the umbrella.",
+          "speed": 0.84,
+          "pause": 0.3
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sizzle",
+          "at": 0.2
+        },
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 4
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_holes",
+      "visual": "rd_holes",
+      "text": "Then tiny holes begin to burn through the fabric.",
+      "highlight": "holes",
+      "plan": "Pinholes burn open in the black canopy, sky light leaking through.",
+      "chunks": [
+        {
+          "t": "Then tiny holes...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "tremble:0.5"
+        },
+        {
+          "t": "begin to burn through the fabric.",
+          "speed": 0.8,
+          "pause": 0.35,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sizzle",
+          "at": "highlight-0.2"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_drop",
+      "visual": "rd_drop",
+      "text": "A single drop falls toward your cheek.",
+      "highlight": "cheek",
+      "plan": "Slow motion: one drop falls through a hole toward your face; you squeeze your eyes shut.",
+      "chunks": [
+        {
+          "t": "A single drop...",
+          "speed": 0.78,
+          "pause": 0.5,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "falls toward your cheek.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "whisper:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_hand",
+      "visual": "rd_hand",
+      "text": "The deacon's hand catches it… and smokes.",
+      "highlight": "smokes",
+      "plan": "A long gloved hand snaps under the drop; the glove smokes and blisters.",
+      "chunks": [
+        {
+          "t": "The deacon's hand catches it...",
+          "speed": 0.8,
+          "pause": 0.5,
+          "emo": "intense:0.6"
+        },
+        {
+          "t": "and smokes.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "whisper:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "sizzle",
+          "at": "highlight-0.1"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_station",
+      "visual": "rd_station",
+      "text": "He leaves you at the station and says nothing.",
+      "highlight": "nothing",
+      "plan": "Platform under a roof; the deacon walks back into the rain without a word.",
+      "chunks": [
+        {
+          "t": "He leaves you at the station...",
+          "speed": 0.84,
+          "pause": 0.3
+        },
+        {
+          "t": "and says nothing.",
+          "speed": 0.78,
+          "pause": 0.45,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "dur": 5
+        },
+        {
+          "type": "horn",
+          "at": 2.5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_home",
+      "visual": "rd_home",
+      "text": "You get home, dry and safe.",
+      "highlight": "safe",
+      "plan": "Your warm apartment; dry clothes; you sigh on the bed; the window shows clear night.",
+      "chunks": [
+        {
+          "t": "You get home...",
+          "speed": 0.88,
+          "pause": 0.3
+        },
+        {
+          "t": "dry and safe.",
+          "speed": 0.86,
+          "pause": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "type": "warm",
+          "at": 0
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s16_drip2",
+      "visual": "rd_drip2",
+      "text": "That night, you hear dripping in your bedroom.",
+      "highlight": "dripping",
+      "plan": "Dark bedroom; a drip sound; you open your eyes.",
+      "chunks": [
+        {
+          "t": "That night...",
+          "speed": 0.82,
+          "pause": 0.35,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "you hear dripping in your bedroom.",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 1.2
+        },
+        {
+          "type": "drip",
+          "at": 1.9
+        },
+        {
+          "type": "drip",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_ceiling",
+      "visual": "rd_ceiling",
+      "text": "The ceiling is dry… but it's raining on your bed.",
+      "highlight": "raining",
+      "plan": "Rain falls from nowhere only over your bed; the ceiling plain and dry.",
+      "chunks": [
+        {
+          "t": "The ceiling is dry...",
+          "speed": 0.8,
+          "pause": 0.5,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "but it's raining on your bed.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": "highlight-0.3",
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_window",
+      "visual": "rd_window",
+      "text": "Outside, the sky is perfectly clear.",
+      "highlight": "clear",
+      "plan": "The window: stars, a crisp moon, dry rooftops.",
+      "chunks": [
+        {
+          "t": "Outside...",
+          "speed": 0.82,
+          "pause": 0.4,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "the sky is perfectly clear.",
+          "speed": 0.8,
+          "pause": 0.45
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_corner",
+      "visual": "rd_corner",
+      "text": "In the corner stands a black umbrella.",
+      "highlight": "umbrella",
+      "plan": "A wet black umbrella leaning in the corner, a puddle growing beneath it.",
+      "chunks": [
+        {
+          "t": "In the corner...",
+          "speed": 0.8,
+          "pause": 0.4,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "stands a black umbrella.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "drip",
+          "at": 0.5
+        },
+        {
+          "type": "drip",
+          "at": 1.5
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_open",
+      "visual": "rd_open",
+      "text": "It opens by itself.",
+      "highlight": "itself",
+      "plan": "The umbrella snaps open on its own; red flash.",
+      "chunks": [
+        {
+          "t": "It opens...",
+          "speed": 0.76,
+          "pause": 0.6,
+          "emo": "whisper:0.9",
+          "breath": true
+        },
+        {
+          "t": "by itself.",
+          "speed": 0.72,
+          "pause": 0.6,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": "highlight-0.2"
+        },
+        {
+          "type": "boom",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "rd_end",
+      "text": "And somebody… is standing underneath it.",
+      "highlight": "underneath",
+      "plan": "Under the open umbrella, the tall deacon unfolds in your room; rain inside; end title.",
+      "chunks": [
+        {
+          "t": "And somebody...",
+          "speed": 0.78,
+          "pause": 0.9,
+          "emo": "whisper:0.9"
+        },
+        {
+          "t": "is standing underneath it.",
+          "speed": 0.74,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "rain",
+          "at": 0.5,
+          "dur": 5
+        },
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

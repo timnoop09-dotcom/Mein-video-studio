@@ -1,0 +1,465 @@
+{
+  "fps": 30,
+  "totalFrames": 2851,
+  "wheel": {
+    "spinStart": 15,
+    "spinEnd": 343,
+    "lockFrame": 352,
+    "turns": 6,
+    "winnerIndex": 8
+  },
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "start": 0,
+      "duration": 103,
+      "highlightFrame": 70,
+      "chunks": [
+        {
+          "text": "The wheel turns...",
+          "start": 0.2,
+          "end": 1.462
+        },
+        {
+          "text": "for the seventh time.",
+          "start": 1.712,
+          "end": 3.119
+        }
+      ]
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "start": 103,
+      "duration": 146,
+      "highlightFrame": 122,
+      "chunks": [
+        {
+          "text": "Ten monsters...",
+          "start": 0.1,
+          "end": 1.233
+        },
+        {
+          "text": "and one cage...",
+          "start": 1.563,
+          "end": 2.79
+        },
+        {
+          "text": "is humming a lullaby.",
+          "start": 3.02,
+          "end": 4.548
+        }
+      ]
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "start": 249,
+      "duration": 123,
+      "highlightFrame": 103,
+      "chunks": [
+        {
+          "text": "Tonight...",
+          "start": 0.57,
+          "end": 1.217
+        },
+        {
+          "text": "it's the Still Child.",
+          "start": 2.217,
+          "end": 3.843
+        }
+      ]
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "start": 372,
+      "duration": 87,
+      "highlightFrame": 45,
+      "chunks": [
+        {
+          "text": "You are...",
+          "start": 0.05,
+          "end": 0.798
+        },
+        {
+          "text": "fried.",
+          "start": 1.218,
+          "end": 1.999
+        }
+      ]
+    },
+    {
+      "id": "s03_house",
+      "visual": "sc_house",
+      "start": 459,
+      "duration": 142,
+      "highlightFrame": 83,
+      "chunks": [
+        {
+          "text": "You take a babysitting job...",
+          "start": 0.1,
+          "end": 1.952
+        },
+        {
+          "text": "in an old house at the end of the road.",
+          "start": 2.152,
+          "end": 4.41
+        }
+      ]
+    },
+    {
+      "id": "s04_parents",
+      "visual": "sc_parents",
+      "start": 601,
+      "duration": 109,
+      "highlightFrame": 42,
+      "chunks": [
+        {
+          "text": "The parents leave in a hurry...",
+          "start": 0.1,
+          "end": 1.757
+        },
+        {
+          "text": "without looking back.",
+          "start": 1.957,
+          "end": 3.269
+        }
+      ]
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "sc_rule1",
+      "start": 710,
+      "duration": 162,
+      "highlightFrame": 140,
+      "chunks": [
+        {
+          "text": "Rule one:",
+          "start": 0.1,
+          "end": 1.03
+        },
+        {
+          "text": "when the music box stops...",
+          "start": 1.29,
+          "end": 2.986
+        },
+        {
+          "text": "the child must not move.",
+          "start": 3.236,
+          "end": 5.044
+        }
+      ]
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "sc_rule2",
+      "start": 872,
+      "duration": 146,
+      "highlightFrame": 68,
+      "chunks": [
+        {
+          "text": "Rule two:",
+          "start": 0.1,
+          "end": 1.095
+        },
+        {
+          "text": "never look away...",
+          "start": 1.355,
+          "end": 2.701
+        },
+        {
+          "text": "until it plays again.",
+          "start": 3.001,
+          "end": 4.511
+        }
+      ]
+    },
+    {
+      "id": "s07_girl",
+      "visual": "sc_girl",
+      "start": 1018,
+      "duration": 115,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "The little girl smiles...",
+          "start": 0.1,
+          "end": 1.61
+        },
+        {
+          "text": "and asks to play statues.",
+          "start": 1.81,
+          "end": 3.467
+        }
+      ]
+    },
+    {
+      "id": "s08_wind",
+      "visual": "sc_wind",
+      "start": 1133,
+      "duration": 108,
+      "highlightFrame": 70,
+      "chunks": [
+        {
+          "text": "You wind the key...",
+          "start": 0.1,
+          "end": 1.416
+        },
+        {
+          "text": "and the melody begins.",
+          "start": 1.716,
+          "end": 3.236
+        }
+      ]
+    },
+    {
+      "id": "s09_dance",
+      "visual": "sc_dance",
+      "start": 1241,
+      "duration": 99,
+      "highlightFrame": 71,
+      "chunks": [
+        {
+          "text": "She spins across the room...",
+          "start": 0.1,
+          "end": 1.833
+        },
+        {
+          "text": "laughing.",
+          "start": 2.083,
+          "end": 2.916
+        }
+      ]
+    },
+    {
+      "id": "s10_stop",
+      "visual": "sc_stop",
+      "start": 1340,
+      "duration": 99,
+      "highlightFrame": 55,
+      "chunks": [
+        {
+          "text": "Then the music...",
+          "start": 0.1,
+          "end": 1.29
+        },
+        {
+          "text": "stops.",
+          "start": 1.54,
+          "end": 2.389
+        }
+      ]
+    },
+    {
+      "id": "s11_freeze",
+      "visual": "sc_freeze",
+      "start": 1439,
+      "duration": 118,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "She freezes mid-step...",
+          "start": 0.1,
+          "end": 1.838
+        },
+        {
+          "text": "perfectly still.",
+          "start": 2.138,
+          "end": 3.488
+        }
+      ]
+    },
+    {
+      "id": "s12_blink",
+      "visual": "sc_blink",
+      "start": 1557,
+      "duration": 113,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "Your eyes start to burn...",
+          "start": 0.1,
+          "end": 1.772
+        },
+        {
+          "text": "but you don't blink.",
+          "start": 2.122,
+          "end": 3.366
+        }
+      ]
+    },
+    {
+      "id": "s13_closer",
+      "visual": "sc_closer",
+      "start": 1670,
+      "duration": 132,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "Yet every time the lamp flickers...",
+          "start": 0.1,
+          "end": 2.237
+        },
+        {
+          "text": "she's closer.",
+          "start": 2.687,
+          "end": 3.916
+        }
+      ]
+    },
+    {
+      "id": "s14_phone",
+      "visual": "sc_phone",
+      "start": 1802,
+      "duration": 93,
+      "highlightFrame": 30,
+      "chunks": [
+        {
+          "text": "Your phone buzzes...",
+          "start": 0.1,
+          "end": 1.504
+        },
+        {
+          "text": "on the table.",
+          "start": 1.754,
+          "end": 2.807
+        }
+      ]
+    },
+    {
+      "id": "s15_text",
+      "visual": "sc_text",
+      "start": 1895,
+      "duration": 134,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "It's the parents:",
+          "start": 0.52,
+          "end": 1.622
+        },
+        {
+          "text": "We don't have a child.",
+          "start": 2.222,
+          "end": 3.753
+        }
+      ]
+    },
+    {
+      "id": "s16_photos",
+      "visual": "sc_photos",
+      "start": 2029,
+      "duration": 117,
+      "highlightFrame": 81,
+      "chunks": [
+        {
+          "text": "On the wall...",
+          "start": 0.1,
+          "end": 1.015
+        },
+        {
+          "text": "family photos span a hundred years.",
+          "start": 1.265,
+          "end": 3.565
+        }
+      ]
+    },
+    {
+      "id": "s17_same",
+      "visual": "sc_same",
+      "start": 2146,
+      "duration": 131,
+      "highlightFrame": 98,
+      "chunks": [
+        {
+          "text": "In every single one...",
+          "start": 0.1,
+          "end": 1.641
+        },
+        {
+          "text": "she's there, the same age.",
+          "start": 2.141,
+          "end": 3.881
+        }
+      ]
+    },
+    {
+      "id": "s18_look",
+      "visual": "sc_look",
+      "start": 2277,
+      "duration": 120,
+      "highlightFrame": 85,
+      "chunks": [
+        {
+          "text": "You stare at the photos...",
+          "start": 0.1,
+          "end": 1.658
+        },
+        {
+          "text": "for one second.",
+          "start": 1.958,
+          "end": 3.388
+        }
+      ]
+    },
+    {
+      "id": "s19_gone",
+      "visual": "sc_gone",
+      "start": 2397,
+      "duration": 142,
+      "highlightFrame": 109,
+      "chunks": [
+        {
+          "text": "When you look back...",
+          "start": 0.52,
+          "end": 1.647
+        },
+        {
+          "text": "the spot is empty.",
+          "start": 2.447,
+          "end": 4.128
+        }
+      ]
+    },
+    {
+      "id": "s20_behind",
+      "visual": "sc_behind",
+      "start": 2539,
+      "duration": 137,
+      "highlightFrame": 98,
+      "chunks": [
+        {
+          "text": "Something small...",
+          "start": 0.3,
+          "end": 1.587
+        },
+        {
+          "text": "is breathing right behind you.",
+          "start": 1.987,
+          "end": 3.962
+        }
+      ]
+    },
+    {
+      "id": "s21_end",
+      "visual": "sc_end",
+      "start": 2676,
+      "duration": 175,
+      "highlightFrame": 103,
+      "chunks": [
+        {
+          "text": "And the music box...",
+          "start": 0.1,
+          "end": 1.463
+        },
+        {
+          "text": "starts to play again.",
+          "start": 2.263,
+          "end": 3.826
+        }
+      ]
+    }
+  ]
+}

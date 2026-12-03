@@ -8,6 +8,8 @@ import * as U from "./UsherScenes";
 import * as K from "./KnockScenes";
 import * as P from "./TenantScenes";
 import * as G from "./GulletScenes";
+import * as SC from "./StillScenes";
+import * as RD from "./DeaconScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -130,4 +132,42 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   gt_shadow: G.ShadowGtScene,
   gt_under: G.UnderGtScene,
   gt_end: G.EndGtScene,
+  sc_house: SC.HouseScScene,
+  sc_parents: SC.ParentsScScene,
+  sc_rule1: SC.Rule1ScScene,
+  sc_rule2: SC.Rule2ScScene,
+  sc_girl: SC.GirlScScene,
+  sc_wind: SC.WindScScene,
+  sc_dance: SC.DanceScScene,
+  sc_stop: SC.StopScScene,
+  sc_freeze: SC.FreezeScScene,
+  sc_blink: SC.BlinkScScene,
+  sc_closer: SC.CloserScScene,
+  sc_phone: SC.PhoneScScene,
+  sc_text: SC.TextScScene,
+  sc_photos: SC.PhotosScScene,
+  sc_same: SC.SameScScene,
+  sc_look: SC.LookScScene,
+  sc_gone: SC.GoneScScene,
+  sc_behind: SC.BehindScScene,
+  sc_end: SC.EndScScene,
+  rd_village: RD.VillageRdScene,
+  rd_deacon: RD.DeaconRdScene,
+  rd_rule1: RD.Rule1RdScene,
+  rd_rule2: RD.Rule2RdScene,
+  rd_walk: RD.WalkRdScene,
+  rd_bells: RD.BellsRdScene,
+  rd_faces: RD.FacesRdScene,
+  rd_hiss: RD.HissRdScene,
+  rd_holes: RD.HolesRdScene,
+  rd_drop: RD.DropRdScene,
+  rd_hand: RD.HandRdScene,
+  rd_station: RD.StationRdScene,
+  rd_home: RD.HomeRdScene,
+  rd_drip2: RD.Drip2RdScene,
+  rd_ceiling: RD.CeilingRdScene,
+  rd_window: RD.WindowRdScene,
+  rd_corner: RD.CornerRdScene,
+  rd_open: RD.OpenRdScene,
+  rd_end: RD.EndRdScene,
 };

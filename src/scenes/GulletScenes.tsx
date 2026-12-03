@@ -29,13 +29,15 @@ const Posts: React.FC<{ y: number; len?: number }> = ({ y, len = 260 }) => (
     {[-80, 120, 700, 900, 1100].map((px, i) => (
       <g key={i}>
         <CastShadow x={px} y={y + (i % 2) * 20} len={len} w={24} />
-        <rect x={px - 12} y={y - 120 + (i % 2) * 20} width={24} height={120} fill="#3A2C20" filter="url(#rim)" />
+        <rect x={px - 12} y={y - 120 + (i % 2) * 20} width={24} height={120} fill="#5A4430" />
+        <rect x={px - 12} y={y - 120 + (i % 2) * 20} width={7} height={120} fill={dawn(0.55)} />
       </g>
     ))}
     {[260, 820].map((sx, i) => (
       <g key={i}>
         <CastShadow x={sx} y={y + 60} len={len * 0.7} w={70} />
-        <ellipse cx={sx} cy={y + 50} rx={50} ry={30} fill="#4A4640" filter="url(#rim)" />
+        <ellipse cx={sx} cy={y + 50} rx={50} ry={30} fill="#4A4640" />
+        <path d={`M ${sx - 46} ${y + 40} q 30 -26 70 -12`} stroke={dawn(0.6)} strokeWidth={5} fill="none" />
       </g>
     ))}
   </g>
@@ -54,12 +56,11 @@ export const VillageGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <Cottage x={150} y={1580} scale={0.55} lit={1} />
           <Cottage x={430} y={1630} scale={0.6} lit={0.6} flip />
           <Cottage x={960} y={1640} scale={0.55} lit={1} />
-          <path d="M 300 1920 C 400 1780 480 1700 560 1640" stroke={dawn(0.2)} strokeWidth={60} fill="none" />
           <Wanderer x={kf(f, [0, dur], [-40, 220])} y={1800} scale={0.6} phase={f * 0.22} stride={1} rim="rimR" />
         </Stage>
       </CameraRig>
       <TimelineHeader time="19:12" place="HOLLOWMERE VALLEY" at={6} y={600} />
-      <CalloutLabel at={hl - 6} x={540} y={1560} tx={560} ty={1120} label="HOLLOWMERE" sub="NOT ON ANY MAP" accent />
+      <CalloutLabel at={hl - 6} x={540} y={1560} tx={432} ty={1170} label="HOLLOWMERE" sub="NOT ON ANY MAP" accent />
       <Grade tone="warm" vignette={0.75} />
     </AbsoluteFill>
   );
@@ -82,7 +83,7 @@ export const ElderGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <Person x={650} y={1760} scale={1.55} flip {...ELDER} reach={point} rim="rimR" />
         </Stage>
       </CameraRig>
-      <CalloutLabel at={hl} x={560} y={700} tx={900} ty={980} label="THE HOLLOW OAK" sub="“IT IS OLDER THAN THE VILLAGE”" accent />
+      <CalloutLabel at={hl} x={70} y={540} tx={842} ty={780} label="THE HOLLOW OAK" sub="“IT IS OLDER THAN THE VILLAGE”" accent />
       <Grade tone="warm" vignette={0.78} />
     </AbsoluteFill>
   );
@@ -92,7 +93,7 @@ export const ElderGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
 export const Rule1GtScene: React.FC<SceneProps> = ({ dur, hl }) => {
   const f = useCurrentFrame();
   const sun = tw(f, [0, dur], [0, 1]);
-  const len = kf(f, [0, hl, dur], [300, 900, 1100]);
+  const len = kf(f, [0, hl, dur], [250, 560, 660]);
   const line = tw(f, [hl - 4, hl + 10], [0, 1]);
   return (
     <AbsoluteFill style={{ background: C.bg }}>
@@ -183,7 +184,7 @@ export const LanternsGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
         <Stage>
           <ValleySky warm={0} night={1} />
           <Hills2 y={1300} hx={1000} hy={1050} />
-          <GulletTree x={1000} y={1065} scale={0.3} glow={0.5} eyes={0.8} mode="shadow" />
+          <GulletTree x={1000} y={1065} scale={0.3} glow={0.7} eyes={1} open={0.4} />
           {houses.map((h, i) => (
             <Cottage key={i} x={h.x} y={h.y} scale={h.s} lit={snuff(i) * 0.8} lantern={snuff(i)} flip={i % 2 === 1} />
           ))}
@@ -209,7 +210,7 @@ export const RootsGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <rect x={-600} y={1300} width={2300} height={900} fill="#121410" />
           <Cottage x={880} y={1600} scale={1.1} lit={0.7} lantern={0} />
           {[0, 1, 2, 3, 4].map((i) => (
-            <Tendril key={i} x0={-200} y0={1360 + i * 90} x1={760 + i * 20} y1={1580 + i * 50 - (i === 2 ? 60 : 0)} grow={g(i)} w={26 - i * 3} seed={`r${i}`} />
+            <Tendril key={i} x0={-200} y0={1360 + i * 90} x1={760 + i * 20} y1={1580 + i * 50 - (i === 2 ? 60 : 0)} grow={g(i)} w={36 - i * 4} seed={`r${i}`} />
           ))}
           {/* finger-like curled tips */}
           {[0, 1, 2, 3, 4].map((i) =>
@@ -337,7 +338,6 @@ export const AnswerGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
               const t = ((f - hl + i * 10) % 30) / 30;
               return <path key={i} d={`M ${x + 40 + t * 160} ${1280 - t * 40} q 20 -30 0 -60`} stroke={amber(0.7 * (1 - t))} strokeWidth={6} fill="none" />;
             })}
-          <Viewer x={80} y={1960} scale={1.4} rim="rimRed" />
         </Stage>
       </CameraRig>
       <VoicePanel y={500} label="VILLAGER: “I'M COMING, MOTHER.”" color={C.fg} appear={tw(f, [hl - 6, hl + 4], [0, 1])} />
@@ -382,7 +382,7 @@ export const DawnGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <circle cx={900} cy={1210} r={80} fill={dawn(0.9)} />
           <Hills2 y={1480} hx={820} hy={1200} />
           <GulletTree x={820} y={1215} scale={0.32} mode="shadow" glow={0} eyes={0} />
-          <path d="M 640 1480 C 500 1600 300 1720 -100 1920 L 300 1920 C 440 1760 560 1620 700 1480 Z" fill={dawn(0.16)} />
+          <path d="M 640 1480 C 500 1600 300 1720 -100 1920 L 300 1920 C 440 1760 560 1620 700 1480 Z" fill={dawn(0.16)} filter="url(#blur12)" />
           <Wanderer x={kf(f, [0, dur], [560, 300])} y={1720} scale={0.7} phase={f * 0.22} stride={1} flip rim="rimR" />
         </Stage>
       </CameraRig>
@@ -402,8 +402,8 @@ export const BackGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <ValleySky warm={1} />
           <circle cx={80} cy={1330} r={90} fill={dawn(0.95)} />
           <ellipse cx={80} cy={1330} rx={500} ry={300} fill="url(#haloDawn)" />
-          <rect x={-600} y={1400} width={2300} height={800} fill="#1E1A14" />
-          <rect x={-600} y={1400} width={2300} height={800} fill={dawn(0.1)} />
+          <rect x={-600} y={1400} width={2300} height={1400} fill="#1E1A14" />
+          <rect x={-600} y={1400} width={2300} height={1400} fill={dawn(0.1)} />
           <Posts y={1640} />
           <Wanderer x={kf(f, [0, dur], [360, 470])} y={1660} scale={1.1} phase={f * 0.2} stride={1} rim="rimR" />
         </Stage>
@@ -422,8 +422,8 @@ export const DownGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
         <Stage>
           <ValleySky warm={1} />
           <circle cx={80} cy={1330} r={90} fill={dawn(0.95)} />
-          <rect x={-600} y={1400} width={2300} height={800} fill="#1E1A14" />
-          <rect x={-600} y={1400} width={2300} height={800} fill={dawn(0.1)} />
+          <rect x={-600} y={1400} width={2300} height={1400} fill="#1E1A14" />
+          <rect x={-600} y={1400} width={2300} height={1400} fill={dawn(0.1)} />
           <Posts y={1700} />
           <Wanderer x={470} y={1700} scale={1.6} breath={Math.sin(f * 0.2) * 3} rim="rimR" />
         </Stage>
@@ -441,8 +441,8 @@ export const ShadowGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
     <AbsoluteFill style={{ background: C.bg }}>
       <CameraRig keys={[{ f: 0, s: 1.0, x: 540, y: 1450 }, { f: hl, s: 1.06, x: 600, y: 1500 }, { f: dur, s: 1.12, x: 620, y: 1520 }]} shakeAt={hl} shakeAmount={6}>
         <Stage>
-          <rect x={-600} y={0} width={2300} height={2100} fill="#1E1A14" />
-          <rect x={-600} y={0} width={2300} height={2100} fill={dawn(0.12)} />
+          <rect x={-600} y={0} width={2300} height={2800} fill="#1E1A14" />
+          <rect x={-600} y={0} width={2300} height={2800} fill={dawn(0.12)} />
           <Posts y={1500} len={420} />
           <Posts y={1900} len={420} />
           <Wanderer x={470} y={1720} scale={1.5} breath={Math.sin(f * 0.2) * 3} rim="rimR" />
@@ -450,7 +450,7 @@ export const ShadowGtScene: React.FC<SceneProps> = ({ dur, hl }) => {
           <path d="M 440 1722 L 1000 1760 L 1000 1820 L 500 1730 Z" fill="none" stroke={C.red} strokeWidth={6} strokeDasharray="16 10" opacity={ring} />
         </Stage>
       </CameraRig>
-      <CalloutLabel at={hl + 4} x={560} y={1560} tx={760} ty={1590} label="NO SHADOW" sub="SUN BEHIND YOU · 06:52" accent />
+      <CalloutLabel at={hl - 6} x={140} y={1520} tx={800} ty={1260} label="NO SHADOW" sub="SUN BEHIND YOU · 06:52" accent />
       <Grade tone="warm" vignette={0.8} pulse={flashAt(f, hl, 12) * 0.5} />
     </AbsoluteFill>
   );

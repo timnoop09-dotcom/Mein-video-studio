@@ -211,6 +211,33 @@ def s_chime():
     return norm(reverb(x, 3.5, 0.65), 0.75)
 
 
+def s_musicbox(d=4.0, slow=0.0):
+    """Detuned music-box lullaby (plucked tines); slow 0..1 winds it down at the end."""
+    notes = [1318, 1175, 1046, 1175, 1318, 1318, 1318, 0, 1175, 1175, 1175, 0, 1318, 1568, 1568, 0]
+    out = np.zeros(int((d + 2.5) * SR))
+    t0, i, step = 0.0, 0, 0.32
+    while t0 < d:
+        f0 = notes[i % len(notes)]
+        if f0:
+            dur = 1.6
+            tn = tt(dur)
+            det = 1 - 0.012 * slow * (t0 / d)
+            x = (np.sin(2 * np.pi * f0 * det * tn) + .35 * np.sin(2 * np.pi * f0 * 2.76 * det * tn) * np.exp(-tn * 6)) * np.exp(-tn * 3.2)
+            x *= np.minimum(1, tn / 0.002)
+            k = int(t0 * SR)
+            out[k:k + len(x)] += x[: len(out) - k]
+        i += 1
+        t0 += step * (1 + 1.6 * slow * (t0 / d) ** 2)
+    return norm(reverb(out, 2.2, 0.45), 0.7)
+
+
+def s_shutter():
+    x = band(noise(0.09), 1500, 8000) * env(0.09, 0.001, 0.03)
+    y = band(noise(0.07), 1200, 7000) * env(0.07, 0.001, 0.03)
+    out = np.zeros(int(0.3 * SR)); out[: len(x)] += x; k = int(0.11 * SR); out[k:k + len(y)] += 0.7 * y
+    return norm(out, 0.8)
+
+
 def s_drone_swell(d):
     t = tt(d)
     x = sum(np.sin(2 * np.pi * f * t + p) for f, p in [(55, 0), (58.3, 1), (110.4, 2), (164.0, .5)])
@@ -489,6 +516,7 @@ bed += (0.025 * brown + 0.07 * drone) * curve  # rumble bed kept low: no audible
 
 # ---------------------------------------------------------------- cue sheet
 MAKERS = {
+    "musicbox": lambda c: (s_musicbox(c.get("dur", 4), c.get("slow", 0)), 0.42), "shutter": lambda c: (s_shutter(), 0.5),
     "boom": lambda c: (s_boom(), 0.7), "whoosh": lambda c: (s_whoosh(), 0.45),
     "lock": lambda c: (s_lock(), 0.85), "heartbeat": lambda c: (s_heartbeat(), 0.75),
     "waves": lambda c: (s_waves(c.get("dur", 4)), 0.35), "horn": lambda c: (s_horn(), 0.3),

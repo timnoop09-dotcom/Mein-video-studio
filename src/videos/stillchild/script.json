@@ -1,0 +1,842 @@
+{
+  "title": "The Still Child",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "name": "onyx55_michael45",
+    "blend": {
+      "am_onyx": 0.55,
+      "am_michael": 0.45
+    },
+    "lang": "en-us",
+    "speedScale": 1.15,
+    "pitch": 0.9,
+    "direction": "deep male narrator; eerie, mysterious, dark; slow and controlled; whisper at the tensest moments; sudden emotional surges; long pauses before twists; cinematic stress on key words"
+  },
+  "wheel": {
+    "winnerIndex": 8,
+    "turns": 6,
+    "spinStartScene": "s00_wheel_intro",
+    "spinStartOffset": 0.5,
+    "spinEndScene": "s02_wheel_lock",
+    "spinEndOffset": 0.35,
+    "colorful": true
+  },
+  "monsters": [
+    {
+      "code": "M-01",
+      "name": "SALT CHOIR",
+      "icon": "choir"
+    },
+    {
+      "code": "M-02",
+      "name": "TALLOW MAN",
+      "icon": "tallow"
+    },
+    {
+      "code": "M-03",
+      "name": "MOTHWIFE",
+      "icon": "moth"
+    },
+    {
+      "code": "M-04",
+      "name": "KNOCK-BACK",
+      "icon": "knock"
+    },
+    {
+      "code": "M-05",
+      "name": "PALE TENANT",
+      "icon": "tenant"
+    },
+    {
+      "code": "M-06",
+      "name": "GULLET TREE",
+      "icon": "tree"
+    },
+    {
+      "code": "M-07",
+      "name": "ECHOWICK",
+      "icon": "echowick"
+    },
+    {
+      "code": "M-08",
+      "name": "DROWNED USHER",
+      "icon": "usher"
+    },
+    {
+      "code": "M-09",
+      "name": "STILL CHILD",
+      "icon": "child"
+    },
+    {
+      "code": "M-10",
+      "name": "RAIN DEACON",
+      "icon": "deacon"
+    }
+  ],
+  "dread": [
+    [
+      "s00_wheel_intro",
+      0.5
+    ],
+    [
+      "s02b_fried",
+      0.75
+    ],
+    [
+      "s03_house",
+      0.3
+    ],
+    [
+      "s07_girl",
+      0.35
+    ],
+    [
+      "s10_stop",
+      0.85
+    ],
+    [
+      "s12_blink",
+      0.9
+    ],
+    [
+      "s14_phone",
+      0.6
+    ],
+    [
+      "s15_text",
+      1.0
+    ],
+    [
+      "s18_look",
+      0.8
+    ],
+    [
+      "s20_behind",
+      1.0
+    ],
+    [
+      "END",
+      0.2
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "text": "The wheel turns for the seventh time.",
+      "highlight": "seventh",
+      "plan": "Containment wheel fades in from fog and spins.",
+      "chunks": [
+        {
+          "t": "The wheel turns...",
+          "speed": 0.86,
+          "pause": 0.25,
+          "emo": "intense:0.3"
+        },
+        {
+          "t": "for the seventh time.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": 0.05
+        },
+        {
+          "type": "whoosh",
+          "at": 0.4
+        }
+      ],
+      "leadIn": 0.2
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "text": "Ten monsters… and one cage is humming a lullaby.",
+      "highlight": "lullaby",
+      "plan": "Wheel blur, heartbeat; music-box notes on 'lullaby'.",
+      "chunks": [
+        {
+          "t": "Ten monsters...",
+          "speed": 0.88,
+          "pause": 0.33
+        },
+        {
+          "t": "and one cage...",
+          "speed": 0.86,
+          "pause": 0.23,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "is humming a lullaby.",
+          "speed": 0.82,
+          "pause": 0.33,
+          "emo": "tremble:0.5+whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        },
+        {
+          "type": "musicbox",
+          "at": "highlight-0.2",
+          "dur": 1.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "text": "Tonight… it's the Still Child.",
+      "highlight": "Child",
+      "plan": "Wheel locks on M-09; the Still Child rises behind the wheel.",
+      "chunks": [
+        {
+          "t": "Tonight...",
+          "speed": 0.82,
+          "pause": 1.0,
+          "emo": "whisper:0.6",
+          "breath": true
+        },
+        {
+          "t": "it's the Still Child.",
+          "speed": 0.76,
+          "pause": 0.26,
+          "emo": "intense:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "lock",
+          "at": "highlight-0.3"
+        }
+      ],
+      "leadIn": 0.15
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "text": "You are fried.",
+      "highlight": "fried",
+      "plan": "Verdict: wheel dims, the child tilts her head, black eyes, grin; red flash.",
+      "chunks": [
+        {
+          "t": "You are...",
+          "speed": 0.8,
+          "pause": 0.42,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "fried.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:1.0"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        },
+        {
+          "type": "sizzle",
+          "at": "highlight-0.02"
+        }
+      ],
+      "leadIn": 0.05
+    },
+    {
+      "id": "s03_house",
+      "visual": "sc_house",
+      "text": "You take a babysitting job in an old house at the end of the road.",
+      "highlight": "house",
+      "plan": "Night road, tall Victorian house with one lit window; the wanderer at the gate. Timeline header.",
+      "chunks": [
+        {
+          "t": "You take a babysitting job...",
+          "speed": 0.88,
+          "pause": 0.2
+        },
+        {
+          "t": "in an old house at the end of the road.",
+          "speed": 0.84,
+          "pause": 0.33,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "wind",
+          "at": 0,
+          "dur": 4
+        },
+        {
+          "type": "creak",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s04_parents",
+      "visual": "sc_parents",
+      "text": "The parents leave in a hurry, without looking back.",
+      "highlight": "hurry",
+      "plan": "Porch: the couple rushes down the steps to the car; headlights; the wanderer in the doorway.",
+      "chunks": [
+        {
+          "t": "The parents leave in a hurry...",
+          "speed": 0.88,
+          "pause": 0.2,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "without looking back.",
+          "speed": 0.82,
+          "pause": 0.35,
+          "emo": "whisper:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "steps",
+          "at": 0.1,
+          "count": 6,
+          "interval": 0.25
+        },
+        {
+          "type": "slam",
+          "at": "end-0.6"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "sc_rule1",
+      "text": "Rule one: when the music box stops, the child must not move.",
+      "highlight": "move",
+      "plan": "A music box on the nursery table; note pinned beside it; rule chip.",
+      "chunks": [
+        {
+          "t": "Rule one:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "when the music box stops...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "the child must not move.",
+          "speed": 0.8,
+          "pause": 0.35,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "sc_rule2",
+      "text": "Rule two: never look away until it plays again.",
+      "highlight": "away",
+      "plan": "Extreme close-up on the wanderer's eyes, a red sight line to the child.",
+      "chunks": [
+        {
+          "t": "Rule two:",
+          "speed": 0.86,
+          "pause": 0.26,
+          "emo": "intense:0.4"
+        },
+        {
+          "t": "never look away...",
+          "speed": 0.8,
+          "pause": 0.3,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "until it plays again.",
+          "speed": 0.84,
+          "pause": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "type": "stamp",
+          "at": 0.15
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s07_girl",
+      "visual": "sc_girl",
+      "text": "The little girl smiles and asks to play statues.",
+      "highlight": "statues",
+      "plan": "Nursery: a small girl in a white nightgown with a black bob, dolls on shelves, she smiles.",
+      "chunks": [
+        {
+          "t": "The little girl smiles...",
+          "speed": 0.86,
+          "pause": 0.2,
+          "emo": "whisper:0.3"
+        },
+        {
+          "t": "and asks to play statues.",
+          "speed": 0.84,
+          "pause": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "type": "musicbox",
+          "at": 0.2,
+          "dur": 2.6
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s08_wind",
+      "visual": "sc_wind",
+      "text": "You wind the key, and the melody begins.",
+      "highlight": "melody",
+      "plan": "Close-up: your hand turns the brass key; the lid opens, tiny dancer turns, notes float.",
+      "chunks": [
+        {
+          "t": "You wind the key...",
+          "speed": 0.86,
+          "pause": 0.3
+        },
+        {
+          "t": "and the melody begins.",
+          "speed": 0.84,
+          "pause": 0.35,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "key",
+          "at": 0.2
+        },
+        {
+          "type": "musicbox",
+          "at": "highlight-0.3",
+          "dur": 3
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s09_dance",
+      "visual": "sc_dance",
+      "text": "She spins across the room, laughing.",
+      "highlight": "laughing",
+      "plan": "The girl spins, her shadow huge on the wallpaper; you watch from the armchair.",
+      "chunks": [
+        {
+          "t": "She spins across the room...",
+          "speed": 0.86,
+          "pause": 0.25
+        },
+        {
+          "t": "laughing.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "musicbox",
+          "at": 0,
+          "dur": 2.8
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s10_stop",
+      "visual": "sc_stop",
+      "text": "Then the music stops.",
+      "highlight": "stops",
+      "plan": "The music box tine slows; the dancer halts; silence; red pulse.",
+      "chunks": [
+        {
+          "t": "Then the music...",
+          "speed": 0.82,
+          "pause": 0.25,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "stops.",
+          "speed": 0.7,
+          "pause": 0.9,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "musicbox",
+          "at": 0,
+          "dur": 1.4,
+          "slow": 1
+        },
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s11_freeze",
+      "visual": "sc_freeze",
+      "text": "She freezes mid-step, perfectly still.",
+      "highlight": "still",
+      "plan": "The girl frozen on one leg, arms out; counter of seconds ticking.",
+      "chunks": [
+        {
+          "t": "She freezes mid-step...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "perfectly still.",
+          "speed": 0.76,
+          "pause": 0.45,
+          "emo": "whisper:0.9"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s12_blink",
+      "visual": "sc_blink",
+      "text": "Your eyes start to burn… but you don't blink.",
+      "highlight": "blink",
+      "plan": "Close-up: your wide eyes, red veins, tears; the counter climbs.",
+      "chunks": [
+        {
+          "t": "Your eyes start to burn...",
+          "speed": 0.82,
+          "pause": 0.35,
+          "emo": "tremble:0.6"
+        },
+        {
+          "t": "but you don't blink.",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.1
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s13_closer",
+      "visual": "sc_closer",
+      "text": "Yet every time the lamp flickers… she's closer.",
+      "highlight": "closer",
+      "plan": "Lamp stutters dark-light; in each flash the frozen girl stands nearer, same pose.",
+      "chunks": [
+        {
+          "t": "Yet every time the lamp flickers...",
+          "speed": 0.82,
+          "pause": 0.45,
+          "emo": "whisper:0.6"
+        },
+        {
+          "t": "she's closer.",
+          "speed": 0.74,
+          "pause": 0.5,
+          "emo": "tremble:0.7+whisper:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "bulbs",
+          "at": 0.3
+        },
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s14_phone",
+      "visual": "sc_phone",
+      "text": "Your phone buzzes on the table.",
+      "highlight": "buzzes",
+      "plan": "Phone lights up on the table, vibrating; your eyes stay on the girl.",
+      "chunks": [
+        {
+          "t": "Your phone buzzes...",
+          "speed": 0.84,
+          "pause": 0.25
+        },
+        {
+          "t": "on the table.",
+          "speed": 0.84,
+          "pause": 0.3,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "switch",
+          "at": "highlight-0.1"
+        },
+        {
+          "type": "switch",
+          "at": "highlight+0.15"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s15_text",
+      "visual": "sc_text",
+      "text": "It's the parents: “We don't have a child.”",
+      "highlight": "child",
+      "plan": "Phone screen: message from 'MRS. HALE': We don't have a child.",
+      "chunks": [
+        {
+          "t": "It's the parents:",
+          "speed": 0.84,
+          "pause": 0.6,
+          "emo": "whisper:0.5",
+          "breath": true
+        },
+        {
+          "t": "We don't have a child.",
+          "speed": 0.74,
+          "pause": 0.7,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s16_photos",
+      "visual": "sc_photos",
+      "text": "On the wall, family photos span a hundred years.",
+      "highlight": "hundred",
+      "plan": "Hallway wall of frames, sepia to colour, years 1923–2019 in labels.",
+      "chunks": [
+        {
+          "t": "On the wall...",
+          "speed": 0.84,
+          "pause": 0.25
+        },
+        {
+          "t": "family photos span a hundred years.",
+          "speed": 0.82,
+          "pause": 0.35,
+          "emo": "whisper:0.4"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "dust",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s17_same",
+      "visual": "sc_same",
+      "text": "In every single one… she's there, the same age.",
+      "highlight": "same",
+      "plan": "Frames close-up: the same girl in each photo; red rings appear one by one.",
+      "chunks": [
+        {
+          "t": "In every single one...",
+          "speed": 0.8,
+          "pause": 0.5,
+          "emo": "whisper:0.7"
+        },
+        {
+          "t": "she's there, the same age.",
+          "speed": 0.76,
+          "pause": 0.5,
+          "emo": "tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "shutter",
+          "at": 0.5
+        },
+        {
+          "type": "shutter",
+          "at": 1.2
+        },
+        {
+          "type": "sting",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s18_look",
+      "visual": "sc_look",
+      "text": "You stare at the photos for one second.",
+      "highlight": "second",
+      "plan": "Wanderer from behind, head turned to the wall; the girl blurred out of focus; counter 1.",
+      "chunks": [
+        {
+          "t": "You stare at the photos...",
+          "speed": 0.82,
+          "pause": 0.3,
+          "emo": "whisper:0.5"
+        },
+        {
+          "t": "for one second.",
+          "speed": 0.74,
+          "pause": 0.6,
+          "emo": "intense:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "heartbeat",
+          "at": 0.2
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s19_gone",
+      "visual": "sc_gone",
+      "text": "When you look back… the spot is empty.",
+      "highlight": "empty",
+      "plan": "The nursery: where she stood, only a dashed red outline on the floorboards.",
+      "chunks": [
+        {
+          "t": "When you look back...",
+          "speed": 0.8,
+          "pause": 0.8,
+          "emo": "whisper:0.8",
+          "breath": true
+        },
+        {
+          "t": "the spot is empty.",
+          "speed": 0.74,
+          "pause": 0.6,
+          "emo": "intense:0.8"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "boom",
+          "at": "highlight-0.05"
+        }
+      ],
+      "leadIn": 0.1
+    },
+    {
+      "id": "s20_behind",
+      "visual": "sc_behind",
+      "text": "Something small is breathing right behind you.",
+      "highlight": "behind",
+      "plan": "Close two-shot: your frozen face; a tiny hand and black bob at your shoulder; breath mist.",
+      "chunks": [
+        {
+          "t": "Something small...",
+          "speed": 0.78,
+          "pause": 0.4,
+          "emo": "whisper:0.9"
+        },
+        {
+          "t": "is breathing right behind you.",
+          "speed": 0.74,
+          "pause": 0.6,
+          "emo": "whisper:1.0+tremble:0.6"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whisper",
+          "at": "highlight-0.3",
+          "dur": 1.4
+        }
+      ],
+      "leadIn": 0.3
+    },
+    {
+      "id": "s21_end",
+      "visual": "sc_end",
+      "text": "And the music box… starts to play again.",
+      "highlight": "again",
+      "plan": "The music box lid creaks open by itself and plays; end title.",
+      "chunks": [
+        {
+          "t": "And the music box...",
+          "speed": 0.8,
+          "pause": 0.8,
+          "emo": "whisper:0.8"
+        },
+        {
+          "t": "starts to play again.",
+          "speed": 0.74,
+          "pause": 2.0,
+          "emo": "whisper:0.9+tremble:0.5"
+        }
+      ],
+      "sfx": [
+        {
+          "type": "musicbox",
+          "at": "highlight-0.2",
+          "dur": 4
+        },
+        {
+          "type": "drone_end",
+          "at": "highlight"
+        }
+      ],
+      "leadIn": 0.1
+    }
+  ]
+}

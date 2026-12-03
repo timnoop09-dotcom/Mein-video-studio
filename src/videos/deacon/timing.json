@@ -1,0 +1,465 @@
+{
+  "fps": 30,
+  "totalFrames": 2762,
+  "wheel": {
+    "spinStart": 15,
+    "spinEnd": 331,
+    "lockFrame": 340,
+    "turns": 6,
+    "winnerIndex": 9
+  },
+  "scenes": [
+    {
+      "id": "s00_wheel_intro",
+      "visual": "wheel",
+      "start": 0,
+      "duration": 101,
+      "highlightFrame": 69,
+      "chunks": [
+        {
+          "text": "The wheel turns...",
+          "start": 0.2,
+          "end": 1.462
+        },
+        {
+          "text": "for the eighth time.",
+          "start": 1.712,
+          "end": 3.063
+        }
+      ]
+    },
+    {
+      "id": "s01_wheel_spin",
+      "visual": "wheel",
+      "start": 101,
+      "duration": 138,
+      "highlightFrame": 117,
+      "chunks": [
+        {
+          "text": "Ten monsters...",
+          "start": 0.1,
+          "end": 1.233
+        },
+        {
+          "text": "and one cage...",
+          "start": 1.563,
+          "end": 2.79
+        },
+        {
+          "text": "is always wet.",
+          "start": 3.02,
+          "end": 4.257
+        }
+      ]
+    },
+    {
+      "id": "s02_wheel_lock",
+      "visual": "wheel",
+      "start": 239,
+      "duration": 123,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "Tonight...",
+          "start": 0.57,
+          "end": 1.217
+        },
+        {
+          "text": "it's the Rain Deacon.",
+          "start": 2.217,
+          "end": 3.847
+        }
+      ]
+    },
+    {
+      "id": "s02b_fried",
+      "visual": "wheel",
+      "start": 362,
+      "duration": 87,
+      "highlightFrame": 45,
+      "chunks": [
+        {
+          "text": "You are...",
+          "start": 0.05,
+          "end": 0.798
+        },
+        {
+          "text": "fried.",
+          "start": 1.218,
+          "end": 1.999
+        }
+      ]
+    },
+    {
+      "id": "s03_village",
+      "visual": "rd_village",
+      "start": 449,
+      "duration": 122,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "Your car breaks down...",
+          "start": 0.1,
+          "end": 1.623
+        },
+        {
+          "text": "in a village half under water.",
+          "start": 1.823,
+          "end": 3.732
+        }
+      ]
+    },
+    {
+      "id": "s04_deacon",
+      "visual": "rd_deacon",
+      "start": 571,
+      "duration": 122,
+      "highlightFrame": 96,
+      "chunks": [
+        {
+          "text": "A tall deacon...",
+          "start": 0.1,
+          "end": 1.413
+        },
+        {
+          "text": "offers you his black umbrella.",
+          "start": 1.713,
+          "end": 3.7
+        }
+      ]
+    },
+    {
+      "id": "s05_rule1",
+      "visual": "rd_rule1",
+      "start": 693,
+      "duration": 138,
+      "highlightFrame": 52,
+      "chunks": [
+        {
+          "text": "Rule one:",
+          "start": 0.1,
+          "end": 1.03
+        },
+        {
+          "text": "never step out...",
+          "start": 1.29,
+          "end": 2.53
+        },
+        {
+          "text": "from under the umbrella.",
+          "start": 2.73,
+          "end": 4.275
+        }
+      ]
+    },
+    {
+      "id": "s06_rule2",
+      "visual": "rd_rule2",
+      "start": 831,
+      "duration": 141,
+      "highlightFrame": 118,
+      "chunks": [
+        {
+          "text": "Rule two:",
+          "start": 0.1,
+          "end": 1.095
+        },
+        {
+          "text": "never let the rain...",
+          "start": 1.355,
+          "end": 2.765
+        },
+        {
+          "text": "touch your face.",
+          "start": 3.015,
+          "end": 4.288
+        }
+      ]
+    },
+    {
+      "id": "s07_walk",
+      "visual": "rd_walk",
+      "start": 972,
+      "duration": 103,
+      "highlightFrame": 68,
+      "chunks": [
+        {
+          "text": "You walk together...",
+          "start": 0.1,
+          "end": 1.284
+        },
+        {
+          "text": "through the drowned streets.",
+          "start": 1.534,
+          "end": 3.099
+        }
+      ]
+    },
+    {
+      "id": "s08_bells",
+      "visual": "rd_bells",
+      "start": 1075,
+      "duration": 120,
+      "highlightFrame": 81,
+      "chunks": [
+        {
+          "text": "Somewhere beneath the water...",
+          "start": 0.1,
+          "end": 1.793
+        },
+        {
+          "text": "church bells ring.",
+          "start": 2.093,
+          "end": 3.56
+        }
+      ]
+    },
+    {
+      "id": "s09_faces",
+      "visual": "rd_faces",
+      "start": 1195,
+      "duration": 112,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "In the puddles...",
+          "start": 0.1,
+          "end": 1.157
+        },
+        {
+          "text": "you see faces looking up.",
+          "start": 1.457,
+          "end": 3.293
+        }
+      ]
+    },
+    {
+      "id": "s10_hiss",
+      "visual": "rd_hiss",
+      "start": 1307,
+      "duration": 106,
+      "highlightFrame": 26,
+      "chunks": [
+        {
+          "text": "The rain hisses...",
+          "start": 0.1,
+          "end": 1.361
+        },
+        {
+          "text": "where it hits the umbrella.",
+          "start": 1.661,
+          "end": 3.234
+        }
+      ]
+    },
+    {
+      "id": "s11_holes",
+      "visual": "rd_holes",
+      "start": 1413,
+      "duration": 127,
+      "highlightFrame": 31,
+      "chunks": [
+        {
+          "text": "Then tiny holes...",
+          "start": 0.1,
+          "end": 1.544
+        },
+        {
+          "text": "begin to burn through the fabric.",
+          "start": 1.844,
+          "end": 3.893
+        }
+      ]
+    },
+    {
+      "id": "s12_drop",
+      "visual": "rd_drop",
+      "start": 1540,
+      "duration": 125,
+      "highlightFrame": 98,
+      "chunks": [
+        {
+          "text": "A single drop...",
+          "start": 0.1,
+          "end": 1.437
+        },
+        {
+          "text": "falls toward your cheek.",
+          "start": 1.937,
+          "end": 3.676
+        }
+      ]
+    },
+    {
+      "id": "s13_hand",
+      "visual": "rd_hand",
+      "start": 1665,
+      "duration": 123,
+      "highlightFrame": 90,
+      "chunks": [
+        {
+          "text": "The deacon's hand catches it...",
+          "start": 0.1,
+          "end": 1.989
+        },
+        {
+          "text": "and smokes.",
+          "start": 2.489,
+          "end": 3.585
+        }
+      ]
+    },
+    {
+      "id": "s14_station",
+      "visual": "rd_station",
+      "start": 1788,
+      "duration": 116,
+      "highlightFrame": 88,
+      "chunks": [
+        {
+          "text": "He leaves you at the station...",
+          "start": 0.1,
+          "end": 1.846
+        },
+        {
+          "text": "and says nothing.",
+          "start": 2.146,
+          "end": 3.417
+        }
+      ]
+    },
+    {
+      "id": "s15_home",
+      "visual": "rd_home",
+      "start": 1904,
+      "duration": 90,
+      "highlightFrame": 64,
+      "chunks": [
+        {
+          "text": "You get home...",
+          "start": 0.2,
+          "end": 1.111
+        },
+        {
+          "text": "dry and safe.",
+          "start": 1.411,
+          "end": 2.498
+        }
+      ]
+    },
+    {
+      "id": "s16_drip2",
+      "visual": "rd_drip2",
+      "start": 1994,
+      "duration": 111,
+      "highlightFrame": 59,
+      "chunks": [
+        {
+          "text": "That night...",
+          "start": 0.1,
+          "end": 1.031
+        },
+        {
+          "text": "you hear dripping in your bedroom.",
+          "start": 1.381,
+          "end": 3.294
+        }
+      ]
+    },
+    {
+      "id": "s17_ceiling",
+      "visual": "rd_ceiling",
+      "start": 2105,
+      "duration": 130,
+      "highlightFrame": 84,
+      "chunks": [
+        {
+          "text": "The ceiling is dry...",
+          "start": 0.1,
+          "end": 1.734
+        },
+        {
+          "text": "but it's raining on your bed.",
+          "start": 2.234,
+          "end": 3.879
+        }
+      ]
+    },
+    {
+      "id": "s18_window",
+      "visual": "rd_window",
+      "start": 2235,
+      "duration": 114,
+      "highlightFrame": 88,
+      "chunks": [
+        {
+          "text": "Outside...",
+          "start": 0.1,
+          "end": 0.992
+        },
+        {
+          "text": "the sky is perfectly clear.",
+          "start": 1.392,
+          "end": 3.351
+        }
+      ]
+    },
+    {
+      "id": "s19_corner",
+      "visual": "rd_corner",
+      "start": 2349,
+      "duration": 114,
+      "highlightFrame": 83,
+      "chunks": [
+        {
+          "text": "In the corner...",
+          "start": 0.1,
+          "end": 1.115
+        },
+        {
+          "text": "stands a black umbrella.",
+          "start": 1.515,
+          "end": 3.305
+        }
+      ]
+    },
+    {
+      "id": "s20_open",
+      "visual": "rd_open",
+      "start": 2463,
+      "duration": 126,
+      "highlightFrame": 89,
+      "chunks": [
+        {
+          "text": "It opens...",
+          "start": 0.72,
+          "end": 1.907
+        },
+        {
+          "text": "by itself.",
+          "start": 2.507,
+          "end": 3.606
+        }
+      ]
+    },
+    {
+      "id": "s21_end",
+      "visual": "rd_end",
+      "start": 2589,
+      "duration": 173,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "And somebody...",
+          "start": 0.1,
+          "end": 1.249
+        },
+        {
+          "text": "is standing underneath it.",
+          "start": 2.149,
+          "end": 3.775
+        }
+      ]
+    }
+  ]
+}
