@@ -6,8 +6,9 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
 1. **Jeder Satz eine eigene Szene:** Jeder Satz im Skript bekommt eine eigene Szene mit eigener, passender Animation.
 2. **Hohes visuelles Tempo:** Alle **2–3 Sekunden** passiert etwas Neues (sanfter Kamera-Zoom, Kameraschwenk, neue 2D-Elemente/Figurenbewegungen, Fokus-Wechsel oder Szenenübergang) – niemals ein statisches Bild.
 3. **Klarer Text-Fokus oben:** Der aktuelle Satz steht **groß und kontrastreich oben**, und das **wichtigste Wort ist in der Akzentfarbe hervorgehoben**. Keine doppelten Untertitel unten, wenn der Satz bereits oben steht.
-4. **Eine Schrift, drei Farben:** Nutze im gesamten Video konsequent **nur eine Schriftart** (`Inter`) und **maximal drei Farben** (dunkler Hintergrund, heller Haupttext und eine kräftige Akzentfarbe für das wichtigste Wort und Highlights).
-5. **Visuelle Selbstkontrolle vor dem Final-Render:** Erstelle von jeder Szene mindestens ein Standbild (Screenshot/Frame), prüfe selbst kritisch, ob jeder Text scharf lesbar ist, nichts überlappt oder abgeschnitten wird, und korrigiere alle Fehler, bevor du das finale Video renderst.
+4. **Eine Schrift, drei Farben:** Nutze im gesamten Video konsequent **nur eine Schriftart** (`Inter`) und **maximal drei Farben** (dunkler Hintergrund, heller
+   Haupttext und eine kräftige Akzentfarbe für das wichtigste Wort und Highlights).
+6. **Visuelle Selbstkontrolle vor dem Final-Render:** Erstelle von jeder Szene mindestens ein Standbild (Screenshot/Frame), prüfe selbst kritisch, ob jeder Text scharf lesbar ist, nichts überlappt oder abgeschnitten wird, und korrigiere alle Fehler, bevor du das finale Video renderst.
 
 ---
 
@@ -28,3 +29,6 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
   1. Erstelle zuerst einen **Szenenplan** (Satz → Zeitstempel → konkrete 2D-Szene mit Personen/Handlung → Kamerabewegung) und prüfe auf Abwechslung.
   2. Implementiere sauberen, modularen Code im bestehenden Repo-Setup.
   3. Rendere **Standbilder jeder Szene**, prüfe Lesbarkeit, Abstände und Kontraste und führe mindestens einen **Polish-Durchlauf** durch, bevor du das finale Video ausgibst.
+## Voiceover / TTS (CRITICAL)
+- Always generate the English voiceover locally using Piper TTS with the pre-installed voice model `voices/en_US-ryan-medium.onnx` (and `voices/en_US-ryan-medium.onnx.json`).
+- NEVER call `update environment` or download models from `huggingface.co`.
