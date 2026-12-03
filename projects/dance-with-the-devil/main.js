@@ -44,7 +44,8 @@ window.init = function (data) {
   BEAT = 60 / data.bpm;
   TL = data.timeline.map((s, i) => {
     const d = s.end - s.start;
-    const words = (s.text || '').toUpperCase().split(/\s+/).filter(Boolean);
+    const showText = data.showCaptions !== false || s.scene === 'question';
+    const words = showText ? (s.text || '').toUpperCase().split(/\s+/).filter(Boolean) : [];
     // words light up evenly over the first 90% of the line, snapped to half-beats when there is room
     const step = (d * 0.9) / Math.max(1, words.length), half = BEAT / 2;
     const wStart = words.map((_, k) => (step >= half ? Math.round((k * step) / half) * half : k * step));
@@ -74,7 +75,7 @@ window.renderAt = function (T) {
   svg += `<rect width="${W}" height="${H}" fill="url(#grid)" transform="translate(0,${f1((T * 12) % 60)})"/>`;
 
   // ---- background keyword overlay (red fill + white outline ghost) ----
-  if (sc.keyword) {
+  if (sc.keyword && DATA.showKeywords !== false) {
     const k = sc.keyword, fs = keywordSize(k);
     const inP = eo(prog(t, 0, 0.5));
     const kS = lerp(1.14, 1, inP) * lerp(1, 1.05, c.p);
@@ -116,7 +117,7 @@ window.renderAt = function (T) {
   if (sc.words.length && sc.type !== 'question') svg += `<rect x="0" y="0" width="${W}" height="640" fill="url(#capBand)"/>`;
 
   // ---- HUD ----
-  if (sc.act !== 'OUTRO' && sc.act !== 'INTRO') svg += TimelineHeader(T, TOTAL, ACTS, sc.act, pulse, DATA.fps, 'NOW PLAYING', DATA.songTitle);
+  if (DATA.showHeader !== false && sc.act !== 'OUTRO' && sc.act !== 'INTRO') svg += TimelineHeader(T, TOTAL, ACTS, sc.act, pulse, DATA.fps, 'NOW PLAYING', DATA.songTitle);
 
   // ---- film finish ----
   svg += `<rect width="${W}" height="${H}" fill="url(#scan)" opacity="0.5"/>`;
