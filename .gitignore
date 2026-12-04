@@ -1,0 +1,4 @@
+node_modules/
+*.onnx
+voices-v1.0.bin
+out/frames/

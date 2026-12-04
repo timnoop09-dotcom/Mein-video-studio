@@ -1,0 +1,15 @@
+{
+  "voice": { "engine": "kokoro", "voice": "am_michael", "speed": 0.95, "lang": "en-us" },
+  "lead_in": 0.35,
+  "scenes": [
+    { "id": "hook",      "text": "A train. A billionaire on the tracks.",           "display": "A train. A billionaire on the tracks.",        "accent": "billionaire", "pause_after": 0.25 },
+    { "id": "switch",    "text": "And you... at the switch.",                       "display": "And you — at the switch.",                     "accent": "you",         "pause_after": 0.5 },
+    { "id": "offer",     "text": "If he survives, he gives you ten million euros.", "display": "If he survives, he gives you €10 million.",    "accent": "€10 million", "pause_after": 0.6 },
+    { "id": "lever",     "text": "Pull the lever, and the train hits...",           "display": "Pull the lever, and the train hits…",          "accent": "lever",       "pause_after": 0.9 },
+    { "id": "friend",    "text": "your best friend at work.",                       "display": "…your best friend at work.",                   "accent": "best friend", "pause_after": 0.5 },
+    { "id": "memory",    "text": "The one who covers for you. Every single morning.","display": "The one who covers for you. Every morning.",   "accent": "covers",      "pause_after": 0.45 },
+    { "id": "choice",    "text": "Ten million. Or a life you know.",                "display": "€10 million. Or a life you know.",             "accent": "life",        "pause_after": 0.3 },
+    { "id": "countdown", "text": "Three seconds.",                                  "display": "3 seconds.",                                   "accent": "3",           "pause_after": 1.4 },
+    { "id": "question",  "text": "Do you pull the lever? Yes... or no?",            "display": "Do you pull the lever?",                       "accent": "pull",        "pause_after": 0.9 }
+  ]
+}

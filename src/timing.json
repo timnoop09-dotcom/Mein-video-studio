@@ -1,0 +1,95 @@
+{
+ "total": 24.638,
+ "scenes": [
+  {
+   "id": "hook",
+   "text": "A train. A billionaire on the tracks.",
+   "display": "A train. A billionaire on the tracks.",
+   "accent": "billionaire",
+   "pause_after": 0.25,
+   "start": 0.35,
+   "speechEnd": 2.6,
+   "end": 2.85
+  },
+  {
+   "id": "switch",
+   "text": "And you... at the switch.",
+   "display": "And you \u2014 at the switch.",
+   "accent": "you",
+   "pause_after": 0.5,
+   "start": 2.85,
+   "speechEnd": 4.228,
+   "end": 4.728
+  },
+  {
+   "id": "offer",
+   "text": "If he survives, he gives you ten million euros.",
+   "display": "If he survives, he gives you \u20ac10 million.",
+   "accent": "\u20ac10 million",
+   "pause_after": 0.6,
+   "start": 4.728,
+   "speechEnd": 7.794,
+   "end": 8.394
+  },
+  {
+   "id": "lever",
+   "text": "Pull the lever, and the train hits...",
+   "display": "Pull the lever, and the train hits\u2026",
+   "accent": "lever",
+   "pause_after": 0.9,
+   "start": 8.394,
+   "speechEnd": 10.418,
+   "end": 11.318
+  },
+  {
+   "id": "friend",
+   "text": "your best friend at work.",
+   "display": "\u2026your best friend at work.",
+   "accent": "best friend",
+   "pause_after": 0.5,
+   "start": 11.318,
+   "speechEnd": 12.82,
+   "end": 13.32
+  },
+  {
+   "id": "memory",
+   "text": "The one who covers for you. Every single morning.",
+   "display": "The one who covers for you. Every morning.",
+   "accent": "covers",
+   "pause_after": 0.45,
+   "start": 13.32,
+   "speechEnd": 16.264,
+   "end": 16.714
+  },
+  {
+   "id": "choice",
+   "text": "Ten million. Or a life you know.",
+   "display": "\u20ac10 million. Or a life you know.",
+   "accent": "life",
+   "pause_after": 0.3,
+   "start": 16.714,
+   "speechEnd": 18.689,
+   "end": 18.989
+  },
+  {
+   "id": "countdown",
+   "text": "Three seconds.",
+   "display": "3 seconds.",
+   "accent": "3",
+   "pause_after": 1.4,
+   "start": 18.989,
+   "speechEnd": 19.994,
+   "end": 21.394
+  },
+  {
+   "id": "question",
+   "text": "Do you pull the lever? Yes... or no?",
+   "display": "Do you pull the lever?",
+   "accent": "pull",
+   "pause_after": 0.9,
+   "start": 21.394,
+   "speechEnd": 23.738,
+   "end": 24.638
+  }
+ ]
+}
