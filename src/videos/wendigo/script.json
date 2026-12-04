@@ -1,0 +1,874 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "style": "tiktok",
+ "brand": "HORRORLORE",
+ "handle": "@nullnuclearbr",
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "lang": "en-us",
+  "fixedSpeed": 0.95,
+  "pitch": 1.0,
+  "natural": true,
+  "room": "light",
+  "direction": "deep, calm, controlled narrator; clear pauses after short sentences; insistent stress on rules and dangers; slow menacing weight at the end"
+ },
+ "title": "Wendigo",
+ "tagline": "DON'T ANSWER",
+ "redWords": [
+  "escaped",
+  "wendigo",
+  "snow",
+  "rule",
+  "answer",
+  "trees",
+  "laugh",
+  "doesn't",
+  "starving",
+  "antlers",
+  "voices",
+  "knows",
+  "exactly",
+  "firewood",
+  "back",
+  "hour",
+  "name",
+  "voice",
+  "bursts",
+  "calling",
+  "shaking",
+  "again",
+  "who"
+ ],
+ "scan": {
+  "start": 4,
+  "pick": 43,
+  "lock": 126,
+  "power": 2.6,
+  "cell": "ZELLE 66"
+ },
+ "dread": [
+  [
+   "s01_escaped",
+   0.6
+  ],
+  [
+   "s03_title",
+   0.9
+  ],
+  [
+   "s04_cabin",
+   0.3
+  ],
+  [
+   "s09_doesnt",
+   0.7
+  ],
+  [
+   "s10_lives",
+   1.0
+  ],
+  [
+   "s14_back",
+   1.0
+  ],
+  [
+   "s16_name",
+   1.2
+  ],
+  [
+   "s19_burst",
+   1.4
+  ],
+  [
+   "s22_hug",
+   0.6
+  ],
+  [
+   "s23_again",
+   1.4
+  ],
+  [
+   "s26_who",
+   1.8
+  ],
+  [
+   "END",
+   0.4
+  ]
+ ],
+ "scanSteps": [
+  1.25,
+  2.53,
+  3.82,
+  5.14,
+  6.48,
+  7.84,
+  9.23,
+  10.65,
+  12.09,
+  13.57,
+  15.08,
+  16.62,
+  18.19,
+  19.81,
+  21.46,
+  23.16,
+  24.9,
+  26.7,
+  28.54,
+  30.45,
+  32.41,
+  34.45,
+  36.56,
+  38.75,
+  41.03,
+  43.42,
+  45.93,
+  48.56,
+  51.35,
+  54.31,
+  57.49,
+  60.92,
+  64.66,
+  68.82,
+  73.52,
+  79.02,
+  85.8,
+  95.21,
+  126.0
+ ],
+ "scenes": [
+  {
+   "id": "s01_escaped",
+   "visual": "wd_lab",
+   "text": "One of these monsters has escaped.",
+   "highlight": "escaped",
+   "plan": "Reel of containment capsules races past, selector marker",
+   "chunks": [
+    {
+     "t": "One of these monsters has escaped.",
+     "speed": 0.95,
+     "pause": 0.42,
+     "emo": "intense:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "alarm",
+     "at": 0.0,
+     "dur": 2.8
+    },
+    {
+     "type": "scanticks",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.35
+  },
+  {
+   "id": "s02_lock",
+   "visual": "wd_lab",
+   "text": "",
+   "highlight": "",
+   "plan": "Reel brakes and locks on WENDIGO, capsule flares blue-white; no narration",
+   "chunks": [],
+   "sfx": [
+    {
+     "type": "lock",
+     "at": 1.22
+    },
+    {
+     "type": "boom",
+     "at": 1.27
+    }
+   ],
+   "leadIn": 0.05,
+   "hold": 2.35,
+   "noCaption": true
+  },
+  {
+   "id": "s03_title",
+   "visual": "wd_title",
+   "text": "Wendigo.",
+   "highlight": "Wendigo",
+   "plan": "Red speedlines, Wendigo hunched in lit capsule, title WENDIGO / DON'T ANSWER",
+   "chunks": [
+    {
+     "t": "Wendigo.",
+     "speed": 0.95,
+     "pause": 1.0,
+     "emo": "intense:0.6"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hit",
+     "at": "highlight-0.3"
+    },
+    {
+     "type": "whoosh",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s04_cabin",
+   "visual": "wd_aerial",
+   "text": "Northern Canada, a cabin buried in snow.",
+   "highlight": "snow",
+   "plan": "Aerial over endless snowy pine forest at dusk, one lit cabin, smoke; map pin CANADA",
+   "chunks": [
+    {
+     "t": "Northern Canada,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "a cabin buried in snow.",
+     "speed": 0.95,
+     "pause": 0.42,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 5.0
+    }
+   ],
+   "leadIn": 0.2
+  },
+  {
+   "id": "s05_trip",
+   "visual": "wd_front",
+   "text": "You're on a winter hunting trip with your father.",
+   "highlight": "father",
+   "plan": "Father with rifle and kid in parkas trudge through snow to the cabin",
+   "chunks": [
+    {
+     "t": "You're on a winter hunting trip with your father.",
+     "speed": 0.95,
+     "pause": 0.45,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "at": 0.2,
+     "dur": 3.2
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s06_rule",
+   "visual": "wd_rule",
+   "text": "On the first night, he gives you one rule.",
+   "highlight": "rule",
+   "plan": "Inside cabin by the fireplace; father raises one finger, callout RULE #1",
+   "chunks": [
+    {
+     "t": "On the first night,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "he gives you one rule.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 4.0
+    },
+    {
+     "type": "stamp",
+     "at": "highlight-0.05"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s07_answer",
+   "visual": "wd_trees",
+   "text": "If anything calls your name from the trees, don't answer.",
+   "highlight": "answer",
+   "plan": "Window view: dark tree line, father's silhouette pointing; trees push in",
+   "chunks": [
+    {
+     "t": "If anything calls your name from the trees,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "don't answer.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 4.5
+    },
+    {
+     "type": "sting",
+     "at": "highlight-0.1"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s08_laugh",
+   "visual": "wd_laugh",
+   "text": "You laugh.",
+   "highlight": "laugh",
+   "plan": "Kid close-up laughing, warm firelight",
+   "chunks": [
+    {
+     "t": "You laugh.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 1.8
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s09_doesnt",
+   "visual": "wd_doesnt",
+   "text": "He doesn't.",
+   "highlight": "doesn't",
+   "plan": "Father close-up, stone-faced, fire flicker on his face",
+   "chunks": [
+    {
+     "t": "He doesn't.",
+     "speed": 0.95,
+     "pause": 0.9,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": "highlight+0.1"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s10_lives",
+   "visual": "wd_reveal",
+   "text": "Something lives in these woods, tall and starving, with antlers like dead branches.",
+   "highlight": "antlers",
+   "plan": "Wendigo rises between pines: gaunt body, skull face, antlers; callouts",
+   "chunks": [
+    {
+     "t": "Something lives in these woods,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "tall and starving,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": "whisper:0.3"
+    },
+    {
+     "t": "with antlers like dead branches.",
+     "speed": 0.95,
+     "pause": 0.9,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 6.0
+    },
+    {
+     "type": "growl",
+     "at": "highlight-0.5",
+     "dur": 2.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s11_copies",
+   "visual": "wd_copies",
+   "text": "It copies voices.",
+   "highlight": "voices",
+   "plan": "Wendigo skull close-up, jaw opens, sound-wave rings ripple out",
+   "chunks": [
+    {
+     "t": "It copies voices.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whisper",
+     "at": "highlight-0.2"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s12_knows",
+   "visual": "wd_knows",
+   "text": "If you answer, it knows exactly where you are.",
+   "highlight": "knows",
+   "plan": "Top-down map of forest; red ping on cabin, eyes snap toward it",
+   "chunks": [
+    {
+     "t": "If you answer,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "it knows exactly where you are.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "highlight-0.05"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s13_wood",
+   "visual": "wd_wood",
+   "text": "The next night, your father goes out for firewood.",
+   "highlight": "firewood",
+   "plan": "Father steps out of the cabin door with a lantern into the snow, kid watches",
+   "chunks": [
+    {
+     "t": "The next night,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "your father goes out for firewood.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "door",
+     "at": 0.6
+    },
+    {
+     "type": "crunch",
+     "at": 1.2,
+     "dur": 2.5
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s14_back",
+   "visual": "wd_back",
+   "text": "He doesn't come back.",
+   "highlight": "back",
+   "plan": "Lantern light shrinks into the trees and goes out",
+   "chunks": [
+    {
+     "t": "He doesn't come back.",
+     "speed": 0.95,
+     "pause": 0.9,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 3.0
+    },
+    {
+     "type": "snuff",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s15_hour",
+   "visual": "wd_hour",
+   "text": "An hour passes.",
+   "highlight": "hour",
+   "plan": "Wall clock spins forward, counter 0 \u2192 60 MIN, kid waiting at window",
+   "chunks": [
+    {
+     "t": "An hour passes.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 2.4
+    },
+    {
+     "type": "rewind",
+     "at": 0.2
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s16_name",
+   "visual": "wd_name",
+   "text": "Then, from the trees, you hear your name.",
+   "highlight": "name",
+   "plan": "Kid at the window freezes; dark trees outside, sound ripple from the trees",
+   "chunks": [
+    {
+     "t": "Then, from the trees,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "you hear your name.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 3.5
+    },
+    {
+     "type": "whisper",
+     "at": "highlight-0.1"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s17_voice",
+   "visual": "wd_voice",
+   "text": "It's your father's voice.",
+   "highlight": "voice",
+   "plan": "Kid's eyes widen, slow push in",
+   "chunks": [
+    {
+     "t": "It's your father's voice.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s18_silent",
+   "visual": "wd_silent",
+   "text": "You don't answer.",
+   "highlight": "answer",
+   "plan": "Kid presses hands over mouth, crouched by the door",
+   "chunks": [
+    {
+     "t": "You don't answer.",
+     "speed": 0.95,
+     "pause": 0.9,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": 0.2
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s19_burst",
+   "visual": "wd_burst",
+   "text": "The door bursts open.",
+   "highlight": "bursts",
+   "plan": "Door slams open, snow blasts in, figure in doorway",
+   "chunks": [
+    {
+     "t": "The door bursts open.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "slam",
+     "at": "highlight-0.05"
+    },
+    {
+     "type": "wind",
+     "at": "highlight+0.0",
+     "dur": 2.5
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s20_stumbles",
+   "visual": "wd_stumbles",
+   "text": "Your father stumbles in, covered in snow.",
+   "highlight": "snow",
+   "plan": "Father staggers inside, snow-covered, breath steaming",
+   "chunks": [
+    {
+     "t": "Your father stumbles in,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "covered in snow.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "at": 0.2,
+     "dur": 1.6
+    },
+    {
+     "type": "door",
+     "at": "end-0.6"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s21_why",
+   "visual": "wd_why",
+   "text": "Why didn't you answer? I was calling you.",
+   "highlight": "calling",
+   "plan": "Father close-up, frost in beard, hurt and angry",
+   "chunks": [
+    {
+     "t": "Why didn't you answer?",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "I was calling you.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 3.5
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s22_hug",
+   "visual": "wd_hug",
+   "text": "You hug him, shaking.",
+   "highlight": "shaking",
+   "plan": "Kid hugs father by the fire, trembling",
+   "chunks": [
+    {
+     "t": "You hug him,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "shaking.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 2.5
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s23_again",
+   "visual": "wd_again",
+   "text": "Then, from the trees, you hear it again.",
+   "highlight": "again",
+   "plan": "Over the hug, window: the tree line, sound ripple returns",
+   "chunks": [
+    {
+     "t": "Then, from the trees,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "you hear it again.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 3.0
+    },
+    {
+     "type": "sting",
+     "at": "highlight-0.05"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s24_dadvoice",
+   "visual": "wd_dadvoice",
+   "text": "Your father's voice.",
+   "highlight": "voice",
+   "plan": "Kid's face over father's shoulder, eyes go wide",
+   "chunks": [
+    {
+     "t": "Your father's voice.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": 0.1
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s25_calling",
+   "visual": "wd_calling",
+   "text": "Calling your name.",
+   "highlight": "name",
+   "plan": "Outside: deep in the trees, the real father's lantern, faint",
+   "chunks": [
+    {
+     "t": "Calling your name.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 2.5
+    },
+    {
+     "type": "whisper",
+     "at": "highlight-0.1"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s26_who",
+   "visual": "wd_end",
+   "text": "So who just walked in?",
+   "highlight": "who",
+   "plan": "Firelit wall: the hug's shadow, the father's shadow grows antlers",
+   "chunks": [
+    {
+     "t": "So who",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "just walked in?",
+     "speed": 0.95,
+     "pause": 1.8,
+     "emo": "whisper:0.4"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "drone_swell",
+     "at": 0.0,
+     "dur": 3.0
+    },
+    {
+     "type": "growl",
+     "at": "highlight+0.6",
+     "dur": 2.2
+    },
+    {
+     "type": "boom",
+     "at": "end-1.3"
+    }
+   ],
+   "leadIn": 0.1
+  }
+ ]
+}

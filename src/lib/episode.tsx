@@ -23,6 +23,8 @@ import tokolosheScript from "../videos/tokoloshe/script.json";
 import tokolosheTiming from "../videos/tokoloshe/timing.json";
 import kappaScript from "../videos/kappa/script.json";
 import kappaTiming from "../videos/kappa/timing.json";
+import wendigoScript from "../videos/wendigo/script.json";
+import wendigoTiming from "../videos/wendigo/timing.json";
 
 export type Timing = typeof echowickTiming;
 export type Script = typeof echowickScript & { wheel: { colorful?: boolean } };
@@ -42,6 +44,7 @@ export const EPISODES: Record<string, Episode> = {
   tallow: { id: "tallow", compId: "TallowMan", script: tallowScript as unknown as Script, timing: tallowTiming as Timing, audio: "audio/tallow/mix.wav" },
   tokoloshe: { id: "tokoloshe", compId: "Tokoloshe", script: tokolosheScript as unknown as Script, timing: tokolosheTiming as unknown as Timing, audio: "audio/tokoloshe/mix.wav" },
   kappa: { id: "kappa", compId: "Kappa", script: kappaScript as unknown as Script, timing: kappaTiming as unknown as Timing, audio: "audio/kappa/mix.wav" },
+  wendigo: { id: "wendigo", compId: "Wendigo", script: wendigoScript as unknown as Script, timing: wendigoTiming as unknown as Timing, audio: "audio/wendigo/mix.wav" },
 };
 
 const Ctx = createContext<Episode>(EPISODES.echowick);

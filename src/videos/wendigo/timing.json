@@ -1,0 +1,1134 @@
+{
+  "fps": 30,
+  "totalFrames": 2185,
+  "scenes": [
+    {
+      "id": "s01_escaped",
+      "visual": "wd_lab",
+      "start": 0,
+      "duration": 88,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "One of these monsters has escaped.",
+          "start": 0.35,
+          "end": 2.519,
+          "words": [
+            {
+              "w": "One",
+              "start": 0.35,
+              "end": 0.614
+            },
+            {
+              "w": "of",
+              "start": 0.614,
+              "end": 0.819
+            },
+            {
+              "w": "these",
+              "start": 0.819,
+              "end": 1.2
+            },
+            {
+              "w": "monsters",
+              "start": 1.2,
+              "end": 1.757
+            },
+            {
+              "w": "has",
+              "start": 1.757,
+              "end": 2.021
+            },
+            {
+              "w": "escaped.",
+              "start": 2.021,
+              "end": 2.519
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02_lock",
+      "visual": "wd_lab",
+      "start": 88,
+      "duration": 72,
+      "highlightFrame": 0,
+      "chunks": []
+    },
+    {
+      "id": "s03_title",
+      "visual": "wd_title",
+      "start": 160,
+      "duration": 59,
+      "highlightFrame": 12,
+      "chunks": [
+        {
+          "text": "Wendigo.",
+          "start": 0.1,
+          "end": 0.953,
+          "words": [
+            {
+              "w": "Wendigo.",
+              "start": 0.1,
+              "end": 0.953
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04_cabin",
+      "visual": "wd_aerial",
+      "start": 219,
+      "duration": 104,
+      "highlightFrame": 81,
+      "chunks": [
+        {
+          "text": "Northern Canada, a cabin buried in snow.",
+          "start": 0.2,
+          "end": 3.06,
+          "words": [
+            {
+              "w": "Northern",
+              "start": 0.2,
+              "end": 0.839
+            },
+            {
+              "w": "Canada,",
+              "start": 0.839,
+              "end": 1.344
+            },
+            {
+              "w": "a",
+              "start": 1.344,
+              "end": 1.512
+            },
+            {
+              "w": "cabin",
+              "start": 1.512,
+              "end": 1.95
+            },
+            {
+              "w": "buried",
+              "start": 1.95,
+              "end": 2.455
+            },
+            {
+              "w": "in",
+              "start": 2.455,
+              "end": 2.69
+            },
+            {
+              "w": "snow.",
+              "start": 2.69,
+              "end": 3.06
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05_trip",
+      "visual": "wd_front",
+      "start": 323,
+      "duration": 93,
+      "highlightFrame": 69,
+      "chunks": [
+        {
+          "text": "You're on a winter hunting trip with your father.",
+          "start": 0.1,
+          "end": 2.643,
+          "words": [
+            {
+              "w": "You're",
+              "start": 0.1,
+              "end": 0.456
+            },
+            {
+              "w": "on",
+              "start": 0.456,
+              "end": 0.623
+            },
+            {
+              "w": "a",
+              "start": 0.623,
+              "end": 0.742
+            },
+            {
+              "w": "winter",
+              "start": 0.742,
+              "end": 1.098
+            },
+            {
+              "w": "hunting",
+              "start": 1.098,
+              "end": 1.502
+            },
+            {
+              "w": "trip",
+              "start": 1.502,
+              "end": 1.764
+            },
+            {
+              "w": "with",
+              "start": 1.764,
+              "end": 2.025
+            },
+            {
+              "w": "your",
+              "start": 2.025,
+              "end": 2.286
+            },
+            {
+              "w": "father.",
+              "start": 2.286,
+              "end": 2.643
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06_rule",
+      "visual": "wd_rule",
+      "start": 416,
+      "duration": 88,
+      "highlightFrame": 64,
+      "chunks": [
+        {
+          "text": "On the first night, he gives you one rule.",
+          "start": 0.1,
+          "end": 2.419,
+          "words": [
+            {
+              "w": "On",
+              "start": 0.1,
+              "end": 0.278
+            },
+            {
+              "w": "the",
+              "start": 0.278,
+              "end": 0.508
+            },
+            {
+              "w": "first",
+              "start": 0.508,
+              "end": 0.839
+            },
+            {
+              "w": "night,",
+              "start": 0.839,
+              "end": 1.17
+            },
+            {
+              "w": "he",
+              "start": 1.17,
+              "end": 1.349
+            },
+            {
+              "w": "gives",
+              "start": 1.349,
+              "end": 1.68
+            },
+            {
+              "w": "you",
+              "start": 1.68,
+              "end": 1.909
+            },
+            {
+              "w": "one",
+              "start": 1.909,
+              "end": 2.139
+            },
+            {
+              "w": "rule.",
+              "start": 2.139,
+              "end": 2.419
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07_answer",
+      "visual": "wd_trees",
+      "start": 504,
+      "duration": 124,
+      "highlightFrame": 94,
+      "chunks": [
+        {
+          "text": "If anything calls your name from the trees, don't answer.",
+          "start": 0.1,
+          "end": 3.538,
+          "words": [
+            {
+              "w": "If",
+              "start": 0.1,
+              "end": 0.297
+            },
+            {
+              "w": "anything",
+              "start": 0.297,
+              "end": 0.833
+            },
+            {
+              "w": "calls",
+              "start": 0.833,
+              "end": 1.199
+            },
+            {
+              "w": "your",
+              "start": 1.199,
+              "end": 1.509
+            },
+            {
+              "w": "name",
+              "start": 1.509,
+              "end": 1.819
+            },
+            {
+              "w": "from",
+              "start": 1.819,
+              "end": 2.129
+            },
+            {
+              "w": "the",
+              "start": 2.129,
+              "end": 2.383
+            },
+            {
+              "w": "trees,",
+              "start": 2.383,
+              "end": 2.749
+            },
+            {
+              "w": "don't",
+              "start": 2.749,
+              "end": 3.116
+            },
+            {
+              "w": "answer.",
+              "start": 3.116,
+              "end": 3.538
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08_laugh",
+      "visual": "wd_laugh",
+      "start": 628,
+      "duration": 41,
+      "highlightFrame": 16,
+      "chunks": [
+        {
+          "text": "You laugh.",
+          "start": 0.1,
+          "end": 0.873,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.416
+            },
+            {
+              "w": "laugh.",
+              "start": 0.416,
+              "end": 0.873
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09_doesnt",
+      "visual": "wd_doesnt",
+      "start": 669,
+      "duration": 55,
+      "highlightFrame": 15,
+      "chunks": [
+        {
+          "text": "He doesn't.",
+          "start": 0.1,
+          "end": 0.935,
+          "words": [
+            {
+              "w": "He",
+              "start": 0.1,
+              "end": 0.343
+            },
+            {
+              "w": "doesn't.",
+              "start": 0.343,
+              "end": 0.935
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10_lives",
+      "visual": "wd_reveal",
+      "start": 724,
+      "duration": 194,
+      "highlightFrame": 114,
+      "chunks": [
+        {
+          "text": "Something lives in these woods, tall and starving, with antlers like dead branches.",
+          "start": 0.1,
+          "end": 5.562,
+          "words": [
+            {
+              "w": "Something",
+              "start": 0.1,
+              "end": 0.755
+            },
+            {
+              "w": "lives",
+              "start": 0.755,
+              "end": 1.161
+            },
+            {
+              "w": "in",
+              "start": 1.161,
+              "end": 1.38
+            },
+            {
+              "w": "these",
+              "start": 1.38,
+              "end": 1.785
+            },
+            {
+              "w": "woods,",
+              "start": 1.785,
+              "end": 2.191
+            },
+            {
+              "w": "tall",
+              "start": 2.191,
+              "end": 2.535
+            },
+            {
+              "w": "and",
+              "start": 2.535,
+              "end": 2.815
+            },
+            {
+              "w": "starving,",
+              "start": 2.815,
+              "end": 3.408
+            },
+            {
+              "w": "with",
+              "start": 3.408,
+              "end": 3.752
+            },
+            {
+              "w": "antlers",
+              "start": 3.752,
+              "end": 4.282
+            },
+            {
+              "w": "like",
+              "start": 4.282,
+              "end": 4.626
+            },
+            {
+              "w": "dead",
+              "start": 4.626,
+              "end": 4.969
+            },
+            {
+              "w": "branches.",
+              "start": 4.969,
+              "end": 5.562
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11_copies",
+      "visual": "wd_copies",
+      "start": 918,
+      "duration": 65,
+      "highlightFrame": 31,
+      "chunks": [
+        {
+          "text": "It copies voices.",
+          "start": 0.1,
+          "end": 1.463,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.1,
+              "end": 0.358
+            },
+            {
+              "w": "copies",
+              "start": 0.358,
+              "end": 0.911
+            },
+            {
+              "w": "voices.",
+              "start": 0.911,
+              "end": 1.463
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12_knows",
+      "visual": "wd_knows",
+      "start": 983,
+      "duration": 114,
+      "highlightFrame": 38,
+      "chunks": [
+        {
+          "text": "If you answer, it knows exactly where you are.",
+          "start": 0.1,
+          "end": 2.997,
+          "words": [
+            {
+              "w": "If",
+              "start": 0.1,
+              "end": 0.305
+            },
+            {
+              "w": "you",
+              "start": 0.305,
+              "end": 0.568
+            },
+            {
+              "w": "answer,",
+              "start": 0.568,
+              "end": 1.007
+            },
+            {
+              "w": "it",
+              "start": 1.007,
+              "end": 1.212
+            },
+            {
+              "w": "knows",
+              "start": 1.212,
+              "end": 1.592
+            },
+            {
+              "w": "exactly",
+              "start": 1.592,
+              "end": 2.09
+            },
+            {
+              "w": "where",
+              "start": 2.09,
+              "end": 2.47
+            },
+            {
+              "w": "you",
+              "start": 2.47,
+              "end": 2.734
+            },
+            {
+              "w": "are.",
+              "start": 2.734,
+              "end": 2.997
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13_wood",
+      "visual": "wd_wood",
+      "start": 1097,
+      "duration": 104,
+      "highlightFrame": 75,
+      "chunks": [
+        {
+          "text": "The next night, your father goes out for firewood.",
+          "start": 0.1,
+          "end": 2.957,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.34
+            },
+            {
+              "w": "next",
+              "start": 0.34,
+              "end": 0.634
+            },
+            {
+              "w": "night,",
+              "start": 0.634,
+              "end": 0.981
+            },
+            {
+              "w": "your",
+              "start": 0.981,
+              "end": 1.275
+            },
+            {
+              "w": "father",
+              "start": 1.275,
+              "end": 1.675
+            },
+            {
+              "w": "goes",
+              "start": 1.675,
+              "end": 1.969
+            },
+            {
+              "w": "out",
+              "start": 1.969,
+              "end": 2.209
+            },
+            {
+              "w": "for",
+              "start": 2.209,
+              "end": 2.45
+            },
+            {
+              "w": "firewood.",
+              "start": 2.45,
+              "end": 2.957
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14_back",
+      "visual": "wd_back",
+      "start": 1201,
+      "duration": 66,
+      "highlightFrame": 32,
+      "chunks": [
+        {
+          "text": "He doesn't come back.",
+          "start": 0.1,
+          "end": 1.303,
+          "words": [
+            {
+              "w": "He",
+              "start": 0.1,
+              "end": 0.283
+            },
+            {
+              "w": "doesn't",
+              "start": 0.283,
+              "end": 0.728
+            },
+            {
+              "w": "come",
+              "start": 0.728,
+              "end": 1.015
+            },
+            {
+              "w": "back.",
+              "start": 1.015,
+              "end": 1.303
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15_hour",
+      "visual": "wd_hour",
+      "start": 1267,
+      "duration": 63,
+      "highlightFrame": 12,
+      "chunks": [
+        {
+          "text": "An hour passes.",
+          "start": 0.1,
+          "end": 1.314,
+          "words": [
+            {
+              "w": "An",
+              "start": 0.1,
+              "end": 0.358
+            },
+            {
+              "w": "hour",
+              "start": 0.358,
+              "end": 0.762
+            },
+            {
+              "w": "passes.",
+              "start": 0.762,
+              "end": 1.314
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16_name",
+      "visual": "wd_name",
+      "start": 1330,
+      "duration": 91,
+      "highlightFrame": 65,
+      "chunks": [
+        {
+          "text": "Then, from the trees, you hear your name.",
+          "start": 0.1,
+          "end": 2.447,
+          "words": [
+            {
+              "w": "Then,",
+              "start": 0.1,
+              "end": 0.4
+            },
+            {
+              "w": "from",
+              "start": 0.4,
+              "end": 0.7
+            },
+            {
+              "w": "the",
+              "start": 0.7,
+              "end": 0.946
+            },
+            {
+              "w": "trees,",
+              "start": 0.946,
+              "end": 1.301
+            },
+            {
+              "w": "you",
+              "start": 1.301,
+              "end": 1.546
+            },
+            {
+              "w": "hear",
+              "start": 1.546,
+              "end": 1.846
+            },
+            {
+              "w": "your",
+              "start": 1.846,
+              "end": 2.147
+            },
+            {
+              "w": "name.",
+              "start": 2.147,
+              "end": 2.447
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17_voice",
+      "visual": "wd_voice",
+      "start": 1421,
+      "duration": 71,
+      "highlightFrame": 38,
+      "chunks": [
+        {
+          "text": "It's your father's voice.",
+          "start": 0.1,
+          "end": 1.57,
+          "words": [
+            {
+              "w": "It's",
+              "start": 0.1,
+              "end": 0.399
+            },
+            {
+              "w": "your",
+              "start": 0.399,
+              "end": 0.699
+            },
+            {
+              "w": "father's",
+              "start": 0.699,
+              "end": 1.216
+            },
+            {
+              "w": "voice.",
+              "start": 1.216,
+              "end": 1.57
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18_silent",
+      "visual": "wd_silent",
+      "start": 1492,
+      "duration": 61,
+      "highlightFrame": 24,
+      "chunks": [
+        {
+          "text": "You don't answer.",
+          "start": 0.1,
+          "end": 1.119,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.348
+            },
+            {
+              "w": "don't",
+              "start": 0.348,
+              "end": 0.706
+            },
+            {
+              "w": "answer.",
+              "start": 0.706,
+              "end": 1.119
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19_burst",
+      "visual": "wd_burst",
+      "start": 1553,
+      "duration": 62,
+      "highlightFrame": 23,
+      "chunks": [
+        {
+          "text": "The door bursts open.",
+          "start": 0.1,
+          "end": 1.473,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.369
+            },
+            {
+              "w": "door",
+              "start": 0.369,
+              "end": 0.697
+            },
+            {
+              "w": "bursts",
+              "start": 0.697,
+              "end": 1.144
+            },
+            {
+              "w": "open.",
+              "start": 1.144,
+              "end": 1.473
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s20_stumbles",
+      "visual": "wd_stumbles",
+      "start": 1615,
+      "duration": 99,
+      "highlightFrame": 74,
+      "chunks": [
+        {
+          "text": "Your father stumbles in, covered in snow.",
+          "start": 0.1,
+          "end": 2.796,
+          "words": [
+            {
+              "w": "Your",
+              "start": 0.1,
+              "end": 0.441
+            },
+            {
+              "w": "father",
+              "start": 0.441,
+              "end": 0.906
+            },
+            {
+              "w": "stumbles",
+              "start": 0.906,
+              "end": 1.494
+            },
+            {
+              "w": "in,",
+              "start": 1.494,
+              "end": 1.711
+            },
+            {
+              "w": "covered",
+              "start": 1.711,
+              "end": 2.238
+            },
+            {
+              "w": "in",
+              "start": 2.238,
+              "end": 2.455
+            },
+            {
+              "w": "snow.",
+              "start": 2.455,
+              "end": 2.796
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21_why",
+      "visual": "wd_why",
+      "start": 1714,
+      "duration": 92,
+      "highlightFrame": 53,
+      "chunks": [
+        {
+          "text": "Why didn't you answer? I was calling you.",
+          "start": 0.1,
+          "end": 2.381,
+          "words": [
+            {
+              "w": "Why",
+              "start": 0.1,
+              "end": 0.333
+            },
+            {
+              "w": "didn't",
+              "start": 0.333,
+              "end": 0.722
+            },
+            {
+              "w": "you",
+              "start": 0.722,
+              "end": 0.955
+            },
+            {
+              "w": "answer?",
+              "start": 0.955,
+              "end": 1.344
+            },
+            {
+              "w": "I",
+              "start": 1.344,
+              "end": 1.474
+            },
+            {
+              "w": "was",
+              "start": 1.474,
+              "end": 1.707
+            },
+            {
+              "w": "calling",
+              "start": 1.707,
+              "end": 2.148
+            },
+            {
+              "w": "you.",
+              "start": 2.148,
+              "end": 2.381
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22_hug",
+      "visual": "wd_hug",
+      "start": 1806,
+      "duration": 65,
+      "highlightFrame": 29,
+      "chunks": [
+        {
+          "text": "You hug him, shaking.",
+          "start": 0.1,
+          "end": 1.36,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.358
+            },
+            {
+              "w": "hug",
+              "start": 0.358,
+              "end": 0.615
+            },
+            {
+              "w": "him,",
+              "start": 0.615,
+              "end": 0.873
+            },
+            {
+              "w": "shaking.",
+              "start": 0.873,
+              "end": 1.36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s23_again",
+      "visual": "wd_again",
+      "start": 1871,
+      "duration": 93,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "Then, from the trees, you hear it again.",
+          "start": 0.1,
+          "end": 2.402,
+          "words": [
+            {
+              "w": "Then,",
+              "start": 0.1,
+              "end": 0.401
+            },
+            {
+              "w": "from",
+              "start": 0.401,
+              "end": 0.703
+            },
+            {
+              "w": "the",
+              "start": 0.703,
+              "end": 0.949
+            },
+            {
+              "w": "trees,",
+              "start": 0.949,
+              "end": 1.306
+            },
+            {
+              "w": "you",
+              "start": 1.306,
+              "end": 1.552
+            },
+            {
+              "w": "hear",
+              "start": 1.552,
+              "end": 1.854
+            },
+            {
+              "w": "it",
+              "start": 1.854,
+              "end": 2.045
+            },
+            {
+              "w": "again.",
+              "start": 2.045,
+              "end": 2.402
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s24_dadvoice",
+      "visual": "wd_dadvoice",
+      "start": 1964,
+      "duration": 60,
+      "highlightFrame": 33,
+      "chunks": [
+        {
+          "text": "Your father's voice.",
+          "start": 0.1,
+          "end": 1.397,
+          "words": [
+            {
+              "w": "Your",
+              "start": 0.1,
+              "end": 0.432
+            },
+            {
+              "w": "father's",
+              "start": 0.432,
+              "end": 1.005
+            },
+            {
+              "w": "voice.",
+              "start": 1.005,
+              "end": 1.397
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s25_calling",
+      "visual": "wd_calling",
+      "start": 2024,
+      "duration": 61,
+      "highlightFrame": 29,
+      "chunks": [
+        {
+          "text": "Calling your name.",
+          "start": 0.1,
+          "end": 1.22,
+          "words": [
+            {
+              "w": "Calling",
+              "start": 0.1,
+              "end": 0.588
+            },
+            {
+              "w": "your",
+              "start": 0.588,
+              "end": 0.904
+            },
+            {
+              "w": "name.",
+              "start": 0.904,
+              "end": 1.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_who",
+      "visual": "wd_end",
+      "start": 2085,
+      "duration": 100,
+      "highlightFrame": 10,
+      "chunks": [
+        {
+          "text": "So who just walked in?",
+          "start": 0.1,
+          "end": 1.543,
+          "words": [
+            {
+              "w": "So",
+              "start": 0.1,
+              "end": 0.306
+            },
+            {
+              "w": "who",
+              "start": 0.306,
+              "end": 0.571
+            },
+            {
+              "w": "just",
+              "start": 0.571,
+              "end": 0.895
+            },
+            {
+              "w": "walked",
+              "start": 0.895,
+              "end": 1.337
+            },
+            {
+              "w": "in?",
+              "start": 1.337,
+              "end": 1.543
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

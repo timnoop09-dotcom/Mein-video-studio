@@ -572,6 +572,21 @@ def s_door():
     return norm(reverb(x, 1.1, 0.3), 1)
 
 
+def s_crunch(d=3.0):
+    """footsteps in deep snow: soft compressed crunches, ~1.7 steps/s."""
+    out = np.zeros(int(d * SR))
+    tpos = 0.05
+    while tpos < d - 0.35:
+        sd = rng.uniform(0.22, 0.32)
+        ts = tt(sd)
+        grain = band(noise(sd), 700, 5200) * (0.5 + 0.5 * (rng.random(len(ts)) > 0.55))
+        st = (grain + 0.6 * band(noise(sd), 120, 600)) * np.sin(np.pi * ts / sd) ** 1.4
+        i = int(tpos * SR)
+        out[i:i + len(st)] += st[: len(out) - i] * rng.uniform(0.7, 1.0)
+        tpos += rng.uniform(0.52, 0.66)
+    return norm(reverb(out, 0.6, 0.12), 0.8)
+
+
 def s_crickets(d, cut):
     """cricket chorus that stops abruptly at `cut` seconds."""
     t = tt(d)
@@ -712,7 +727,7 @@ MAKERS = {
     "door": lambda c: (s_door(), 0.7), "crickets": lambda c: (s_crickets(c.get("dur", 3), c.get("cut", 2)), 0.25),
     "scratch": lambda c: (s_scratch(c.get("dur", 1.8)), 0.5), "scrape": lambda c: (s_scrape(c.get("dur", 1.7)), 0.7),
     "outro": lambda c: (s_outro_pulse(), 0.5),
-    "cicadas": lambda c: (s_cicadas(c.get("dur", 5)), 0.16), "splash": lambda c: (s_splash(), 0.6),
+    "cicadas": lambda c: (s_cicadas(c.get("dur", 5)), 0.16), "crunch": lambda c: (s_crunch(c.get("dur", 3)), 0.4), "splash": lambda c: (s_splash(), 0.6),
 }
 
 for sc, tm in zip(SCRIPT["scenes"], TIMING["scenes"]):

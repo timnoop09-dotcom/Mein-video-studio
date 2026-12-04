@@ -14,6 +14,7 @@ import * as CH from "./ChoirScenes";
 import * as TM from "./TallowScenes";
 import * as TK from "./TokolosheScenes";
 import * as KP from "./KappaScenes";
+import * as WG from "./WendigoScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -222,4 +223,9 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   kp_spill: KP.KpSpill, kp_forget: KP.KpForget, kp_rain: KP.KpRain, kp_knock: KP.KpKnock, kp_wet: KP.KpWet, kp_open: KP.KpOpen,
   kp_figure: KP.KpFigure, kp_youbow: KP.KpYouBow, kp_bowsback: KP.KpBowsBack, kp_spillout: KP.KpSpillOut, kp_keeps: KP.KpKeeps,
   kp_fills: KP.KpFills, kp_smile: KP.KpSmile, kp_again: KP.KpAgain, kp_end: KP.KpEnd,
+  wd_lab: TK.TkLab, wd_title: WG.WdTitle, wd_aerial: WG.WdAerial, wd_front: WG.WdFront, wd_rule: WG.WdRule, wd_trees: WG.WdTrees,
+  wd_laugh: WG.WdLaugh, wd_doesnt: WG.WdDoesnt, wd_reveal: WG.WdReveal, wd_copies: WG.WdCopies, wd_knows: WG.WdKnows, wd_wood: WG.WdWood,
+  wd_back: WG.WdBack, wd_hour: WG.WdHour, wd_name: WG.WdName, wd_voice: WG.WdVoice, wd_silent: WG.WdSilent, wd_burst: WG.WdBurst,
+  wd_stumbles: WG.WdStumbles, wd_why: WG.WdWhy, wd_hug: WG.WdHug, wd_again: WG.WdAgain, wd_dadvoice: WG.WdDadVoice, wd_calling: WG.WdCalling,
+  wd_end: WG.WdEnd,
 };
