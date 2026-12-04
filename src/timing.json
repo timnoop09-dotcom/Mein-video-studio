@@ -1,0 +1,75 @@
+{
+  "total": 30.219,
+  "scenes": [
+    {
+      "id": "money",
+      "start": 0.45,
+      "speechEnd": 3.447,
+      "keyAt": 0.45,
+      "end": 3.947
+    },
+    {
+      "id": "stranger",
+      "start": 3.947,
+      "speechEnd": 6.079,
+      "keyAt": 4.827,
+      "end": 6.729
+    },
+    {
+      "id": "unknown",
+      "start": 6.729,
+      "speechEnd": 7.759,
+      "keyAt": 7.403,
+      "end": 8.109
+    },
+    {
+      "id": "never",
+      "start": 8.109,
+      "speechEnd": 9.413,
+      "keyAt": 8.792,
+      "end": 9.763
+    },
+    {
+      "id": "noone",
+      "start": 9.763,
+      "speechEnd": 11.8,
+      "keyAt": 10.23,
+      "end": 12.5
+    },
+    {
+      "id": "screen",
+      "start": 12.5,
+      "speechEnd": 14.383,
+      "keyAt": 13.587,
+      "end": 14.683
+    },
+    {
+      "id": "finger",
+      "start": 14.683,
+      "speechEnd": 16.815,
+      "keyAt": 16.465,
+      "end": 17.165
+    },
+    {
+      "id": "press",
+      "start": 17.165,
+      "speechEnd": 20.57,
+      "keyAt": 20.008,
+      "end": 21.07
+    },
+    {
+      "id": "ends",
+      "start": 21.07,
+      "speechEnd": 25.189,
+      "keyAt": 23.9,
+      "end": 25.939
+    },
+    {
+      "id": "choice",
+      "start": 25.939,
+      "speechEnd": 28.619,
+      "keyAt": 26.626,
+      "end": 30.219
+    }
+  ]
+}

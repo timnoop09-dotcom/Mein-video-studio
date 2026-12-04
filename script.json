@@ -1,0 +1,18 @@
+{
+  "title": "The Button",
+  "voice": { "engine": "kokoro", "voice": "am_michael", "speed": 0.95, "lang": "en-us" },
+  "leadIn": 0.45,
+  "tail": 1.6,
+  "scenes": [
+    { "id": "money",    "text": "Ten million euros, tax‑free, in your account…", "tts": "Ten million euros. Tax-free. In your account...", "key": "Ten million euros", "pauseAfter": 0.5 },
+    { "id": "stranger", "text": "…but somewhere, a stranger dies.", "tts": "But somewhere... a stranger dies.", "key": "stranger", "pauseAfter": 0.65 },
+    { "id": "unknown",  "text": "You don't know him.", "tts": "You don't know him.", "key": "know", "pauseAfter": 0.35 },
+    { "id": "never",    "text": "You will never meet him.", "tts": "You will never meet him.", "key": "never", "pauseAfter": 0.35 },
+    { "id": "noone",    "text": "And no one will ever find out.", "tts": "And no one... will ever find out.", "key": "no one", "pauseAfter": 0.7 },
+    { "id": "screen",   "text": "On the screen, the money flashes.", "tts": "On the screen, the money flashes.", "key": "money", "pauseAfter": 0.3 },
+    { "id": "finger",   "text": "Under your finger lies the button.", "tts": "Under your finger... lies the button.", "key": "button", "pauseAfter": 0.35 },
+    { "id": "press",    "text": "One single press — and your life is changed forever.", "tts": "One single press... and your life is changed forever.", "key": "forever", "pauseAfter": 0.5 },
+    { "id": "ends",     "text": "But somewhere in the world, in this very second, another life ends.", "tts": "But somewhere in the world, in this very second... another life ends.", "key": "another life", "pauseAfter": 0.75 },
+    { "id": "choice",   "text": "Do you press the button — or do you leave it alone?", "tts": "Do you press the button... or do you leave it alone?", "key": "press", "pauseAfter": 0 }
+  ]
+}
