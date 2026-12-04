@@ -5,10 +5,10 @@ import {SCENES, sec} from './scenes';
 import {CameraRig} from './components/CameraRig';
 import {TimelineHeader} from './components/TimelineHeader';
 import {Grain} from './components/World';
-import {HookScene, SwitchScene, OfferScene, LeverScene, FriendScene, MemoryScene, ChoiceScene, CountdownScene, QuestionScene} from './scenes/Scenes';
+import {TrainScene, HookScene, SwitchScene, OfferScene, LeverScene, FriendScene, MemoryScene, ChoiceScene, CountdownScene, QuestionScene} from './scenes/Scenes';
 
 const ART: Record<string, React.FC<{d: number; s: (typeof SCENES)[number]}>> = {
-  hook: HookScene, switch: SwitchScene, offer: OfferScene, lever: LeverScene, friend: FriendScene,
+  train: TrainScene, hook: HookScene, switch: SwitchScene, offer: OfferScene, lever: LeverScene, friend: FriendScene,
   memory: MemoryScene, choice: ChoiceScene, countdown: CountdownScene, question: QuestionScene,
 };
 

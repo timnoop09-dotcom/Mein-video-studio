@@ -1,17 +1,29 @@
 {
- "total": 25.331,
+ "total": 26.884,
  "scenes": [
   {
+   "id": "train",
+   "text": "A train is coming...",
+   "display": "A train is coming…",
+   "accent": "train",
+   "speed": 0.95,
+   "pause_after": 0.25,
+   "phonemes": "ɐ tɹˈeɪn ɪz kˈʌmɪŋ...",
+   "start": 0.3,
+   "speechEnd": 1.59,
+   "end": 1.96
+  },
+  {
    "id": "hook",
-   "text": "A train. A billionaire on the tracks.",
-   "display": "A train. A billionaire on the tracks.",
+   "text": "Straight at a billionaire on the tracks.",
+   "display": "Straight at a billionaire on the tracks.",
    "accent": "billionaire",
    "speed": 1.0,
-   "pause_after": 0.25,
-   "phonemes": "ɐ tɹˈeɪn. ɐ bˌɪliənˈɛɹ ɔnðə tɹˈæks.",
-   "start": 0.3,
-   "speechEnd": 2.47,
-   "end": 2.841
+   "pause_after": 0.3,
+   "phonemes": "stɹˈeɪt æɾə bˌɪliənˈɛɹ ɔnðə tɹˈæks.",
+   "start": 1.96,
+   "speechEnd": 3.973,
+   "end": 4.393
   },
   {
    "id": "switch",
@@ -21,9 +33,9 @@
    "speed": 0.92,
    "pause_after": 0.45,
    "phonemes": "ænd juː... æt ðə swˈɪtʃ.",
-   "start": 2.841,
-   "speechEnd": 4.278,
-   "end": 4.848
+   "start": 4.393,
+   "speechEnd": 5.831,
+   "end": 6.401
   },
   {
    "id": "offer",
@@ -33,9 +45,9 @@
    "speed": 0.95,
    "pause_after": 0.5,
    "phonemes": "ɪf hiː sɚvˈaɪvz, hiː ɡˈɪvz juː tˈɛn mˈɪliən jˈʊɹɹoʊz.",
-   "start": 4.848,
-   "speechEnd": 7.828,
-   "end": 8.448
+   "start": 6.401,
+   "speechEnd": 9.381,
+   "end": 10.001
   },
   {
    "id": "lever",
@@ -45,9 +57,9 @@
    "speed": 0.95,
    "pause_after": 0.85,
    "phonemes": "bˌʌt pˈʊl ðə lˈɛvɚ, ænd ðə tɹˈeɪn hˈɪts...",
-   "start": 8.448,
-   "speechEnd": 10.599,
-   "end": 11.569
+   "start": 10.001,
+   "speechEnd": 12.152,
+   "end": 13.122
   },
   {
    "id": "friend",
@@ -57,9 +69,9 @@
    "speed": 0.84,
    "pause_after": 0.45,
    "phonemes": "jʊɹ bˈɛst fɹˈɛnd æt wˈɜːk.",
-   "start": 11.569,
-   "speechEnd": 13.243,
-   "end": 13.813
+   "start": 13.122,
+   "speechEnd": 14.796,
+   "end": 15.366
   },
   {
    "id": "memory",
@@ -69,9 +81,9 @@
    "speed": 0.92,
    "pause_after": 0.35,
    "phonemes": "ðə wˈʌn hˌuː kˈʌvɚz fɔːɹ juː, ˈɛvɹi sˈɪŋɡəl mˈɔːɹnɪŋ.",
-   "start": 13.813,
-   "speechEnd": 16.801,
-   "end": 17.271
+   "start": 15.366,
+   "speechEnd": 18.354,
+   "end": 18.824
   },
   {
    "id": "choice",
@@ -81,9 +93,9 @@
    "speed": 1.0,
    "pause_after": 0.25,
    "phonemes": "tˈɛn mˈɪliən. ɔːɹ ɐ lˈaɪf juː nˈoʊ.",
-   "start": 17.271,
-   "speechEnd": 19.203,
-   "end": 19.573
+   "start": 18.824,
+   "speechEnd": 20.755,
+   "end": 21.125
   },
   {
    "id": "countdown",
@@ -93,9 +105,9 @@
    "speed": 1.06,
    "pause_after": 1.35,
    "phonemes": "θɹˈiː sˈɛkəndz!",
-   "start": 19.573,
-   "speechEnd": 20.515,
-   "end": 21.985
+   "start": 21.125,
+   "speechEnd": 22.067,
+   "end": 23.537
   },
   {
    "id": "question",
@@ -105,9 +117,9 @@
    "speed": 0.9,
    "pause_after": 0.8,
    "phonemes": "dˈuː juː pˈʊl ðə lˈɛvɚ? jˈɛs... ɔːɹ nˈoʊ?",
-   "start": 21.985,
-   "speechEnd": 24.411,
-   "end": 25.331
+   "start": 23.537,
+   "speechEnd": 25.963,
+   "end": 26.884
   }
  ]
 }

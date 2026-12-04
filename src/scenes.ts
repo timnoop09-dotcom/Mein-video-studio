@@ -9,7 +9,8 @@ export type SceneDef = {
 };
 
 const camera: Record<string, {cam: Cam; chip?: string}> = {
-  hook:      {cam: {from: [1.0, 0, 0], to: [1.16, 0, 60]}, chip: '21:47 · JUNCTION 7 · RAIN'},
+  train:     {cam: {from: [1.0, 0, -40], to: [1.22, 0, 40], shake: 3}, chip: '21:47 · JUNCTION 7 · RAIN'},
+  hook:      {cam: {from: [1.05, 0, 0], to: [1.18, 0, 60]}, chip: 'TRACK A'},
   switch:    {cam: {from: [1.12, 70, 0], to: [1.02, -30, 0]}, chip: 'YOU'},
   offer:     {cam: {from: [1.0, 0, 40], to: [1.12, 0, -20]}, chip: 'THE OFFER'},
   lever:     {cam: {from: [1.05, -20, 0], to: [1.18, 20, -30], shake: 4}},

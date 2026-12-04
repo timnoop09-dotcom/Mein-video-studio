@@ -47,7 +47,8 @@ def horn(length, gain):
     x = lowpass(x.astype(np.float32), 0.15)
     a = np.minimum(1, tt/0.08) * np.minimum(1, (length-tt)/0.25); return x * a * gain
 sfx = np.zeros(N, np.float32)
-place(sfx, horn(1.6, 0.05), 0.15)
+place(sfx, horn(1.6, 0.06), S["train"]["start"] + 0.2)
+place(sfx, horn(1.2, 0.08), S["hook"]["start"] + 0.1)
 place(sfx, horn(1.1, 0.16), S["countdown"]["start"] - 0.45)
 
 # Metal creak of the rusty lever
@@ -82,7 +83,7 @@ def boom(gain, length=1.4):
     n = int(length*sr); tt = np.arange(n)/sr
     return (np.sin(2*np.pi*(38 + 60*np.exp(-tt*6))*tt) * np.exp(-tt*2.8) * gain).astype(np.float32)
 mus = pad.copy()
-place(mus, boom(0.3), S["hook"]["start"] - 0.3)
+place(mus, boom(0.3), max(0.0, S["train"]["start"] - 0.3))
 place(mus, boom(0.35), S["friend"]["start"])
 place(mus, boom(0.3), S["choice"]["start"])
 place(mus, boom(0.45, 1.0), back)            # final impact after "Yes... or no?"

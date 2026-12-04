@@ -85,11 +85,11 @@ Dann Schwarz. Absolute Stille. Nur eine pulsierende, bernsteinfarbene „1“ in
 
 ## Umsetzung im Repo
 
-Das gerenderte Video (`out/video.mp4`, 25,8 s) setzt dieses Konzept als 2D-Motion-Graphics-Version um (Remotion, Inter, drei Farben).
+Das gerenderte Video (`out/video.mp4`, 27,4 s) setzt dieses Konzept als 2D-Motion-Graphics-Version um (Remotion, Inter, drei Farben).
 
 - **Englischer Sprecher:** Das Voiceover ist Kokoro `am_michael` auf Englisch. Die gesprochenen Sätze stehen in `tts/script.json`.
 - **Mehr Gefühl:** Das Tempo wechselt je Szene zwischen 0,84 und 1,06: ruhig bei „your best friend at work“, gehetzt bei „Three seconds!“.
 - **Flüssiger Klang:** Satzenden klingen weich aus statt hart abgeschnitten, dazu kommen ein leichter Raumklang und etwas Wärme.
-- **Timing:** Alle Szenen sind auf das Voiceover geschnitten (`src/timing.json`). Der Drop-out liegt bei 20,6–21,9 s.
+- **Timing:** Alle Szenen sind auf das Voiceover geschnitten (`src/timing.json`). Der Drop-out liegt bei 22,1–23,5 s. Der Einstieg „A train is coming…“ hat eine eigene Szene.
 - **Ton:** Der Sound wird prozedural in `tts/sound_design.py` erzeugt.
 - **Deutsche Fassung:** `tts/generate_voice.py` kann mit `"lang": "de"` auch Deutsch sprechen, mit leichtem amerikanischem Akzent.

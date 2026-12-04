@@ -23,10 +23,28 @@ const Glow: React.FC<{x: number; y: number; r: number; o?: number}> = ({x, y, r,
   </Svg>
 );
 
+// 0 — Opening: a train comes out of the fog, light racing closer, rails trembling.
+export const TrainScene: React.FC<P> = ({d}) => {
+  const f = useCurrentFrame();
+  const r = interpolate(f, [0, d], [2, 15], {easing: Easing.in(Easing.cubic)});
+  const beam = interpolate(f, [0, d], [0.05, 0.22], clamp);
+  return (
+    <AbsoluteFill>
+      <Sky glow={0.1 + r / 45} />
+      <Tracks jitter={interpolate(f, [0, d], [0.5, 3])} />
+      <Headlight r={r} beam={beam} />
+      <Fog y={905} o={0.16} />
+      <Sparks x={719} y={1600} at={[Math.round(d * 0.55), Math.round(d * 0.8)]} />
+      <Rain n={170} />
+      <Vignette o={0.75} />
+    </AbsoluteFill>
+  );
+};
+
 // 1 — Hook: wide shot, train light in the distance, billionaire on the tracks.
 export const HookScene: React.FC<P> = ({d}) => {
   const f = useCurrentFrame();
-  const r = interpolate(f, [0, d], [5, 12], {easing: Easing.in(Easing.quad)});
+  const r = interpolate(f, [0, d], [12, 16], {easing: Easing.in(Easing.quad)});
   return (
     <AbsoluteFill>
       <Sky glow={0.18 + r / 60} />
