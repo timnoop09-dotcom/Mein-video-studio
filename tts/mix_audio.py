@@ -4,7 +4,7 @@ usage: .venv/bin/python tts/mix_audio.py <video-id>
 
 Cues are placed on the frame-exact scene/word times in timing.json:
   scene 1      deep bass hit + metallic watch click, soft rain, rewinding watch ratchet
-  scenes 2-4   steady clock ticking + dark drone pad, lock clunk on "change", rewind whoosh, glass crack
+  scenes 2-4   steady clock ticking + dark drone pad, lock clunk when the year lands, rewind whoosh, glass crack
   scenes 5-6   muffled heartbeat, lighter ticking, swelling pad, stone slam on "stone"
   scene 7      everything cuts hard -> cool quiet hiss + long low tail
 Background stays quiet under the voice (ducked by the narration envelope).
@@ -232,7 +232,7 @@ while t < at("s2_forward") - 0.15:
     t += gap
     gap = max(0.06, gap * 0.93)
 put(whoosh(0.7), at("s2_forward", off=-0.25), 0.32, 0.4)
-put(lock(), at("s2_forward", "change"), 0.42, 0.3)
+put(lock(), at("s2_forward", "years", 0.2), 0.42, 0.3)  # the year locks in at 2076
 
 # clock: steady 1 Hz tick-tock scenes 2-4, lighter in 5-6
 t, hi = at("s2_forward"), True
@@ -246,7 +246,7 @@ dr = drone(CUT - at("s2_forward") + 0.02, swell_at=s5 - at("s2_forward"))
 put(dr, at("s2_forward"), 0.3)
 
 put(whoosh(1.0, rev=True), at("s3_goback", off=-0.45), 0.34, -0.4)
-put(glass_crack(), at("s4_crack", "crack", -0.03), 0.62, 0.1)
+put(glass_crack(), at("s4_crack", "never", -0.03), 0.62, 0.1)
 put(whoosh(0.8), at("s5_ahead", off=-0.3), 0.28, 0.4)
 put(stone_slam(), at("s6_stone", "stone", -0.02), 0.72)
 put(whoosh(0.6), at("s6_stone", "no", -0.25), 0.18, 0)

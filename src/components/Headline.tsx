@@ -19,7 +19,8 @@ export const Headline: React.FC<{
   fadeOut?: boolean;
 }> = ({ words, text, highlight, highlightFrame, duration, fadeOut = true }) => {
   const f = useCurrentFrame();
-  const tokens = text.split(" ");
+  // keep a dash on the line of the word before it
+  const tokens = text.replace(/ —/g, "\u00A0—").split(" ");
   let wi = 0;
   const len = text.length;
   const size = len > 70 ? 68 : len > 52 ? 74 : 82;

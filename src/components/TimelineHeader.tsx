@@ -14,10 +14,12 @@ export const TimelineHeader: React.FC<{
   y?: number;
   color?: string;
   out?: number;
-}> = ({ label, dir, at, y = 640, color = C.amber, out }) => {
+  /** 0..1 marker position; overrides the automatic sweep */
+  progress?: number;
+}> = ({ label, dir, at, y = 640, color = C.amber, out, progress }) => {
   const f = useCurrentFrame();
   const o = tw(f, [at, at + 8], [0, 1]) * (out !== undefined ? tw(f, [out, out + 8], [1, 0]) : 1);
-  const p = tw(f, [at + 4, at + 30], [0, 1]);
+  const p = progress ?? tw(f, [at + 4, at + 30], [0, 1]);
   const W = 560;
   const x0 = (1080 - W) / 2;
   const now = dir === "past" ? x0 + W : x0;

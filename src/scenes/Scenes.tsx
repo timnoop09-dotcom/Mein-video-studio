@@ -6,8 +6,7 @@ import { SceneTiming, TIMING, wordAt } from "../lib/timing";
 import { CameraRig } from "../components/CameraRig";
 import { CalloutLabel } from "../components/CalloutLabel";
 import { TimelineHeader } from "../components/TimelineHeader";
-import { clock, useCounter } from "../components/AnimatedCounter";
-import { GlassMirror, Padlock, PocketWatch } from "../components/Objects";
+import { GlassMirror, PocketWatch } from "../components/Objects";
 import { Face, Hand } from "../components/People";
 import { City, Platform, Room, StoneRelief } from "../components/Sets";
 import { Rain, rnd } from "../components/Atmosphere";
@@ -15,14 +14,21 @@ import { Rain, rnd } from "../components/Atmosphere";
 type P = { s: SceneTiming };
 const sceneById = (id: string) => TIMING.scenes.find((x) => x.id === id)!;
 
-/* 1 ─ "Ten minutes back, to erase one huge mistake —"
-   Glide along the table edge onto the pocket watch; its hands spin backward, timeline runs to -10:00. */
+/* 1 ─ "Choose how far back you go — a day, ten years, your childhood."
+   Glide along the table edge onto the pocket watch; its hands spin backward while the timeline marker
+   searches, then jumps to -1 DAY, -10 YRS and -25 YRS exactly on the spoken words. */
 export const S1Table: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const d = s.duration;
   const hl = s.highlightFrame;
   const spin = kf(f, [0, 8, d], [0, 0, 1], easeIn);
-  const back = useCounter(0, 600, 10, wordAt(s, "mistake"));
+  const day = wordAt(s, "day");
+  const ten = wordAt(s, "ten");
+  const kid = wordAt(s, "childhood");
+  const search = 0.18 + 0.12 * Math.sin(f * 0.12);
+  const pick = kf(f, [day - 6, day, ten - 4, ten + 2, kid - 4, kid + 4], [search, 0.04, 0.04, 0.4, 0.4, 1]);
+  const progress = f < day - 6 ? search : pick;
+  const label = f < day - 2 ? "HOW FAR?" : f < ten - 1 ? "−1 DAY" : f < kid - 1 ? "−10 YRS" : "−25 YRS";
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <CameraRig keys={[{ f: 0, s: 1.08, x: 700, y: 1290 }, { f: 55, s: 1.22, x: 520, y: 1360 }, { f: d, s: 1.52, x: 360, y: 1420 }]} drift={0.7}
@@ -33,27 +39,27 @@ export const S1Table: React.FC<P> = ({ s }) => {
           <CalloutLabel x={330} y={1470} lx={560} ly={1700} text="PAST" at={hl} ring={165} size={32} />
         </Room>
       </CameraRig>
-      <TimelineHeader dir="past" label={clock(back, "−")} at={10} />
+      <TimelineHeader dir="past" label={label} at={10} progress={progress} />
       {/* impact flash on the opening bass hit */}
       <AbsoluteFill style={{ background: fg(0.22), opacity: tw(f, [0, 7], [1, 0]) }} />
     </AbsoluteFill>
   );
 };
 
-/* 2 ─ "or ten years into the future, unable to change a thing."
-   Whip-pan onto the glowing glass; the year inside rolls 2026 -> 2036; a padlock snaps shut on "change". */
+/* 2 ─ "Or how far ahead — next year, or fifty years from now."
+   Whip-pan onto the glowing glass; the year inside ticks to 2027 on "next year", then races to 2076 on "fifty". */
 export const S2Mirror: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const d = s.duration;
-  const ch = wordAt(s, "change");
-  const year = useCounter(2026, 2036, wordAt(s, "ten") + 2, wordAt(s, "future") + 6);
-  const lock = tw(f, [ch - 4, ch + 4], [0, 1]);
-  const shut = tw(f, [ch + 2, ch + 7], [0, 1]);
-  const flash = tw(f, [ch + 6, ch + 14], [1, 0]) * (f >= ch + 6 ? 1 : 0);
+  const nx = wordAt(s, "next");
+  const ch = wordAt(s, "fifty");
+  const yrs = wordAt(s, "years");
+  const year = kf(f, [nx, nx + 8, ch - 2, yrs + 6], [2026, 2027, 2027, 2076]);
+  const flash = tw(f, [yrs + 6, yrs + 14], [1, 0]) * (f >= yrs + 6 ? 1 : 0);
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <CameraRig keys={[{ f: 0, s: 1.22, x: 180, y: 1230 }, { f: 11, s: 1.04, x: 540, y: 1220 }, { f: d, s: 1.16, x: 540, y: 1200 }]} drift={0.8}
-        shakeAt={ch + 6} shakeAmount={9}>
+        shakeAt={yrs + 6} shakeAmount={9}>
         <svg width={1080} height={1920} style={{ overflow: "visible" }}>
           <defs>
             <radialGradient id="bok">
@@ -88,13 +94,10 @@ export const S2Mirror: React.FC<P> = ({ s }) => {
             </text>
             <text x={540} y={1250} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={44} fill={N.n7} letterSpacing={10}
               opacity={tw(f, [10, 20], [0, 1])}>
-              {`+${Math.round(year) - 2026} YEARS`}
+              {Math.round(year) === 2026 ? "NOW" : Math.round(year) === 2027 ? "+1 YEAR" : `+${Math.round(year) - 2026} YEARS`}
             </text>
             <rect x={210} y={800} width={660} height={880} fill={fg(flash * 0.35)} />
           </GlassMirror>
-          <g opacity={lock}>
-            <Padlock x={540} y={1420 - (1 - lock) * 160} s={1.35} shut={shut} />
-          </g>
         </svg>
       </CameraRig>
     </AbsoluteFill>
@@ -131,7 +134,7 @@ export const S3Memory: React.FC<P> = ({ s }) => {
           </svg>
         </CameraRig>
       </AbsoluteFill>
-      <TimelineHeader dir="past" label="−10 MIN" at={44} />
+      <TimelineHeader dir="past" label="THE PAST" at={44} />
     </AbsoluteFill>
   );
 };
@@ -168,10 +171,10 @@ const CRACKS = (() => {
   return { rays, rings, cx, cy };
 })();
 
-/* 4 ─ "but maybe a new crack appears."   The memory freezes; on "crack" the image shatters like glass. */
+/* 4 ─ "but you can never come back."   The memory freezes; on "never" the way back shatters like glass. */
 export const S4Crack: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
-  const at = wordAt(s, "crack");
+  const at = s.highlightFrame - 2;
   const t0 = sceneById("s3_goback").duration;
   const draw = tw(f, [at - 1, at + 9], [0, 1]);
   const dim = tw(f, [0, 10], [0, 0.3]) + tw(f, [at, at + 14], [0, 0.25]);
@@ -210,14 +213,14 @@ export const S4Crack: React.FC<P> = ({ s }) => {
   );
 };
 
-/* 5 ─ "Look ten years ahead, and you'll see who stays, who leaves, and where you stand."
+/* 5 ─ "Go ahead, and you'll see who stays, who leaves — and you have to live there."
    Night city of the future through rain-streaked glass; labels land on the words. */
 export const S5Future: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const d = s.duration;
   const st = wordAt(s, "stays");
   const lv = wordAt(s, "leaves");
-  const sd = wordAt(s, "stand");
+  const sd = wordAt(s, "live");
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <CameraRig keys={[{ f: 0, s: 1.3, x: 420, y: 1200 }, { f: lv - 10, s: 1.16, x: 520, y: 1300 }, { f: d, s: 1.22, x: 640, y: 1330 }]} drift={0.7}>
@@ -225,15 +228,15 @@ export const S5Future: React.FC<P> = ({ s }) => {
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <CalloutLabel x={250} y={1260} lx={330} ly={1085} text="STAYS" at={st} size={34} />
           <CalloutLabel x={620} y={1250} lx={700} ly={1105} text="LEAVES" at={lv} size={34} out={lv + 40} />
-          <CalloutLabel x={880} y={1440} lx={760} ly={1250} text="YOU" at={sd} size={34} color={C.fg} />
+          <CalloutLabel x={880} y={1440} lx={760} ly={1250} text="YOU, FOREVER" at={sd} size={34} color={C.fg} />
         </svg>
       </CameraRig>
-      <TimelineHeader dir="future" label="+10 YEARS" at={4} out={st - 12} color={N.n6} />
+      <TimelineHeader dir="future" label="+50 YEARS" at={4} out={st - 12} color={N.n6} />
     </AbsoluteFill>
   );
 };
 
-/* 6 ─ "But what you see there is set in stone — no matter how much it hurts."
+/* 6 ─ "Wherever you land, you stay — set in stone, no matter how much it hurts."
    The future petrifies, slams in as a carved relief on "stone"; then the face, looking right, one tear. */
 export const S6Stone: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
@@ -280,7 +283,7 @@ export const S6Stone: React.FC<P> = ({ s }) => {
   );
 };
 
-/* 7 ─ "Which do you choose — fix the past, or see the future?"
+/* 7 ─ "So how far would you go — into the past, or the future?"
    Music is gone. Two trembling hands hover over the watch and the glass; the lamp flickers. */
 export const S7Hands: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();

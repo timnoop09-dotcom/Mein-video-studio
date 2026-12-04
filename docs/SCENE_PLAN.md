@@ -1,4 +1,4 @@
-# Scene plan: "Ten Minutes or Ten Years" (1080x1920, 30 fps)
+# Scene plan: "How Far Would You Go" (choose how far back / ahead — but you must stay there) (1080x1920, 30 fps)
 
 Voiceover: Kokoro `am_michael`, speed 0.95, en-us, translated from the German brief.
 Final scene times come from `src/videos/choice/timing.json` (audio-first). The values below are targets.

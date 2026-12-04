@@ -334,10 +334,10 @@ export const StoneRelief: React.FC<{ glow?: number }> = ({ glow = 0 }) => {
         <rect x={146} y={696} width={800} height={1060} rx={10} fill="none" stroke={fg(0.1)} strokeWidth={4} />
         {/* carved year */}
         <text x={540} y={900} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={190} letterSpacing={12}
-          fill={bg(0.55)} transform="translate(-5 -5)">2036</text>
+          fill={bg(0.55)} transform="translate(-5 -5)">2076</text>
         <text x={540} y={900} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={190} letterSpacing={12}
-          fill={fg(0.2)} transform="translate(5 5)">2036</text>
-        <text x={540} y={900} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={190} letterSpacing={12} fill={N.n2}>2036</text>
+          fill={fg(0.2)} transform="translate(5 5)">2076</text>
+        <text x={540} y={900} textAnchor="middle" fontFamily="Inter" fontWeight={900} fontSize={190} letterSpacing={12} fill={N.n2}>2076</text>
         {/* carved skyline and the three people */}
         <Carved d="M 170 1420 L 170 1300 L 240 1300 L 240 1240 L 300 1240 L 320 1080 L 340 1240 L 420 1240 L 420 1320 L 520 1320 L 520 1260 L 640 1260 L 660 1160 Q 700 1120 740 1160 L 760 1260 L 840 1260 L 840 1330 L 910 1330 L 910 1420 Z" depth={3} />
         <line x1={170} y1={1440} x2={910} y2={1440} stroke={bg(0.6)} strokeWidth={6} />
