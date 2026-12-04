@@ -7,7 +7,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 T = json.loads((root / "src/timing.json").read_text())
 S = {s["id"]: s for s in T["scenes"]}
 voice, sr = sf.read(root / "public/voiceover.wav", dtype="float32")
-DUR = 25.0; N = int(DUR * sr); t = np.arange(N) / sr
+DUR = max(25.0, round(T['total'] + 0.5, 1)); N = int(DUR * sr); t = np.arange(N) / sr
 rng = np.random.default_rng(7)
 
 def env(points):  # piecewise-linear envelope [(time, gain), ...]

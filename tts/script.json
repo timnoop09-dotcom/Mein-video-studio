@@ -1,15 +1,84 @@
 {
-  "voice": { "engine": "kokoro", "voice": "am_michael", "speed": 0.95, "lang": "en-us" },
-  "lead_in": 0.35,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "de",
+    "note": "German via espeak phonemes; per-scene speed varies around 0.95 for emotion"
+  },
+  "lead_in": 0.3,
   "scenes": [
-    { "id": "hook",      "text": "A train. A billionaire on the tracks.",           "display": "A train. A billionaire on the tracks.",        "accent": "billionaire", "pause_after": 0.25 },
-    { "id": "switch",    "text": "And you... at the switch.",                       "display": "And you — at the switch.",                     "accent": "you",         "pause_after": 0.5 },
-    { "id": "offer",     "text": "If he survives, he gives you ten million euros.", "display": "If he survives, he gives you €10 million.",    "accent": "€10 million", "pause_after": 0.6 },
-    { "id": "lever",     "text": "Pull the lever, and the train hits...",           "display": "Pull the lever, and the train hits…",          "accent": "lever",       "pause_after": 0.9 },
-    { "id": "friend",    "text": "your best friend at work.",                       "display": "…your best friend at work.",                   "accent": "best friend", "pause_after": 0.5 },
-    { "id": "memory",    "text": "The one who covers for you. Every single morning.","display": "The one who covers for you. Every morning.",   "accent": "covers",      "pause_after": 0.45 },
-    { "id": "choice",    "text": "Ten million. Or a life you know.",                "display": "€10 million. Or a life you know.",             "accent": "life",        "pause_after": 0.3 },
-    { "id": "countdown", "text": "Three seconds.",                                  "display": "3 seconds.",                                   "accent": "3",           "pause_after": 1.4 },
-    { "id": "question",  "text": "Do you pull the lever? Yes... or no?",            "display": "Do you pull the lever?",                       "accent": "pull",        "pause_after": 0.9 }
+    {
+      "id": "hook",
+      "text": "Ein Zug. Ein Milliardär auf den Gleisen.",
+      "display": "Ein Zug. Ein Milliardär auf den Gleisen.",
+      "accent": "Milliardär",
+      "speed": 1.04,
+      "pause_after": 0.25
+    },
+    {
+      "id": "switch",
+      "text": "Und du … an der Weiche.",
+      "display": "Und du – an der Weiche.",
+      "accent": "du",
+      "speed": 0.97,
+      "pause_after": 0.45
+    },
+    {
+      "id": "offer",
+      "text": "Überlebt er, schenkt er dir zehn Millionen Euro.",
+      "display": "Überlebt er, schenkt er dir 10 Millionen €.",
+      "accent": "10 Millionen",
+      "speed": 1.0,
+      "pause_after": 0.5
+    },
+    {
+      "id": "lever",
+      "text": "Doch legst du den Hebel um, trifft der Zug …",
+      "display": "Doch legst du den Hebel um, trifft der Zug …",
+      "accent": "Hebel",
+      "speed": 1.0,
+      "pause_after": 0.85
+    },
+    {
+      "id": "friend",
+      "text": "deinen besten Kollegen.",
+      "display": "… deinen besten Kollegen.",
+      "accent": "besten Kollegen",
+      "speed": 0.88,
+      "pause_after": 0.45
+    },
+    {
+      "id": "memory",
+      "text": "Der dich jeden Morgen deckt.",
+      "display": "Der dich jeden Morgen deckt.",
+      "accent": "deckt",
+      "speed": 0.98,
+      "pause_after": 0.35
+    },
+    {
+      "id": "choice",
+      "text": "Zehn Millionen. Oder ein Leben, das du kennst.",
+      "display": "10 Millionen. Oder ein Leben, das du kennst.",
+      "accent": "Leben",
+      "speed": 1.06,
+      "pause_after": 0.25
+    },
+    {
+      "id": "countdown",
+      "text": "Drei Sekunden!",
+      "display": "3 Sekunden.",
+      "accent": "3",
+      "speed": 1.08,
+      "pause_after": 1.35
+    },
+    {
+      "id": "question",
+      "text": "Legst du den Hebel um? Ja … oder nein?",
+      "display": "Legst du den Hebel um?",
+      "accent": "Hebel",
+      "speed": 0.93,
+      "pause_after": 0.8
+    }
   ]
 }

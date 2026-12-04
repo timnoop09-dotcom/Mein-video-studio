@@ -85,8 +85,11 @@ Dann Schwarz. Absolute Stille. Nur eine pulsierende, bernsteinfarbene „1“ in
 
 ## Umsetzung im Repo
 
-Das gerenderte Video (`out/video.mp4`) setzt dieses Konzept als 2D-Motion-Graphics-Version um (Remotion, Inter, drei Farben).
+Das gerenderte Video (`out/video.mp4`, 28,5 s) setzt dieses Konzept als 2D-Motion-Graphics-Version um (Remotion, Inter, drei Farben).
 
-- **Englischer Sprecher:** Laut CLAUDE.md wird das Voiceover mit Kokoro `am_michael` erzeugt, und diese Stimme spricht nur Englisch. Die gesprochenen Sätze stehen in `tts/script.json`.
-- **Timing:** Alle Szenen sind auf das erzeugte Voiceover geschnitten (`src/timing.json`). Der Drop-out liegt bei 20,04–21,39 s.
+- **Deutscher Sprecher:** Das Voiceover ist Kokoro `am_michael` auf Deutsch, über deutsche espeak-Phoneme. Der Laut „ü“ (ʏ) fehlt im Modell und wird auf „y“ abgebildet, „Euro“ auf „ɔɪ“. Weil das Modell auf Englisch trainiert ist, bleibt ein leichter Akzent.
+- **Mehr Gefühl:** Das Tempo wechselt je Szene zwischen 0,88 und 1,08: ruhig bei „deinen besten Kollegen“, gehetzt bei „Drei Sekunden!“.
+- **Flüssiger Klang:** Satzenden klingen weich aus statt hart abgeschnitten, dazu kommen ein leichter Raumklang und etwas Wärme.
+- **Sätze:** Die gesprochenen Sätze stehen in `tts/script.json`.
+- **Timing:** Alle Szenen sind auf das Voiceover geschnitten (`src/timing.json`). Der Drop-out liegt bei 22,5–23,9 s.
 - **Ton:** Der Sound wird prozedural in `tts/sound_design.py` erzeugt.
