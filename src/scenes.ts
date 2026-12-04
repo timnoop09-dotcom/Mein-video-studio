@@ -9,11 +9,11 @@ export type SceneDef = {
 };
 
 const camera: Record<string, {cam: Cam; chip?: string}> = {
-  hook:      {cam: {from: [1.0, 0, 0], to: [1.16, 0, 60]}, chip: '21:47 · WEICHE 7 · REGEN'},
-  switch:    {cam: {from: [1.12, 70, 0], to: [1.02, -30, 0]}, chip: 'DU'},
-  offer:     {cam: {from: [1.0, 0, 40], to: [1.12, 0, -20]}, chip: 'DAS ANGEBOT'},
+  hook:      {cam: {from: [1.0, 0, 0], to: [1.16, 0, 60]}, chip: '21:47 · JUNCTION 7 · RAIN'},
+  switch:    {cam: {from: [1.12, 70, 0], to: [1.02, -30, 0]}, chip: 'YOU'},
+  offer:     {cam: {from: [1.0, 0, 40], to: [1.12, 0, -20]}, chip: 'THE OFFER'},
   lever:     {cam: {from: [1.05, -20, 0], to: [1.18, 20, -30], shake: 4}},
-  friend:    {cam: {from: [1.18, 0, 80], to: [1.0, 0, 0]}, chip: 'GLEIS B'},
+  friend:    {cam: {from: [1.18, 0, 80], to: [1.0, 0, 0]}, chip: 'TRACK B'},
   memory:    {cam: {from: [1.0, 40, 0], to: [1.1, -40, 0]}},
   choice:    {cam: {from: [1.06, 0, 0], to: [1.0, 0, 0], shake: 2}},
   countdown: {cam: {from: [1.0, 0, 0], to: [1.25, 0, 40], shake: 14}},

@@ -34,7 +34,7 @@ export const HookScene: React.FC<P> = ({d}) => {
       <Headlight r={r} />
       <Fog y={920} />
       <Svg><Person x={540} y={1250} s={0.5} outfit="suit" rim={1} /></Svg>
-      <MapPin x={540} y={1015} label="MILLIARDÄR" at={22} scale={0.9} />
+      <MapPin x={540} y={1015} label="BILLIONAIRE" at={22} scale={0.9} />
       <Rain />
       <Vignette o={0.7} />
     </AbsoluteFill>
@@ -77,7 +77,7 @@ export const OfferScene: React.FC<P> = ({d}) => {
       <Vignette o={0.55} />
       <div style={{position: 'absolute', left: 60, right: 60, top: 1430, textAlign: 'center', opacity: box, transform: `scale(${0.9 + 0.1 * box})`,
         background: shade(0.82), border: `3px solid ${ACCENT}`, borderRadius: 18, padding: '22px 0 26px'}}>
-        <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, letterSpacing: 5, color: INK, opacity: 0.85}}>ÜBERLEBT ER, BEKOMMST DU</div>
+        <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 32, letterSpacing: 5, color: INK, opacity: 0.85}}>IF HE SURVIVES, YOU GET</div>
         <AnimatedCounter to={10000000} at={20} dur={sec(1.8)} size={112} />
       </div>
     </AbsoluteFill>
@@ -130,7 +130,7 @@ export const FriendScene: React.FC<P> = () => {
         <circle cx={540} cy={1260} r={300 * ring} fill="none" stroke={amber(0.55)} strokeWidth={3} strokeDasharray="14 12" />
         <Person x={540} y={1560} s={1.15} outfit="casual" pose="wave" lit={0.6} rim={1} />
       </Svg>
-      <CalloutLabel x={660} y={900} tx={600} ty={1140} title="BESTER KOLLEGE" sub="6 Jahre · gleiches Team" at={14} />
+      <CalloutLabel x={660} y={900} tx={600} ty={1140} title="BEST FRIEND" sub="6 years · same team" at={14} />
       <Rain n={110} />
       <Vignette o={0.65} />
     </AbsoluteFill>
@@ -140,7 +140,7 @@ export const FriendScene: React.FC<P> = () => {
 // 6 — Warm flashback: office morning, his hand on your shoulder; days tick by.
 export const MemoryScene: React.FC<P> = ({d}) => {
   const f = useCurrentFrame();
-  const days = ['MO 08:02', 'DI 07:58', 'MI 08:04', 'DO 08:01', 'FR 07:57'];
+  const days = ['MON 08:02', 'TUE 07:58', 'WED 08:04', 'THU 08:01', 'FRI 07:57'];
   const di = Math.min(days.length - 1, Math.floor((f / d) * days.length));
   const tick = interpolate(f % Math.ceil(d / days.length), [0, 5], [0.4, 1], clamp);
   return (
@@ -186,7 +186,7 @@ export const ChoiceScene: React.FC<P> = ({d, s}) => {
       <AbsoluteFill style={{clipPath: 'inset(0 0 0 540px)', filter: `brightness(${0.4 + 0.6 * k}) blur(${3 * (1 - k)}px)`}}>
         <Glow x={810} y={1350} r={420} o={0.3} />
         <Svg><Person x={810} y={2000} s={2.1} outfit="casual" lit={0.6} rim={1} phase={30} /></Svg>
-        <div style={{position: 'absolute', left: 580, right: 40, top: 740, textAlign: 'right', fontFamily: FONT, fontWeight: 900, fontSize: 62, color: INK}}>1 LEBEN</div>
+        <div style={{position: 'absolute', left: 580, right: 40, top: 740, textAlign: 'right', fontFamily: FONT, fontWeight: 900, fontSize: 62, color: INK}}>1 LIFE</div>
       </AbsoluteFill>
       <Svg><line x1={540 + jit} y1={680} x2={540 - jit} y2={1920} stroke={ACCENT} strokeWidth={5} /></Svg>
       <Rain n={90} />
@@ -245,10 +245,10 @@ export const QuestionScene: React.FC<P> = ({d, s}) => {
       <Glow x={540} y={1900} r={700} o={glow * 0.5} />
       <Svg><LeverHand angle={-18} px={540} py={2000} s={0.95} /></Svg>
       <div style={{position: 'absolute', top: 900, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 60}}>
-        {btn('JA', yes, true)}{btn('NEIN', no, false)}
+        {btn('YES', yes, true)}{btn('NO', no, false)}
       </div>
       <div style={{position: 'absolute', top: 1110, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 40, letterSpacing: 3, color: INK, opacity: no * 0.8}}>
-        SCHREIB'S IN DIE KOMMENTARE ↓
+        COMMENT YOUR ANSWER ↓
       </div>
       <AbsoluteFill style={{background: amber(flash), mixBlendMode: 'screen'}} />
       <Vignette o={0.7} />
