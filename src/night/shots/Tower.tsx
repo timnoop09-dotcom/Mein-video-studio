@@ -9,12 +9,12 @@ const W = 1080;
 const H = 1920;
 
 /** Aviation warning light: slow red pulse. */
-const beacon = (f: number, phase = 0) => {
+export const beacon = (f: number, phase = 0) => {
   const t = ((f + phase) % 45) / 45;
   return t < 0.25 ? Math.sin((t / 0.25) * Math.PI) : 0;
 };
 
-const Skyline: React.FC<{f: number}> = ({f}) => {
+export const Skyline: React.FC<{f: number}> = ({f}) => {
   const els: React.ReactNode[] = [];
   for (let i = 0; i < 18; i++) {
     const x = -40 + i * 64 + random(`sx${i}`) * 20;

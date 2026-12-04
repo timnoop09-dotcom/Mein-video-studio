@@ -8,9 +8,12 @@ import {DrillMain} from './drill/Main';
 import {NightMain} from './night/Main';
 import {N_FPS, N_TOTAL} from './night/scenes';
 import {D_FPS, D_TOTAL} from './drill/scenes';
+import {RedHourMain} from './redhour/Main';
+import {R_FPS, R_TOTAL} from './redhour/scenes';
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="RedHour" component={RedHourMain} durationInFrames={R_TOTAL} fps={R_FPS} width={1080} height={1920} />
     <Composition id="DrownedInIce" component={Main} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="NightLine" component={NightMain} durationInFrames={N_TOTAL} fps={N_FPS} width={1080} height={1920} />
     <Composition id="ColdBlock" component={DrillMain} durationInFrames={D_TOTAL} fps={D_FPS} width={1080} height={1920} />
