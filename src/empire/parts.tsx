@@ -184,10 +184,13 @@ export const Walker80: React.FC<{
   phase?: number;
   rim: string;
   rimStrength: number;
-  variant: 'boss' | 'cap' | 'afro';
+  variant: 'boss' | 'cap' | 'afro' | 'hood';
   gun?: boolean;
   gunGlint?: number;
-}> = ({f, phase = 0, rim, rimStrength, variant, gun = false, gunGlint = 0}) => {
+  tone?: 'warm' | 'cold';
+}> = ({f, phase = 0, rim, rimStrength, variant, gun = false, gunGlint = 0, tone = 'warm'}) => {
+  const body = tone === 'warm' ? '#140c07' : '#0a0c0e';
+  const bounceId = `w80-bounce-${tone}`;
   const ph = (f / 30) * Math.PI + phase;
   const s = Math.sin(ph);
   const bob = -Math.abs(Math.cos(ph)) * 12;
@@ -217,6 +220,7 @@ export const Walker80: React.FC<{
           <path d="M0 0 L250 0 L250 42 L0 42 Z M20 42 L90 42 L70 150 L10 150 Z" stroke="none" />
         </g>
       )}
+      <rect x={-98} y={-500} width={196} height={90} rx={20} stroke="none" />
       {/* torso */}
       <path d="M-138 -786 C-118 -812 -60 -826 0 -826 C60 -826 118 -812 138 -786 L126 -650 C116 -580 106 -520 98 -470 L-98 -470 C-106 -520 -116 -580 -126 -650 Z" stroke="none" />
       {/* arms */}
@@ -239,23 +243,41 @@ export const Walker80: React.FC<{
       <ellipse cx={-64} cy={-930} rx={9} ry={18} stroke="none" />
       <ellipse cx={64} cy={-930} rx={9} ry={18} stroke="none" />
       {variant === 'afro' && <ellipse cx={0} cy={-975} rx={80} ry={58} stroke="none" />}
+      {variant === 'hood' && <path d="M-80 -890 C-88 -990 -52 -1046 0 -1046 C52 -1046 88 -990 80 -890 L74 -826 L-74 -826 Z" stroke="none" />}
       {variant === 'cap' && <path d="M-66 -960 C-64 -1030 64 -1030 66 -960 L104 -952 L62 -944 Z" stroke="none" />}
     </g>
   );
   return (
     <g transform={`translate(0 ${bob})`}>
       <defs>
-        <linearGradient id="w80-bounce" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#140c07" />
-          <stop offset="1" stopColor="#4a2e18" />
+        <linearGradient id={bounceId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={body} />
+          <stop offset="1" stopColor={tone === 'warm' ? '#4a2e18' : '#2c3438'} />
         </linearGradient>
       </defs>
       {/* halation glow + rim offsets */}
       <g style={{filter: 'blur(16px)'}} opacity={rimStrength * 0.7}>{shape(rim)}</g>
       <g transform="translate(-5 -4)" opacity={rimStrength}>{shape(rim)}</g>
       <g transform="translate(5 -4)" opacity={rimStrength}>{shape(rim)}</g>
-      {shape('#140c07')}
-      <g opacity={0.35}>{shape('url(#w80-bounce)')}</g>
+      {shape(body)}
+      <g opacity={0.35}>{shape(`url(#${bounceId})`)}</g>
+      {variant === 'hood' && (
+        <g fill="none" strokeLinecap="round">
+          {/* tracksuit side stripes, drawstrings, kangaroo pocket */}
+          {legs.map((l, i) => {
+            const back = Math.max(0, -l.k);
+            const fwd = Math.max(0, l.k);
+            const footY = fwd * 20 - back * 50;
+            const kneeY = -240 - back * 30;
+            const side = i ? 1 : -1;
+            const kx = l.hip + side * 6 + side * 36;
+            return <polyline key={i} points={`${l.hip + side * 40},-462 ${kx},${kneeY} ${l.hip + side * 8 + side * 34},${footY - 60}`} stroke={rim} strokeOpacity={0.18 + rimStrength * 0.3} strokeWidth={6} />;
+          })}
+          <path d="M-18 -826 L-22 -720 M18 -826 L22 -720" stroke={rim} strokeOpacity={0.25} strokeWidth={4} />
+          <path d="M-70 -560 L-56 -620 L56 -620 L70 -560" stroke="#000" strokeOpacity={0.6} strokeWidth={5} />
+          <path d="M-60 -890 C-58 -960 58 -960 60 -890" stroke="#000" strokeOpacity={0.5} strokeWidth={8} />
+        </g>
+      )}
       {/* front details catching a little bounce light */}
       {variant === 'boss' && (
         <g>
