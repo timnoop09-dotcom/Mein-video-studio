@@ -11,10 +11,14 @@
   "scenes": [
     {
       "id": "money",
-      "text": "Ten million euros, tax‑free, in your account…",
-      "tts": "Ten million euros. Tax-free. In your account...",
-      "key": "Ten million euros",
-      "pauseAfter": 0.5
+      "text": "If you press this button, you get one million euros — tax‑free.",
+      "tts": "If you press this button... you get one million euros. Tax-free.",
+      "key": "one million euros",
+      "pauseAfter": 0.6,
+      "marks": {
+        "button": "button",
+        "taxfree": "Tax-free"
+      }
     },
     {
       "id": "stranger",
@@ -81,10 +85,13 @@
     },
     {
       "id": "onemillion",
-      "text": "When you press this button, you only get one million.",
-      "tts": "When you press this button... you only get one million.",
-      "key": "one million",
-      "pauseAfter": 0.8
+      "text": "Every time you press it, you get another million.",
+      "tts": "Every time you press it... you get another million.",
+      "key": "another million",
+      "pauseAfter": 0.8,
+      "marks": {
+        "press": "press"
+      }
     },
     {
       "id": "howmany",

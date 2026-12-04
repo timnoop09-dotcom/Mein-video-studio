@@ -52,6 +52,25 @@ def phrase_onsets(x, sr, thr=0.012, min_gap=0.12):
     return res
 
 
+def phrase_spans(x, sr, thr=0.012, min_gap=0.12):
+    """(start, end) of each spoken phrase in a chunk, split at pauses."""
+    win = int(0.01 * sr)
+    env = np.array([np.abs(x[i:i + win]).max() for i in range(0, len(x) - win, win)]) > thr
+    spans, start, quiet = [], None, 0
+    for i, l in enumerate(env):
+        if l:
+            if start is None:
+                start = i
+            elif quiet * 0.01 >= min_gap:
+                spans.append((start * 0.01, (i - quiet) * 0.01)); start = i
+            quiet = 0
+        else:
+            quiet += 1
+    if start is not None:
+        spans.append((start * 0.01, (len(env) - quiet) * 0.01))
+    return spans
+
+
 def speech_len(text, sr_hint=None):
     x, sr = say(text)
     return len(trim(x, sr)) / sr
@@ -64,17 +83,43 @@ for sc in script["scenes"]:
     x, sr = say(sc["tts"])
     x = trim(x, sr)
     dur = len(x) / sr
-    # key-word onset: length of the spoken text before the key word
-    m = re.search(re.escape(sc["key"]), sc["tts"], re.IGNORECASE)
-    prefix = sc["tts"][: m.start()].strip(" .,…-—") if m else ""
-    onset = 0.0 if not prefix else min(dur * 0.9, speech_len(prefix) - 0.02)
-    if prefix:
-        # snap to a phrase boundary when the key word follows a pause
-        near = [o for o in phrase_onsets(x, sr) if abs(o - onset) < 0.4]
-        if near:
-            onset = min(near, key=lambda o: abs(o - onset))
-    timing.append({"id": sc["id"], "start": round(t, 3), "speechEnd": round(t + dur, 3),
-                   "keyAt": round(t + max(0.0, onset), 3)})
+    spans = phrase_spans(x, sr)
+    phrases = [ph for ph in re.split(r"(?:\.\.\.|[.,…—;:?!])+", sc["tts"])]
+    offs, pos = [], 0
+    for ph in phrases:  # character offset of each text phrase
+        i = sc["tts"].find(ph, pos); offs.append(i); pos = i + len(ph)
+    pairs = [(o, ph) for o, ph in zip(offs, phrases) if ph.strip()]
+
+    def word_onset(word):
+        """Onset of a word: its phrase's audio span (found via pauses), then letter-proportional inside it."""
+        m = re.search(re.escape(word), sc["tts"], re.IGNORECASE)
+        if not m:
+            return 0.0
+        if len(pairs) == len(spans):
+            for (o, ph), (a, b) in zip(pairs, spans):
+                if o <= m.start() < o + len(ph):
+                    letters = lambda t: len(re.sub(r"[^A-Za-z]", "", t))
+                    before = letters(sc["tts"][o:m.start()])
+                    frac = before / max(1, letters(ph))
+                    return a + frac * (b - a)
+        # fallback: duration of the spoken text before the word, snapped to a pause it follows
+        raw = sc["tts"][: m.start()].rstrip()
+        prefix = raw.strip(" .,…-—")
+        if not prefix:
+            return 0.0
+        onset = min(dur * 0.9, speech_len(prefix) - 0.02)
+        if raw.endswith((".", ",", "…", "—")):
+            near = [a for a, _ in spans if abs(a - onset) < 0.4]
+            if near:
+                onset = min(near, key=lambda o: abs(o - onset))
+        print(f"  [{sc['id']}] '{word}': fallback timing ({len(pairs)} phrases / {len(spans)} pauses)")
+        return max(0.0, onset)
+
+    entry = {"id": sc["id"], "start": round(t, 3), "speechEnd": round(t + dur, 3),
+             "keyAt": round(t + word_onset(sc["key"]), 3)}
+    if sc.get("marks"):
+        entry["marks"] = {k: round(t + word_onset(w), 3) for k, w in sc["marks"].items()}
+    timing.append(entry)
     out.append(x)
     t += dur
     gap = sc["pauseAfter"]

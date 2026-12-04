@@ -23,6 +23,14 @@ const sec = (s: number) => Math.round(s * FPS);
 export const TOTAL = sec(timing.total);
 export const OVERLAP = 8;
 
+type T = {id: string; start: number; keyAt: number; marks?: Record<string, number>};
+/** Frame of a word mark, relative to its scene's start frame. */
+const mark = (id: string, name: string) => {
+  const t = (timing.scenes as T[]).find((s) => s.id === id)!;
+  const from = id === 'money' ? 0 : sec(t.start);
+  return sec(t.marks?.[name] ?? t.keyAt) - from;
+};
+
 type Plan = Omit<SceneDef, 'id' | 'text' | 'key' | 'from' | 'dur' | 'keyF' | 'cam' | 'beats'> & {
   cam: (d: number, k: number) => CamKey[];
   beats?: (d: number, k: number) => Record<string, number>;
@@ -32,7 +40,7 @@ type Plan = Omit<SceneDef, 'id' | 'text' | 'key' | 'from' | 'dur' | 'keyF' | 'ca
 const PLAN: Record<SceneId, Plan> = {
   // Slow glide across the wood grain toward the button; phone lights up with the transfer.
   money: {cut: true, place: 'YOUR ROOM', cam: (d) => [{f: 0, s: 1.75, x: 330, y: -330}, {f: d, s: 1.22, x: 20, y: -150}],
-    beats: () => ({notif: sec(0.6), taxfree: sec(1.78), account: sec(2.6)})},
+    beats: (d, k) => ({notif: k - 3, taxfree: mark('money', 'taxfree'), button: mark('money', 'button')})},
   // Hard cut: rainy far-away street, a hooded stranger is singled out of the crowd.
   stranger: {cut: true, place: 'SOMEWHERE FAR AWAY', cam: (d, k) => [{f: 0, s: 1.0, x: 0, y: 0}, {f: k, s: 1.08, x: 0, y: -30}, {f: d, s: 1.2, x: -20, y: -90}]},
   // Close on the hooded face in shadow: nothing about him is known.
@@ -56,7 +64,7 @@ const PLAN: Record<SceneId, Plan> = {
     beats: () => ({leave: sec(1.47)})},
   // Twist: the finger finally presses. One press pays only one million.
   onemillion: {cut: true, place: 'YOUR ROOM', cam: (d, k) => [{f: 0, s: 1.1, y: -120}, {f: 18, s: 1.24, y: -170}, {f: k, s: 1.1, y: -90}, {f: d, s: 1.06, y: -80}],
-    beats: () => ({press: sec(0.42)})},
+    beats: () => ({press: mark('onemillion', 'press') + 3})},
   // Open end: a line of strangers waits behind the button. How many presses?
   howmany: {cut: false, place: 'YOUR ROOM', cam: (d) => [{f: 0, s: 1.0, y: 0}, {f: d, s: 1.18, y: 40}]},
 };

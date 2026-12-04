@@ -14,7 +14,7 @@ import {Stage} from './Stage';
 
 type P = {sc: SceneDef};
 
-/** 1 — Ten million euros, tax-free, in your account… */
+/** 1 — If you press this button, you get one million euros — tax-free. */
 export const MoneyScene: React.FC<P> = ({sc}) => {
   const f = useCurrentFrame();
   const b = sc.beats;
@@ -23,8 +23,8 @@ export const MoneyScene: React.FC<P> = ({sc}) => {
       <Wall p="money" />
       <Lamp p="money" />
       <Desk p="money" />
-      <Phone p="money" x={150} y={1290} s={0.92} rot={-8} notifAt={b.notif} countStart={b.notif + 4} countEnd={b.taxfree} flash={0.4 * prog(f, b.account, b.account + 10)} />
-      <Button p="money" x={680} y={1470} s={0.95} glow={0.15 + 0.1 * Math.sin(f / 8)} />
+      <Phone p="money" x={150} y={1290} s={0.92} rot={-8} notifAt={b.notif} countStart={b.notif + 2} countEnd={b.taxfree} flash={0.4 * prog(f, b.taxfree, b.taxfree + 10)} />
+      <Button p="money" x={680} y={1470} s={0.95} glow={0.15 + 0.1 * Math.sin(f / 8) + 0.45 * prog(f, b.button, b.button + 8) * (1 - prog(f, b.button + 14, b.button + 30))} />
       <CalloutLabel x={318} y={1590} lx={520} ly={1650} text="TAX-FREE" sub="NO QUESTIONS ASKED" at={b.taxfree} accent size={30} />
     </Stage>
   );
@@ -135,7 +135,7 @@ export const ChoiceScene: React.FC<P> = ({sc}) => {
   );
 };
 
-/** 11 — When you press this button, you only get one million. */
+/** 11 — Every time you press it, you get another million. */
 export const OneMillionScene: React.FC<P> = ({sc}) => {
   const f = useCurrentFrame();
   const pr = sc.beats.press;

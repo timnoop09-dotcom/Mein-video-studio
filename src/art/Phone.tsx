@@ -13,7 +13,7 @@ type Props = {
 };
 
 /** Smartphone (top view) with a bank notification. Local size 300 x 610. */
-export const Phone: React.FC<Props> = ({p, x, y, s = 1, rot = -7, notifAt, countFrom = 0, countTo = 10000000, countStart, countEnd, flash = 0, time = '23:47'}) => {
+export const Phone: React.FC<Props> = ({p, x, y, s = 1, rot = -7, notifAt, countFrom = 0, countTo = 1000000, countStart, countEnd, flash = 0, time = '23:47'}) => {
   const f = useCurrentFrame();
   const n = prog(f, notifAt, notifAt + 12, easeOut);
   const cs = countStart ?? notifAt + 4;

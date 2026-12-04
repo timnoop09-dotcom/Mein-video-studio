@@ -1,89 +1,96 @@
 {
-  "total": 36.875,
+  "total": 37.773,
   "scenes": [
     {
       "id": "money",
       "start": 0.45,
-      "speechEnd": 3.447,
-      "keyAt": 0.45,
-      "end": 3.947
+      "speechEnd": 4.482,
+      "keyAt": 2.283,
+      "marks": {
+        "button": 1.49,
+        "taxfree": 3.78
+      },
+      "end": 5.082
     },
     {
       "id": "stranger",
-      "start": 3.947,
-      "speechEnd": 6.079,
-      "keyAt": 4.827,
-      "end": 6.729
+      "start": 5.082,
+      "speechEnd": 7.213,
+      "keyAt": 6.055,
+      "end": 7.863
     },
     {
       "id": "unknown",
-      "start": 6.729,
-      "speechEnd": 7.759,
-      "keyAt": 7.403,
-      "end": 8.109
+      "start": 7.863,
+      "speechEnd": 8.893,
+      "keyAt": 8.383,
+      "end": 9.243
     },
     {
       "id": "never",
-      "start": 8.109,
-      "speechEnd": 9.413,
-      "keyAt": 8.792,
-      "end": 9.763
+      "start": 9.243,
+      "speechEnd": 10.547,
+      "keyAt": 9.736,
+      "end": 10.897
     },
     {
       "id": "noone",
-      "start": 9.763,
-      "speechEnd": 11.8,
-      "keyAt": 10.23,
-      "end": 12.5
+      "start": 10.897,
+      "speechEnd": 12.934,
+      "keyAt": 11.203,
+      "end": 13.634
     },
     {
       "id": "screen",
-      "start": 12.5,
-      "speechEnd": 14.383,
-      "keyAt": 13.587,
-      "end": 14.683
+      "start": 13.634,
+      "speechEnd": 15.517,
+      "keyAt": 14.721,
+      "end": 15.817
     },
     {
       "id": "finger",
-      "start": 14.683,
-      "speechEnd": 16.815,
-      "keyAt": 16.465,
-      "end": 17.165
+      "start": 15.817,
+      "speechEnd": 17.949,
+      "keyAt": 17.497,
+      "end": 18.299
     },
     {
       "id": "press",
-      "start": 17.165,
-      "speechEnd": 20.57,
-      "keyAt": 20.008,
-      "end": 21.07
+      "start": 18.299,
+      "speechEnd": 21.704,
+      "keyAt": 21.192,
+      "end": 22.204
     },
     {
       "id": "ends",
-      "start": 21.07,
-      "speechEnd": 25.189,
-      "keyAt": 23.9,
-      "end": 25.939
+      "start": 22.204,
+      "speechEnd": 26.323,
+      "keyAt": 25.034,
+      "end": 27.073
     },
     {
       "id": "choice",
-      "start": 25.939,
-      "speechEnd": 28.619,
-      "keyAt": 26.626,
-      "end": 29.419
+      "start": 27.073,
+      "speechEnd": 29.753,
+      "keyAt": 27.395,
+      "end": 30.553
     },
     {
       "id": "onemillion",
-      "start": 29.419,
-      "speechEnd": 32.371,
-      "keyAt": 31.529,
-      "end": 33.171
+      "start": 30.553,
+      "speechEnd": 33.269,
+      "keyAt": 32.477,
+      "marks": {
+        "press": 31.332
+      },
+      "end": 34.069
     },
     {
       "id": "howmany",
-      "start": 33.171,
-      "speechEnd": 35.275,
-      "keyAt": 33.735,
-      "end": 36.875
+      "start": 34.069,
+      "speechEnd": 36.173,
+      "keyAt": 34.633,
+      "end": 37.773
     }
   ]
 }
