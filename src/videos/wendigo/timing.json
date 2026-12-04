@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "totalFrames": 2185,
+  "totalFrames": 2191,
   "scenes": [
     {
       "id": "s01_escaped",
@@ -49,17 +49,40 @@
       ]
     },
     {
-      "id": "s02_lock",
+      "id": "s02_fried",
       "visual": "wd_lab",
       "start": 88,
-      "duration": 72,
-      "highlightFrame": 0,
-      "chunks": []
+      "duration": 78,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "You are fried.",
+          "start": 0.78,
+          "end": 1.766,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.78,
+              "end": 1.066
+            },
+            {
+              "w": "are",
+              "start": 1.066,
+              "end": 1.353
+            },
+            {
+              "w": "fried.",
+              "start": 1.353,
+              "end": 1.766
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "s03_title",
       "visual": "wd_title",
-      "start": 160,
+      "start": 166,
       "duration": 59,
       "highlightFrame": 12,
       "chunks": [
@@ -80,7 +103,7 @@
     {
       "id": "s04_cabin",
       "visual": "wd_aerial",
-      "start": 219,
+      "start": 225,
       "duration": 104,
       "highlightFrame": 81,
       "chunks": [
@@ -131,7 +154,7 @@
     {
       "id": "s05_trip",
       "visual": "wd_front",
-      "start": 323,
+      "start": 329,
       "duration": 93,
       "highlightFrame": 69,
       "chunks": [
@@ -192,7 +215,7 @@
     {
       "id": "s06_rule",
       "visual": "wd_rule",
-      "start": 416,
+      "start": 422,
       "duration": 88,
       "highlightFrame": 64,
       "chunks": [
@@ -253,7 +276,7 @@
     {
       "id": "s07_answer",
       "visual": "wd_trees",
-      "start": 504,
+      "start": 510,
       "duration": 124,
       "highlightFrame": 94,
       "chunks": [
@@ -319,7 +342,7 @@
     {
       "id": "s08_laugh",
       "visual": "wd_laugh",
-      "start": 628,
+      "start": 634,
       "duration": 41,
       "highlightFrame": 16,
       "chunks": [
@@ -345,7 +368,7 @@
     {
       "id": "s09_doesnt",
       "visual": "wd_doesnt",
-      "start": 669,
+      "start": 675,
       "duration": 55,
       "highlightFrame": 15,
       "chunks": [
@@ -371,7 +394,7 @@
     {
       "id": "s10_lives",
       "visual": "wd_reveal",
-      "start": 724,
+      "start": 730,
       "duration": 194,
       "highlightFrame": 114,
       "chunks": [
@@ -452,7 +475,7 @@
     {
       "id": "s11_copies",
       "visual": "wd_copies",
-      "start": 918,
+      "start": 924,
       "duration": 65,
       "highlightFrame": 31,
       "chunks": [
@@ -483,7 +506,7 @@
     {
       "id": "s12_knows",
       "visual": "wd_knows",
-      "start": 983,
+      "start": 989,
       "duration": 114,
       "highlightFrame": 38,
       "chunks": [
@@ -544,7 +567,7 @@
     {
       "id": "s13_wood",
       "visual": "wd_wood",
-      "start": 1097,
+      "start": 1103,
       "duration": 104,
       "highlightFrame": 75,
       "chunks": [
@@ -605,7 +628,7 @@
     {
       "id": "s14_back",
       "visual": "wd_back",
-      "start": 1201,
+      "start": 1207,
       "duration": 66,
       "highlightFrame": 32,
       "chunks": [
@@ -641,7 +664,7 @@
     {
       "id": "s15_hour",
       "visual": "wd_hour",
-      "start": 1267,
+      "start": 1273,
       "duration": 63,
       "highlightFrame": 12,
       "chunks": [
@@ -672,7 +695,7 @@
     {
       "id": "s16_name",
       "visual": "wd_name",
-      "start": 1330,
+      "start": 1336,
       "duration": 91,
       "highlightFrame": 65,
       "chunks": [
@@ -728,7 +751,7 @@
     {
       "id": "s17_voice",
       "visual": "wd_voice",
-      "start": 1421,
+      "start": 1427,
       "duration": 71,
       "highlightFrame": 38,
       "chunks": [
@@ -764,7 +787,7 @@
     {
       "id": "s18_silent",
       "visual": "wd_silent",
-      "start": 1492,
+      "start": 1498,
       "duration": 61,
       "highlightFrame": 24,
       "chunks": [
@@ -795,7 +818,7 @@
     {
       "id": "s19_burst",
       "visual": "wd_burst",
-      "start": 1553,
+      "start": 1559,
       "duration": 62,
       "highlightFrame": 23,
       "chunks": [
@@ -831,7 +854,7 @@
     {
       "id": "s20_stumbles",
       "visual": "wd_stumbles",
-      "start": 1615,
+      "start": 1621,
       "duration": 99,
       "highlightFrame": 74,
       "chunks": [
@@ -882,7 +905,7 @@
     {
       "id": "s21_why",
       "visual": "wd_why",
-      "start": 1714,
+      "start": 1720,
       "duration": 92,
       "highlightFrame": 53,
       "chunks": [
@@ -938,7 +961,7 @@
     {
       "id": "s22_hug",
       "visual": "wd_hug",
-      "start": 1806,
+      "start": 1812,
       "duration": 65,
       "highlightFrame": 29,
       "chunks": [
@@ -974,7 +997,7 @@
     {
       "id": "s23_again",
       "visual": "wd_again",
-      "start": 1871,
+      "start": 1877,
       "duration": 93,
       "highlightFrame": 62,
       "chunks": [
@@ -1030,7 +1053,7 @@
     {
       "id": "s24_dadvoice",
       "visual": "wd_dadvoice",
-      "start": 1964,
+      "start": 1970,
       "duration": 60,
       "highlightFrame": 33,
       "chunks": [
@@ -1061,7 +1084,7 @@
     {
       "id": "s25_calling",
       "visual": "wd_calling",
-      "start": 2024,
+      "start": 2030,
       "duration": 61,
       "highlightFrame": 29,
       "chunks": [
@@ -1092,7 +1115,7 @@
     {
       "id": "s26_who",
       "visual": "wd_end",
-      "start": 2085,
+      "start": 2091,
       "duration": 100,
       "highlightFrame": 10,
       "chunks": [

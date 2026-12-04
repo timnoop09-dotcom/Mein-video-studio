@@ -19,6 +19,7 @@
  "tagline": "DON'T ANSWER",
  "redWords": [
   "escaped",
+  "fried",
   "wendigo",
   "snow",
   "rule",
@@ -169,12 +170,19 @@
    "leadIn": 0.35
   },
   {
-   "id": "s02_lock",
+   "id": "s02_fried",
    "visual": "wd_lab",
-   "text": "",
-   "highlight": "",
-   "plan": "Reel brakes and locks on WENDIGO, capsule flares blue-white; no narration",
-   "chunks": [],
+   "text": "You are fried.",
+   "highlight": "fried",
+   "plan": "Reel brakes and locks on WENDIGO on the word 'fried', capsule flares blue-white",
+   "chunks": [
+    {
+     "t": "You are fried.",
+     "speed": 0.95,
+     "pause": 0.85,
+     "emo": "intense:0.4"
+    }
+   ],
    "sfx": [
     {
      "type": "lock",
@@ -185,9 +193,7 @@
      "at": 1.27
     }
    ],
-   "leadIn": 0.05,
-   "hold": 2.35,
-   "noCaption": true
+   "leadIn": 0.78
   },
   {
    "id": "s03_title",
