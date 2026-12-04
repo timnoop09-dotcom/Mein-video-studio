@@ -1,0 +1,478 @@
+{
+ "fps": 30,
+ "totalFrames": 908,
+ "scenes": [
+  {
+   "id": "s1_back",
+   "visual": "table",
+   "text": "Ten minutes back, to erase one huge mistake \u2014",
+   "highlight": "mistake",
+   "start": 0,
+   "duration": 119,
+   "highlightFrame": 91,
+   "words": [
+    {
+     "w": "Ten",
+     "f": 10,
+     "end": 17
+    },
+    {
+     "w": "minutes",
+     "f": 17,
+     "end": 36
+    },
+    {
+     "w": "back,",
+     "f": 36,
+     "end": 43
+    },
+    {
+     "w": "to",
+     "f": 47,
+     "end": 53
+    },
+    {
+     "w": "erase",
+     "f": 53,
+     "end": 68
+    },
+    {
+     "w": "one",
+     "f": 68,
+     "end": 80
+    },
+    {
+     "w": "huge",
+     "f": 80,
+     "end": 89
+    },
+    {
+     "w": "mistake",
+     "f": 89,
+     "end": 104
+    }
+   ]
+  },
+  {
+   "id": "s2_forward",
+   "visual": "mirror",
+   "text": "or ten years into the future, unable to change a thing.",
+   "highlight": "future",
+   "start": 119,
+   "duration": 119,
+   "highlightFrame": 43,
+   "words": [
+    {
+     "w": "or",
+     "f": 2,
+     "end": 8
+    },
+    {
+     "w": "ten",
+     "f": 8,
+     "end": 14
+    },
+    {
+     "w": "years",
+     "f": 14,
+     "end": 22
+    },
+    {
+     "w": "into",
+     "f": 22,
+     "end": 34
+    },
+    {
+     "w": "the",
+     "f": 34,
+     "end": 41
+    },
+    {
+     "w": "future,",
+     "f": 41,
+     "end": 54
+    },
+    {
+     "w": "unable",
+     "f": 58,
+     "end": 73
+    },
+    {
+     "w": "to",
+     "f": 73,
+     "end": 81
+    },
+    {
+     "w": "change",
+     "f": 81,
+     "end": 90
+    },
+    {
+     "w": "a",
+     "f": 90,
+     "end": 97
+    },
+    {
+     "w": "thing.",
+     "f": 97,
+     "end": 106
+    }
+   ]
+  },
+  {
+   "id": "s3_goback",
+   "visual": "memory",
+   "text": "Go back, and you can fix the one moment that cost you everything \u2014",
+   "highlight": "everything",
+   "start": 238,
+   "duration": 125,
+   "highlightFrame": 98,
+   "words": [
+    {
+     "w": "Go",
+     "f": 2,
+     "end": 13
+    },
+    {
+     "w": "back,",
+     "f": 13,
+     "end": 26
+    },
+    {
+     "w": "and",
+     "f": 29,
+     "end": 35
+    },
+    {
+     "w": "you",
+     "f": 35,
+     "end": 40
+    },
+    {
+     "w": "can",
+     "f": 40,
+     "end": 46
+    },
+    {
+     "w": "fix",
+     "f": 46,
+     "end": 52
+    },
+    {
+     "w": "the",
+     "f": 52,
+     "end": 57
+    },
+    {
+     "w": "one",
+     "f": 57,
+     "end": 67
+    },
+    {
+     "w": "moment",
+     "f": 67,
+     "end": 78
+    },
+    {
+     "w": "that",
+     "f": 78,
+     "end": 85
+    },
+    {
+     "w": "cost",
+     "f": 85,
+     "end": 91
+    },
+    {
+     "w": "you",
+     "f": 91,
+     "end": 96
+    },
+    {
+     "w": "everything",
+     "f": 96,
+     "end": 118
+    }
+   ]
+  },
+  {
+   "id": "s4_crack",
+   "visual": "crack",
+   "text": "but maybe a new crack appears.",
+   "highlight": "crack",
+   "start": 363,
+   "duration": 77,
+   "highlightFrame": 34,
+   "words": [
+    {
+     "w": "but",
+     "f": 2,
+     "end": 9
+    },
+    {
+     "w": "maybe",
+     "f": 9,
+     "end": 18
+    },
+    {
+     "w": "a",
+     "f": 18,
+     "end": 24
+    },
+    {
+     "w": "new",
+     "f": 24,
+     "end": 32
+    },
+    {
+     "w": "crack",
+     "f": 32,
+     "end": 41
+    },
+    {
+     "w": "appears.",
+     "f": 41,
+     "end": 56
+    }
+   ]
+  },
+  {
+   "id": "s5_ahead",
+   "visual": "future",
+   "text": "Look ten years ahead, and you'll see who stays, who leaves, and where you stand.",
+   "highlight": "leaves",
+   "start": 440,
+   "duration": 157,
+   "highlightFrame": 99,
+   "words": [
+    {
+     "w": "Look",
+     "f": 2,
+     "end": 10
+    },
+    {
+     "w": "ten",
+     "f": 10,
+     "end": 18
+    },
+    {
+     "w": "years",
+     "f": 18,
+     "end": 28
+    },
+    {
+     "w": "ahead,",
+     "f": 28,
+     "end": 43
+    },
+    {
+     "w": "and",
+     "f": 46,
+     "end": 52
+    },
+    {
+     "w": "you'll",
+     "f": 52,
+     "end": 61
+    },
+    {
+     "w": "see",
+     "f": 61,
+     "end": 68
+    },
+    {
+     "w": "who",
+     "f": 68,
+     "end": 74
+    },
+    {
+     "w": "stays,",
+     "f": 74,
+     "end": 82
+    },
+    {
+     "w": "who",
+     "f": 90,
+     "end": 97
+    },
+    {
+     "w": "leaves,",
+     "f": 97,
+     "end": 111
+    },
+    {
+     "w": "and",
+     "f": 112,
+     "end": 119
+    },
+    {
+     "w": "where",
+     "f": 119,
+     "end": 127
+    },
+    {
+     "w": "you",
+     "f": 127,
+     "end": 134
+    },
+    {
+     "w": "stand.",
+     "f": 134,
+     "end": 142
+    }
+   ]
+  },
+  {
+   "id": "s6_stone",
+   "visual": "stone",
+   "text": "But what you see there is set in stone \u2014 no matter how much it hurts.",
+   "highlight": "stone",
+   "start": 597,
+   "duration": 144,
+   "highlightFrame": 55,
+   "words": [
+    {
+     "w": "But",
+     "f": 2,
+     "end": 8
+    },
+    {
+     "w": "what",
+     "f": 8,
+     "end": 15
+    },
+    {
+     "w": "you",
+     "f": 15,
+     "end": 21
+    },
+    {
+     "w": "see",
+     "f": 21,
+     "end": 27
+    },
+    {
+     "w": "there",
+     "f": 27,
+     "end": 35
+    },
+    {
+     "w": "is",
+     "f": 35,
+     "end": 40
+    },
+    {
+     "w": "set",
+     "f": 40,
+     "end": 47
+    },
+    {
+     "w": "in",
+     "f": 47,
+     "end": 53
+    },
+    {
+     "w": "stone",
+     "f": 53,
+     "end": 60
+    },
+    {
+     "w": "no",
+     "f": 67,
+     "end": 75
+    },
+    {
+     "w": "matter",
+     "f": 75,
+     "end": 90
+    },
+    {
+     "w": "how",
+     "f": 90,
+     "end": 98
+    },
+    {
+     "w": "much",
+     "f": 98,
+     "end": 106
+    },
+    {
+     "w": "it",
+     "f": 106,
+     "end": 113
+    },
+    {
+     "w": "hurts.",
+     "f": 113,
+     "end": 123
+    }
+   ]
+  },
+  {
+   "id": "s7_choose",
+   "visual": "hands",
+   "text": "Which do you choose \u2014 fix the past, or see the future?",
+   "highlight": "choose",
+   "start": 741,
+   "duration": 167,
+   "highlightFrame": 29,
+   "words": [
+    {
+     "w": "Which",
+     "f": 2,
+     "end": 11
+    },
+    {
+     "w": "do",
+     "f": 11,
+     "end": 19
+    },
+    {
+     "w": "you",
+     "f": 19,
+     "end": 27
+    },
+    {
+     "w": "choose",
+     "f": 27,
+     "end": 38
+    },
+    {
+     "w": "fix",
+     "f": 47,
+     "end": 55
+    },
+    {
+     "w": "the",
+     "f": 55,
+     "end": 63
+    },
+    {
+     "w": "past,",
+     "f": 63,
+     "end": 71
+    },
+    {
+     "w": "or",
+     "f": 73,
+     "end": 79
+    },
+    {
+     "w": "see",
+     "f": 79,
+     "end": 86
+    },
+    {
+     "w": "the",
+     "f": 86,
+     "end": 93
+    },
+    {
+     "w": "future?",
+     "f": 93,
+     "end": 107
+    }
+   ]
+  }
+ ]
+}

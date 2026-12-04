@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+tts/models/
+tts/cache/
+out/stills/
+public/audio/*/sfx.wav
+public/audio/*/voice.wav

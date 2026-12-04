@@ -1,0 +1,31 @@
+{
+  "title": "Ten Minutes or Ten Years",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": { "engine": "kokoro", "name": "am_michael", "fixedSpeed": 0.95, "lang": "en-us" },
+  "tailHold": 1.8,
+  "scenes": [
+    { "id": "s1_back", "visual": "table", "highlight": "mistake", "leadIn": 0.35,
+      "text": "Ten minutes back, to erase one huge mistake —",
+      "chunks": [ { "t": "Ten minutes back,", "pause": 0.12 }, { "t": "to erase one huge mistake.", "pause": 0.5 } ] },
+    { "id": "s2_forward", "visual": "mirror", "highlight": "future", "leadIn": 0.05,
+      "text": "or ten years into the future, unable to change a thing.",
+      "chunks": [ { "t": "Or ten years into the future,", "pause": 0.12 }, { "t": "unable to change a thing.", "pause": 0.45 } ] },
+    { "id": "s3_goback", "visual": "memory", "highlight": "everything", "leadIn": 0.05,
+      "text": "Go back, and you can fix the one moment that cost you everything —",
+      "chunks": [ { "t": "Go back,", "pause": 0.1 }, { "t": "and you can fix the one moment that cost you everything.", "pause": 0.25 } ] },
+    { "id": "s4_crack", "visual": "crack", "highlight": "crack", "leadIn": 0.05,
+      "text": "but maybe a new crack appears.",
+      "chunks": [ { "t": "But maybe a new crack appears.", "pause": 0.7 } ] },
+    { "id": "s5_ahead", "visual": "future", "highlight": "leaves", "leadIn": 0.05,
+      "text": "Look ten years ahead, and you'll see who stays, who leaves, and where you stand.",
+      "chunks": [ { "t": "Look ten years ahead,", "pause": 0.1 }, { "t": "and you'll see who stays, who leaves, and where you stand.", "pause": 0.5 } ] },
+    { "id": "s6_stone", "visual": "stone", "highlight": "stone", "leadIn": 0.05,
+      "text": "But what you see there is set in stone — no matter how much it hurts.",
+      "chunks": [ { "t": "But what you see there is set in stone.", "pause": 0.25 }, { "t": "No matter how much it hurts.", "pause": 0.7 } ] },
+    { "id": "s7_choose", "visual": "hands", "highlight": "choose", "leadIn": 0.05,
+      "text": "Which do you choose — fix the past, or see the future?",
+      "chunks": [ { "t": "Which do you choose?", "pause": 0.3 }, { "t": "Fix the past, or see the future?", "pause": 0.2 } ] }
+  ]
+}
