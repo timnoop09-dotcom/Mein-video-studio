@@ -59,7 +59,8 @@ hb *= 0.16
 
 # low hits on hard cuts / key moments
 hits = np.zeros(n)
-for when, g in ((S["stranger"]["keyAt"], 0.22), (S["ends"]["keyAt"], 0.26), (S["choice"]["keyAt"], 0.16)):
+for when, g in ((S["stranger"]["keyAt"], 0.22), (S["ends"]["keyAt"], 0.26), (S["choice"]["keyAt"], 0.16),
+                 (S["onemillion"]["start"] + 0.42, 0.3), (S["howmany"]["keyAt"], 0.14)):
     e = env_at(when, 2.5, 0.01, 0.6)
     hits += g * e * np.sin(2 * np.pi * (38 + 25 * np.exp(-(t - when).clip(0) * 6)) * t)
 

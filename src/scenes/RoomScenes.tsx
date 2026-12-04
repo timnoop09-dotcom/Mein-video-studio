@@ -8,7 +8,8 @@ import {Desk, Lamp, Wall} from '../art/Room';
 import {CalloutLabel} from '../components/CalloutLabel';
 import {easeInOut, easeOut, flicker, noise1, prog} from '../anim';
 import {SceneDef} from '../scenes';
-import {FONT, INK, acc, ink} from '../theme';
+import {ACCENT, FONT, INK, acc, ink} from '../theme';
+import {Walker} from '../art/Walker';
 import {Stage} from './Stage';
 
 type P = {sc: SceneDef};
@@ -120,7 +121,7 @@ export const ChoiceScene: React.FC<P> = ({sc}) => {
   const k = sc.keyF;
   const lift = prog(f, sc.beats.leave, sc.beats.leave + 40, easeInOut);
   const glow = 0.25 + 0.55 * prog(f, k - 2, k + 8) * (1 - 0.4 * lift) + 0.1 * Math.sin(f / 9);
-  const endDim = prog(f, sc.dur - 40, sc.dur - 6, easeInOut);
+  const endDim = 0;
   return (
     <Stage p="choice" cam={sc.cam} origin="50% 70%">
       <Wall p="choice" />
@@ -130,6 +131,64 @@ export const ChoiceScene: React.FC<P> = ({sc}) => {
       <Button p="choice" x={600} y={1500} s={1.0} glow={glow} />
       <Hand p="choice" x={612} y={1310 - 70 * lift + Math.sin(f / 14) * 5} s={0.82} rot={-6} />
       <rect width={1080} height={1920} fill="#000" opacity={0.55 * endDim} />
+    </Stage>
+  );
+};
+
+/** 11 — When you press this button, you only get one million. */
+export const OneMillionScene: React.FC<P> = ({sc}) => {
+  const f = useCurrentFrame();
+  const pr = sc.beats.press;
+  const down = prog(f, pr - 4, pr + 2, easeOut) * (1 - prog(f, pr + 12, pr + 22, easeInOut));
+  const flashP = prog(f, pr, pr + 3) * (1 - prog(f, pr + 3, pr + 14));
+  return (
+    <Stage
+      p="om"
+      cam={sc.cam}
+      shake={(fr) => 14 * prog(fr, pr, pr + 2) * (1 - prog(fr, pr + 2, pr + 14))}
+      after={<AbsoluteFill style={{background: acc(0.28 * flashP)}} />}
+    >
+      <Wall p="om" />
+      <Desk p="om" />
+      <ellipse cx={800} cy={980} rx={420} ry={360} fill="url(#om-warm)" opacity={0.45} />
+      <Phone p="om" x={110} y={1250} s={0.82} rot={-12} notifAt={pr + 6} countTo={1000000} countStart={pr + 8} countEnd={sc.keyF + 6}
+        flash={0.6 * prog(f, sc.keyF, sc.keyF + 8)} />
+      <Button p="om" x={600} y={1500} s={1.0} glow={0.3 + 0.7 * flashP + 0.2 * Math.sin(f / 7)} pressed={down} />
+      <Hand p="om" x={612} y={1400 - 90 * (1 - prog(f, 0, pr, easeInOut)) + 18 * down + 60 * prog(f, pr + 14, pr + 34, easeInOut)} s={0.82} rot={-6} />
+      <CalloutLabel x={232} y={1555} lx={470} ly={1720} text="1 PRESS = €1,000,000" at={sc.keyF} accent size={30} />
+    </Stage>
+  );
+};
+
+/** 12 — So… how many times would you press it? */
+export const HowManyScene: React.FC<P> = ({sc}) => {
+  const f = useCurrentFrame();
+  const k = sc.keyF;
+  const n = 9;
+  const endDim = prog(f, sc.dur - 36, sc.dur - 4, easeInOut);
+  // the counter keeps asking: 1, 2, 3, ... ?
+  const step = Math.floor(Math.max(0, f - k) / 9);
+  const shown = f < k ? '' : step < 4 ? `× ${step + 1}` : '× ?';
+  return (
+    <Stage p="hm" cam={sc.cam} origin="50% 62%">
+      <rect width={1080} height={1920} fill="#07090D" />
+      {/* backlight so the line-up reads as silhouettes */}
+      <ellipse cx={540} cy={960} rx={640} ry={260} fill="url(#hm-warm)" opacity={0.9} />
+      <rect x={0} y={1150} width={1080} height={8} fill={ink(0.08)} />
+      {/* a quiet line-up of strangers; one fades with every count */}
+      {new Array(n).fill(0).map((_, i) => {
+        const x = 80 + i * 115;
+        const fade = i < Math.min(step, 4) ? prog(f, k + i * 9, k + i * 9 + 8) : 0;
+        return (
+          <Walker key={i} x={x} y={1160} s={0.74} phase={0} still kind={i % 3 === 1 ? 'umbrella' : 'hood'} rim={0.4 * (1 - fade)} opacity={1 - 0.85 * fade} />
+        );
+      })}
+      <Desk p="hm" top={1180} />
+      <Button p="hm" x={540} y={1560} s={1.05} glow={0.35 + 0.25 * Math.sin(f / 8)} />
+      <Hand p="hm" x={556} y={1420 + Math.sin(f / 13) * 6} s={0.8} rot={-6} />
+      <text x={540} y={740} textAnchor="middle" fill={ACCENT} fontFamily={FONT} fontWeight={800} fontSize={130}
+        opacity={f < k ? 0 : prog(f, k, k + 6)} style={{filter: `drop-shadow(0 0 22px ${acc(0.7)})`}}>{shown}</text>
+      <rect width={1080} height={1920} fill="#000" opacity={0.6 * endDim} />
     </Stage>
   );
 };

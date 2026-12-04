@@ -1,5 +1,5 @@
 {
-  "total": 30.219,
+  "total": 36.875,
   "scenes": [
     {
       "id": "money",
@@ -69,7 +69,21 @@
       "start": 25.939,
       "speechEnd": 28.619,
       "keyAt": 26.626,
-      "end": 30.219
+      "end": 29.419
+    },
+    {
+      "id": "onemillion",
+      "start": 29.419,
+      "speechEnd": 32.371,
+      "keyAt": 31.529,
+      "end": 33.171
+    },
+    {
+      "id": "howmany",
+      "start": 33.171,
+      "speechEnd": 35.275,
+      "keyAt": 33.735,
+      "end": 36.875
     }
   ]
 }

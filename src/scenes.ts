@@ -4,7 +4,7 @@ import timing from './timing.json';
 import {CamKey} from './components/CameraRig';
 import {FPS} from './theme';
 
-export type SceneId = 'money' | 'stranger' | 'unknown' | 'never' | 'noone' | 'screen' | 'finger' | 'press' | 'ends' | 'choice';
+export type SceneId = 'money' | 'stranger' | 'unknown' | 'never' | 'noone' | 'screen' | 'finger' | 'press' | 'ends' | 'choice' | 'onemillion' | 'howmany';
 
 export type SceneDef = {
   id: SceneId;
@@ -54,6 +54,11 @@ const PLAN: Record<SceneId, Plan> = {
   // Back to the quiet, waiting button. The question stays open.
   choice: {cut: true, place: 'YOUR ROOM', cam: (d) => [{f: 0, s: 1.0, y: 0}, {f: d, s: 1.3, y: -10}],
     beats: () => ({leave: sec(1.47)})},
+  // Twist: the finger finally presses. One press pays only one million.
+  onemillion: {cut: true, place: 'YOUR ROOM', cam: (d, k) => [{f: 0, s: 1.1, y: -120}, {f: 18, s: 1.24, y: -170}, {f: k, s: 1.1, y: -90}, {f: d, s: 1.06, y: -80}],
+    beats: () => ({press: sec(0.42)})},
+  // Open end: a line of strangers waits behind the button. How many presses?
+  howmany: {cut: false, place: 'YOUR ROOM', cam: (d) => [{f: 0, s: 1.0, y: 0}, {f: d, s: 1.18, y: 40}]},
 };
 
 export const SCENES: SceneDef[] = script.scenes.map((s) => {
