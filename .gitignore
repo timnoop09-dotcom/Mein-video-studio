@@ -1,0 +1,10 @@
+node_modules/
+build/
+tts/models/
+__pycache__/
+*.pyc
+cache/
+stills/
+*.nbi
+*.nbc
+out/

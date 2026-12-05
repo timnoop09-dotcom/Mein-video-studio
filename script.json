@@ -1,0 +1,3237 @@
+{
+ "title": "What Happens If You Fall Into a Black Hole?",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "room": "light"
+ },
+ "palette": {
+  "bg": "#05060A",
+  "text": "#F3EFE8",
+  "accent": "#FF9B42"
+ },
+ "leadIn": 6.0,
+ "tail": 13.0,
+ "chapters": [
+  {
+   "id": 1,
+   "title": "THE HOOK"
+  },
+  {
+   "id": 2,
+   "title": "WHAT EXACTLY IS A BLACK HOLE?"
+  },
+  {
+   "id": 3,
+   "title": "APPROACHING THE BLACK HOLE"
+  },
+  {
+   "id": 4,
+   "title": "TIME STARTS GETTING WEIRD"
+  },
+  {
+   "id": 5,
+   "title": "CROSSING THE EVENT HORIZON"
+  },
+  {
+   "id": 6,
+   "title": "SPAGHETTIFICATION"
+  },
+  {
+   "id": 7,
+   "title": "WHAT IS ACTUALLY INSIDE?"
+  },
+  {
+   "id": 8,
+   "title": "THE FINAL REVELATION"
+  }
+ ],
+ "intro": {
+  "kind": "space",
+  "bh": false,
+  "dust": 0.6,
+  "starsFade": [
+   0.5,
+   5.5
+  ],
+  "cam": {
+   "from": {
+    "r": 5000,
+    "incl": 20,
+    "az": 140,
+    "yaw": 0,
+    "pitch": 4,
+    "fov": 62
+   },
+   "to": {
+    "r": 5000,
+    "incl": 20,
+    "az": 140,
+    "yaw": -4,
+    "pitch": 3,
+    "fov": 58
+   }
+  }
+ },
+ "sentences": [
+  {
+   "id": "s01",
+   "ch": 1,
+   "text": "Imagine floating through space, millions of miles away from Earth.",
+   "key": "floating",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 1.0,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 20,
+      "az": 140,
+      "yaw": -4,
+      "pitch": 3,
+      "fov": 58
+     },
+     "to": {
+      "r": 5000,
+      "incl": 20,
+      "az": 140,
+      "yaw": -11,
+      "pitch": 6,
+      "fov": 52
+     }
+    }
+   }
+  },
+  {
+   "id": "s02",
+   "ch": 1,
+   "text": "Everything is silent.",
+   "key": "silent",
+   "pause": 0.9,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.7,
+    "skyRot": [
+     30,
+     33
+    ],
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 20,
+      "az": 140,
+      "yaw": 25,
+      "pitch": -10,
+      "fov": 46,
+      "roll": -6
+     },
+     "to": {
+      "r": 5000,
+      "incl": 20,
+      "az": 140,
+      "yaw": 21,
+      "pitch": -9,
+      "fov": 40,
+      "roll": -2
+     }
+    }
+   }
+  },
+  {
+   "id": "s03",
+   "ch": 1,
+   "text": "The stars are shining.",
+   "key": "shining",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.8,
+    "skyRot": [
+     80,
+     82
+    ],
+    "glints": 1,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 20,
+      "az": 140,
+      "yaw": -30,
+      "pitch": 12,
+      "fov": 34
+     },
+     "to": {
+      "r": 5000,
+      "incl": 20,
+      "az": 140,
+      "yaw": -27,
+      "pitch": 11,
+      "fov": 28
+     }
+    }
+   }
+  },
+  {
+   "id": "s04",
+   "ch": 1,
+   "text": "And then, you see something that should probably make you reconsider every life decision you've ever made.",
+   "key": "reconsider",
+   "pause": 1.3,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.6,
+    "cam": {
+     "from": {
+      "r": 900,
+      "incl": 9,
+      "az": 30,
+      "yaw": 34,
+      "pitch": 4,
+      "fov": 50
+     },
+     "to": {
+      "r": 700,
+      "incl": 9,
+      "az": 32,
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 34
+     }
+    }
+   }
+  },
+  {
+   "id": "s05",
+   "ch": 1,
+   "text": "A black hole.",
+   "key": "black hole",
+   "pause": 1.4,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 400,
+      "incl": 9,
+      "az": 32,
+      "fov": 22
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 36,
+      "fov": 18
+     }
+    }
+   }
+  },
+  {
+   "id": "s06",
+   "ch": 1,
+   "text": "One of the most powerful and mysterious objects in the entire universe.",
+   "key": "mysterious",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.4,
+    "cam": {
+     "from": {
+      "r": 70,
+      "incl": 6,
+      "az": 60,
+      "fov": 58,
+      "roll": -4
+     },
+     "to": {
+      "r": 62,
+      "incl": 9,
+      "az": 82,
+      "fov": 56,
+      "roll": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "s07",
+   "ch": 1,
+   "text": "Its gravity is so extreme that not even light can escape once it crosses a certain boundary.",
+   "key": "light",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 0.9,
+    "cam": {
+     "from": {
+      "r": 34,
+      "incl": 3,
+      "az": 100,
+      "fov": 64
+     },
+     "to": {
+      "r": 30,
+      "incl": 5,
+      "az": 118,
+      "fov": 60
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "text": "EVENT HORIZON",
+      "sub": "the boundary of no return",
+      "anchor": "shadowEdge",
+      "at": [
+       0.7,
+       0.7
+      ],
+      "t0": 0.55
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "ch": 1,
+   "text": "And today, we're going to find out what happens if you fall into one.",
+   "key": "fall",
+   "pause": 0.9,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.5,
+    "cam": {
+     "from": {
+      "r": 48,
+      "incl": 7,
+      "az": 150,
+      "yaw": -14,
+      "pitch": 2,
+      "fov": 60
+     },
+     "to": {
+      "r": 46,
+      "incl": 7,
+      "az": 158,
+      "yaw": -12,
+      "pitch": 1,
+      "fov": 58
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 5.6,
+      "y": -0.6,
+      "z": 12,
+      "yaw": 200,
+      "pitch": 10,
+      "roll": 18
+     },
+     "to": {
+      "x": 1.7,
+      "y": -0.5,
+      "z": 11,
+      "yaw": 214,
+      "pitch": 6,
+      "roll": 8
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s09",
+   "ch": 1,
+   "text": "Spoiler alert: There is no emergency exit.",
+   "key": "no emergency exit",
+   "pause": 1.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "visorCam": true,
+    "cam": {
+     "from": {
+      "r": 46,
+      "incl": 7,
+      "az": 158,
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 60
+     },
+     "to": {
+      "r": 46,
+      "incl": 7,
+      "az": 158,
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 60
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.15,
+      "y": -1.62,
+      "z": 1.45,
+      "yaw": 172,
+      "pitch": -4,
+      "roll": -6
+     },
+     "to": {
+      "x": 0.04,
+      "y": -1.6,
+      "z": 0.98,
+      "yaw": 176,
+      "pitch": -2,
+      "roll": -3
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "ch": 2,
+   "text": "First, let's understand what we're dealing with.",
+   "key": "understand",
+   "pause": 0.7,
+   "shot": {
+    "kind": "star",
+    "phase": "burn",
+    "orbit": [
+     0,
+     18
+    ],
+    "dist": [
+     5.2,
+     4.6
+    ],
+    "instab": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "ch": 2,
+   "text": "A black hole can form when the core of a massive star collapses under its own gravity.",
+   "key": "collapses",
+   "pause": 0.6,
+   "shot": {
+    "kind": "star",
+    "phase": "collapse",
+    "orbit": [
+     18,
+     40
+    ],
+    "dist": [
+     4.6,
+     3.6
+    ],
+    "instab": [
+     0.2,
+     1.0
+    ],
+    "collapseAt": 0.62,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "CORE COLLAPSE",
+      "t0": 0.68
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "ch": 2,
+   "text": "The result is an object so incredibly dense that it creates a region from which nothing can escape.",
+   "key": "dense",
+   "pause": 0.9,
+   "shot": {
+    "kind": "star",
+    "phase": "supernova",
+    "orbit": [
+     40,
+     52
+    ],
+    "dist": [
+     4.2,
+     6.5
+    ],
+    "revealAt": 0.55,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "BLACK HOLE",
+      "t0": 0.66
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "ch": 2,
+   "text": "Not light.",
+   "key": "light",
+   "pause": 0.45,
+   "shot": {
+    "kind": "funnel",
+    "rays": 1,
+    "spin": [
+     10,
+     22
+    ],
+    "tilt": [
+     58,
+     54
+    ],
+    "overlays": [
+     {
+      "type": "title",
+      "text": "NOT EVEN LIGHT CAN ESCAPE",
+      "t0": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "ch": 2,
+   "text": "Not matter.",
+   "key": "matter",
+   "pause": 0.45,
+   "shot": {
+    "kind": "funnel",
+    "rays": 0,
+    "matter": 1,
+    "spin": [
+     40,
+     52
+    ],
+    "tilt": [
+     50,
+     46
+    ],
+    "overlays": [
+     {
+      "type": "title",
+      "text": "EXTREME GRAVITY",
+      "t0": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "ch": 2,
+   "text": "Not even your very expensive spaceship.",
+   "key": "spaceship",
+   "pause": 1.0,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 0.9,
+    "cam": {
+     "from": {
+      "r": 42,
+      "incl": 10,
+      "az": 200,
+      "yaw": -18,
+      "pitch": 3,
+      "fov": 58
+     },
+     "to": {
+      "r": 40,
+      "incl": 10,
+      "az": 206,
+      "yaw": -6,
+      "pitch": 1,
+      "fov": 54
+     }
+    },
+    "craft": {
+     "from": {
+      "x": -2.0,
+      "y": 0.8,
+      "z": 46,
+      "yaw": 50,
+      "pitch": 14,
+      "roll": 10
+     },
+     "to": {
+      "x": 3.0,
+      "y": -0.4,
+      "z": 80,
+      "yaw": 80,
+      "pitch": 20,
+      "roll": 40
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "text": "YOUR SPACESHIP",
+      "sub": "very expensive, not refundable",
+      "anchor": "craft",
+      "at": [
+       0.3,
+       0.74
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "ch": 2,
+   "text": "Black holes aren't cosmic vacuum cleaners, though.",
+   "key": "vacuum cleaners",
+   "pause": 0.7,
+   "shot": {
+    "kind": "orbits",
+    "cam": {
+     "from": {
+      "r": 260,
+      "incl": 55,
+      "az": 20,
+      "fov": 52
+     },
+     "to": {
+      "r": 240,
+      "incl": 50,
+      "az": 34,
+      "fov": 50
+     }
+    },
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "MYTH",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s17",
+   "ch": 2,
+   "text": "If our Sun were magically replaced by a black hole with exactly the same mass, Earth would continue orbiting it.",
+   "key": "same mass",
+   "pause": 0.8,
+   "shot": {
+    "kind": "solar",
+    "swapAt": 0.38,
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "SUN'S RADIUS  →  BLACK HOLE OF THE SAME MASS",
+      "from": 696000,
+      "to": 3,
+      "suffix": " km",
+      "t0": 0.4,
+      "t1": 0.75
+     },
+     {
+      "type": "label",
+      "text": "SAME MASS",
+      "sub": "same orbit",
+      "anchor": "earth",
+      "at": [
+       0.72,
+       0.3
+      ],
+      "t0": 0.72
+     }
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "ch": 2,
+   "text": "Unfortunately, we would lose sunlight.",
+   "key": "sunlight",
+   "pause": 0.8,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     1.0,
+     0.0
+    ],
+    "spin": [
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "ch": 2,
+   "text": "So, perhaps not the best trade.",
+   "key": "trade",
+   "pause": 1.3,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.0,
+     0.0
+    ],
+    "spin": [
+     14,
+     22
+    ],
+    "frost": 1,
+    "pull": [
+     1.0,
+     1.9
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "ch": 3,
+   "text": "As you get closer, things become increasingly strange.",
+   "key": "strange",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.8,
+    "cam": {
+     "from": {
+      "r": 90,
+      "incl": 8,
+      "az": 250,
+      "yaw": 3,
+      "pitch": 4,
+      "fov": 56
+     },
+     "to": {
+      "r": 70,
+      "incl": 8,
+      "az": 256,
+      "yaw": 1,
+      "pitch": 3,
+      "fov": 56
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 1.5,
+      "y": -1.25,
+      "z": 4.8,
+      "yaw": -10,
+      "pitch": 12,
+      "roll": 10
+     },
+     "to": {
+      "x": 1.3,
+      "y": -1.1,
+      "z": 5.4,
+      "yaw": -14,
+      "pitch": 10,
+      "roll": 6
+     },
+     "pose": "reach"
+    }
+   }
+  },
+  {
+   "id": "s21",
+   "ch": 3,
+   "text": "The glowing ring surrounding the black hole is called an accretion disk.",
+   "key": "accretion disk",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.1,
+    "cam": {
+     "from": {
+      "r": 44,
+      "incl": 13,
+      "az": 280,
+      "fov": 62,
+      "roll": 3
+     },
+     "to": {
+      "r": 40,
+      "incl": 11,
+      "az": 300,
+      "fov": 60,
+      "roll": -2
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "text": "ACCRETION DISK",
+      "sub": "gas and dust in orbit",
+      "anchor": "disk",
+      "at": [
+       0.74,
+       0.78
+      ],
+      "t0": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "id": "s22",
+   "ch": 3,
+   "text": "It's made of gas and dust that become incredibly hot as they orbit and interact.",
+   "key": "hot",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.2,
+    "diskSpeed": 1.6,
+    "cam": {
+     "from": {
+      "r": 26,
+      "incl": 2.2,
+      "az": 320,
+      "yaw": -26,
+      "pitch": -2,
+      "fov": 66,
+      "roll": -8
+     },
+     "to": {
+      "r": 23,
+      "incl": 2.8,
+      "az": 338,
+      "yaw": -18,
+      "pitch": -1,
+      "fov": 64,
+      "roll": -3
+     }
+    }
+   }
+  },
+  {
+   "id": "s23",
+   "ch": 3,
+   "text": "Temperatures can reach millions of degrees in some regions.",
+   "key": "millions",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.35,
+    "diskSpeed": 1.4,
+    "cam": {
+     "from": {
+      "r": 20,
+      "incl": 24,
+      "az": 10,
+      "yaw": 12,
+      "pitch": -8,
+      "fov": 50
+     },
+     "to": {
+      "r": 18,
+      "incl": 22,
+      "az": 22,
+      "yaw": 9,
+      "pitch": -7,
+      "fov": 48
+     }
+    },
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "INNER DISK TEMPERATURE",
+      "from": 0,
+      "to": 10000000,
+      "suffix": " °C",
+      "t0": 0.2,
+      "t1": 0.75,
+      "note": "up to ~10 million °C around stellar-mass black holes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s24",
+   "ch": 3,
+   "text": "The black hole itself is completely dark.",
+   "key": "dark",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 0.8,
+    "cam": {
+     "from": {
+      "r": 30,
+      "incl": 3,
+      "az": 40,
+      "fov": 40
+     },
+     "to": {
+      "r": 27,
+      "incl": 3,
+      "az": 44,
+      "fov": 34
+     }
+    }
+   }
+  },
+  {
+   "id": "s25",
+   "ch": 3,
+   "text": "But the environment around it can be brighter than entire galaxies.",
+   "key": "brighter",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.8,
+    "glow": 1.6,
+    "cam": {
+     "from": {
+      "r": 70,
+      "incl": 16,
+      "az": 60,
+      "fov": 50
+     },
+     "to": {
+      "r": 160,
+      "incl": 18,
+      "az": 66,
+      "fov": 50
+     }
+    },
+    "overlays": [
+     {
+      "type": "title",
+      "text": "QUASARS OUTSHINE ENTIRE GALAXIES",
+      "t0": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "id": "s26",
+   "ch": 3,
+   "text": "And here's something even stranger.",
+   "key": "stranger",
+   "pause": 1.0,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.5,
+    "cam": {
+     "from": {
+      "r": 60,
+      "incl": 4,
+      "az": 100,
+      "yaw": 16,
+      "pitch": -2,
+      "fov": 56
+     },
+     "to": {
+      "r": 56,
+      "incl": 4,
+      "az": 104,
+      "yaw": 11,
+      "pitch": -1,
+      "fov": 54
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -3.2,
+      "y": 0.4,
+      "z": 9,
+      "yaw": 120,
+      "pitch": -8,
+      "roll": 20
+     },
+     "to": {
+      "x": -3.0,
+      "y": 0.2,
+      "z": 8.5,
+      "yaw": 128,
+      "pitch": -4,
+      "roll": 26
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s27",
+   "ch": 3,
+   "text": "Its gravity bends light itself.",
+   "key": "bends",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.1,
+    "cam": {
+     "from": {
+      "r": 36,
+      "incl": 1.0,
+      "az": 140,
+      "fov": 70,
+      "roll": 0
+     },
+     "to": {
+      "r": 34,
+      "incl": 4.0,
+      "az": 146,
+      "fov": 66,
+      "roll": 0
+     }
+    },
+    "overlays": [
+     {
+      "type": "title",
+      "text": "GRAVITATIONAL LENSING",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s28",
+   "ch": 3,
+   "text": "That means you can actually see distorted images of objects that are behind it.",
+   "key": "behind",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 0.0,
+    "skyRot": [
+     -9,
+     9
+    ],
+    "beacon": 1,
+    "cam": {
+     "from": {
+      "r": 80,
+      "incl": 30,
+      "az": 180,
+      "fov": 52
+     },
+     "to": {
+      "r": 80,
+      "incl": 30,
+      "az": 180,
+      "fov": 50
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "text": "LENSED GALAXY",
+      "sub": "one galaxy, several images",
+      "anchor": "ring",
+      "at": [
+       0.76,
+       0.26
+      ],
+      "t0": 0.5
+     },
+     {
+      "type": "tag",
+      "text": "DISK HIDDEN FOR CLARITY",
+      "t0": 0.05,
+      "quiet": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "ch": 3,
+   "text": "Space is basically playing tricks on your eyes.",
+   "key": "tricks",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "visorCam": true,
+    "cam": {
+     "from": {
+      "r": 32,
+      "incl": 6,
+      "az": 170,
+      "fov": 50
+     },
+     "to": {
+      "r": 32,
+      "incl": 6,
+      "az": 170,
+      "fov": 50
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -0.25,
+      "y": -1.66,
+      "z": 1.25,
+      "yaw": 160,
+      "pitch": -6,
+      "roll": 8
+     },
+     "to": {
+      "x": -0.05,
+      "y": -1.63,
+      "z": 1.05,
+      "yaw": 168,
+      "pitch": -3,
+      "roll": 3
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s30",
+   "ch": 3,
+   "text": "And unfortunately, you cannot simply close the window.",
+   "key": "window",
+   "pause": 1.3,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 34,
+      "incl": 9,
+      "az": 190,
+      "yaw": -24,
+      "pitch": 6,
+      "fov": 72
+     },
+     "to": {
+      "r": 33,
+      "incl": 9,
+      "az": 196,
+      "yaw": -20,
+      "pitch": 5,
+      "fov": 70
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 3.2,
+      "y": -1.1,
+      "z": 16,
+      "yaw": 210,
+      "pitch": 4,
+      "roll": -14
+     },
+     "to": {
+      "x": 3.0,
+      "y": -1.0,
+      "z": 17,
+      "yaw": 222,
+      "pitch": 6,
+      "roll": -8
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s31",
+   "ch": 4,
+   "text": "Now things get really interesting.",
+   "key": "interesting",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.4,
+    "cam": {
+     "from": {
+      "r": 54,
+      "incl": 18,
+      "az": 220,
+      "fov": 54,
+      "roll": 6
+     },
+     "to": {
+      "r": 48,
+      "incl": 14,
+      "az": 232,
+      "fov": 52,
+      "roll": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "s32",
+   "ch": 4,
+   "text": "According to Einstein's theory of general relativity, gravity affects the passage of time.",
+   "key": "time",
+   "pause": 0.7,
+   "shot": {
+    "kind": "funnel",
+    "rays": 0,
+    "clocks": 1,
+    "spin": [
+     60,
+     80
+    ],
+    "tilt": [
+     52,
+     48
+    ],
+    "overlays": [
+     {
+      "type": "title",
+      "text": "TIME IS RELATIVE",
+      "t0": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "s33",
+   "ch": 4,
+   "text": "The closer you get to a black hole, the more strongly time is affected compared with someone far away.",
+   "key": "closer",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 40,
+      "incl": 8,
+      "az": 240,
+      "yaw": -6,
+      "pitch": 3,
+      "fov": 60
+     },
+     "to": {
+      "r": 30,
+      "incl": 7,
+      "az": 248,
+      "yaw": -4,
+      "pitch": 2,
+      "fov": 60
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -1.6,
+      "y": -0.6,
+      "z": 7,
+      "yaw": 30,
+      "pitch": 8,
+      "roll": -6
+     },
+     "to": {
+      "x": -1.2,
+      "y": -0.6,
+      "z": 9,
+      "yaw": 26,
+      "pitch": 6,
+      "roll": -4
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "title",
+      "text": "GRAVITATIONAL TIME DILATION",
+      "t0": 0.15
+     },
+     {
+      "type": "formula",
+      "t0": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "ch": 4,
+   "text": "Imagine your friend watching you from a safe distance.",
+   "key": "friend",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 300,
+      "incl": 10,
+      "az": 262,
+      "yaw": 10,
+      "pitch": 2,
+      "fov": 50
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "yaw": 8,
+      "pitch": 1,
+      "fov": 46
+     }
+    },
+    "craft": {
+     "from": {
+      "x": -5.0,
+      "y": -0.8,
+      "z": 17,
+      "yaw": 100,
+      "pitch": 8,
+      "roll": -6
+     },
+     "to": {
+      "x": -4.6,
+      "y": -0.8,
+      "z": 16.5,
+      "yaw": 106,
+      "pitch": 8,
+      "roll": -4
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "text": "YOUR FRIEND",
+      "sub": "at a safe distance",
+      "anchor": "craft",
+      "at": [
+       0.2,
+       0.3
+      ],
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "ch": 4,
+   "text": "From their perspective, your clock appears to run increasingly slowly.",
+   "key": "slowly",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "fov": 9
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "fov": 8
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.6,
+      "y": 0.5,
+      "z": 120,
+      "yaw": 20,
+      "pitch": 4,
+      "roll": 10
+     },
+     "to": {
+      "x": 0.45,
+      "y": 0.35,
+      "z": 120,
+      "yaw": 26,
+      "pitch": 4,
+      "roll": 14
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "clocks",
+      "rNear": [
+       12,
+       4
+      ],
+      "t0": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s36",
+   "ch": 4,
+   "text": "Your light also becomes weaker and redder.",
+   "key": "redder",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "redshift": [
+     0.3,
+     0.8
+    ],
+    "cam": {
+     "from": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "fov": 7
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "fov": 6
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.3,
+      "y": 0.25,
+      "z": 120,
+      "yaw": 30,
+      "pitch": 4,
+      "roll": 16
+     },
+     "to": {
+      "x": 0.2,
+      "y": 0.12,
+      "z": 120,
+      "yaw": 34,
+      "pitch": 4,
+      "roll": 18
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "clocks",
+      "rNear": [
+       4,
+       2.6
+      ],
+      "t0": 0.0
+     },
+     {
+      "type": "title",
+      "text": "GRAVITATIONAL REDSHIFT",
+      "t0": 0.35,
+      "y": 640
+     }
+    ]
+   }
+  },
+  {
+   "id": "s37",
+   "ch": 4,
+   "text": "Eventually, you become almost impossible to see.",
+   "key": "impossible",
+   "pause": 0.9,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "redshift": [
+     0.8,
+     1.0
+    ],
+    "cam": {
+     "from": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "fov": 6
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "fov": 5
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.18,
+      "y": 0.1,
+      "z": 120,
+      "yaw": 34,
+      "pitch": 4,
+      "roll": 18
+     },
+     "to": {
+      "x": 0.16,
+      "y": 0.08,
+      "z": 120,
+      "yaw": 35,
+      "pitch": 4,
+      "roll": 18
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "clocks",
+      "rNear": [
+       2.6,
+       2.04
+      ],
+      "t0": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s38",
+   "ch": 4,
+   "text": "But from your own perspective, your clock continues ticking normally.",
+   "key": "normally",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 9,
+      "incl": 5,
+      "az": 280,
+      "yaw": 150,
+      "pitch": 6,
+      "fov": 50
+     },
+     "to": {
+      "r": 9,
+      "incl": 5,
+      "az": 282,
+      "yaw": 160,
+      "pitch": 4,
+      "fov": 46
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.5,
+      "y": -0.9,
+      "z": 3.4,
+      "yaw": 160,
+      "pitch": 4,
+      "roll": 4
+     },
+     "to": {
+      "x": 0.35,
+      "y": -0.85,
+      "z": 3.0,
+      "yaw": 166,
+      "pitch": 2,
+      "roll": 2
+     },
+     "pose": "wrist"
+    },
+    "overlays": [
+     {
+      "type": "clock",
+      "label": "YOUR CLOCK",
+      "rate": 1.0,
+      "at": [
+       0.25,
+       0.62
+      ],
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s39",
+   "ch": 4,
+   "text": "So technically, your friend might be waiting a very, very long time.",
+   "key": "very long time",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "yaw": 9,
+      "pitch": 1,
+      "fov": 40
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 264,
+      "yaw": 6,
+      "pitch": 1,
+      "fov": 36
+     }
+    },
+    "craft": {
+     "from": {
+      "x": -7.5,
+      "y": -1.5,
+      "z": 30,
+      "yaw": 110,
+      "pitch": 10,
+      "roll": -4
+     },
+     "to": {
+      "x": -7.0,
+      "y": -1.4,
+      "z": 29,
+      "yaw": 116,
+      "pitch": 10,
+      "roll": -2
+     }
+    },
+    "overlays": [
+     {
+      "type": "clocks",
+      "rNear": [
+       2.02,
+       2.0001
+      ],
+      "fast": true,
+      "t0": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s40",
+   "ch": 4,
+   "text": "You should probably have sent a message before leaving.",
+   "key": "message",
+   "pause": 1.4,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 300,
+      "incl": 10,
+      "az": 266,
+      "yaw": -14,
+      "pitch": 3,
+      "fov": 30
+     },
+     "to": {
+      "r": 300,
+      "incl": 10,
+      "az": 266,
+      "yaw": -16,
+      "pitch": 3,
+      "fov": 26
+     }
+    },
+    "craft": {
+     "from": {
+      "x": 3.5,
+      "y": -0.8,
+      "z": 20,
+      "yaw": 150,
+      "pitch": 14,
+      "roll": 6
+     },
+     "to": {
+      "x": 3.3,
+      "y": -0.8,
+      "z": 19,
+      "yaw": 158,
+      "pitch": 14,
+      "roll": 8
+     }
+    },
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "INBOX: 0 NEW MESSAGES",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s41",
+   "ch": 5,
+   "text": "And now, you reach the most important boundary of the entire journey.",
+   "key": "boundary",
+   "pause": 0.9,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.1,
+    "dust": 0.8,
+    "cam": {
+     "from": {
+      "r": 16,
+      "incl": 6,
+      "az": 300,
+      "yaw": 2,
+      "pitch": 6,
+      "fov": 70
+     },
+     "to": {
+      "r": 13,
+      "incl": 6,
+      "az": 306,
+      "yaw": 1,
+      "pitch": 5,
+      "fov": 70
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.9,
+      "y": -1.5,
+      "z": 4.6,
+      "yaw": 10,
+      "pitch": 14,
+      "roll": 8
+     },
+     "to": {
+      "x": 0.7,
+      "y": -1.3,
+      "z": 5.4,
+      "yaw": 6,
+      "pitch": 12,
+      "roll": 4
+     },
+     "pose": "reach"
+    }
+   }
+  },
+  {
+   "id": "s42",
+   "ch": 5,
+   "text": "The event horizon.",
+   "key": "event horizon",
+   "pause": 1.5,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 12,
+      "incl": 14,
+      "az": 320,
+      "fov": 84
+     },
+     "to": {
+      "r": 11,
+      "incl": 12,
+      "az": 324,
+      "fov": 82
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "text": "EVENT HORIZON",
+      "sub": "r = 2GM / c²",
+      "anchor": "shadowEdge",
+      "at": [
+       0.76,
+       0.76
+      ],
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s43",
+   "ch": 5,
+   "text": "This is the point of no return.",
+   "key": "no return",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 8,
+      "incl": 5,
+      "az": 330,
+      "yaw": -60,
+      "pitch": 4,
+      "fov": 70
+     },
+     "to": {
+      "r": 7.5,
+      "incl": 5,
+      "az": 336,
+      "yaw": -40,
+      "pitch": 3,
+      "fov": 70
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -0.3,
+      "y": -0.2,
+      "z": 5.5,
+      "yaw": 90,
+      "pitch": 25,
+      "roll": 38
+     },
+     "to": {
+      "x": -0.1,
+      "y": -0.2,
+      "z": 5.5,
+      "yaw": 130,
+      "pitch": 30,
+      "roll": 44
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s44",
+   "ch": 5,
+   "text": "Once you cross it, escaping is no longer possible.",
+   "key": "escaping",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 5,
+      "incl": 4,
+      "az": 340,
+      "yaw": 38,
+      "pitch": 3,
+      "fov": 84
+     },
+     "to": {
+      "r": 4.3,
+      "incl": 4,
+      "az": 344,
+      "yaw": 46,
+      "pitch": 2,
+      "fov": 84
+     }
+    }
+   }
+  },
+  {
+   "id": "s45",
+   "ch": 5,
+   "text": "Even traveling at the speed of light would not be enough.",
+   "key": "speed of light",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 0.9,
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 4,
+      "az": 350,
+      "yaw": 180,
+      "pitch": 0,
+      "fov": 90
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 4,
+      "az": 352,
+      "yaw": 180,
+      "pitch": 0,
+      "fov": 90
+     }
+    },
+    "overlays": [
+     {
+      "type": "title",
+      "text": "ESCAPE SPEED > SPEED OF LIGHT",
+      "t0": 0.3
+     }
+    ],
+    "interior": [
+     0.0,
+     0.45
+    ]
+   }
+  },
+  {
+   "id": "s46",
+   "ch": 5,
+   "text": "From this point onward, every possible path toward the future leads deeper into the black hole.",
+   "key": "future",
+   "pause": 0.9,
+   "shot": {
+    "kind": "cones",
+    "tip": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s47",
+   "ch": 5,
+   "text": "But here's something surprising.",
+   "key": "surprising",
+   "pause": 1.1,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 7,
+      "incl": 8,
+      "az": 10,
+      "yaw": 35,
+      "pitch": 3,
+      "fov": 76
+     },
+     "to": {
+      "r": 6.4,
+      "incl": 8,
+      "az": 14,
+      "yaw": 38,
+      "pitch": 2,
+      "fov": 76
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.2,
+      "y": -0.5,
+      "z": 7.5,
+      "yaw": 0,
+      "pitch": 30,
+      "roll": 10
+     },
+     "to": {
+      "x": 0.1,
+      "y": -0.4,
+      "z": 7.0,
+      "yaw": -6,
+      "pitch": 34,
+      "roll": 6
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s48",
+   "ch": 5,
+   "text": "If you're falling into a sufficiently large black hole, crossing the event horizon might not feel particularly dramatic.",
+   "key": "dramatic",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cross": [
+     0.0,
+     1.0
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 20,
+      "yaw": 150,
+      "pitch": 6,
+      "fov": 84
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 175,
+      "pitch": 2,
+      "fov": 84
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.6,
+      "y": -0.6,
+      "z": 6.0,
+      "yaw": 190,
+      "pitch": 6,
+      "roll": 6
+     },
+     "to": {
+      "x": 0.2,
+      "y": -0.5,
+      "z": 6.0,
+      "yaw": 196,
+      "pitch": 4,
+      "roll": 2
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SUPERMASSIVE BLACK HOLE · WEAK TIDES AT THE HORIZON",
+      "t0": 0.55
+     }
+    ]
+   }
+  },
+  {
+   "id": "s49",
+   "ch": 5,
+   "text": "There might be no explosion.",
+   "key": "explosion",
+   "pause": 0.5,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.15,
+     0.25
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 160,
+      "pitch": 30,
+      "fov": 70
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 166,
+      "pitch": 26,
+      "fov": 68
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -1.2,
+      "y": -0.4,
+      "z": 6.5,
+      "yaw": 150,
+      "pitch": 4,
+      "roll": 30
+     },
+     "to": {
+      "x": -1.0,
+      "y": -0.4,
+      "z": 6.5,
+      "yaw": 154,
+      "pitch": 4,
+      "roll": 34
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s50",
+   "ch": 5,
+   "text": "No giant alarm.",
+   "key": "alarm",
+   "pause": 0.5,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.25,
+     0.32
+    ],
+    "visorCam": true,
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 172,
+      "pitch": 6,
+      "fov": 56
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 172,
+      "pitch": 6,
+      "fov": 56
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.1,
+      "y": -1.62,
+      "z": 1.3,
+      "yaw": 186,
+      "pitch": -2,
+      "roll": 4
+     },
+     "to": {
+      "x": 0.05,
+      "y": -1.6,
+      "z": 1.15,
+      "yaw": 182,
+      "pitch": -2,
+      "roll": 2
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s51",
+   "ch": 5,
+   "text": "No dramatic warning message.",
+   "key": "warning",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.32,
+     0.4
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 140,
+      "pitch": 10,
+      "fov": 64
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 146,
+      "pitch": 8,
+      "fov": 62
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 1.4,
+      "y": -0.8,
+      "z": 6.0,
+      "yaw": 210,
+      "pitch": 4,
+      "roll": -10
+     },
+     "to": {
+      "x": 1.3,
+      "y": -0.7,
+      "z": 6.0,
+      "yaw": 214,
+      "pitch": 4,
+      "roll": -12
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "SUIT STATUS: NOMINAL",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s52",
+   "ch": 5,
+   "text": "Just you, floating through space, having the worst day of your entire life.",
+   "key": "worst day",
+   "pause": 1.4,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.4,
+     0.55
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 178,
+      "pitch": 4,
+      "fov": 80
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 24,
+      "yaw": 182,
+      "pitch": 4,
+      "fov": 84
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.0,
+      "y": -0.6,
+      "z": 9,
+      "yaw": 160,
+      "pitch": 10,
+      "roll": 20
+     },
+     "to": {
+      "x": 0.2,
+      "y": -0.5,
+      "z": 13,
+      "yaw": 172,
+      "pitch": 14,
+      "roll": 34
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s53",
+   "ch": 6,
+   "text": "Eventually, another terrifying effect becomes important.",
+   "key": "terrifying",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "dust": 0.6,
+    "cam": {
+     "from": {
+      "r": 9,
+      "incl": 3,
+      "az": 60,
+      "yaw": 0,
+      "pitch": 2,
+      "fov": 78,
+      "roll": -10
+     },
+     "to": {
+      "r": 8,
+      "incl": 3,
+      "az": 66,
+      "yaw": 0,
+      "pitch": 1,
+      "fov": 76,
+      "roll": -4
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -0.6,
+      "y": -0.3,
+      "z": 9,
+      "yaw": 0,
+      "pitch": 80,
+      "roll": 0
+     },
+     "to": {
+      "x": -0.5,
+      "y": -0.3,
+      "z": 8,
+      "yaw": 4,
+      "pitch": 84,
+      "roll": 6
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s54",
+   "ch": 6,
+   "text": "Scientists call it spaghettification.",
+   "key": "spaghettification",
+   "pause": 0.6,
+   "shot": {
+    "kind": "tidal",
+    "stretch": [
+     0.0,
+     0.15
+    ],
+    "arrows": 0.4,
+    "spin": [
+     0,
+     10
+    ],
+    "overlays": [
+     {
+      "type": "title",
+      "text": "SPAGHETTIFICATION",
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s55",
+   "ch": 6,
+   "text": "And no, this has absolutely nothing to do with Italian food.",
+   "key": "Italian food",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 10,
+      "incl": 20,
+      "az": 80,
+      "yaw": 20,
+      "pitch": -6,
+      "fov": 60
+     },
+     "to": {
+      "r": 9.5,
+      "incl": 20,
+      "az": 84,
+      "yaw": 16,
+      "pitch": -5,
+      "fov": 58
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -1.6,
+      "y": -0.2,
+      "z": 6,
+      "yaw": 60,
+      "pitch": 4,
+      "roll": 10
+     },
+     "to": {
+      "x": -1.5,
+      "y": -0.2,
+      "z": 6,
+      "yaw": 66,
+      "pitch": 4,
+      "roll": 14
+     },
+     "pose": "shrug"
+    }
+   }
+  },
+  {
+   "id": "s56",
+   "ch": 6,
+   "text": "It happens because gravity becomes significantly stronger across different parts of an object.",
+   "key": "stronger",
+   "pause": 0.6,
+   "shot": {
+    "kind": "tidal",
+    "stretch": [
+     0.0,
+     0.0
+    ],
+    "arrows": 1.0,
+    "grav": 1,
+    "spin": [
+     10,
+     22
+    ],
+    "overlays": [
+     {
+      "type": "title",
+      "text": "TIDAL FORCES",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s57",
+   "ch": 6,
+   "text": "The closer side is pulled more strongly than the farther side.",
+   "key": "closer side",
+   "pause": 0.6,
+   "shot": {
+    "kind": "tidal",
+    "stretch": [
+     0.0,
+     0.1
+    ],
+    "arrows": 1.0,
+    "labels": 1,
+    "spin": [
+     22,
+     30
+    ]
+   }
+  },
+  {
+   "id": "s58",
+   "ch": 6,
+   "text": "This creates enormous stretching forces.",
+   "key": "stretching",
+   "pause": 0.7,
+   "shot": {
+    "kind": "tidal",
+    "stretch": [
+     0.1,
+     1.0
+    ],
+    "arrows": 1.0,
+    "squeeze": 1,
+    "spin": [
+     30,
+     40
+    ]
+   }
+  },
+  {
+   "id": "s59",
+   "ch": 6,
+   "text": "Depending on the size of the black hole, these forces could become fatal before you reach the event horizon.",
+   "key": "size",
+   "pause": 0.7,
+   "shot": {
+    "kind": "compare"
+   }
+  },
+  {
+   "id": "s60",
+   "ch": 6,
+   "text": "However, if you fell into a supermassive black hole, you might cross the event horizon before experiencing the strongest tidal forces.",
+   "key": "supermassive",
+   "pause": 0.9,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "tidalArrows": 0.35,
+    "cam": {
+     "from": {
+      "r": 5,
+      "incl": 6,
+      "az": 100,
+      "yaw": 34,
+      "pitch": 4,
+      "fov": 74
+     },
+     "to": {
+      "r": 3.4,
+      "incl": 6,
+      "az": 108,
+      "yaw": 66,
+      "pitch": 3,
+      "fov": 76
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.0,
+      "y": -0.3,
+      "z": 6.5,
+      "yaw": 0,
+      "pitch": 80,
+      "roll": 0
+     },
+     "to": {
+      "x": 0.0,
+      "y": -0.3,
+      "z": 6.5,
+      "yaw": 10,
+      "pitch": 84,
+      "roll": 4
+     },
+     "pose": "float"
+    },
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SUPERMASSIVE · e.g. SAGITTARIUS A*, 4 MILLION SUNS",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s61",
+   "ch": 6,
+   "text": "Congratulations.",
+   "key": "Congratulations",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.5,
+     0.55
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 170,
+      "pitch": 4,
+      "fov": 60
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 172,
+      "pitch": 4,
+      "fov": 56
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.0,
+      "y": -0.85,
+      "z": 6.6,
+      "yaw": 180,
+      "pitch": 6,
+      "roll": 0
+     },
+     "to": {
+      "x": 0.0,
+      "y": -0.8,
+      "z": 6.2,
+      "yaw": 182,
+      "pitch": 4,
+      "roll": 2
+     },
+     "pose": "wave"
+    }
+   }
+  },
+  {
+   "id": "s62",
+   "ch": 6,
+   "text": "You've officially found the worst possible way to go sightseeing.",
+   "key": "sightseeing",
+   "pause": 1.4,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "visorCam": true,
+    "cam": {
+     "from": {
+      "r": 6,
+      "incl": 10,
+      "az": 120,
+      "fov": 66
+     },
+     "to": {
+      "r": 6,
+      "incl": 10,
+      "az": 120,
+      "fov": 66
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.3,
+      "y": -1.64,
+      "z": 1.5,
+      "yaw": 166,
+      "pitch": -6,
+      "roll": -8
+     },
+     "to": {
+      "x": 0.08,
+      "y": -1.62,
+      "z": 1.1,
+      "yaw": 172,
+      "pitch": -3,
+      "roll": -4
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s63",
+   "ch": 7,
+   "text": "But what happens at the very center?",
+   "key": "center",
+   "pause": 0.9,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.55,
+     0.7
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 70
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 58
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.5,
+      "y": -0.6,
+      "z": 7,
+      "yaw": 10,
+      "pitch": 6,
+      "roll": 6
+     },
+     "to": {
+      "x": 0.3,
+      "y": -0.5,
+      "z": 9,
+      "yaw": 14,
+      "pitch": 6,
+      "roll": 10
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s64",
+   "ch": 7,
+   "text": "According to classical general relativity, the mathematics leads to something called a singularity.",
+   "key": "singularity",
+   "pause": 0.7,
+   "shot": {
+    "kind": "funnel",
+    "rays": 0,
+    "deep": [
+     0.0,
+     1.0
+    ],
+    "spin": [
+     90,
+     110
+    ],
+    "tilt": [
+     40,
+     30
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "PREDICTION OF CLASSICAL GENERAL RELATIVITY",
+      "t0": 0.1
+     },
+     {
+      "type": "title",
+      "text": "SINGULARITY",
+      "t0": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "s65",
+   "ch": 7,
+   "text": "A region where the theory predicts that density and spacetime curvature become extreme.",
+   "key": "extreme",
+   "pause": 0.8,
+   "shot": {
+    "kind": "funnel",
+    "rays": 1,
+    "deep": [
+     1.0,
+     1.0
+    ],
+    "spin": [
+     110,
+     130
+    ],
+    "tilt": [
+     20,
+     10
+    ],
+    "glowCore": 1
+   }
+  },
+  {
+   "id": "s66",
+   "ch": 7,
+   "text": "But here's the problem.",
+   "key": "problem",
+   "pause": 1.2,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.7,
+     0.75
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 150,
+      "pitch": 20,
+      "fov": 60
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 156,
+      "pitch": 18,
+      "fov": 54
+     }
+    }
+   }
+  },
+  {
+   "id": "s67",
+   "ch": 7,
+   "text": "Our current understanding of physics is incomplete in these conditions.",
+   "key": "incomplete",
+   "pause": 0.6,
+   "shot": {
+    "kind": "funnel",
+    "rays": 0,
+    "deep": [
+     1.0,
+     1.0
+    ],
+    "breakup": [
+     0.0,
+     1.0
+    ],
+    "spin": [
+     130,
+     150
+    ],
+    "tilt": [
+     35,
+     30
+    ]
+   }
+  },
+  {
+   "id": "s68",
+   "ch": 7,
+   "text": "We don't yet have a complete theory that combines general relativity with quantum mechanics.",
+   "key": "quantum mechanics",
+   "pause": 0.7,
+   "shot": {
+    "kind": "abstract",
+    "mode": "theories",
+    "overlays": [
+     {
+      "type": "pair",
+      "left": "GENERAL RELATIVITY",
+      "right": "QUANTUM MECHANICS",
+      "t0": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s69",
+   "ch": 7,
+   "text": "That means we cannot confidently describe exactly what happens at the deepest interior.",
+   "key": "cannot",
+   "pause": 0.8,
+   "shot": {
+    "kind": "abstract",
+    "mode": "core",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "ILLUSTRATION · NOT A REAL IMAGE",
+      "t0": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "s70",
+   "ch": 7,
+   "text": "Could there be something beyond our current understanding?",
+   "key": "beyond",
+   "pause": 0.9,
+   "shot": {
+    "kind": "abstract",
+    "mode": "tunnel",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "OPEN QUESTION",
+      "t0": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s71",
+   "ch": 7,
+   "text": "Possibly.",
+   "key": "Possibly",
+   "pause": 1.0,
+   "shot": {
+    "kind": "abstract",
+    "mode": "tunnel2"
+   }
+  },
+  {
+   "id": "s72",
+   "ch": 7,
+   "text": "Could there be another universe inside?",
+   "key": "another universe",
+   "pause": 0.8,
+   "shot": {
+    "kind": "abstract",
+    "mode": "bubble",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATION",
+      "t0": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s73",
+   "ch": 7,
+   "text": "That's an interesting speculative idea, but we have no confirmed evidence for it.",
+   "key": "no confirmed evidence",
+   "pause": 0.8,
+   "shot": {
+    "kind": "abstract",
+    "mode": "bubble2",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATION · NO EVIDENCE",
+      "t0": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "s74",
+   "ch": 7,
+   "text": "And unfortunately, there is no way to send a postcard from inside.",
+   "key": "postcard",
+   "pause": 1.6,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.75,
+     0.85
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 176,
+      "pitch": 3,
+      "fov": 70
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 8,
+      "az": 30,
+      "yaw": 180,
+      "pitch": 2,
+      "fov": 78
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.3,
+      "y": -0.4,
+      "z": 8,
+      "yaw": 170,
+      "pitch": 6,
+      "roll": 14
+     },
+     "to": {
+      "x": 0.25,
+      "y": -0.3,
+      "z": 11,
+      "yaw": 176,
+      "pitch": 6,
+      "roll": 22
+     },
+     "pose": "reach"
+    }
+   }
+  },
+  {
+   "id": "s75",
+   "ch": 8,
+   "text": "So, what would happen if you fell into a black hole?",
+   "key": "fell",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 120,
+      "incl": 12,
+      "az": 200,
+      "fov": 46
+     },
+     "to": {
+      "r": 150,
+      "incl": 13,
+      "az": 206,
+      "fov": 46
+     }
+    }
+   }
+  },
+  {
+   "id": "s76",
+   "ch": 8,
+   "text": "Your experience would depend heavily on the size of the black hole.",
+   "key": "size",
+   "pause": 0.6,
+   "shot": {
+    "kind": "compare",
+    "variant": 1
+   }
+  },
+  {
+   "id": "s77",
+   "ch": 8,
+   "text": "You might encounter enormous tidal forces before crossing the event horizon.",
+   "key": "tidal forces",
+   "pause": 0.6,
+   "shot": {
+    "kind": "tidal",
+    "stretch": [
+     0.4,
+     1.0
+    ],
+    "arrows": 1.0,
+    "spin": [
+     200,
+     214
+    ]
+   }
+  },
+  {
+   "id": "s78",
+   "ch": 8,
+   "text": "Or, in the case of a supermassive black hole, you might cross that boundary without immediately noticing.",
+   "key": "without immediately noticing",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cross": [
+     0.2,
+     0.9
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 6,
+      "az": 140,
+      "yaw": 160,
+      "pitch": 4,
+      "fov": 80
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 6,
+      "az": 144,
+      "yaw": 176,
+      "pitch": 2,
+      "fov": 80
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -0.5,
+      "y": -0.6,
+      "z": 6.0,
+      "yaw": 170,
+      "pitch": 4,
+      "roll": -8
+     },
+     "to": {
+      "x": -0.2,
+      "y": -0.5,
+      "z": 6.4,
+      "yaw": 178,
+      "pitch": 4,
+      "roll": -4
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s79",
+   "ch": 8,
+   "text": "Eventually, however, the extreme gravity would make survival impossible.",
+   "key": "impossible",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "interior": [
+     0.6,
+     0.9
+    ],
+    "cam": {
+     "from": {
+      "r": 2.6,
+      "incl": 6,
+      "az": 144,
+      "yaw": 180,
+      "pitch": 0,
+      "fov": 64
+     },
+     "to": {
+      "r": 2.6,
+      "incl": 6,
+      "az": 144,
+      "yaw": 182,
+      "pitch": 0,
+      "fov": 50
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.2,
+      "y": -0.2,
+      "z": 9,
+      "yaw": 170,
+      "pitch": 10,
+      "roll": 0
+     },
+     "to": {
+      "x": 0.1,
+      "y": -0.15,
+      "z": 11,
+      "yaw": 175,
+      "pitch": 14,
+      "roll": 8
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s80",
+   "ch": 8,
+   "text": "And beyond the event horizon, there is no way back.",
+   "key": "no way back",
+   "pause": 1.2,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "cam": {
+     "from": {
+      "r": 22,
+      "incl": 4,
+      "az": 150,
+      "fov": 60
+     },
+     "to": {
+      "r": 30,
+      "incl": 5,
+      "az": 156,
+      "fov": 60
+     }
+    }
+   }
+  },
+  {
+   "id": "s81",
+   "ch": 8,
+   "text": "Perhaps the most fascinating thing about black holes isn't what we know about them.",
+   "key": "fascinating",
+   "pause": 0.6,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.38,
+     0.55
+    ]
+   }
+  },
+  {
+   "id": "s82",
+   "ch": 8,
+   "text": "It's how much we still don't understand.",
+   "key": "don't understand",
+   "pause": 1.4,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.55,
+     0.74
+    ]
+   }
+  },
+  {
+   "id": "s83",
+   "ch": 8,
+   "text": "The universe is filled with mysteries.",
+   "key": "mysteries",
+   "pause": 0.8,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.7,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s84",
+   "ch": 8,
+   "text": "And some of them are literally impossible to escape.",
+   "key": "impossible to escape",
+   "pause": 1.8,
+   "shot": {
+    "kind": "space",
+    "bh": true,
+    "disk": 1.0,
+    "fadeOut": 1.2,
+    "cam": {
+     "from": {
+      "r": 34,
+      "incl": 7,
+      "az": 30,
+      "fov": 58
+     },
+     "to": {
+      "r": 30,
+      "incl": 7,
+      "az": 36,
+      "fov": 56
+     }
+    }
+   }
+  }
+ ],
+ "outro": {
+  "kind": "space",
+  "bh": true,
+  "disk": 1.1,
+  "cam": {
+   "from": {
+    "r": 46,
+    "incl": 8,
+    "az": 40,
+    "fov": 56
+   },
+   "to": {
+    "r": 40,
+    "incl": 9,
+    "az": 52,
+    "fov": 54
+   }
+  },
+  "cards": [
+   {
+    "text": "THE UNIVERSE IS STRANGER THAN YOU THINK.",
+    "accent": "STRANGER",
+    "t0": 2.0,
+    "t1": 7.0
+   },
+   {
+    "text": "SUBSCRIBE FOR MORE SPACE MYSTERIES.",
+    "accent": "SPACE MYSTERIES",
+    "t0": 7.6,
+    "t1": 12.4
+   }
+  ]
+ }
+}
