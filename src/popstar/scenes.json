@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Shrinking Popstar",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 20
+  },
+  "scale": {
+    "unitsPerMeter": 40,
+    "startHeight": 8000,
+    "shrinkPerBeat": 0.75
+  },
+  "beats": {
+    "first": 3.0,
+    "interval": 0.9,
+    "count": 16
+  },
+  "traffic": {
+    "redInner": 4.0,
+    "stopLineNear": -720,
+    "stopLineFar": 720
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "d": 2300,
+      "k": 0.5,
+      "a": 1.66,
+      "ey": 6100,
+      "roll": -2.6,
+      "cx": -320
+    },
+    {
+      "t": 1.3,
+      "d": 3400,
+      "k": 0.78,
+      "a": 1.02,
+      "ey": 5600,
+      "roll": -1.4,
+      "cx": -220
+    },
+    {
+      "t": 3.3,
+      "d": 9000,
+      "k": 2.05,
+      "a": 0.3,
+      "ey": 3300,
+      "roll": 1.6,
+      "cx": 380
+    },
+    {
+      "t": 7.5,
+      "d": 10500,
+      "k": 2.7,
+      "a": 0.29,
+      "ey": 1100,
+      "roll": 2.4,
+      "cx": 260
+    },
+    {
+      "t": 12.0,
+      "d": 11500,
+      "k": 3.4,
+      "a": 0.28,
+      "ey": 420,
+      "roll": -0.8,
+      "cx": -60
+    },
+    {
+      "t": 16.6,
+      "d": 12300,
+      "k": 4.2,
+      "a": 0.32,
+      "ey": 210,
+      "roll": -2.0,
+      "cx": -160
+    },
+    {
+      "t": 20.0,
+      "d": 12800,
+      "k": 4.35,
+      "a": 0.33,
+      "ey": 190,
+      "roll": -1.0,
+      "cx": -120
+    }
+  ],
+  "captions": [
+    {
+      "start": -0.4,
+      "end": 2.85,
+      "text": "The biggest *STAR*|in the whole city."
+    },
+    {
+      "start": 2.85,
+      "end": 7.4,
+      "text": "But with every|bass *BEAT*..."
+    },
+    {
+      "start": 7.4,
+      "end": 11.9,
+      "text": "...she got|*SMALLER*."
+    },
+    {
+      "start": 11.9,
+      "end": 16.35,
+      "text": "And smaller.|And *SMALLER*."
+    },
+    {
+      "start": 16.35,
+      "end": 20.0,
+      "text": "Until she was|just one of *US*."
+    }
+  ],
+  "freeArmPoses": [
+    "up",
+    "hip",
+    "out",
+    "pump",
+    "point",
+    "hip",
+    "wave",
+    "out",
+    "up",
+    "pump",
+    "hip",
+    "point",
+    "wave",
+    "up",
+    "out",
+    "pump",
+    "point",
+    "hip",
+    "wave",
+    "up"
+  ],
+  "belts": [
+    5,
+    9,
+    13,
+    16
+  ],
+  "blinks": [
+    1.5,
+    4.75,
+    8.25,
+    11.65,
+    15.35,
+    18.6
+  ],
+  "audio": {
+    "sampleRate": 48000
+  }
+}

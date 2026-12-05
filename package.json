@@ -1,0 +1,9 @@
+{
+  "name": "mein-video-studio",
+  "private": true,
+  "description": "Programmatic vertical videos: SVG scenes rendered with Playwright, encoded with FFmpeg.",
+  "scripts": {
+    "stills": "node scripts/render-frames.js --stills 0,1.5,3.3,5,7,9,11,13,15,17,19.5 && python3 scripts/contact.py out/stills/contact.png",
+    "build": "bash scripts/build.sh"
+  }
+}

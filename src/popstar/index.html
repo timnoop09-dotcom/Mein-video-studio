@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1024; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg id="root" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" shape-rendering="geometricPrecision">
+  <defs>
+    <!-- skin -->
+    <radialGradient id="gSkinFace" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#fff0e6"/><stop offset="0.45" stop-color="#ffd9c4"/><stop offset="1" stop-color="#eaa98e"/>
+    </radialGradient>
+    <linearGradient id="gSkinBody" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#ffe6d8"/><stop offset="0.5" stop-color="#ffd2bb"/><stop offset="1" stop-color="#e6a189"/>
+    </linearGradient>
+    <linearGradient id="gSkinLimb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe4d4"/><stop offset="0.45" stop-color="#ffd0b8"/><stop offset="1" stop-color="#e29c83"/>
+    </linearGradient>
+    <radialGradient id="gSkinHand" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fff0e6"/><stop offset="0.6" stop-color="#ffd0b8"/><stop offset="1" stop-color="#e29c83"/>
+    </radialGradient>
+    <!-- hair -->
+    <linearGradient id="gHair" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/><stop offset="0.35" stop-color="#f9d65e"/><stop offset="1" stop-color="#dfa232"/>
+    </linearGradient>
+    <linearGradient id="gHairBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6cf55"/><stop offset="0.6" stop-color="#e2a637"/><stop offset="1" stop-color="#bf7f22"/>
+    </linearGradient>
+    <!-- gold / dress -->
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4b0"/><stop offset="0.3" stop-color="#ffd84a"/><stop offset="0.7" stop-color="#e8a91c"/><stop offset="1" stop-color="#a86d08"/>
+    </linearGradient>
+    <linearGradient id="gDress" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fff0a0"/><stop offset="0.35" stop-color="#ffd23d"/><stop offset="0.75" stop-color="#eaa51a"/><stop offset="1" stop-color="#b27408"/>
+    </linearGradient>
+    <linearGradient id="gDressShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#5a2a00" stop-opacity="0"/><stop offset="1" stop-color="#5a2a00" stop-opacity="0.38"/>
+    </linearGradient>
+    <pattern id="sequin" patternUnits="userSpaceOnUse" width="16" height="14">
+      <circle cx="4" cy="4" r="4.4" fill="#fff6c4" opacity="0.55"/>
+      <circle cx="12" cy="11" r="4.4" fill="#b67a06" opacity="0.35"/>
+      <circle cx="3" cy="3" r="1.4" fill="#ffffff" opacity="0.9"/>
+    </pattern>
+    <pattern id="glitter" patternUnits="userSpaceOnUse" width="12" height="12">
+      <circle cx="2" cy="3" r="1.6" fill="#ffffff" opacity="0.75"/>
+      <circle cx="8" cy="7" r="1.8" fill="#8a5600" opacity="0.4"/>
+      <circle cx="5" cy="10" r="1.2" fill="#fff8d0" opacity="0.8"/>
+      <circle cx="10" cy="1.5" r="1" fill="#ffffff" opacity="0.6"/>
+    </pattern>
+    <radialGradient id="gIris" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#7fd3ff"/><stop offset="0.55" stop-color="#2a76e0"/><stop offset="1" stop-color="#0d2a6b"/>
+    </radialGradient>
+    <radialGradient id="gMic" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c9ced8"/><stop offset="1" stop-color="#5d6370"/>
+    </radialGradient>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="6" height="6">
+      <path d="M0,0 L6,6 M6,0 L0,6" stroke="#3a3e4a" stroke-width="0.9" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="gAura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.75"/><stop offset="0.55" stop-color="#ffd54a" stop-opacity="0.25"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- city -->
+    <linearGradient id="gGlass" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#a9dcff"/><stop offset="0.5" stop-color="#4d86bf"/><stop offset="1" stop-color="#28507e"/>
+    </linearGradient>
+    <pattern id="w1" patternUnits="userSpaceOnUse" width="120" height="150">
+      <rect x="24" y="34" width="72" height="86" rx="6" fill="url(#gGlass)"/>
+      <rect x="24" y="116" width="72" height="8" fill="#000" opacity="0.12"/>
+    </pattern>
+    <pattern id="w2" patternUnits="userSpaceOnUse" width="200" height="140">
+      <rect x="0" y="40" width="200" height="66" fill="url(#gGlass)"/>
+      <path d="M50,40 V106 M100,40 V106 M150,40 V106" stroke="#e8f2ff" stroke-width="5" opacity="0.6"/>
+    </pattern>
+    <pattern id="w3" patternUnits="userSpaceOnUse" width="90" height="130">
+      <rect x="6" y="6" width="78" height="118" fill="url(#gGlass)"/>
+      <path d="M12,120 L80,10" stroke="#ffffff" stroke-width="10" opacity="0.18"/>
+    </pattern>
+    <linearGradient id="facadeShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="0.25" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="#1b2340" stop-opacity="0"/><stop offset="1" stop-color="#1b2340" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="gCloud" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.75" stop-color="#f1f8ff"/><stop offset="1" stop-color="#d8ebfb"/>
+    </radialGradient>
+    <linearGradient id="gHorizonHaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3e9f8" stop-opacity="0"/><stop offset="0.55" stop-color="#d3e9f8" stop-opacity="0.75"/><stop offset="1" stop-color="#d3e9f8" stop-opacity="0"/>
+    </linearGradient>
+    <!-- grade -->
+    <radialGradient id="gSun" cx="0.05" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#fff4d0" stop-opacity="0.55"/><stop offset="0.4" stop-color="#fff4d0" stop-opacity="0.12"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gVignette" cx="0.5" cy="0.55" r="0.78">
+      <stop offset="0.6" stop-color="#0d1024" stop-opacity="0"/><stop offset="1" stop-color="#0d1024" stop-opacity="0.38"/>
+    </radialGradient>
+    <linearGradient id="gTopShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1024" stop-opacity="0.72"/><stop offset="0.55" stop-color="#0d1024" stop-opacity="0.35"/><stop offset="1" stop-color="#0d1024" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="scene"></g>
+</svg>
+<script src="engine.js"></script>
+<script src="timeline.js"></script>
+<script src="city.js"></script>
+<script src="popstar.js"></script>
+<script src="overlay.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
