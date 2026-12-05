@@ -1,0 +1,198 @@
+{
+  "title": "Checking For Updates",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us"
+  },
+  "total": 30.0,
+  "leadIn": 0.12,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Have you ever opened the fridge…",
+      "tts": "Have you ever opened the fridge...",
+      "key": "fridge",
+      "gap": 0.1
+    },
+    {
+      "id": "l2",
+      "text": "even though you KNOW there's nothing new inside?",
+      "tts": "even though you know there's nothing new inside?",
+      "key": "KNOW",
+      "gap": 0.28,
+      "speed": 1.0
+    },
+    {
+      "id": "l3",
+      "text": "You check every shelf.",
+      "tts": "You check every shelf.",
+      "key": "every shelf",
+      "gap": 0.06,
+      "speed": 1.04
+    },
+    {
+      "id": "l4",
+      "text": "Move the same food around.",
+      "tts": "Move the same food around.",
+      "key": "same food",
+      "gap": 0.1,
+      "speed": 1.04
+    },
+    {
+      "id": "l5",
+      "text": "Maybe something magical appeared since the last time?",
+      "tts": "Maybe something magical appeared since the last time?",
+      "key": "magical",
+      "gap": 0.48,
+      "speed": 1.03
+    },
+    {
+      "id": "l6",
+      "text": "But somehow…",
+      "tts": "But somehow...",
+      "key": "somehow",
+      "gap": 0.22
+    },
+    {
+      "id": "l7",
+      "text": "three seconds later, you're back.",
+      "tts": "three seconds later, you're back.",
+      "key": "back",
+      "gap": 0.06
+    },
+    {
+      "id": "l8",
+      "text": "Because obviously, the fridge might have updated.",
+      "tts": "Because obviously, the fridge might have updated.",
+      "key": "updated",
+      "gap": 0.36,
+      "speed": 1.02
+    },
+    {
+      "id": "l9",
+      "text": "And suddenly, that leftover pizza slice",
+      "tts": "And suddenly, that leftover pizza slice",
+      "key": "pizza slice",
+      "gap": 0.03,
+      "speed": 1.02
+    },
+    {
+      "id": "l10",
+      "text": "looks like the greatest discovery in human history.",
+      "tts": "looks like the greatest discovery in human history.",
+      "key": "greatest discovery",
+      "gap": 0.36,
+      "speed": 1.02
+    },
+    {
+      "id": "l11",
+      "text": "Let's be honest…",
+      "tts": "Let's be honest...",
+      "key": "honest",
+      "gap": 0.2
+    },
+    {
+      "id": "l12",
+      "text": "you're not hungry.",
+      "tts": "you're not hungry.",
+      "key": "not hungry",
+      "gap": 0.14
+    },
+    {
+      "id": "l13",
+      "text": "You're just checking for updates.",
+      "tts": "You're just checking for updates.",
+      "key": "updates",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "walkIn",
+      "at": "0"
+    },
+    {
+      "id": "stare",
+      "at": "l2-0.12"
+    },
+    {
+      "id": "shelves",
+      "at": "l3-0.1"
+    },
+    {
+      "id": "shuffle",
+      "at": "l4-0.08"
+    },
+    {
+      "id": "magic",
+      "at": "l5-0.06"
+    },
+    {
+      "id": "slump",
+      "at": "l5.end+0.08"
+    },
+    {
+      "id": "reopen",
+      "at": "l7-0.05"
+    },
+    {
+      "id": "inspect",
+      "at": "l8-0.05"
+    },
+    {
+      "id": "third",
+      "at": "l8.end+0.18"
+    },
+    {
+      "id": "pizza",
+      "at": "l9:pizza-0.08"
+    },
+    {
+      "id": "awe",
+      "at": "l10-0.02"
+    },
+    {
+      "id": "proud",
+      "at": "l10.end+0.22"
+    },
+    {
+      "id": "stop",
+      "at": "l12-0.08"
+    },
+    {
+      "id": "again",
+      "at": "l13-0.06"
+    },
+    {
+      "id": "final",
+      "at": "l13.end+0.12"
+    }
+  ],
+  "events": {
+    "door1": "l1:opened+0.05",
+    "shelf1": "l3:check",
+    "shelf2": "l3:every",
+    "shelf3": "l3:shelf",
+    "move1": "l4:move",
+    "move2": "l4:food",
+    "peek": "l5:magical",
+    "door1Close": "l5.end-0.1",
+    "sigh": "l5.end+0.25",
+    "tick1": "l6+0.0",
+    "door2": "l7:back-0.05",
+    "evidence": "l8:obviously",
+    "door2Close": "l8.end+0.0",
+    "door3": "l8.end+0.3",
+    "spot": "l9:leftover",
+    "reveal": "l9:pizza",
+    "choir": "l10:greatest",
+    "grab": "l10.end+0.22",
+    "door3Close": "l11:honest",
+    "stop": "l12:not",
+    "turn": "l13:just",
+    "reach": "l13:checking",
+    "punch": "l13.end+0.12"
+  }
+}
