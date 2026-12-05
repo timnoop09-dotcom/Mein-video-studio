@@ -47,10 +47,17 @@
     const a = FREE_POSES[idx(gi - 1)], b = FREE_POSES[belt ? 'up' : idx(gi)];
     P.free = [lerp(a[0], b[0], ease) + 6 * Math.sin(t * 6), lerp(a[1], b[1], ease) + 8 * Math.sin(t * 7.3)];
     P.freeName = belt ? 'up' : idx(gi);
-    // heel lift alternating
+    // feet: dancing = alternating heel lift; walking = swing leg lifts between beats and lands on the beat
     const hs = Math.sin(Math.PI * g);
-    P.liftL = hs < 0 ? 26 * hs * hs : 0;
-    P.liftR = hs > 0 ? 26 * hs * hs : 0;
+    const W = st.walk;
+    const swing = Math.pow(Math.sin(Math.PI * gp), 1.2) * 78;
+    P.heelL = (1 - W) * (hs < 0 ? 26 * hs * hs : 0);
+    P.heelR = (1 - W) * (hs > 0 ? 26 * hs * hs : 0);
+    P.stepL = W * (hs > 0 ? swing : 0);
+    P.stepR = W * (hs < 0 ? swing : 0);
+    P.walk = W;
+    P.hx += W * 6 * Math.sin(Math.PI * g); // weight over the stance leg
+    P.dip += W * (-10 * Math.sin(Math.PI * gp)); // rise over the stance leg mid-step
     // singing
     let o = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 3.1 + 1.7 * Math.sin(t * 2.3));
     o = Math.pow(o, 1.4) * (0.65 + 0.35 * Math.sin(t * 1.7 + 1));
@@ -70,7 +77,7 @@
       `<path d="M${f(A[0] - 8)},${f(A[1] - 6)}L${f(B[0] - 8)},${f(B[1] - 6)}" stroke="${hi}" stroke-width="${w2}" stroke-linecap="round" opacity="0.75"/>`;
   }
 
-  function leg(hip, ankle, side, t) {
+  function leg(hip, ankle, side, t, ground = 0) {
     const v = [ankle[0] - hip[0], ankle[1] - hip[1]];
     const L = Math.hypot(v[0], v[1]);
     const n = [-v[1] / L, v[0] / L];
@@ -83,11 +90,11 @@
     // boot
     const top = 0.5;
     const bootPts = [at(top, 33), at(top + 0.02, 0), at(top, -33), at(0.8, -24), at(1, -22), at(1, 22), at(0.8, 24)];
-    const footH = -ankle[1];
+    const footH = ground - ankle[1];
     const toe = side * 6;
-    const foot = `M${f(ankle[0] - 22)},${f(ankle[1] - 4)} L${f(ankle[0] + 22)},${f(ankle[1] - 4)} Q${f(ankle[0] + 31 + toe)},${f(ankle[1] + footH * 0.7)} ${f(ankle[0] + 27 + toe)},0 L${f(ankle[0] - 27 + toe)},0 Q${f(ankle[0] - 31 + toe)},${f(ankle[1] + footH * 0.7)} ${f(ankle[0] - 22)},${f(ankle[1] - 4)}Z`;
+    const foot = `M${f(ankle[0] - 22)},${f(ankle[1] - 4)} L${f(ankle[0] + 22)},${f(ankle[1] - 4)} Q${f(ankle[0] + 31 + toe)},${f(ankle[1] + footH * 0.7)} ${f(ankle[0] + 27 + toe)},${f(ground)} L${f(ankle[0] - 27 + toe)},${f(ground)} Q${f(ankle[0] - 31 + toe)},${f(ankle[1] + footH * 0.7)} ${f(ankle[0] - 22)},${f(ankle[1] - 4)}Z`;
     s += `<path d="${foot}" fill="url(#gGold)"/><path d="${foot}" fill="url(#glitter)"/>`;
-    s += `<rect x="${f(ankle[0] - 29 + toe)}" y="-9" width="58" height="10" rx="5" fill="#8a5a10"/>`;
+    s += `<rect x="${f(ankle[0] - 29 + toe)}" y="${f(ground - 9)}" width="58" height="10" rx="5" fill="#8a5a10"/>`;
     s += `<path d="${smoothPath(bootPts, true)}" fill="url(#gGold)"/><path d="${smoothPath(bootPts, true)}" fill="url(#glitter)"/>`;
     // cuff
     s += `<path d="M${f(at(top, 35)[0])},${f(at(top, 35)[1])}Q${f(at(top + 0.03, 0)[0])},${f(at(top + 0.03, 0)[1] + 6)} ${f(at(top, -35)[0])},${f(at(top, -35)[1])}" stroke="#fff0a6" stroke-width="12" fill="none" stroke-linecap="round"/>`;
@@ -122,8 +129,8 @@
 
     // --- legs ---
     const hipL = [P.hx - 38, hipY + 12], hipR = [P.hx + 38, hipY + 12];
-    const ankL = [-52, -36 - P.liftL], ankR = [52, -36 - P.liftR];
-    s += leg(hipL, ankL, -1, t) + leg(hipR, ankR, 1, t);
+    const ankL = [-52 + 10 * (P.stepL / 78), -36 - P.heelL - P.stepL], ankR = [52 - 10 * (P.stepR / 78), -36 - P.heelR - P.stepR];
+    s += leg(hipL, ankL, -1, t, -P.stepL) + leg(hipR, ankR, 1, t, -P.stepR);
 
     // --- skirt (hip frame) ---
     const sw = P.skirtSway;

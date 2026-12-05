@@ -3,7 +3,7 @@
   const { f, poly, mix, shade, clamp, rng, smoothstep, lerp } = E;
   const HAZE = '#d3e9f8';
   const ROAD_HALF = 280, WALK_EDGE = 440;
-  const GAP = [-4200, 1900]; // open plaza around the star (main avenue)
+  const GAP = [-6200, 1900]; // open plaza around the star (main avenue)
   const SIDE_AVES = [-8600, -4300, 4300, 8600]; // secondary avenues (x centre), half width 260
   const CROSS = 3400; // cross street spacing along z
 
@@ -16,7 +16,9 @@
 
   const haze = (dz) => clamp(1 - Math.exp(-dz / 34000), 0, 0.9);
 
-  function buildCity(S) {
+  let TLREF = null;
+  function buildCity(S, TL) {
+    TLREF = TL;
     const r = rng(7);
     const buildings = [];
     const parks = [];
@@ -34,7 +36,7 @@
     };
     // main avenue: continuous street walls
     for (const side of [-1, 1]) {
-      let z = -26000 + r() * 800;
+      let z = -70000 + r() * 800;
       while (z < 150000) {
         const depth = 1000 + r() * 1300;
         if (z + depth > GAP[0] && z < GAP[1]) { z = GAP[1] + r() * 200; continue; }
@@ -47,7 +49,7 @@
     // city grid beyond: blocks between side avenues and cross streets
     const colEdges = [[-15000, -8900], [-8300, -4600], [4600, 8300], [8900, 15000]];
     for (const [xl, xr] of colEdges) {
-      for (let zb = -24000; zb < 70000; zb += CROSS) {
+      for (let zb = -64600; zb < 70000; zb += CROSS) {
         const z0 = zb + 220, z1 = zb + CROSS - 220;
         if (z1 > GAP[0] - 1000 && z0 < GAP[1] + 600 && Math.abs(xl) < 5000 && r() < 0.5) { parks.push([xl, xr, z0, z1]); continue; } // a little park by the plaza
         // split block into 1-3 buildings along x and 1-2 along z
@@ -63,7 +65,7 @@
     // Trees along sidewalks
     const trees = [];
     for (const side of [-1, 1]) {
-      for (let z = -24000; z < 60000; z += 900 + r() * 500) {
+      for (let z = -60000; z < 60000; z += 900 + r() * 500) {
         if (z > GAP[0] + 300 && z < GAP[1] - 300) continue;
         trees.push({ kind: 't', x: side * (380 + r() * 20), z, s: 0.85 + r() * 0.35, hue: r() });
       }
@@ -76,38 +78,48 @@
       trees.push({ kind: 't', x: p[0], z: p[1], s: 1.1, hue: r() });
     }
 
-    // Cars
-    const lanes = [
-      { x: 70, dir: -1, red: S.traffic.redInner }, { x: 210, dir: -1, red: -99 },
-      { x: -70, dir: -1, red: S.traffic.redInner }, { x: -210, dir: -1, red: -99 },
-    ];
+    // Cars: one-way avenue toward the camera. Traffic catches up with her as she shrinks and
+    // overtakes her once she is small enough; at the end a red light queues cars behind her.
+    const DUR = S.meta.duration;
+    const stop = TL.endZ + S.traffic.stopBehindEnd;
+    const tRed = S.traffic.red;
+    const footprint = (h, carH) => (carH > 0.38 * h ? [0, 0.14 * h] : [0.018 * h, 0.085 * h]);
     const cars = [];
     const carColors = ['#ffcc2e', '#ff5a5f', '#ffffff', '#2f7de1', '#ffcc2e', '#26c6a6', '#ff8a3d', '#f4f4f4', '#7a5cff', '#ffcc2e'];
-    for (const L of lanes) {
+    for (const lx of [70, 210, -70, -210]) {
       const list = [];
-      let z = -30000 + r() * 400;
-      while (z < 42000) {
+      let z = -60000 + r() * 400;
+      while (z < 60000) {
         const v = 480 + r() * 150;
         const bus = r() < 0.12;
-        list.push({ kind: 'c', lane: L, x: L.x + (r() - 0.5) * 10, z0: z, v, color: carColors[Math.floor(r() * carColors.length)], bus, len: bus ? 480 : 190 });
-        z += 300 + r() * 1100 + (bus ? 300 : 0);
+        list.push({ kind: 'c', lane: { x: lx, dir: -1 }, x: lx + (r() - 0.5) * 10, z0: z, v, color: carColors[Math.floor(r() * carColors.length)], bus, len: bus ? 480 : 190 });
+        z += 350 + r() * 1100 + (bus ? 300 : 0);
       }
-      const stop = L.dir > 0 ? S.traffic.stopLineNear : S.traffic.stopLineFar;
-      const tRed = Math.max(L.red, 0);
+      list.sort((a, b) => a.z0 - b.z0);
       let qpos = stop;
-      list.sort((a, b) => (L.dir > 0 ? b.z0 - a.z0 : a.z0 - b.z0));
       for (const c of list) {
-        const zr = c.z0 + L.dir * c.v * tRed;
-        const before = L.dir > 0 ? zr < stop : zr > stop;
-        if (before) {
-          if (c.bus && Math.abs(qpos - stop) < 2600) { c.bus = false; c.len = 190; }
+        if (c.z0 - c.v * tRed > stop) {
+          if (c.bus && qpos - stop < 2600) { c.bus = false; c.len = 190; }
           c.stopAt = qpos;
-          qpos -= L.dir * (c.len + 70 + r() * 40);
-        } else {
-          const tClear = L.dir > 0 ? (300 - c.z0) / c.v : (c.z0 + 300) / c.v;
-          c.drop = tClear > L.red + 0.3;
+          qpos += c.len + 70 + r() * 40;
         }
-        if (!c.drop) cars.push(c);
+        // last moment it passes her (so it can speed off afterwards)
+        let tp = null, ok = true, prevBehind = null;
+        const carH = c.bus ? 128 : 64;
+        for (let t = 0; t <= DUR; t += 0.05) {
+          const zc = carZ(c, t), zh = TL.herZ(t), h = TL.heightAt(t);
+          if (Math.abs(zc - zh) < c.len * 0.5 + 120) {
+            const [i0, i1] = footprint(h, carH);
+            const cx0 = Math.abs(c.x) - 40, cx1 = Math.abs(c.x) + 40;
+            if (cx1 > i0 && cx0 < i1) { ok = false; break; }
+          }
+          const behind = zc >= zh - 200;
+          if (c.stopAt === undefined && prevBehind === true && !behind) tp = t;
+          prevBehind = behind;
+        }
+        if (!ok) continue;
+        c.tp = tp;
+        cars.push(c);
       }
     }
 
@@ -116,10 +128,10 @@
     const shirt = ['#ff4f7b', '#3a86ff', '#ffbe0b', '#8338ec', '#06d6a0', '#ef476f', '#ffffff', '#fb5607', '#118ab2', '#f15bb5'];
     const skin = ['#f6cfb3', '#e0ac85', '#b97a56', '#8d5a3b', '#f3d2be', '#5c3a26'];
     const hair = ['#2b1b12', '#5b3a1e', '#111', '#c98b3c', '#8a4b2a', '#e7c25a'];
-    for (let i = 0; i < 170; i++) {
+    for (let i = 0; i < 260; i++) {
       const side = r() < 0.5 ? -1 : 1;
       peds.push({
-        kind: 'p', x: side * (300 + r() * 120), z0: -22000 + r() * 50000, v: (r() < 0.5 ? -1 : 1) * (45 + r() * 20),
+        kind: 'p', x: side * (300 + r() * 120), z0: -40000 + r() * 64000, v: (r() < 0.5 ? -1 : 1) * (45 + r() * 20),
         h: 62 + r() * 12, shirt: shirt[Math.floor(r() * shirt.length)], skin: skin[Math.floor(r() * skin.length)],
         hair: hair[Math.floor(r() * hair.length)], pants: r() < 0.5 ? '#2d3a5c' : '#3b3b44', ph: r() * 6,
       });
@@ -139,8 +151,8 @@
     spots.forEach((s, i) => {
       const side = s[0] < 0 ? -1 : 1;
       peds.push({
-        kind: 'p', fan: true, sx: side * (1500 + r() * 500), sz: s[1] + (r() - 0.5) * 600, tx: s[0], tz: s[1],
-        t0: 7.6 + r() * 2.4, v: 165 + r() * 30, h: 63 + r() * 10, phone: i % 3 !== 1, style: styles[i % styles.length],
+        kind: 'p', fan: true, sx: side * (1500 + r() * 500), sz: TL.endZ + s[1] + (r() - 0.5) * 600, tx: s[0], tz: TL.endZ + s[1],
+        t0: 24.5 + r() * 3.0, v: 165 + r() * 30, h: 63 + r() * 10, phone: i % 3 !== 1, style: styles[i % styles.length],
         shirt: shirt[(i * 3) % shirt.length], skin: skin[i % skin.length], hair: hair[(i * 5) % hair.length],
         pants: i % 2 ? '#2d3a5c' : '#46464f', ph: r() * 6,
       });
@@ -167,7 +179,7 @@
     s += groundQuad(cam, -ROAD_HALF, ROAD_HALF, -60000, FAR, '#5d6474');
     s += groundQuad(cam, -80000, 80000, -ROAD_HALF, ROAD_HALF, '#5d6474');
     for (const ax of SIDE_AVES) s += groundQuad(cam, ax - 260, ax + 260, -60000, 80000, '#636a7a');
-    for (let zc = -24000; zc < 70000; zc += CROSS) if (zc < GAP[0] - 600 || zc > GAP[1] + 600) s += groundQuad(cam, -80000, 80000, zc - 200, zc + 200, '#636a7a');
+    for (let zc = -64600; zc < 70000; zc += CROSS) if (zc < GAP[0] - 600 || zc > GAP[1] + 600) s += groundQuad(cam, -80000, 80000, zc - 200, zc + 200, '#636a7a');
     // curbs
     for (const sx of [-1, 1]) {
       s += groundQuad(cam, sx > 0 ? ROAD_HALF : -ROAD_HALF - 12, sx > 0 ? ROAD_HALF + 12 : -ROAD_HALF, -60000, -ROAD_HALF, '#eef1f6');
@@ -291,19 +303,15 @@
   }
 
   function carZ(c, t) {
-    const L = c.lane;
-    let zf = c.z0 + L.dir * c.v * t;
+    let zf = c.z0 - c.v * t;
     if (c.stopAt === undefined) {
-      // once past the star, free cars speed off toward the camera so the foreground clears
-      const dt = t - (L.dir < 0 ? c.z0 / c.v : -c.z0 / c.v);
-      if (dt > 0) zf += L.dir * 0.5 * 260 * dt * dt;
+      if (c.tp !== undefined && c.tp !== null && t > c.tp) zf -= 0.5 * 240 * (t - c.tp) * (t - c.tp);
       return zf;
     }
     const s = 90;
-    const x = L.dir > 0 ? (c.stopAt - zf) / s : (zf - c.stopAt) / s;
+    const x = (zf - c.stopAt) / s;
     if (x > 30) return zf;
-    const sp = s * Math.log(1 + Math.exp(x));
-    return L.dir > 0 ? c.stopAt - sp : c.stopAt + sp;
+    return c.stopAt + s * Math.log(1 + Math.exp(x));
   }
 
   function drawCar(cam, c, z) {
@@ -335,6 +343,13 @@
     return g + '</g>';
   }
 
+  function herBlocks(x, z, t) {
+    if (!TLREF) return false;
+    const h = TLREF.heightAt(t);
+    if (h < 1200) return false;
+    return Math.abs(z - TLREF.herZ(t)) < 500 && Math.abs(x) > 0.01 * h && Math.abs(x) < 0.1 * h;
+  }
+
   function pedPos(p, t) {
     if (p.fan) {
       const dist = Math.hypot(p.tx - p.sx, p.tz - p.sz);
@@ -344,7 +359,7 @@
       return { x: lerp(p.sx, p.tx, e), z: lerp(p.sz, p.tz, e), walking, dirx: Math.sign(p.tx - p.sx), arrived: prog >= 1, prog };
     }
     const z = p.z0 + p.v * t;
-    return { x: p.x, z, walking: Math.abs(p.v) > 8, dirx: 0, hidden: t < 6 && Math.abs(z) < 650 && Math.abs(p.x) < 700 };
+    return { x: p.x, z, walking: Math.abs(p.v) > 8, dirx: 0, hidden: herBlocks(p.x, z, t) };
   }
 
   function drawPed(cam, p, t, pos, lookAt) {

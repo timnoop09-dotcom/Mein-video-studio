@@ -44,10 +44,10 @@
     s += `</g>`;
     // beat dots
     const n = S.beats.count, done = st.beatsDone;
-    const gap = 22, x0 = 540 - ((n - 1) * gap) / 2;
+    const gap = n > 20 ? 19 : 22, x0 = 540 - ((n - 1) * gap) / 2;
     for (let i = 0; i < n; i++) {
       const on = i < done;
-      const r = on ? 6.5 + 3 * impulse(st.t - st.beats[i], 8) : 5;
+      const r = (on ? 5.5 + 3 * impulse(st.t - st.beats[i], 8) : 4.2) * (n > 20 ? 0.9 : 1);
       s += `<circle cx="${f(x0 + i * gap)}" cy="528" r="${f(r)}" fill="${on ? ACCENT : WHITE}" opacity="${on ? 1 : 0.4}"/>`;
     }
     return s + '</g>';

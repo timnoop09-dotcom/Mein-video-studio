@@ -69,7 +69,7 @@
   // Perspective camera with lens shift so that look point (0, cy, 0) sits at frame centre.
   E.makeCamera = function (p) {
     const F = (E.H * p.d) / p.view;
-    const cz = -p.d;
+    const cz = (p.zLook || 0) - p.d;
     const cam = {
       F, cz, cx: p.cx, ey: p.ey, cy: p.cy, d: p.d, view: p.view, roll: p.roll,
       near: Math.max(30, p.d * 0.04),

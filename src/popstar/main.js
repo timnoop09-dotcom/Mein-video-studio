@@ -6,7 +6,7 @@
   window.initScene = function (scenes) {
     S = scenes;
     TL = Timeline(S);
-    WORLD = City.buildCity(S);
+    WORLD = City.buildCity(S, TL);
     return true;
   };
 
@@ -36,9 +36,10 @@
     for (let i = 0; i < st.beats.length; i++) {
       const tau = st.t - st.beats[i];
       if (tau < 0 || tau > 0.9) continue;
-      const hAt = S.scale.startHeight * Math.pow(S.scale.shrinkPerBeat, i);
+      const hAt = S.scale.startHeight * Math.pow(st.shrinkF, i);
       const r = hAt * (0.12 + 0.55 * E.easeOutCubic(tau / 0.9));
-      const c = cam.project(0, 0, 0), a = cam.project(r, 0, 0), b = cam.project(0, 0, -r), bb = cam.project(0, 0, r);
+      const zb = TL.herZ(st.beats[i]);
+      const c = cam.project(0, 0, zb), a = cam.project(r, 0, zb), b = cam.project(0, 0, zb - r), bb = cam.project(0, 0, zb + r);
       if (!c || !a || !b || !bb) continue;
       const rx = Math.abs(a[0] - c[0]), ry = Math.max(2, Math.abs(b[1] - bb[1]) / 2);
       const cy = (b[1] + bb[1]) / 2;
@@ -61,9 +62,10 @@
     w += `<rect x="-700" y="${f(cam.horizonY - 260)}" width="2480" height="420" fill="url(#gHorizonHaze)"/>`;
     // her shadow + shockwaves on the ground
     const h = st.height;
-    const sc0 = cam.project(0, 0, 0);
+    const Z = st.z;
+    const sc0 = cam.project(0, 0, Z);
     {
-      const r = h * 0.16, a = cam.project(r, 0, 0), b = cam.project(h * 0.05, 0, -r * 0.5), bb = cam.project(h * 0.05, 0, r * 0.5);
+      const r = h * 0.16, a = cam.project(r, 0, Z), b = cam.project(h * 0.05, 0, Z - r * 0.5), bb = cam.project(h * 0.05, 0, Z + r * 0.5);
       if (sc0 && a && b && bb) {
         w += `<ellipse cx="${f((b[0] + bb[0]) / 2)}" cy="${f((b[1] + bb[1]) / 2)}" rx="${f(Math.abs(a[0] - sc0[0]))}" ry="${f(Math.max(2, Math.abs(b[1] - bb[1]) / 2))}" fill="#1d2550" opacity="0.32"/>`;
       }
@@ -84,7 +86,7 @@
     }
     // the star
     items.push({
-      z: 0.5,
+      z: Z + 0.5,
       draw: () => {
         if (!sc0) return '';
         const P = Popstar.pose(st, S);

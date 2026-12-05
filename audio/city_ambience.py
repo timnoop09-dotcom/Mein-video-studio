@@ -65,14 +65,15 @@ def reverb(x, secs=1.6, decay=3.5, wet=0.35):
 mix = np.zeros((N, 2))
 
 # 1) high-altitude wind (strong at the start, fades as the camera comes down)
-wind_env = smooth_env([(0, 1.0), (3.5, 0.8), (8, 0.25), (12, 0.08), (DUR, 0.05)])
+D = DUR
+wind_env = smooth_env([(0, 1.0), (0.09 * D, 0.8), (0.25 * D, 0.3), (0.4 * D, 0.08), (D, 0.05)])
 for ch in range(2):
     w = band(rng.standard_normal(N), 150, 1400, 0.4)
     gust = 0.6 + 0.4 * np.sin(2 * np.pi * (0.13 + 0.04 * ch) * t + ch) * np.sin(2 * np.pi * 0.31 * t)
     mix[:, ch] += 0.16 * norm(w) * gust * wind_env
 
 # 2) traffic rumble bed (distant at first, closer at street level)
-street = smooth_env([(0, 0.35), (4, 0.45), (9, 0.75), (13, 0.95), (DUR, 1.0)])
+street = smooth_env([(0, 0.35), (0.1 * D, 0.45), (0.35 * D, 0.75), (0.6 * D, 0.95), (D, 1.0)])
 for ch in range(2):
     rum = band(np.cumsum(rng.standard_normal(N)), 30, 260, 0.35)
     rum = norm(rum - rum.mean())
@@ -81,7 +82,7 @@ for ch in range(2):
     mix[:, ch] += (0.22 * rum + 0.035 * hiss) * mod * street
 
 # 3) car pass-bys (filtered noise swells panning across)
-for i in range(16):
+for i in range(int(DUR / 1.2)):
     tc = 0.8 + i * 1.2 + rng.uniform(-0.4, 0.4)
     width = rng.uniform(0.7, 1.3)
     env = np.exp(-0.5 * ((t - tc) / (width * 0.45)) ** 2)
@@ -92,11 +93,11 @@ for i in range(16):
     s = norm(src) * 0.5 + norm(tire) * 0.5
     d = 1 if rng.random() < 0.5 else -1
     pan = np.clip(d * np.tanh((t - tc) / (width * 0.5)) * 0.8, -1, 1)
-    gain = 0.10 * np.interp(tc, [0, 6, 12, DUR], [0.35, 0.6, 1.0, 1.0])
+    gain = 0.10 * np.interp(tc, [0, 0.2 * D, 0.55 * D, D], [0.35, 0.6, 1.0, 1.0])
     mix += stereo(s * gain, pan)
 
 # 4) distant car horns (reverberant)
-for tc, f0, ln, g, p in [(2.2, 415, 0.35, 0.05, -0.5), (6.8, 520, 0.22, 0.045, 0.6), (7.1, 520, 0.18, 0.04, 0.6), (11.4, 370, 0.5, 0.05, -0.3), (17.6, 470, 0.25, 0.045, 0.4)]:
+for tc, f0, ln, g, p in [(2.2, 415, 0.35, 0.05, -0.5), (9.8, 520, 0.22, 0.045, 0.6), (10.1, 520, 0.18, 0.04, 0.6), (17.4, 370, 0.5, 0.05, -0.3), (24.6, 470, 0.25, 0.045, 0.4), (31.2, 440, 0.3, 0.05, -0.6), (31.6, 440, 0.2, 0.045, -0.6), (37.5, 500, 0.25, 0.045, 0.3)]:
     n0, n1 = int(tc * SR), int((tc + ln) * SR)
     tt = np.arange(n1 - n0) / SR
     tone = sum((0.6 ** k) * np.sign(np.sin(2 * np.pi * f0 * (k + 1) * tt)) for k in range(3))
@@ -108,8 +109,8 @@ for tc, f0, ln, g, p in [(2.2, 415, 0.35, 0.05, -0.5), (6.8, 520, 0.22, 0.045, 0
     mix += stereo(norm(h) * g, p)
 
 # 5) birds (more audible early, up high)
-for i in range(9):
-    tc = rng.uniform(0.3, 9.5) if i < 7 else rng.uniform(10, 19)
+for i in range(14):
+    tc = rng.uniform(0.3, 0.45 * D) if i < 9 else rng.uniform(0.45 * D, D - 1)
     p = rng.uniform(-0.8, 0.8)
     b = np.zeros(N)
     for k in range(rng.integers(2, 5)):
@@ -121,11 +122,11 @@ for i in range(9):
         f = rng.uniform(3200, 4800) + rng.uniform(-1600, 1600) * tt / tt[-1]
         ph = 2 * np.pi * np.cumsum(f) / SR
         b[st:st + ln] += np.sin(ph) * np.sin(np.pi * tt / tt[-1]) ** 2
-    g = 0.035 if tc < 10 else 0.02
+    g = 0.035 if tc < 0.45 * D else 0.02
     mix += stereo(reverb(b, 0.8, 4, 0.3) * g, p)
 
 # 6) crowd murmur (people gathering at street level)
-crowd_env = smooth_env([(0, 0.08), (8, 0.15), (11, 0.3), (14, 0.75), (16.5, 1.0), (DUR, 1.0)])
+crowd_env = smooth_env([(0, 0.08), (0.4 * D, 0.15), (0.6 * D, 0.3), (0.75 * D, 0.75), (0.85 * D, 1.0), (D, 1.0)])
 for ch in range(2):
     voices = np.zeros(N)
     for v in range(14):
@@ -137,8 +138,8 @@ for ch in range(2):
     mix[:, ch] += 0.09 * norm(voices) * crowd_env
 
 # 7) a few close footsteps near the end
-for i in range(10):
-    tc = 13.5 + i * 0.52 + rng.uniform(-0.05, 0.05)
+for i in range(14):
+    tc = 0.68 * D + i * 0.52 + rng.uniform(-0.05, 0.05)
     st = int(tc * SR)
     ln = int(0.06 * SR)
     if st + ln >= N:
