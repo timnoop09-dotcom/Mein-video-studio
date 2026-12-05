@@ -1,0 +1,1539 @@
+{
+  "fps": 30,
+  "totalFrames": 2789,
+  "scenes": [
+    {
+      "id": "s01_escaped",
+      "visual": "by_lab",
+      "start": 0,
+      "duration": 88,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "One of these monsters has escaped.",
+          "start": 0.35,
+          "end": 2.519,
+          "words": [
+            {
+              "w": "One",
+              "start": 0.35,
+              "end": 0.614
+            },
+            {
+              "w": "of",
+              "start": 0.614,
+              "end": 0.819
+            },
+            {
+              "w": "these",
+              "start": 0.819,
+              "end": 1.2
+            },
+            {
+              "w": "monsters",
+              "start": 1.2,
+              "end": 1.757
+            },
+            {
+              "w": "has",
+              "start": 1.757,
+              "end": 2.021
+            },
+            {
+              "w": "escaped.",
+              "start": 2.021,
+              "end": 2.519
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02_fried",
+      "visual": "by_lab",
+      "start": 88,
+      "duration": 78,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "You are fried.",
+          "start": 0.78,
+          "end": 1.766,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.78,
+              "end": 1.066
+            },
+            {
+              "w": "are",
+              "start": 1.066,
+              "end": 1.353
+            },
+            {
+              "w": "fried.",
+              "start": 1.353,
+              "end": 1.766
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03_title",
+      "visual": "by_title",
+      "start": 166,
+      "duration": 62,
+      "highlightFrame": 21,
+      "chunks": [
+        {
+          "text": "Baba Yaga.",
+          "start": 0.1,
+          "end": 1.079,
+          "words": [
+            {
+              "w": "Baba",
+              "start": 0.1,
+              "end": 0.59
+            },
+            {
+              "w": "Yaga.",
+              "start": 0.59,
+              "end": 1.079
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04_forest",
+      "visual": "by_aerial",
+      "start": 228,
+      "duration": 142,
+      "highlightFrame": 94,
+      "chunks": [
+        {
+          "text": "Russia, a forest so deep, even your GPS gives up.",
+          "start": 0.2,
+          "end": 4.221,
+          "words": [
+            {
+              "w": "Russia,",
+              "start": 0.2,
+              "end": 0.78
+            },
+            {
+              "w": "a",
+              "start": 0.78,
+              "end": 0.973
+            },
+            {
+              "w": "forest",
+              "start": 0.973,
+              "end": 1.553
+            },
+            {
+              "w": "so",
+              "start": 1.553,
+              "end": 1.824
+            },
+            {
+              "w": "deep,",
+              "start": 1.824,
+              "end": 2.249
+            },
+            {
+              "w": "even",
+              "start": 2.249,
+              "end": 2.674
+            },
+            {
+              "w": "your",
+              "start": 2.674,
+              "end": 3.099
+            },
+            {
+              "w": "GPS",
+              "start": 3.099,
+              "end": 3.447
+            },
+            {
+              "w": "gives",
+              "start": 3.447,
+              "end": 3.95
+            },
+            {
+              "w": "up.",
+              "start": 3.95,
+              "end": 4.221
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05_lost",
+      "visual": "by_lost",
+      "start": 370,
+      "duration": 72,
+      "highlightFrame": 17,
+      "chunks": [
+        {
+          "text": "You're lost, and night is falling.",
+          "start": 0.1,
+          "end": 1.946,
+          "words": [
+            {
+              "w": "You're",
+              "start": 0.1,
+              "end": 0.484
+            },
+            {
+              "w": "lost,",
+              "start": 0.484,
+              "end": 0.766
+            },
+            {
+              "w": "and",
+              "start": 0.766,
+              "end": 0.997
+            },
+            {
+              "w": "night",
+              "start": 0.997,
+              "end": 1.33
+            },
+            {
+              "w": "is",
+              "start": 1.33,
+              "end": 1.51
+            },
+            {
+              "w": "falling.",
+              "start": 1.51,
+              "end": 1.946
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06_hut",
+      "visual": "by_hut",
+      "start": 442,
+      "duration": 52,
+      "highlightFrame": 30,
+      "chunks": [
+        {
+          "text": "Then you see a hut.",
+          "start": 0.1,
+          "end": 1.23,
+          "words": [
+            {
+              "w": "Then",
+              "start": 0.1,
+              "end": 0.389
+            },
+            {
+              "w": "you",
+              "start": 0.389,
+              "end": 0.625
+            },
+            {
+              "w": "see",
+              "start": 0.625,
+              "end": 0.862
+            },
+            {
+              "w": "a",
+              "start": 0.862,
+              "end": 0.993
+            },
+            {
+              "w": "hut.",
+              "start": 0.993,
+              "end": 1.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07_legs",
+      "visual": "by_legs",
+      "start": 494,
+      "duration": 83,
+      "highlightFrame": 46,
+      "chunks": [
+        {
+          "text": "It's standing on giant chicken legs.",
+          "start": 0.1,
+          "end": 2.232,
+          "words": [
+            {
+              "w": "It's",
+              "start": 0.1,
+              "end": 0.401
+            },
+            {
+              "w": "standing",
+              "start": 0.401,
+              "end": 0.92
+            },
+            {
+              "w": "on",
+              "start": 0.92,
+              "end": 1.111
+            },
+            {
+              "w": "giant",
+              "start": 1.111,
+              "end": 1.467
+            },
+            {
+              "w": "chicken",
+              "start": 1.467,
+              "end": 1.931
+            },
+            {
+              "w": "legs.",
+              "start": 1.931,
+              "end": 2.232
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08_yes",
+      "visual": "by_yes",
+      "start": 577,
+      "duration": 89,
+      "highlightFrame": 56,
+      "chunks": [
+        {
+          "text": "Yes.",
+          "start": 0.1,
+          "end": 0.756,
+          "words": [
+            {
+              "w": "Yes.",
+              "start": 0.1,
+              "end": 0.756
+            }
+          ]
+        },
+        {
+          "text": "Chicken legs.",
+          "start": 1.156,
+          "end": 2.153,
+          "words": [
+            {
+              "w": "Chicken",
+              "start": 1.156,
+              "end": 1.761
+            },
+            {
+              "w": "legs.",
+              "start": 1.761,
+              "end": 2.153
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09_rules",
+      "visual": "by_rules",
+      "start": 666,
+      "duration": 103,
+      "highlightFrame": 19,
+      "chunks": [
+        {
+          "text": "Your grandmother once told you about this place.",
+          "start": 0.1,
+          "end": 2.947,
+          "words": [
+            {
+              "w": "Your",
+              "start": 0.1,
+              "end": 0.401
+            },
+            {
+              "w": "grandmother",
+              "start": 0.401,
+              "end": 1.086
+            },
+            {
+              "w": "once",
+              "start": 1.086,
+              "end": 1.387
+            },
+            {
+              "w": "told",
+              "start": 1.387,
+              "end": 1.688
+            },
+            {
+              "w": "you",
+              "start": 1.688,
+              "end": 1.934
+            },
+            {
+              "w": "about",
+              "start": 1.934,
+              "end": 2.29
+            },
+            {
+              "w": "this",
+              "start": 2.29,
+              "end": 2.591
+            },
+            {
+              "w": "place.",
+              "start": 2.591,
+              "end": 2.947
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10_witch",
+      "visual": "by_witch",
+      "start": 769,
+      "duration": 187,
+      "highlightFrame": 153,
+      "chunks": [
+        {
+          "text": "Baba Yaga, an old witch with iron teeth, who flies around in a giant mortar.",
+          "start": 0.1,
+          "end": 5.649,
+          "words": [
+            {
+              "w": "Baba",
+              "start": 0.1,
+              "end": 0.474
+            },
+            {
+              "w": "Yaga,",
+              "start": 0.474,
+              "end": 0.849
+            },
+            {
+              "w": "an",
+              "start": 0.849,
+              "end": 1.087
+            },
+            {
+              "w": "old",
+              "start": 1.087,
+              "end": 1.394
+            },
+            {
+              "w": "witch",
+              "start": 1.394,
+              "end": 1.836
+            },
+            {
+              "w": "with",
+              "start": 1.836,
+              "end": 2.211
+            },
+            {
+              "w": "iron",
+              "start": 2.211,
+              "end": 2.585
+            },
+            {
+              "w": "teeth,",
+              "start": 2.585,
+              "end": 3.028
+            },
+            {
+              "w": "who",
+              "start": 3.028,
+              "end": 3.334
+            },
+            {
+              "w": "flies",
+              "start": 3.334,
+              "end": 3.777
+            },
+            {
+              "w": "around",
+              "start": 3.777,
+              "end": 4.288
+            },
+            {
+              "w": "in",
+              "start": 4.288,
+              "end": 4.526
+            },
+            {
+              "w": "a",
+              "start": 4.526,
+              "end": 4.696
+            },
+            {
+              "w": "giant",
+              "start": 4.696,
+              "end": 5.139
+            },
+            {
+              "w": "mortar.",
+              "start": 5.139,
+              "end": 5.649
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11_rage",
+      "visual": "by_rage",
+      "start": 956,
+      "duration": 116,
+      "highlightFrame": 88,
+      "chunks": [
+        {
+          "text": "Basically, a flying soup bowl with road rage.",
+          "start": 0.1,
+          "end": 3.28,
+          "words": [
+            {
+              "w": "Basically,",
+              "start": 0.1,
+              "end": 0.796
+            },
+            {
+              "w": "a",
+              "start": 0.796,
+              "end": 0.961
+            },
+            {
+              "w": "flying",
+              "start": 0.961,
+              "end": 1.458
+            },
+            {
+              "w": "soup",
+              "start": 1.458,
+              "end": 1.823
+            },
+            {
+              "w": "bowl",
+              "start": 1.823,
+              "end": 2.187
+            },
+            {
+              "w": "with",
+              "start": 2.187,
+              "end": 2.552
+            },
+            {
+              "w": "road",
+              "start": 2.552,
+              "end": 2.916
+            },
+            {
+              "w": "rage.",
+              "start": 2.916,
+              "end": 3.28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12_eats",
+      "visual": "by_eats",
+      "start": 1072,
+      "duration": 81,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "If you're rude to her, she eats you.",
+          "start": 0.1,
+          "end": 1.891,
+          "words": [
+            {
+              "w": "If",
+              "start": 0.1,
+              "end": 0.261
+            },
+            {
+              "w": "you're",
+              "start": 0.261,
+              "end": 0.605
+            },
+            {
+              "w": "rude",
+              "start": 0.605,
+              "end": 0.858
+            },
+            {
+              "w": "to",
+              "start": 0.858,
+              "end": 1.019
+            },
+            {
+              "w": "her,",
+              "start": 1.019,
+              "end": 1.225
+            },
+            {
+              "w": "she",
+              "start": 1.225,
+              "end": 1.432
+            },
+            {
+              "w": "eats",
+              "start": 1.432,
+              "end": 1.684
+            },
+            {
+              "w": "you.",
+              "start": 1.684,
+              "end": 1.891
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13_polite",
+      "visual": "by_polite",
+      "start": 1153,
+      "duration": 127,
+      "highlightFrame": 31,
+      "chunks": [
+        {
+          "text": "But if you're polite, and you work hard, she might let you go.",
+          "start": 0.1,
+          "end": 3.631,
+          "words": [
+            {
+              "w": "But",
+              "start": 0.1,
+              "end": 0.339
+            },
+            {
+              "w": "if",
+              "start": 0.339,
+              "end": 0.525
+            },
+            {
+              "w": "you're",
+              "start": 0.525,
+              "end": 0.923
+            },
+            {
+              "w": "polite,",
+              "start": 0.923,
+              "end": 1.321
+            },
+            {
+              "w": "and",
+              "start": 1.321,
+              "end": 1.56
+            },
+            {
+              "w": "you",
+              "start": 1.56,
+              "end": 1.799
+            },
+            {
+              "w": "work",
+              "start": 1.799,
+              "end": 2.091
+            },
+            {
+              "w": "hard,",
+              "start": 2.091,
+              "end": 2.383
+            },
+            {
+              "w": "she",
+              "start": 2.383,
+              "end": 2.622
+            },
+            {
+              "w": "might",
+              "start": 2.622,
+              "end": 2.968
+            },
+            {
+              "w": "let",
+              "start": 2.968,
+              "end": 3.207
+            },
+            {
+              "w": "you",
+              "start": 3.207,
+              "end": 3.446
+            },
+            {
+              "w": "go.",
+              "start": 3.446,
+              "end": 3.631
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14_words",
+      "visual": "by_words",
+      "start": 1280,
+      "duration": 128,
+      "highlightFrame": 96,
+      "chunks": [
+        {
+          "text": "So you say the old words: little hut, turn and face me.",
+          "start": 0.1,
+          "end": 3.765,
+          "words": [
+            {
+              "w": "So",
+              "start": 0.1,
+              "end": 0.317
+            },
+            {
+              "w": "you",
+              "start": 0.317,
+              "end": 0.597
+            },
+            {
+              "w": "say",
+              "start": 0.597,
+              "end": 0.876
+            },
+            {
+              "w": "the",
+              "start": 0.876,
+              "end": 1.156
+            },
+            {
+              "w": "old",
+              "start": 1.156,
+              "end": 1.436
+            },
+            {
+              "w": "words:",
+              "start": 1.436,
+              "end": 1.839
+            },
+            {
+              "w": "little",
+              "start": 1.839,
+              "end": 2.305
+            },
+            {
+              "w": "hut,",
+              "start": 2.305,
+              "end": 2.585
+            },
+            {
+              "w": "turn",
+              "start": 2.585,
+              "end": 2.926
+            },
+            {
+              "w": "and",
+              "start": 2.926,
+              "end": 3.206
+            },
+            {
+              "w": "face",
+              "start": 3.206,
+              "end": 3.548
+            },
+            {
+              "w": "me.",
+              "start": 3.548,
+              "end": 3.765
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15_turn",
+      "visual": "by_turn",
+      "start": 1408,
+      "duration": 144,
+      "highlightFrame": 118,
+      "chunks": [
+        {
+          "text": "The hut turns around. Slowly.",
+          "start": 0.1,
+          "end": 2.244,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.416
+            },
+            {
+              "w": "hut",
+              "start": 0.416,
+              "end": 0.733
+            },
+            {
+              "w": "turns",
+              "start": 0.733,
+              "end": 1.19
+            },
+            {
+              "w": "around.",
+              "start": 1.19,
+              "end": 1.717
+            },
+            {
+              "w": "Slowly.",
+              "start": 1.717,
+              "end": 2.244
+            }
+          ]
+        },
+        {
+          "text": "Like it's doing you a favor.",
+          "start": 2.644,
+          "end": 4.261,
+          "words": [
+            {
+              "w": "Like",
+              "start": 2.644,
+              "end": 2.931
+            },
+            {
+              "w": "it's",
+              "start": 2.931,
+              "end": 3.218
+            },
+            {
+              "w": "doing",
+              "start": 3.218,
+              "end": 3.557
+            },
+            {
+              "w": "you",
+              "start": 3.557,
+              "end": 3.792
+            },
+            {
+              "w": "a",
+              "start": 3.792,
+              "end": 3.922
+            },
+            {
+              "w": "favor.",
+              "start": 3.922,
+              "end": 4.261
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16_door",
+      "visual": "by_door",
+      "start": 1552,
+      "duration": 61,
+      "highlightFrame": 23,
+      "chunks": [
+        {
+          "text": "The door creaks open.",
+          "start": 0.1,
+          "end": 1.49,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.372
+            },
+            {
+              "w": "door",
+              "start": 0.372,
+              "end": 0.704
+            },
+            {
+              "w": "creaks",
+              "start": 0.704,
+              "end": 1.157
+            },
+            {
+              "w": "open.",
+              "start": 1.157,
+              "end": 1.49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17_inside",
+      "visual": "by_inside",
+      "start": 1613,
+      "duration": 121,
+      "highlightFrame": 80,
+      "chunks": [
+        {
+          "text": "Inside, an old woman smiles at you with iron teeth.",
+          "start": 0.1,
+          "end": 3.426,
+          "words": [
+            {
+              "w": "Inside,",
+              "start": 0.1,
+              "end": 0.554
+            },
+            {
+              "w": "an",
+              "start": 0.554,
+              "end": 0.765
+            },
+            {
+              "w": "old",
+              "start": 0.765,
+              "end": 1.037
+            },
+            {
+              "w": "woman",
+              "start": 1.037,
+              "end": 1.431
+            },
+            {
+              "w": "smiles",
+              "start": 1.431,
+              "end": 1.884
+            },
+            {
+              "w": "at",
+              "start": 1.884,
+              "end": 2.096
+            },
+            {
+              "w": "you",
+              "start": 2.096,
+              "end": 2.368
+            },
+            {
+              "w": "with",
+              "start": 2.368,
+              "end": 2.701
+            },
+            {
+              "w": "iron",
+              "start": 2.701,
+              "end": 3.033
+            },
+            {
+              "w": "teeth.",
+              "start": 3.033,
+              "end": 3.426
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18_hello",
+      "visual": "by_hello",
+      "start": 1734,
+      "duration": 125,
+      "highlightFrame": 91,
+      "chunks": [
+        {
+          "text": "Good evening, grandmother, you say. Very, very politely.",
+          "start": 0.1,
+          "end": 3.553,
+          "words": [
+            {
+              "w": "Good",
+              "start": 0.1,
+              "end": 0.439
+            },
+            {
+              "w": "evening,",
+              "start": 0.439,
+              "end": 0.963
+            },
+            {
+              "w": "grandmother,",
+              "start": 0.963,
+              "end": 1.734
+            },
+            {
+              "w": "you",
+              "start": 1.734,
+              "end": 2.012
+            },
+            {
+              "w": "say.",
+              "start": 2.012,
+              "end": 2.289
+            },
+            {
+              "w": "Very,",
+              "start": 2.289,
+              "end": 2.628
+            },
+            {
+              "w": "very",
+              "start": 2.628,
+              "end": 2.967
+            },
+            {
+              "w": "politely.",
+              "start": 2.967,
+              "end": 3.553
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19_chores",
+      "visual": "by_chores",
+      "start": 1859,
+      "duration": 126,
+      "highlightFrame": 99,
+      "chunks": [
+        {
+          "text": "She makes you sweep the floor, chop the wood, and cook her dinner.",
+          "start": 0.1,
+          "end": 3.689,
+          "words": [
+            {
+              "w": "She",
+              "start": 0.1,
+              "end": 0.329
+            },
+            {
+              "w": "makes",
+              "start": 0.329,
+              "end": 0.66
+            },
+            {
+              "w": "you",
+              "start": 0.66,
+              "end": 0.889
+            },
+            {
+              "w": "sweep",
+              "start": 0.889,
+              "end": 1.22
+            },
+            {
+              "w": "the",
+              "start": 1.22,
+              "end": 1.449
+            },
+            {
+              "w": "floor,",
+              "start": 1.449,
+              "end": 1.78
+            },
+            {
+              "w": "chop",
+              "start": 1.78,
+              "end": 2.06
+            },
+            {
+              "w": "the",
+              "start": 2.06,
+              "end": 2.289
+            },
+            {
+              "w": "wood,",
+              "start": 2.289,
+              "end": 2.569
+            },
+            {
+              "w": "and",
+              "start": 2.569,
+              "end": 2.798
+            },
+            {
+              "w": "cook",
+              "start": 2.798,
+              "end": 3.078
+            },
+            {
+              "w": "her",
+              "start": 3.078,
+              "end": 3.307
+            },
+            {
+              "w": "dinner.",
+              "start": 3.307,
+              "end": 3.689
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s20_hard",
+      "visual": "by_hard",
+      "start": 1985,
+      "duration": 124,
+      "highlightFrame": 78,
+      "chunks": [
+        {
+          "text": "You do everything. You've never worked this hard in your life.",
+          "start": 0.1,
+          "end": 3.589,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.336
+            },
+            {
+              "w": "do",
+              "start": 0.336,
+              "end": 0.52
+            },
+            {
+              "w": "everything.",
+              "start": 0.52,
+              "end": 1.123
+            },
+            {
+              "w": "You've",
+              "start": 1.123,
+              "end": 1.516
+            },
+            {
+              "w": "never",
+              "start": 1.516,
+              "end": 1.857
+            },
+            {
+              "w": "worked",
+              "start": 1.857,
+              "end": 2.251
+            },
+            {
+              "w": "this",
+              "start": 2.251,
+              "end": 2.54
+            },
+            {
+              "w": "hard",
+              "start": 2.54,
+              "end": 2.828
+            },
+            {
+              "w": "in",
+              "start": 2.828,
+              "end": 3.012
+            },
+            {
+              "w": "your",
+              "start": 3.012,
+              "end": 3.3
+            },
+            {
+              "w": "life.",
+              "start": 3.3,
+              "end": 3.589
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21_proud",
+      "visual": "by_proud",
+      "start": 2109,
+      "duration": 75,
+      "highlightFrame": 45,
+      "chunks": [
+        {
+          "text": "Your mother would be so proud.",
+          "start": 0.1,
+          "end": 1.817,
+          "words": [
+            {
+              "w": "Your",
+              "start": 0.1,
+              "end": 0.386
+            },
+            {
+              "w": "mother",
+              "start": 0.386,
+              "end": 0.776
+            },
+            {
+              "w": "would",
+              "start": 0.776,
+              "end": 1.114
+            },
+            {
+              "w": "be",
+              "start": 1.114,
+              "end": 1.296
+            },
+            {
+              "w": "so",
+              "start": 1.296,
+              "end": 1.479
+            },
+            {
+              "w": "proud.",
+              "start": 1.479,
+              "end": 1.817
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22_dawn",
+      "visual": "by_dawn",
+      "start": 2184,
+      "duration": 65,
+      "highlightFrame": 44,
+      "chunks": [
+        {
+          "text": "At dawn, she lets you go.",
+          "start": 0.1,
+          "end": 1.66,
+          "words": [
+            {
+              "w": "At",
+              "start": 0.1,
+              "end": 0.302
+            },
+            {
+              "w": "dawn,",
+              "start": 0.302,
+              "end": 0.62
+            },
+            {
+              "w": "she",
+              "start": 0.62,
+              "end": 0.88
+            },
+            {
+              "w": "lets",
+              "start": 0.88,
+              "end": 1.198
+            },
+            {
+              "w": "you",
+              "start": 1.198,
+              "end": 1.458
+            },
+            {
+              "w": "go.",
+              "start": 1.458,
+              "end": 1.66
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s23_doll",
+      "visual": "by_doll",
+      "start": 2249,
+      "duration": 115,
+      "highlightFrame": 86,
+      "chunks": [
+        {
+          "text": "She even gives you a gift. A small wooden doll.",
+          "start": 0.1,
+          "end": 3.217,
+          "words": [
+            {
+              "w": "She",
+              "start": 0.1,
+              "end": 0.375
+            },
+            {
+              "w": "even",
+              "start": 0.375,
+              "end": 0.711
+            },
+            {
+              "w": "gives",
+              "start": 0.711,
+              "end": 1.108
+            },
+            {
+              "w": "you",
+              "start": 1.108,
+              "end": 1.384
+            },
+            {
+              "w": "a",
+              "start": 1.384,
+              "end": 1.536
+            },
+            {
+              "w": "gift.",
+              "start": 1.536,
+              "end": 1.872
+            },
+            {
+              "w": "A",
+              "start": 1.872,
+              "end": 2.025
+            },
+            {
+              "w": "small",
+              "start": 2.025,
+              "end": 2.423
+            },
+            {
+              "w": "wooden",
+              "start": 2.423,
+              "end": 2.881
+            },
+            {
+              "w": "doll.",
+              "start": 2.881,
+              "end": 3.217
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s24_shelf",
+      "visual": "by_shelf",
+      "start": 2364,
+      "duration": 84,
+      "highlightFrame": 56,
+      "chunks": [
+        {
+          "text": "You run home and put it on your shelf.",
+          "start": 0.1,
+          "end": 2.19,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.321
+            },
+            {
+              "w": "run",
+              "start": 0.321,
+              "end": 0.543
+            },
+            {
+              "w": "home",
+              "start": 0.543,
+              "end": 0.813
+            },
+            {
+              "w": "and",
+              "start": 0.813,
+              "end": 1.034
+            },
+            {
+              "w": "put",
+              "start": 1.034,
+              "end": 1.256
+            },
+            {
+              "w": "it",
+              "start": 1.256,
+              "end": 1.428
+            },
+            {
+              "w": "on",
+              "start": 1.428,
+              "end": 1.6
+            },
+            {
+              "w": "your",
+              "start": 1.6,
+              "end": 1.871
+            },
+            {
+              "w": "shelf.",
+              "start": 1.871,
+              "end": 2.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s25_hear",
+      "visual": "by_hear",
+      "start": 2448,
+      "duration": 72,
+      "highlightFrame": 38,
+      "chunks": [
+        {
+          "text": "That night, you hear something.",
+          "start": 0.1,
+          "end": 1.684,
+          "words": [
+            {
+              "w": "That",
+              "start": 0.1,
+              "end": 0.368
+            },
+            {
+              "w": "night,",
+              "start": 0.368,
+              "end": 0.685
+            },
+            {
+              "w": "you",
+              "start": 0.685,
+              "end": 0.904
+            },
+            {
+              "w": "hear",
+              "start": 0.904,
+              "end": 1.173
+            },
+            {
+              "w": "something.",
+              "start": 1.173,
+              "end": 1.684
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26_feet",
+      "visual": "by_feet",
+      "start": 2520,
+      "duration": 106,
+      "highlightFrame": 29,
+      "chunks": [
+        {
+          "text": "Tiny wooden feet, walking across the floor.",
+          "start": 0.1,
+          "end": 2.92,
+          "words": [
+            {
+              "w": "Tiny",
+              "start": 0.1,
+              "end": 0.441
+            },
+            {
+              "w": "wooden",
+              "start": 0.441,
+              "end": 0.906
+            },
+            {
+              "w": "feet,",
+              "start": 0.906,
+              "end": 1.247
+            },
+            {
+              "w": "walking",
+              "start": 1.247,
+              "end": 1.774
+            },
+            {
+              "w": "across",
+              "start": 1.774,
+              "end": 2.238
+            },
+            {
+              "w": "the",
+              "start": 2.238,
+              "end": 2.517
+            },
+            {
+              "w": "floor.",
+              "start": 2.517,
+              "end": 2.92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s27_thanks",
+      "visual": "by_end",
+      "start": 2626,
+      "duration": 163,
+      "highlightFrame": 93,
+      "chunks": [
+        {
+          "text": "And a little voice whispers:",
+          "start": 0.1,
+          "end": 1.658,
+          "words": [
+            {
+              "w": "And",
+              "start": 0.1,
+              "end": 0.33
+            },
+            {
+              "w": "a",
+              "start": 0.33,
+              "end": 0.458
+            },
+            {
+              "w": "little",
+              "start": 0.458,
+              "end": 0.841
+            },
+            {
+              "w": "voice",
+              "start": 0.841,
+              "end": 1.173
+            },
+            {
+              "w": "whispers:",
+              "start": 1.173,
+              "end": 1.658
+            }
+          ]
+        },
+        {
+          "text": "You forgot to say thank you.",
+          "start": 2.058,
+          "end": 3.644,
+          "words": [
+            {
+              "w": "You",
+              "start": 2.058,
+              "end": 2.289
+            },
+            {
+              "w": "forgot",
+              "start": 2.289,
+              "end": 2.672
+            },
+            {
+              "w": "to",
+              "start": 2.672,
+              "end": 2.851
+            },
+            {
+              "w": "say",
+              "start": 2.851,
+              "end": 3.082
+            },
+            {
+              "w": "thank",
+              "start": 3.082,
+              "end": 3.414
+            },
+            {
+              "w": "you.",
+              "start": 3.414,
+              "end": 3.644
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

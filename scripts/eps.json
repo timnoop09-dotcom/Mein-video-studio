@@ -11,5 +11,6 @@
   "tallow": { "comp": "TallowMan", "out": "out/tallow.mp4" },
   "tokoloshe": { "comp": "Tokoloshe", "out": "out/tokoloshe.mp4" },
   "kappa": { "comp": "Kappa", "out": "out/kappa.mp4" },
-  "wendigo": { "comp": "Wendigo", "out": "out/wendigo.mp4" }
+  "wendigo": { "comp": "Wendigo", "out": "out/wendigo.mp4" },
+  "babayaga": { "comp": "BabaYaga", "out": "out/babayaga.mp4" }
 }

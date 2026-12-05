@@ -1,0 +1,1012 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "style": "tiktok",
+ "brand": "HORRORLORE",
+ "handle": "@nullnuclearbr",
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "lang": "en-us",
+  "fixedSpeed": 0.95,
+  "pitch": 1.0,
+  "natural": true,
+  "room": "light",
+  "direction": "deep, calm, controlled narrator; clear pauses after short sentences; insistent stress on rules and dangers; slow menacing weight at the end"
+ },
+ "title": "Baba Yaga",
+ "tagline": "BE POLITE",
+ "redWords": [
+  "escaped",
+  "fried",
+  "yaga",
+  "gps",
+  "lost",
+  "hut",
+  "chicken",
+  "legs",
+  "grandmother",
+  "iron",
+  "mortar",
+  "rage",
+  "rude",
+  "eats",
+  "polite",
+  "face",
+  "favor",
+  "creaks",
+  "teeth",
+  "politely",
+  "dinner",
+  "hard",
+  "proud",
+  "go",
+  "doll",
+  "shelf",
+  "something",
+  "feet",
+  "thank"
+ ],
+ "scan": {
+  "start": 4,
+  "pick": 49,
+  "lock": 126,
+  "power": 2.6,
+  "cell": "ZELLE 71"
+ },
+ "dread": [
+  [
+   "s01_escaped",
+   0.6
+  ],
+  [
+   "s03_title",
+   0.9
+  ],
+  [
+   "s04_forest",
+   0.3
+  ],
+  [
+   "s06_hut",
+   0.7
+  ],
+  [
+   "s08_yes",
+   0.3
+  ],
+  [
+   "s10_witch",
+   0.8
+  ],
+  [
+   "s12_eats",
+   1.0
+  ],
+  [
+   "s13_polite",
+   0.4
+  ],
+  [
+   "s17_inside",
+   0.9
+  ],
+  [
+   "s19_chores",
+   0.3
+  ],
+  [
+   "s22_dawn",
+   0.15
+  ],
+  [
+   "s24_shelf",
+   0.5
+  ],
+  [
+   "s25_hear",
+   1.2
+  ],
+  [
+   "s27_thanks",
+   1.8
+  ],
+  [
+   "END",
+   0.4
+  ]
+ ],
+ "scanSteps": [
+  1.08,
+  2.18,
+  3.3,
+  4.43,
+  5.58,
+  6.75,
+  7.93,
+  9.14,
+  10.36,
+  11.61,
+  12.88,
+  14.17,
+  15.48,
+  16.83,
+  18.19,
+  19.59,
+  21.02,
+  22.48,
+  23.97,
+  25.49,
+  27.06,
+  28.67,
+  30.32,
+  32.01,
+  33.76,
+  35.56,
+  37.42,
+  39.35,
+  41.35,
+  43.42,
+  45.58,
+  47.84,
+  50.21,
+  52.71,
+  55.35,
+  58.15,
+  61.16,
+  64.4,
+  67.95,
+  71.88,
+  76.33,
+  81.53,
+  87.95,
+  96.86,
+  126.0
+ ],
+ "scenes": [
+  {
+   "id": "s01_escaped",
+   "visual": "by_lab",
+   "text": "One of these monsters has escaped.",
+   "highlight": "escaped",
+   "plan": "Reel of containment capsules races past, selector marker",
+   "chunks": [
+    {
+     "t": "One of these monsters has escaped.",
+     "speed": 0.95,
+     "pause": 0.42,
+     "emo": "intense:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "alarm",
+     "at": 0.0,
+     "dur": 2.8
+    },
+    {
+     "type": "scanticks",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.35
+  },
+  {
+   "id": "s02_fried",
+   "visual": "by_lab",
+   "text": "You are fried.",
+   "highlight": "fried",
+   "plan": "Reel brakes and locks on BABA YAGA on the word 'fried'",
+   "chunks": [
+    {
+     "t": "You are fried.",
+     "speed": 0.95,
+     "pause": 0.85,
+     "emo": "intense:0.4"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "lock",
+     "at": 1.22
+    },
+    {
+     "type": "boom",
+     "at": 1.27
+    }
+   ],
+   "leadIn": 0.78
+  },
+  {
+   "id": "s03_title",
+   "visual": "by_title",
+   "text": "Baba Yaga.",
+   "highlight": "Yaga",
+   "plan": "Red speedlines, Baba Yaga in her mortar inside the lit capsule, title BABA YAGA / BE POLITE",
+   "chunks": [
+    {
+     "t": "Baba Yaga.",
+     "speed": 0.95,
+     "pause": 1.0,
+     "emo": "intense:0.6"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hit",
+     "at": "highlight-0.3"
+    },
+    {
+     "type": "whoosh",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s04_forest",
+   "visual": "by_aerial",
+   "text": "Russia, a forest so deep, even your GPS gives up.",
+   "highlight": "GPS",
+   "plan": "Aerial over endless dark birch forest; map pin RUSSIA; phone pops up: NO SIGNAL",
+   "chunks": [
+    {
+     "t": "Russia,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "a forest so deep,",
+     "speed": 0.95,
+     "pause": 0.35,
+     "emo": ""
+    },
+    {
+     "t": "even your GPS gives up.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 5.0
+    },
+    {
+     "type": "switch",
+     "at": "highlight+0.1"
+    }
+   ],
+   "leadIn": 0.2
+  },
+  {
+   "id": "s05_lost",
+   "visual": "by_lost",
+   "text": "You're lost, and night is falling.",
+   "highlight": "lost",
+   "plan": "Kid alone between tall birches, sky darkening, phone light",
+   "chunks": [
+    {
+     "t": "You're lost,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "and night is falling.",
+     "speed": 0.95,
+     "pause": 0.45,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0.0,
+     "dur": 3.4,
+     "cut": 3.4
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s06_hut",
+   "visual": "by_hut",
+   "text": "Then you see a hut.",
+   "highlight": "hut",
+   "plan": "Between the trees a crooked hut with one glowing window",
+   "chunks": [
+    {
+     "t": "Then you see a hut.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "highlight-0.05"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s07_legs",
+   "visual": "by_legs",
+   "text": "It's standing on giant chicken legs.",
+   "highlight": "chicken",
+   "plan": "Camera tilts down: the hut stands on two huge scaly chicken legs",
+   "chunks": [
+    {
+     "t": "It's standing on giant chicken legs.",
+     "speed": 0.95,
+     "pause": 0.55,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.4
+    },
+    {
+     "type": "hit",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s08_yes",
+   "visual": "by_yes",
+   "text": "Yes. Chicken legs.",
+   "highlight": "legs",
+   "plan": "Deadpan kid close-up; behind, a leg scratches the ground like a chicken",
+   "chunks": [
+    {
+     "t": "Yes.",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": ""
+    },
+    {
+     "t": "Chicken legs.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scratch",
+     "at": "highlight+0.1",
+     "dur": 1.2
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s09_rules",
+   "visual": "by_rules",
+   "text": "Your grandmother once told you about this place.",
+   "highlight": "grandmother",
+   "plan": "Flashback in warm sepia: grandmother by the stove telling the story",
+   "chunks": [
+    {
+     "t": "Your grandmother once told you about this place.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 3.5
+    },
+    {
+     "type": "rewind",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s10_witch",
+   "visual": "by_witch",
+   "text": "Baba Yaga, an old witch with iron teeth, who flies around in a giant mortar.",
+   "highlight": "mortar",
+   "plan": "Baba Yaga flies across the moon in her mortar, sweeping tracks with a broom; callouts",
+   "chunks": [
+    {
+     "t": "Baba Yaga,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "an old witch with iron teeth,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "who flies around in a giant mortar.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 6.0
+    },
+    {
+     "type": "whoosh",
+     "at": "highlight-0.2"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s11_rage",
+   "visual": "by_rage",
+   "text": "Basically, a flying soup bowl with road rage.",
+   "highlight": "rage",
+   "plan": "Mortar zooms past with speedlines, she shakes her pestle; speed counter climbs",
+   "chunks": [
+    {
+     "t": "Basically,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "a flying soup bowl with road rage.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": 0.2
+    },
+    {
+     "type": "horn",
+     "at": "highlight-0.1"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s12_eats",
+   "visual": "by_eats",
+   "text": "If you're rude to her, she eats you.",
+   "highlight": "eats",
+   "plan": "Iron teeth close-up snapping shut; a big pot bubbling",
+   "chunks": [
+    {
+     "t": "If you're rude to her,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "she eats you.",
+     "speed": 0.95,
+     "pause": 0.8,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stamp",
+     "at": "highlight+0.05"
+    },
+    {
+     "type": "growl",
+     "at": "highlight+0.1",
+     "dur": 1.4
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s13_polite",
+   "visual": "by_polite",
+   "text": "But if you're polite, and you work hard, she might let you go.",
+   "highlight": "polite",
+   "plan": "Two rule cards: RUDE -> EATEN, POLITE -> FREE",
+   "chunks": [
+    {
+     "t": "But if you're polite,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "and you work hard,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "she might let you go.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chime",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s14_words",
+   "visual": "by_words",
+   "text": "So you say the old words: little hut, turn and face me.",
+   "highlight": "face",
+   "plan": "Kid faces the back of the hut, cups hands and calls; sound ripple",
+   "chunks": [
+    {
+     "t": "So you say the old words:",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "little hut,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": "whisper:0.3"
+    },
+    {
+     "t": "turn and face me.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 4.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s15_turn",
+   "visual": "by_turn",
+   "text": "The hut turns around. Slowly. Like it's doing you a favor.",
+   "highlight": "favor",
+   "plan": "The hut stomps around on its chicken legs, door comes into view; snow of feathers",
+   "chunks": [
+    {
+     "t": "The hut turns around.",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "Slowly.",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": ""
+    },
+    {
+     "t": "Like it's doing you a favor.",
+     "speed": 0.95,
+     "pause": 0.55,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": 0.3
+    },
+    {
+     "type": "brick",
+     "at": 1.2
+    },
+    {
+     "type": "brick",
+     "at": 1.9
+    },
+    {
+     "type": "brick",
+     "at": 2.6
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s16_door",
+   "visual": "by_door",
+   "text": "The door creaks open.",
+   "highlight": "creaks",
+   "plan": "Door swings open, warm light and steam spill out",
+   "chunks": [
+    {
+     "t": "The door creaks open.",
+     "speed": 0.95,
+     "pause": 0.55,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "door",
+     "at": "highlight-0.3"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s17_inside",
+   "visual": "by_inside",
+   "text": "Inside, an old woman smiles at you with iron teeth.",
+   "highlight": "iron",
+   "plan": "Interior: Baba Yaga by her big stove, smiling; teeth glint",
+   "chunks": [
+    {
+     "t": "Inside,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "an old woman smiles at you with iron teeth.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 3.8
+    },
+    {
+     "type": "chime",
+     "at": "highlight+0.05"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s18_hello",
+   "visual": "by_hello",
+   "text": "Good evening, grandmother, you say. Very, very politely.",
+   "highlight": "politely",
+   "plan": "Kid bows deeply with a huge fake smile; politeness meter maxes out",
+   "chunks": [
+    {
+     "t": "Good evening, grandmother,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "you say.",
+     "speed": 0.95,
+     "pause": 0.35,
+     "emo": ""
+    },
+    {
+     "t": "Very, very politely.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chime",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s19_chores",
+   "visual": "by_chores",
+   "text": "She makes you sweep the floor, chop the wood, and cook her dinner.",
+   "highlight": "dinner",
+   "plan": "Fast montage: sweeping, chopping, stirring a giant pot",
+   "chunks": [
+    {
+     "t": "She makes you sweep the floor,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "chop the wood,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "and cook her dinner.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "brush",
+     "at": 0.9
+    },
+    {
+     "type": "brick",
+     "at": 2.1
+    },
+    {
+     "type": "sizzle",
+     "at": "highlight-0.2"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s20_hard",
+   "visual": "by_hard",
+   "text": "You do everything. You've never worked this hard in your life.",
+   "highlight": "hard",
+   "plan": "Exhausted kid, sweat drops, chore counter climbing",
+   "chunks": [
+    {
+     "t": "You do everything.",
+     "speed": 0.95,
+     "pause": 0.35,
+     "emo": ""
+    },
+    {
+     "t": "You've never worked this hard in your life.",
+     "speed": 0.95,
+     "pause": 0.55,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stamp",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s21_proud",
+   "visual": "by_proud",
+   "text": "Your mother would be so proud.",
+   "highlight": "proud",
+   "plan": "Gold plaque EMPLOYEE OF THE MONTH with the kid's face, sparkles",
+   "chunks": [
+    {
+     "t": "Your mother would be so proud.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chime",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s22_dawn",
+   "visual": "by_dawn",
+   "text": "At dawn, she lets you go.",
+   "highlight": "go",
+   "plan": "Sunrise over the forest; kid walks away, Baba Yaga waves from the door",
+   "chunks": [
+    {
+     "t": "At dawn,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "she lets you go.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "birds",
+     "at": 0.2
+    },
+    {
+     "type": "warm",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s23_doll",
+   "visual": "by_doll",
+   "text": "She even gives you a gift. A small wooden doll.",
+   "highlight": "doll",
+   "plan": "Wrinkled hands give a painted wooden doll; it seems to smile",
+   "chunks": [
+    {
+     "t": "She even gives you a gift.",
+     "speed": 0.95,
+     "pause": 0.35,
+     "emo": ""
+    },
+    {
+     "t": "A small wooden doll.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "musicbox",
+     "at": "highlight-0.4",
+     "dur": 3.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s24_shelf",
+   "visual": "by_shelf",
+   "text": "You run home and put it on your shelf.",
+   "highlight": "shelf",
+   "plan": "Kid's bedroom, doll placed on shelf, kid in bed",
+   "chunks": [
+    {
+     "t": "You run home",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "and put it on your shelf.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "musicbox",
+     "at": 0.0,
+     "dur": 2.4,
+     "slow": 1
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s25_hear",
+   "visual": "by_hear",
+   "text": "That night, you hear something.",
+   "highlight": "something",
+   "plan": "Dark bedroom, kid in bed opens eyes; shelf empty",
+   "chunks": [
+    {
+     "t": "That night,",
+     "speed": 0.95,
+     "pause": 0.35,
+     "emo": ""
+    },
+    {
+     "t": "you hear something.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": "highlight+0.1"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s26_feet",
+   "visual": "by_feet",
+   "text": "Tiny wooden feet, walking across the floor.",
+   "highlight": "feet",
+   "plan": "Floor level: tiny wooden feet step through moonlight toward the bed",
+   "chunks": [
+    {
+     "t": "Tiny wooden feet,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "walking across the floor.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scratch",
+     "at": 0.4,
+     "dur": 2.6
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s27_thanks",
+   "visual": "by_end",
+   "text": "And a little voice whispers: You forgot to say thank you.",
+   "highlight": "thank",
+   "plan": "The doll at the bedside, iron teeth smile, eyes glint; cut to black",
+   "chunks": [
+    {
+     "t": "And a little voice whispers:",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": ""
+    },
+    {
+     "t": "You forgot",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": "whisper:0.4"
+    },
+    {
+     "t": "to say thank you.",
+     "speed": 0.95,
+     "pause": 1.8,
+     "emo": "whisper:0.4"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "drone_swell",
+     "at": 0.0,
+     "dur": 3.5
+    },
+    {
+     "type": "sting",
+     "at": "highlight+0.2"
+    },
+    {
+     "type": "boom",
+     "at": "end-1.3"
+    }
+   ],
+   "leadIn": 0.1
+  }
+ ]
+}

@@ -15,6 +15,7 @@ import * as TM from "./TallowScenes";
 import * as TK from "./TokolosheScenes";
 import * as KP from "./KappaScenes";
 import * as WG from "./WendigoScenes";
+import * as YG from "./YagaScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -228,4 +229,8 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   wd_back: WG.WdBack, wd_hour: WG.WdHour, wd_name: WG.WdName, wd_voice: WG.WdVoice, wd_silent: WG.WdSilent, wd_burst: WG.WdBurst,
   wd_stumbles: WG.WdStumbles, wd_why: WG.WdWhy, wd_hug: WG.WdHug, wd_again: WG.WdAgain, wd_dadvoice: WG.WdDadVoice, wd_calling: WG.WdCalling,
   wd_end: WG.WdEnd,
+  by_lab: TK.TkLab, by_title: YG.ByTitle, by_aerial: YG.ByAerial, by_lost: YG.ByLost, by_hut: YG.ByHut, by_legs: YG.ByLegs, by_yes: YG.ByYes,
+  by_rules: YG.ByRules, by_witch: YG.ByWitch, by_rage: YG.ByRage, by_eats: YG.ByEats, by_polite: YG.ByPolite, by_words: YG.ByWords,
+  by_turn: YG.ByTurn, by_door: YG.ByDoor, by_inside: YG.ByInside, by_hello: YG.ByHello, by_chores: YG.ByChores, by_hard: YG.ByHard,
+  by_proud: YG.ByProud, by_dawn: YG.ByDawn, by_doll: YG.ByDoll, by_shelf: YG.ByShelf, by_hear: YG.ByHear, by_feet: YG.ByFeet, by_end: YG.ByEnd,
 };
