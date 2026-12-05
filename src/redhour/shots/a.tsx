@@ -10,13 +10,15 @@ export const H = 1920;
 export type ShotProps = {dur: number};
 
 /** Masked man in hood + puffer + iced chains, full-frame coordinates (eye slit centre ≈ 540,731). */
-export const Hooded: React.FC<{id: string; f: number; light: number; lookX?: number; glint?: number; rimRed?: number; chains?: boolean; swing?: number}> = ({
+export const Hooded: React.FC<{id: string; f: number; light: number; lookX?: number; glint?: number; rimRed?: number; rimColor?: string; rimKey?: string; chains?: boolean; swing?: number}> = ({
   id,
   f,
   light,
   lookX = 0,
   glint = 0.8,
   rimRed = 0,
+  rimColor = N.red,
+  rimKey = '#ff8a94',
   chains = true,
   swing = 0,
 }) => (
@@ -24,10 +26,10 @@ export const Hooded: React.FC<{id: string; f: number; light: number; lookX?: num
     <PufferFront id={`${id}-pf`} key1={N.steel} light={light * 0.8} />
     <path d="M330 1030 C300 800 360 500 540 466 C720 500 780 800 750 1030 Z" fill="#0d1116" />
     <path d="M330 1030 C300 800 360 500 540 466 C720 500 780 800 750 1030" stroke={N.steel} strokeOpacity={0.35 * light} strokeWidth={4} fill="none" />
-    {rimRed > 0 && <path d="M330 1030 C300 800 360 500 540 466" stroke={N.red} strokeOpacity={rimRed * 0.85} strokeWidth={9} fill="none" style={{filter: 'blur(2px)'}} />}
+    {rimRed > 0 && <path d="M330 1030 C300 800 360 500 540 466" stroke={rimColor} strokeOpacity={rimRed * 0.85} strokeWidth={9} fill="none" style={{filter: 'blur(2px)'}} />}
     <path d="M400 1000 C380 800 420 560 540 532 C660 560 700 800 680 1000 Z" fill="#030407" />
     <g transform="translate(540 1000) scale(1.08) translate(-540 -1000)">
-      <MaskedFront id={`${id}-m`} key1={rimRed > 0.3 ? '#ff8a94' : N.steel} light={light * 0.85} lookX={lookX} glint={glint} />
+      <MaskedFront id={`${id}-m`} key1={rimRed > 0.3 ? rimKey : N.steel} light={light * 0.85} lookX={lookX} glint={glint} />
     </g>
     <PufferCollar key1={N.steel} light={light * 0.7} />
     {chains && (
