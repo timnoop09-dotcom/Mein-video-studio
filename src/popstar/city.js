@@ -1,7 +1,8 @@
 // City: ground plane, skyscraper boxes, cars, pedestrians, trees (all projected through the camera).
 (function () {
   const { f, poly, mix, shade, clamp, rng, smoothstep, lerp } = E;
-  const HAZE = '#d3e9f8';
+  let HAZE = '#d3e9f8';
+  const setHaze = (c) => { HAZE = c; };
   const ROAD_HALF = 280, WALK_EDGE = 440;
   const GAP = [-6200, 1900]; // open plaza around the star (main avenue)
   const SIDE_AVES = [-8600, -4300, 4300, 8600]; // secondary avenues (x centre), half width 260
@@ -145,7 +146,21 @@
         hair: hair[Math.floor(r() * hair.length)], pants: '#2d3a5c', ph: r() * 6,
       });
     }
-    // Fans who gather around her at the end
+    // Fans: either a ring of onlookers around her (backing off as she grows) or fans gathering at her end point
+    if (S.crowd && S.crowd.mode === 'ring') {
+      const ringStyles = ['short', 'long', 'bun', 'cap', 'long', 'short'];
+      const ring = [[-17, 85], [16, 125], [30, 200], [-34, 240]];
+      for (let i = 0; i < 26; i++) { const th = (r() - 0.5) * 2 * 2.25; const rr = 60 + r() * 130; ring.push([Math.sin(th) * rr, Math.cos(th) * rr]); }
+      ring.forEach(([x, z], i) => {
+        const r0 = Math.hypot(x, z);
+        peds.push({
+          kind: 'p', fan: true, ring: true, ux: x / r0, uz: z / r0, r0, h: 63 + r() * 10, phone: i % 3 !== 1, style: ringStyles[i % ringStyles.length],
+          shirt: shirt[(i * 3) % shirt.length], skin: skin[i % skin.length], hair: hair[(i * 5) % hair.length], pants: i % 2 ? '#2d3a5c' : '#46464f', ph: r() * 6,
+        });
+      });
+      peds.forEach((p, i) => { if (!p.style) p.style = ringStyles[i % ringStyles.length]; });
+      return { buildings, trees, cars, peds, parks };
+    }
     const spots = [[-96, 520], [-72, 360], [-50, 640], [-28, 840], [28, 780], [52, 600], [76, 400], [98, 540], [-108, -110], [110, -80], [-120, 260], [122, 220]];
     const styles = ['short', 'long', 'bun', 'cap', 'long', 'short'];
     spots.forEach((s, i) => {
@@ -351,6 +366,11 @@
   }
 
   function pedPos(p, t) {
+    if (p.ring) {
+      const rad = (tt) => Math.min(1800, Math.max(p.r0, 0.17 * TLREF.heightAt(tt) + 25));
+      const rr = rad(t), moving = rr - rad(t - 0.15) > 2;
+      return { x: p.ux * rr, z: p.uz * rr, walking: moving, dirx: 0, arrived: !moving };
+    }
     if (p.fan) {
       const dist = Math.hypot(p.tx - p.sx, p.tz - p.sz);
       const prog = clamp(((t - p.t0) * p.v) / dist, 0, 1);
@@ -381,7 +401,10 @@
     // legs + shoes
     g += `<path d="M-5,-48 L${f(-5 + sw * 9)},-5" stroke="${pants}" stroke-width="9" stroke-linecap="round"/>`;
     g += `<path d="M5,-48 L${f(5 - sw * 9)},-5" stroke="${pants}" stroke-width="9" stroke-linecap="round"/>`;
-    g += `<ellipse cx="${f(-6 + sw * 9)}" cy="-2" rx="6.5" ry="3.5" fill="${c('#f4f4f6')}"/><ellipse cx="${f(6 - sw * 9)}" cy="-2" rx="6.5" ry="3.5" fill="${c('#f4f4f6')}"/>`;
+    for (const sx of [-6 + sw * 9, 6 - sw * 9]) {
+      g += `<path d="M${f(sx - 6.5)},-1 Q${f(sx - 6.5)},-6 ${f(sx - 2)},-6 L${f(sx + 3)},-6 Q${f(sx + 7)},-5 ${f(sx + 7)},-1Z" fill="${c(p.shoe || '#2b2f3c')}"/>`;
+      if (detail) g += `<rect x="${f(sx - 6.8)}" y="-1.6" width="14" height="1.9" rx="0.9" fill="${c('#f4f4f6')}"/>`;
+    }
     // torso
     g += `<path d="M-14,-74 Q-15,-82 -8,-82 L8,-82 Q15,-82 14,-74 L13,-46 Q0,-42 -13,-46Z" fill="${shirt}"/>`;
     if (detail) g += `<path d="M4,-82 L8,-82 Q15,-82 14,-74 L13,-46 Q8,-44 4,-44Z" fill="#1b2340" opacity="0.16"/><path d="M-11,-78 L-11,-50" stroke="#ffffff" stroke-width="3" opacity="0.25" stroke-linecap="round"/>`;
@@ -419,5 +442,5 @@
     return g;
   }
 
-  window.City = { buildCity, drawGround, drawBuilding, drawTree, drawCar, carZ, pedPos, drawPed, HAZE, haze, GAP };
+  window.City = { setHaze, buildCity, drawGround, drawBuilding, drawTree, drawCar, carZ, pedPos, drawPed, HAZE, haze, GAP };
 })();

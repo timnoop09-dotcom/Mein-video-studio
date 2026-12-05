@@ -36,8 +36,13 @@ def norm(x):
     return x / (np.max(np.abs(x)) + 1e-9)
 
 
+REV = bool(scenes['audio'].get('reverse'))  # growing video: street first, wind up high at the end
+
+
 def smooth_env(points, length=N):
     """piecewise-linear envelope from (time, value) points, then smoothed"""
+    if REV:
+        points = sorted((DUR - a, b) for a, b in points)
     ts, vs = zip(*points)
     e = np.interp(np.arange(length) / SR, ts, vs)
     k = int(SR * 0.3)
@@ -93,11 +98,13 @@ for i in range(int(DUR / 1.2)):
     s = norm(src) * 0.5 + norm(tire) * 0.5
     d = 1 if rng.random() < 0.5 else -1
     pan = np.clip(d * np.tanh((t - tc) / (width * 0.5)) * 0.8, -1, 1)
-    gain = 0.10 * np.interp(tc, [0, 0.2 * D, 0.55 * D, D], [0.35, 0.6, 1.0, 1.0])
+    gain = 0.10 * np.interp(DUR - tc if REV else tc, [0, 0.2 * D, 0.55 * D, D], [0.35, 0.6, 1.0, 1.0])
     mix += stereo(s * gain, pan)
 
 # 4) distant car horns (reverberant)
 for tc, f0, ln, g, p in [(2.2, 415, 0.35, 0.05, -0.5), (9.8, 520, 0.22, 0.045, 0.6), (10.1, 520, 0.18, 0.04, 0.6), (17.4, 370, 0.5, 0.05, -0.3), (24.6, 470, 0.25, 0.045, 0.4), (31.2, 440, 0.3, 0.05, -0.6), (31.6, 440, 0.2, 0.045, -0.6), (37.5, 500, 0.25, 0.045, 0.3)]:
+    if tc + ln > DUR - 0.5:
+        continue
     n0, n1 = int(tc * SR), int((tc + ln) * SR)
     tt = np.arange(n1 - n0) / SR
     tone = sum((0.6 ** k) * np.sign(np.sin(2 * np.pi * f0 * (k + 1) * tt)) for k in range(3))
@@ -111,6 +118,8 @@ for tc, f0, ln, g, p in [(2.2, 415, 0.35, 0.05, -0.5), (9.8, 520, 0.22, 0.045, 0
 # 5) birds (more audible early, up high)
 for i in range(14):
     tc = rng.uniform(0.3, 0.45 * D) if i < 9 else rng.uniform(0.45 * D, D - 1)
+    if REV:
+        tc = DUR - 1 - tc
     p = rng.uniform(-0.8, 0.8)
     b = np.zeros(N)
     for k in range(rng.integers(2, 5)):
@@ -122,7 +131,7 @@ for i in range(14):
         f = rng.uniform(3200, 4800) + rng.uniform(-1600, 1600) * tt / tt[-1]
         ph = 2 * np.pi * np.cumsum(f) / SR
         b[st:st + ln] += np.sin(ph) * np.sin(np.pi * tt / tt[-1]) ** 2
-    g = 0.035 if tc < 0.45 * D else 0.02
+    g = 0.035 if (DUR - tc if REV else tc) < 0.45 * D else 0.02
     mix += stereo(reverb(b, 0.8, 4, 0.3) * g, p)
 
 # 6) crowd murmur (people gathering at street level)
@@ -139,7 +148,7 @@ for ch in range(2):
 
 # 7) a few close footsteps near the end
 for i in range(14):
-    tc = 0.68 * D + i * 0.52 + rng.uniform(-0.05, 0.05)
+    tc = (0.6 + i * 0.52) if REV else 0.68 * D + i * 0.52 + rng.uniform(-0.05, 0.05)
     st = int(tc * SR)
     ln = int(0.06 * SR)
     if st + ln >= N:

@@ -3,3 +3,5 @@ frames/
 out/stills/
 out/*.wav
 tts/models/
+out/stills-*/
+out/*.wav

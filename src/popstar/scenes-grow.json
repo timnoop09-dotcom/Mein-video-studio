@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "title": "Growing Popstar",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 35
+  },
+  "scale": {
+    "unitsPerMeter": 40,
+    "startHeight": 12,
+    "endHeight": 12000
+  },
+  "beats": {
+    "first": 3.5,
+    "interval": 0.95,
+    "count": 30
+  },
+  "walk": null,
+  "traffic": {
+    "red": 12.0,
+    "stopBehindEnd": 900
+  },
+  "crowd": {
+    "mode": "ring"
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "d": 240,
+      "k": 1.85,
+      "a": 0.36,
+      "ey": 9,
+      "roll": -2.2,
+      "cx": -120
+    },
+    {
+      "t": 2.6,
+      "d": 330,
+      "k": 2.15,
+      "a": 0.33,
+      "ey": 12,
+      "roll": -1.0,
+      "cx": -80
+    },
+    {
+      "t": 8.0,
+      "d": 800,
+      "k": 2.35,
+      "a": 0.32,
+      "ey": 28,
+      "roll": 1.6,
+      "cx": 160
+    },
+    {
+      "t": 14.0,
+      "d": 2100,
+      "k": 2.45,
+      "a": 0.31,
+      "ey": 120,
+      "roll": -1.6,
+      "cx": -200
+    },
+    {
+      "t": 20.0,
+      "d": 5200,
+      "k": 2.4,
+      "a": 0.3,
+      "ey": 520,
+      "roll": 1.8,
+      "cx": 260
+    },
+    {
+      "t": 26.0,
+      "d": 11000,
+      "k": 2.2,
+      "a": 0.3,
+      "ey": 2300,
+      "roll": -1.2,
+      "cx": -260
+    },
+    {
+      "t": 31.0,
+      "d": 19500,
+      "k": 2.0,
+      "a": 0.3,
+      "ey": 5600,
+      "roll": 1.2,
+      "cx": 300
+    },
+    {
+      "t": 35.0,
+      "d": 25000,
+      "k": 2.15,
+      "a": 0.31,
+      "ey": 7600,
+      "roll": -1.4,
+      "cx": 200
+    }
+  ],
+  "captions": [
+    {
+      "start": -0.4,
+      "end": 3.5,
+      "text": "Nobody noticed|the *TINY* singer."
+    },
+    {
+      "start": 3.5,
+      "end": 8.0,
+      "text": "Then the bass|*DROPPED*..."
+    },
+    {
+      "start": 8.0,
+      "end": 12.5,
+      "text": "...and with every|beat she *GREW*."
+    },
+    {
+      "start": 12.5,
+      "end": 17.0,
+      "text": "Taller than|the *BUSES*."
+    },
+    {
+      "start": 17.0,
+      "end": 21.5,
+      "text": "Taller than|the *TREES*."
+    },
+    {
+      "start": 21.5,
+      "end": 26.5,
+      "text": "Taller than|the *ROOFTOPS*."
+    },
+    {
+      "start": 26.5,
+      "end": 31.4,
+      "text": "Taller than|the *SKYSCRAPERS*."
+    },
+    {
+      "start": 31.4,
+      "end": 35.0,
+      "text": "Now the whole city|could *SEE* her."
+    }
+  ],
+  "freeArmPoses": [
+    "wave",
+    "out",
+    "up",
+    "hip",
+    "point",
+    "pump",
+    "up",
+    "out",
+    "hip",
+    "wave",
+    "pump",
+    "point",
+    "up",
+    "hip",
+    "out",
+    "wave",
+    "pump",
+    "up",
+    "point",
+    "hip"
+  ],
+  "belts": [
+    6,
+    12,
+    18,
+    24,
+    28,
+    31
+  ],
+  "blinks": [
+    1.2,
+    4.4,
+    7.9,
+    11.3,
+    14.8,
+    18.3,
+    21.9,
+    25.4,
+    29.6,
+    33.2
+  ],
+  "theme": {
+    "accent": "#ff5fae",
+    "hero": {
+      "gradients": {
+        "gHair": [
+          "#ffe3f2",
+          "#ff8ccb",
+          "#d6489c"
+        ],
+        "gHairBack": [
+          "#ff94cf",
+          "#e0569f",
+          "#a5307a"
+        ],
+        "gDress": [
+          "#ffffff",
+          "#e3eaf4",
+          "#a7b6cc",
+          "#5f6d88"
+        ],
+        "gGold": [
+          "#ffffff",
+          "#e9eef6",
+          "#aab7ca",
+          "#66738c"
+        ],
+        "gIris": [
+          "#a6f6df",
+          "#22b38a",
+          "#0b4f42"
+        ],
+        "gAura": [
+          "#ffe3f4",
+          "#ff7cc4",
+          "#ff7cc4"
+        ]
+      },
+      "sequin": [
+        "#ffffff",
+        "#6f7f9c",
+        "#ffffff"
+      ],
+      "belt": "#7b5cff",
+      "beltHi": "#b9a6ff",
+      "beltStars": "#ffd6ee",
+      "buckle": "heart",
+      "buckleStroke": "#5a6680",
+      "trim": "#f4f7fc",
+      "fringe": "#e6ecf6",
+      "cuff": "#ffffff",
+      "bracelet": "#ff8ccb",
+      "burst": "#ffd6ee"
+    },
+    "sky": [
+      {
+        "t": 0,
+        "top": "#3b8de0",
+        "mid": "#8fc6ef",
+        "hor": "#ffe0b8",
+        "haze": "#f2dccb",
+        "grade": 0.08,
+        "lights": 0.0,
+        "cloud": "#fff4e8"
+      },
+      {
+        "t": 14,
+        "top": "#3a6dcc",
+        "mid": "#b39ad8",
+        "hor": "#ffb68c",
+        "haze": "#f0c7b6",
+        "grade": 0.22,
+        "lights": 0.12,
+        "cloud": "#ffd9c4"
+      },
+      {
+        "t": 25,
+        "top": "#2f3f96",
+        "mid": "#c06aa6",
+        "hor": "#ff8b5e",
+        "haze": "#e2a6a6",
+        "grade": 0.36,
+        "lights": 0.55,
+        "cloud": "#ffb3a0"
+      },
+      {
+        "t": 35,
+        "top": "#1c1d58",
+        "mid": "#7a3f8e",
+        "hor": "#ff7a5a",
+        "haze": "#b689a8",
+        "grade": 0.46,
+        "lights": 1.0,
+        "cloud": "#e79ab0"
+      }
+    ]
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "reverse": true
+  }
+}

@@ -27,6 +27,12 @@
     .filter((p) => Math.abs(p.x) < 40 + (-p.y - 420) * -0.25 + 80);
   const bootSeeds = Array.from({ length: 10 }, () => ({ u: 0.55 + R() * 0.4, side: R() < 0.5 ? -1 : 1, off: (R() - 0.5) * 30, ph: R() * 6.28 }));
 
+  const HC = () => Object.assign({
+    belt: '#ff3d8b', beltHi: '#ff9cc5', beltStars: '#ffe066', buckle: 'star', buckleStroke: '#a86f00',
+    trim: '#fff3b8', fringe: '#ffe27a', cuff: '#fff0a6', bracelet: '#ffcf3a', burst: '#fff6c8',
+  }, window.HERO || {});
+  const HEART = 'M0,9 C-4,5 -14,-1 -14,-8 C-14,-14 -8,-17 -4,-15 C-2,-14 -1,-12 0,-10 C1,-12 2,-14 4,-15 C8,-17 14,-14 14,-8 C14,-1 4,5 0,9Z';
+
   function pose(st, S) {
     const t = st.t, g = st.g, gi = st.gi, gp = st.gp;
     const sgn = gi % 2 === 0 ? 1 : -1;
@@ -97,7 +103,7 @@
     s += `<rect x="${f(ankle[0] - 29 + toe)}" y="${f(ground - 9)}" width="58" height="10" rx="5" fill="#8a5a10"/>`;
     s += `<path d="${smoothPath(bootPts, true)}" fill="url(#gGold)"/><path d="${smoothPath(bootPts, true)}" fill="url(#glitter)"/>`;
     // cuff
-    s += `<path d="M${f(at(top, 35)[0])},${f(at(top, 35)[1])}Q${f(at(top + 0.03, 0)[0])},${f(at(top + 0.03, 0)[1] + 6)} ${f(at(top, -35)[0])},${f(at(top, -35)[1])}" stroke="#fff0a6" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M${f(at(top, 35)[0])},${f(at(top, 35)[1])}Q${f(at(top + 0.03, 0)[0])},${f(at(top + 0.03, 0)[1] + 6)} ${f(at(top, -35)[0])},${f(at(top, -35)[1])}" stroke="${HC().cuff}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
     s += `<path d="M${f(at(0.55, -14)[0])},${f(at(0.55, -14)[1])}L${f(at(0.96, -10)[0])},${f(at(0.96, -10)[1])}" stroke="#fffbe8" stroke-width="8" stroke-linecap="round" opacity="0.7"/>`;
     // boot sparkles
     for (const b of bootSeeds) if (b.side === side) {
@@ -147,7 +153,7 @@
       const ex = x - Math.sin((ang * Math.PI) / 180) * 30, ey = y + 30;
       fr += `M${f(x)},${f(y)}L${f(ex)},${f(ey)}`;
     }
-    s += `<path d="${fr}" stroke="#ffe27a" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<path d="${fr}" stroke="${HC().fringe}" stroke-width="6" stroke-linecap="round"/>`;
     s += `</g>`;
 
     // --- torso / head / arms ---
@@ -159,8 +165,8 @@
     // bodice
     const bod = 'M-74,-636 C-68,-670 -30,-680 0,-648 C30,-680 68,-670 74,-636 C68,-600 58,-578 54,-552 L-54,-552 C-58,-578 -68,-600 -74,-636Z';
     s += `<path d="${bod}" fill="url(#gDress)"/><path d="${bod}" fill="url(#sequin)"/><path d="${bod}" fill="url(#gDressShade)"/>`;
-    s += `<path d="M-74,-636 C-68,-670 -30,-680 0,-648 C30,-680 68,-670 74,-636" stroke="#fff3b8" stroke-width="5" fill="none"/>`;
-    s += `<path d="M-56,-664 L-70,-692 M56,-664 L70,-692" stroke="#ffe27a" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<path d="M-74,-636 C-68,-670 -30,-680 0,-648 C30,-680 68,-670 74,-636" stroke="${HC().trim}" stroke-width="5" fill="none"/>`;
+    s += `<path d="M-56,-664 L-70,-692 M56,-664 L70,-692" stroke="${HC().fringe}" stroke-width="6" stroke-linecap="round"/>`;
     // dress sparkles
     let sp = '';
     for (const d of dressSeeds) {
@@ -169,10 +175,11 @@
     }
     s += `<g fill="#ffffff">${sp}</g>`;
     // star belt
-    s += `<path d="M-56,-584 Q0,-574 56,-584 L55,-558 Q0,-548 -55,-558Z" fill="#ff3d8b"/>`;
-    s += `<path d="M-54,-580 Q0,-571 54,-580" stroke="#ff9cc5" stroke-width="4" fill="none"/>`;
-    for (const x of [-42, -24, 24, 42]) s += `<path transform="translate(${x},${-568 + Math.abs(x) * -0.08})" d="${starPath(8)}" fill="#ffe066"/>`;
-    s += `<path transform="translate(0,-566) rotate(${f(4 * Math.sin(t * 3))})" d="${starPath(27, 0.48)}" fill="url(#gGold)" stroke="#a86f00" stroke-width="3" stroke-linejoin="round"/>`;
+    s += `<path d="M-56,-584 Q0,-574 56,-584 L55,-558 Q0,-548 -55,-558Z" fill="${HC().belt}"/>`;
+    s += `<path d="M-54,-580 Q0,-571 54,-580" stroke="${HC().beltHi}" stroke-width="4" fill="none"/>`;
+    for (const x of [-42, -24, 24, 42]) s += `<path transform="translate(${x},${-568 + Math.abs(x) * -0.08})${HC().buckle === 'heart' ? ' scale(0.62)' : ''}" d="${HC().buckle === 'heart' ? HEART : starPath(8)}" fill="${HC().beltStars}"/>`;
+    if (HC().buckle === 'heart') s += `<path transform="translate(0,-566) rotate(${f(4 * Math.sin(t * 3))}) scale(1.9)" d="${HEART}" fill="url(#gGold)" stroke="${HC().buckleStroke}" stroke-width="1.6" stroke-linejoin="round"/>`;
+    else s += `<path transform="translate(0,-566) rotate(${f(4 * Math.sin(t * 3))})" d="${starPath(27, 0.48)}" fill="url(#gGold)" stroke="${HC().buckleStroke}" stroke-width="3" stroke-linejoin="round"/>`;
     s += `<path transform="translate(-6,-574)" d="${starPath(8, 0.45)}" fill="#fffbe0" opacity="0.8"/>`;
 
     // head
@@ -248,7 +255,7 @@
     const fd = [fa.H[0] - fa.E[0], fa.H[1] - fa.E[1]], fl = Math.hypot(fd[0], fd[1]);
     const fu = [fd[0] / fl, fd[1] / fl], fnv = [-fu[1], fu[0]];
     const br = [fa.H[0] - fu[0] * 30, fa.H[1] - fu[1] * 30];
-    s += `<path d="M${f(br[0] - fnv[0] * 19)},${f(br[1] - fnv[1] * 19)}L${f(br[0] + fnv[0] * 19)},${f(br[1] + fnv[1] * 19)}" stroke="#ffcf3a" stroke-width="12" stroke-linecap="round"/>`;
+    s += `<path d="M${f(br[0] - fnv[0] * 19)},${f(br[1] - fnv[1] * 19)}L${f(br[0] + fnv[0] * 19)},${f(br[1] + fnv[1] * 19)}" stroke="${HC().bracelet}" stroke-width="12" stroke-linecap="round"/>`;
     if (P.freeName === 'point') {
       s += `<path d="M${f(fa.H[0])},${f(fa.H[1])}L${f(fa.H[0] + fu[0] * 40)},${f(fa.H[1] + fu[1] * 40)}" stroke="#ffd3bc" stroke-width="11" stroke-linecap="round"/>`;
     } else if (P.freeName === 'wave' || P.freeName === 'up' || P.freeName === 'out') {
@@ -270,7 +277,7 @@
         const rr = 200 + 560 * e * (0.7 + 0.3 * ((i * 7) % 3) / 2);
         b += sparkle(Math.cos(ang) * rr * 0.8, -560 + Math.sin(ang) * rr, 22 * (1 - e) + 6, i * 20);
       }
-      s += `<g fill="#fff6c8" opacity="${f((1 - e) * 100) / 100}">${b}</g>`;
+      s += `<g fill="${HC().burst}" opacity="${f((1 - e) * 100) / 100}">${b}</g>`;
     }
     return s;
   }

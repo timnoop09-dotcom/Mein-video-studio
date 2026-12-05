@@ -3,17 +3,49 @@
   const { f, clamp, impulse } = E;
   let S, TL, WORLD;
 
+  const setStops = (id, cols) => {
+    const st = document.querySelectorAll('#' + id + ' stop');
+    cols.forEach((c, i) => { if (st[i]) st[i].setAttribute('stop-color', c); });
+  };
+
   window.initScene = function (scenes) {
     S = scenes;
     TL = Timeline(S);
     WORLD = City.buildCity(S, TL);
+    const th = S.theme;
+    if (th) {
+      if (th.accent) Overlay.setAccent(th.accent);
+      if (th.hero) {
+        window.HERO = th.hero;
+        for (const [id, cols] of Object.entries(th.hero.gradients || {})) setStops(id, cols);
+        if (th.hero.sequin) document.querySelectorAll('#sequin circle').forEach((c, i) => c.setAttribute('fill', th.hero.sequin[i] || th.hero.sequin[0]));
+      }
+    }
     return true;
   };
 
-  function sky(cam) {
+  // time-of-day look (sky, haze, colour grade, window lights) interpolated from theme.sky keys
+  const DAY = { top: '#1f7fe0', mid: '#5db2f2', hor: '#bfe3fb', haze: '#d3e9f8', grade: 0, lights: 0, cloud: '#ffffff' };
+  function look(t) {
+    const keys = S.theme && S.theme.sky;
+    if (!keys) return DAY;
+    let i = 0;
+    while (i < keys.length - 2 && t > keys[i + 1].t) i++;
+    const a = keys[i], b = keys[i + 1];
+    const u = E.smoothstep(a.t, b.t, t);
+    const o = {};
+    for (const k of ['top', 'mid', 'hor', 'haze', 'cloud']) o[k] = E.mix(a[k], b[k], u);
+    for (const k of ['grade', 'lights']) o[k] = E.lerp(a[k], b[k], u);
+    return o;
+  }
+
+  function sky(cam, L) {
     const hy = cam.horizonY;
+    const top = L.top, mid = L.mid, hor = L.hor;
+    const low = S.theme ? E.mix(hor, '#ffffff', 0.25) : '#e2f2fd';
+    const hi = S.theme ? E.mix(mid, hor, 0.6) : '#bfe3fb';
     return `<linearGradient id="gSkyDyn" gradientUnits="userSpaceOnUse" x1="0" y1="${f(hy - 2600)}" x2="0" y2="${f(hy + 40)}">` +
-      `<stop offset="0" stop-color="#1f7fe0"/><stop offset="0.55" stop-color="#5db2f2"/><stop offset="0.9" stop-color="#bfe3fb"/><stop offset="1" stop-color="#e2f2fd"/></linearGradient>` +
+      `<stop offset="0" stop-color="${top}"/><stop offset="0.55" stop-color="${mid}"/><stop offset="0.9" stop-color="${hi}"/><stop offset="1" stop-color="${low}"/></linearGradient>` +
       `<rect x="-700" y="-700" width="2480" height="3320" fill="url(#gSkyDyn)"/>`;
   }
 
@@ -53,8 +85,16 @@
   window.renderFrame = function (t) {
     const st = TL.state(t);
     const cam = E.makeCamera(st.cam);
+    const L = look(t);
+    if (S.theme) {
+      City.setHaze(L.haze);
+      setStops('gHorizonHaze', [L.haze, L.haze, L.haze]);
+      setStops('gCloud', ['#ffffff', E.mix('#ffffff', L.cloud, 0.6), L.cloud]);
+      const lit = L.lights * 0.75;
+      setStops('gGlass', [E.mix('#a9dcff', '#ffeab0', lit), E.mix('#4d86bf', '#ffbf66', lit), E.mix('#28507e', '#d9773a', lit)]);
+    }
     let defs = '', w = '';
-    defs += sky(cam);
+    defs += sky(cam, L);
     w += defs;
     w += clouds(t, cam);
     w += City.drawGround(cam, WORLD);
@@ -92,7 +132,8 @@
         const P = Popstar.pose(st, S);
         const pxPerLocal = (h / 1000) * sc0[2];
         const imp = impulse(st.beatTau, 9);
-        const sx = pxPerLocal * (1 + 0.05 * imp), sy = pxPerLocal * (1 - 0.07 * imp);
+        const grow = S.scale.endHeight > S.scale.startHeight;
+        const sx = pxPerLocal * (1 + (grow ? -0.03 : 0.05) * imp), sy = pxPerLocal * (1 + (grow ? 0.06 : -0.07) * imp);
         return `<g transform="translate(${f(sc0[0])},${f(sc0[1])}) scale(${sx.toPrecision(5)},${sy.toPrecision(5)})">${Popstar.draw(P)}</g>`;
       },
     });
@@ -101,6 +142,12 @@
 
     const roll = st.cam.roll;
     let svg = `<g transform="translate(${f(st.shake[0])},${f(st.shake[1])}) rotate(${f(roll)},540,960)">${w}</g>`;
+    // time-of-day grade: dusk colour multiply + low sun glow at the horizon
+    if (S.theme && L.grade > 0.001) {
+      svg += `<rect width="1080" height="1920" fill="url(#gDusk)" style="mix-blend-mode:multiply" opacity="${L.grade.toFixed(3)}"/>`;
+      const hy = clamp(cam.horizonY, -200, 2200);
+      svg += `<ellipse cx="820" cy="${f(hy - 60)}" rx="700" ry="520" fill="url(#gLowSun)" style="mix-blend-mode:screen" opacity="${(0.25 + 0.6 * L.grade).toFixed(3)}"/>`;
+    }
     // light grade: warm sun bloom + vignette
     svg += `<rect width="1080" height="1920" fill="url(#gSun)"/>`;
     svg += `<rect width="1080" height="1920" fill="url(#gVignette)"/>`;

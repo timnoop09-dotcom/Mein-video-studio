@@ -18,7 +18,7 @@
     const H0 = S.scale.startHeight, I = S.beats.interval;
     const f = Math.pow(S.scale.endHeight / H0, 1 / S.beats.count);
     const lastBeatT = beats[beats.length - 1];
-    const W = S.walk;
+    const W = S.walk || { startZ: 0, strideOfHeight: 0, start: 1e9, stopAfterLastBeat: 1 };
     const heightAt = (t) => { let n = 0; for (const b of beats) n += spring01(t - b); return H0 * Math.pow(f, n); };
     // walking: 0 -> 1 when she starts, back to 0 after the last step
     const walkAt = (t) => smoothstep(W.start, W.start + 0.8, t) * (1 - smoothstep(lastBeatT + 0.1, lastBeatT + W.stopAfterLastBeat, t));

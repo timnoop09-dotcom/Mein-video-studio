@@ -1,7 +1,8 @@
 // Screen-space overlay: CaptionTop (one sentence, accent word), HeightCounter (AnimatedCounter), BeatDots.
 (function () {
   const { f, clamp, easeOutCubic, impulse } = E;
-  const WHITE = '#f7f8fc', ACCENT = '#ffc531', DARK = '#0d1024';
+  const WHITE = '#f7f8fc', DARK = '#0d1024';
+  let ACCENT = '#ffc531';
 
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
@@ -57,5 +58,5 @@
     return `<rect x="0" y="0" width="1080" height="640" fill="url(#gTopShade)"/>`;
   }
 
-  window.Overlay = { caption, counter, topShade };
+  window.Overlay = { setAccent: (c) => { ACCENT = c; }, caption, counter, topShade };
 })();
