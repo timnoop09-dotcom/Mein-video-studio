@@ -16,6 +16,7 @@ import * as TK from "./TokolosheScenes";
 import * as KP from "./KappaScenes";
 import * as WG from "./WendigoScenes";
 import * as YG from "./YagaScenes";
+import * as KR from "./KrampusScenes";
 
 /** visual key (script.json) → component */
 export const SCENES: Record<string, React.FC<SceneProps>> = {
@@ -233,4 +234,8 @@ export const SCENES: Record<string, React.FC<SceneProps>> = {
   by_rules: YG.ByRules, by_witch: YG.ByWitch, by_rage: YG.ByRage, by_eats: YG.ByEats, by_polite: YG.ByPolite, by_words: YG.ByWords,
   by_turn: YG.ByTurn, by_door: YG.ByDoor, by_inside: YG.ByInside, by_hello: YG.ByHello, by_chores: YG.ByChores, by_hard: YG.ByHard,
   by_proud: YG.ByProud, by_dawn: YG.ByDawn, by_doll: YG.ByDoll, by_shelf: YG.ByShelf, by_hear: YG.ByHear, by_feet: YG.ByFeet, by_end: YG.ByEnd,
+  kr_lab: TK.TkLab, kr_title: KR.KrTitle, kr_aerial: KR.KrAerial, kr_nicholas: KR.KrNicholas, kr_friend: KR.KrFriend, kr_news: KR.KrNews,
+  kr_gear: KR.KrGear, kr_naughty: KR.KrNaughty, kr_picnic: KR.KrPicnic, kr_rule: KR.KrRule, kr_year: KR.KrYear, kr_dog: KR.KrDog,
+  kr_forgiven: KR.KrForgiven, kr_bells: KR.KrBells, kr_hooves: KR.KrHooves, kr_door: KR.KrDoor, kr_good: KR.KrGood, kr_truth: KR.KrTruth,
+  kr_all: KR.KrAll, kr_twenty: KR.KrTwenty, kr_open: KR.KrOpen, kr_honesty: KR.KrHonesty, kr_end: KR.KrEnd,
 };

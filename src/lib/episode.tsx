@@ -27,6 +27,8 @@ import wendigoScript from "../videos/wendigo/script.json";
 import wendigoTiming from "../videos/wendigo/timing.json";
 import babayagaScript from "../videos/babayaga/script.json";
 import babayagaTiming from "../videos/babayaga/timing.json";
+import krampusScript from "../videos/krampus/script.json";
+import krampusTiming from "../videos/krampus/timing.json";
 
 export type Timing = typeof echowickTiming;
 export type Script = typeof echowickScript & { wheel: { colorful?: boolean } };
@@ -48,6 +50,7 @@ export const EPISODES: Record<string, Episode> = {
   kappa: { id: "kappa", compId: "Kappa", script: kappaScript as unknown as Script, timing: kappaTiming as unknown as Timing, audio: "audio/kappa/mix.wav" },
   wendigo: { id: "wendigo", compId: "Wendigo", script: wendigoScript as unknown as Script, timing: wendigoTiming as unknown as Timing, audio: "audio/wendigo/mix.wav" },
   babayaga: { id: "babayaga", compId: "BabaYaga", script: babayagaScript as unknown as Script, timing: babayagaTiming as unknown as Timing, audio: "audio/babayaga/mix.wav" },
+  krampus: { id: "krampus", compId: "Krampus", script: krampusScript as unknown as Script, timing: krampusTiming as unknown as Timing, audio: "audio/krampus/mix.wav" },
 };
 
 const Ctx = createContext<Episode>(EPISODES.echowick);

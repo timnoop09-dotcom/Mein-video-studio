@@ -1,0 +1,934 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "style": "tiktok",
+ "brand": "HORRORLORE",
+ "handle": "@nullnuclearbr",
+ "voice": {
+  "engine": "kokoro",
+  "name": "am_michael",
+  "lang": "en-us",
+  "fixedSpeed": 0.95,
+  "pitch": 1.0,
+  "natural": true,
+  "room": "light",
+  "direction": "deep, calm, controlled narrator; clear pauses after short sentences; insistent stress on rules and dangers; slow menacing weight at the end"
+ },
+ "title": "Krampus",
+ "tagline": "NEVER LIE",
+ "redWords": [
+  "escaped",
+  "fried",
+  "krampus",
+  "december",
+  "gifts",
+  "friend",
+  "news",
+  "horns",
+  "chains",
+  "basket",
+  "naughty",
+  "picnic",
+  "lie",
+  "year",
+  "dog",
+  "forgiven",
+  "midnight",
+  "bells",
+  "hooves",
+  "good",
+  "truth",
+  "twenty",
+  "smiles",
+  "honesty",
+  "save"
+ ],
+ "scan": {
+  "start": 4,
+  "pick": 46,
+  "lock": 126,
+  "power": 2.6,
+  "cell": "ZELLE 24"
+ },
+ "dread": [
+  [
+   "s01_escaped",
+   0.6
+  ],
+  [
+   "s03_title",
+   0.9
+  ],
+  [
+   "s04_village",
+   0.25
+  ],
+  [
+   "s06_friend",
+   0.9
+  ],
+  [
+   "s09_naughty",
+   0.7
+  ],
+  [
+   "s10_picnic",
+   0.2
+  ],
+  [
+   "s11_rule",
+   0.6
+  ],
+  [
+   "s12_year",
+   0.2
+  ],
+  [
+   "s15_bells",
+   0.9
+  ],
+  [
+   "s17_chains",
+   1.3
+  ],
+  [
+   "s21_twenty",
+   0.4
+  ],
+  [
+   "s22_basket",
+   1.4
+  ],
+  [
+   "s24_save",
+   1.8
+  ],
+  [
+   "END",
+   0.4
+  ]
+ ],
+ "scanSteps": [
+  1.16,
+  2.34,
+  3.54,
+  4.76,
+  6.0,
+  7.25,
+  8.53,
+  9.84,
+  11.16,
+  12.51,
+  13.89,
+  15.29,
+  16.73,
+  18.19,
+  19.69,
+  21.22,
+  22.79,
+  24.4,
+  26.05,
+  27.74,
+  29.49,
+  31.28,
+  33.13,
+  35.04,
+  37.02,
+  39.07,
+  41.2,
+  43.42,
+  45.74,
+  48.18,
+  50.74,
+  53.45,
+  56.33,
+  59.41,
+  62.75,
+  66.39,
+  70.43,
+  75.0,
+  80.34,
+  86.93,
+  96.07,
+  126.0
+ ],
+ "scenes": [
+  {
+   "id": "s01_escaped",
+   "visual": "kr_lab",
+   "text": "One of these monsters has escaped.",
+   "highlight": "escaped",
+   "plan": "Reel of containment capsules races past, selector marker",
+   "chunks": [
+    {
+     "t": "One of these monsters has escaped.",
+     "speed": 0.95,
+     "pause": 0.42,
+     "emo": "intense:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "alarm",
+     "at": 0.0,
+     "dur": 2.8
+    },
+    {
+     "type": "scanticks",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.35
+  },
+  {
+   "id": "s02_fried",
+   "visual": "kr_lab",
+   "text": "You are fried.",
+   "highlight": "fried",
+   "plan": "Reel brakes and locks on KRAMPUS on the word 'fried'",
+   "chunks": [
+    {
+     "t": "You are fried.",
+     "speed": 0.95,
+     "pause": 0.85,
+     "emo": "intense:0.4"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "lock",
+     "at": 1.22
+    },
+    {
+     "type": "boom",
+     "at": 1.27
+    }
+   ],
+   "leadIn": 0.78
+  },
+  {
+   "id": "s03_title",
+   "visual": "kr_title",
+   "text": "Krampus.",
+   "highlight": "Krampus",
+   "plan": "Red speedlines, Krampus in the lit capsule, title KRAMPUS / NEVER LIE",
+   "chunks": [
+    {
+     "t": "Krampus.",
+     "speed": 0.95,
+     "pause": 1.0,
+     "emo": "intense:0.6"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hit",
+     "at": "highlight-0.3"
+    },
+    {
+     "type": "whoosh",
+     "at": 0.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s04_village",
+   "visual": "kr_aerial",
+   "text": "Austria, a village in the Alps, on the fifth of December.",
+   "highlight": "December",
+   "plan": "Aerial over a snowy alpine village at dusk; map pin AUSTRIA; calendar page 5 DEC",
+   "chunks": [
+    {
+     "t": "Austria,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "a village in the Alps,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "on the fifth of December.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0.0,
+     "dur": 5.0
+    },
+    {
+     "type": "chime",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.2
+  },
+  {
+   "id": "s05_gifts",
+   "visual": "kr_nicholas",
+   "text": "Tonight, Saint Nicholas brings gifts to the good children.",
+   "highlight": "gifts",
+   "plan": "Saint Nicholas in red bishop robes hands out gifts to children in the snowy square",
+   "chunks": [
+    {
+     "t": "Tonight,",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "Saint Nicholas brings gifts to the good children.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chime",
+     "at": "highlight+0.0"
+    },
+    {
+     "type": "crunch",
+     "at": 0.2,
+     "dur": 2.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s06_friend",
+   "visual": "kr_friend",
+   "text": "And he brings a friend.",
+   "highlight": "friend",
+   "plan": "Nicholas steps aside; a huge horned shadow falls across the square",
+   "chunks": [
+    {
+     "t": "And he brings a friend.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sting",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s07_news",
+   "visual": "kr_news",
+   "text": "Krampus. Half goat, half demon, all bad news.",
+   "highlight": "news",
+   "plan": "Full Krampus reveal in the street, steaming breath, chains swinging",
+   "chunks": [
+    {
+     "t": "Krampus.",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": "intense:0.4"
+    },
+    {
+     "t": "Half goat,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "half demon,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "all bad news.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "growl",
+     "at": 0.3,
+     "dur": 1.6
+    },
+    {
+     "type": "stamp",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s08_basket",
+   "visual": "kr_gear",
+   "text": "He has horns, chains, and a basket on his back.",
+   "highlight": "basket",
+   "plan": "Turnaround with callouts HORNS, CHAINS, BASKET",
+   "chunks": [
+    {
+     "t": "He has horns,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "chains,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "and a basket on his back.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "key",
+     "at": 1.4
+    },
+    {
+     "type": "key",
+     "at": 1.6
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s09_naughty",
+   "visual": "kr_naughty",
+   "text": "The basket is for the naughty kids.",
+   "highlight": "naughty",
+   "plan": "Basket close-up: a small boot sticks out and kicks",
+   "chunks": [
+    {
+     "t": "The basket is for the naughty kids.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scratch",
+     "at": "highlight+0.1",
+     "dur": 1.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s10_picnic",
+   "visual": "kr_picnic",
+   "text": "It is not a picnic basket.",
+   "highlight": "picnic",
+   "plan": "Gag: a cute picnic basket with sandwich gets a big red X stamped over it",
+   "chunks": [
+    {
+     "t": "It is not",
+     "speed": 0.95,
+     "pause": 0.15,
+     "emo": ""
+    },
+    {
+     "t": "a picnic basket.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stamp",
+     "at": "highlight+0.3"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s11_rule",
+   "visual": "kr_rule",
+   "text": "Your uncle warns you: when he asks if you've been good, never lie.",
+   "highlight": "lie",
+   "plan": "Uncle by the fireplace, finger raised; rule chip NEVER LIE",
+   "chunks": [
+    {
+     "t": "Your uncle warns you:",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "when he asks if you've been good,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "never lie.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "fire",
+     "at": 0.0,
+     "dur": 4.5
+    },
+    {
+     "type": "stamp",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s12_year",
+   "visual": "kr_year",
+   "text": "So you think about your year.",
+   "highlight": "year",
+   "plan": "Kid thinking, calendar pages flipping in a thought bubble",
+   "chunks": [
+    {
+     "t": "So you think about your year.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rewind",
+     "at": 0.4
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s13_dog",
+   "visual": "kr_dog",
+   "text": "You broke a window, ate your sister's chocolate, and blamed the dog.",
+   "highlight": "dog",
+   "plan": "Montage: football through window, empty chocolate wrapper, dog with sign I DID IT",
+   "chunks": [
+    {
+     "t": "You broke a window,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "ate your sister's chocolate,",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "and blamed the dog.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "brick",
+     "at": 0.6
+    },
+    {
+     "type": "switch",
+     "at": 2.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s14_forgiven",
+   "visual": "kr_forgiven",
+   "text": "The dog has not forgiven you.",
+   "highlight": "forgiven",
+   "plan": "Dog close-up, squinting, deeply judging",
+   "chunks": [
+    {
+     "t": "The dog has not forgiven you.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "growl",
+     "at": "highlight+0.0",
+     "dur": 1.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s15_bells",
+   "visual": "kr_bells",
+   "text": "Midnight. Bells ring in the street.",
+   "highlight": "bells",
+   "plan": "Snowy street, clock tower at 12, bells shaking in the dark",
+   "chunks": [
+    {
+     "t": "Midnight.",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": ""
+    },
+    {
+     "t": "Bells ring in the street.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chime",
+     "at": 0.0
+    },
+    {
+     "type": "chime",
+     "at": "highlight-0.1"
+    },
+    {
+     "type": "chime",
+     "at": "highlight+0.3"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s16_hooves",
+   "visual": "kr_hooves",
+   "text": "Then, heavy hooves on the stairs.",
+   "highlight": "hooves",
+   "plan": "Dark stairwell; hooved shadow climbs step by step",
+   "chunks": [
+    {
+     "t": "Then,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "heavy hooves on the stairs.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stamp",
+     "at": 0.6
+    },
+    {
+     "type": "stamp",
+     "at": 1.2
+    },
+    {
+     "type": "stamp",
+     "at": 1.8
+    },
+    {
+     "type": "stamp",
+     "at": 2.4
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s17_chains",
+   "visual": "kr_door",
+   "text": "The door opens. Chains rattle.",
+   "highlight": "chains",
+   "plan": "Bedroom door creaks open; Krampus fills the frame, chains swinging",
+   "chunks": [
+    {
+     "t": "The door opens.",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "Chains rattle.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "door",
+     "at": 0.2
+    },
+    {
+     "type": "key",
+     "at": "highlight+0.0"
+    },
+    {
+     "type": "key",
+     "at": "highlight+0.2"
+    },
+    {
+     "type": "key",
+     "at": "highlight+0.4"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s18_good",
+   "visual": "kr_good",
+   "text": "A voice like gravel asks: have you been good this year?",
+   "highlight": "good",
+   "plan": "Krampus face close-up, long tongue, steaming breath",
+   "chunks": [
+    {
+     "t": "A voice like gravel asks:",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "have you been good this year?",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": "whisper:0.3"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "growl",
+     "at": 0.2,
+     "dur": 2.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s19_truth",
+   "visual": "kr_truth",
+   "text": "You remember the rule. So you tell the truth.",
+   "highlight": "truth",
+   "plan": "Kid in bed swallows hard, sweat drop, then takes a breath",
+   "chunks": [
+    {
+     "t": "You remember the rule.",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "So you tell the truth.",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "heartbeat",
+     "at": 0.2
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s20_all",
+   "visual": "kr_all",
+   "text": "All of it. The window, the chocolate, the dog.",
+   "highlight": "dog",
+   "plan": "Kid talking fast; icons pop up: window, chocolate, dog",
+   "chunks": [
+    {
+     "t": "All of it.",
+     "speed": 0.95,
+     "pause": 0.3,
+     "emo": ""
+    },
+    {
+     "t": "The window,",
+     "speed": 0.95,
+     "pause": 0.15,
+     "emo": ""
+    },
+    {
+     "t": "the chocolate,",
+     "speed": 0.95,
+     "pause": 0.15,
+     "emo": ""
+    },
+    {
+     "t": "the dog.",
+     "speed": 0.95,
+     "pause": 0.5,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "switch",
+     "at": 1.0
+    },
+    {
+     "type": "switch",
+     "at": 1.7
+    },
+    {
+     "type": "switch",
+     "at": "highlight+0.0"
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s21_twenty",
+   "visual": "kr_twenty",
+   "text": "It takes twenty minutes.",
+   "highlight": "twenty",
+   "plan": "Krampus slumped, bored, yawning; counter 0 to 20 min",
+   "chunks": [
+    {
+     "t": "It takes twenty minutes.",
+     "speed": 0.95,
+     "pause": 0.7,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rewind",
+     "at": 0.1
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s22_basket",
+   "visual": "kr_open",
+   "text": "Krampus listens. Then he smiles, and opens his basket.",
+   "highlight": "basket",
+   "plan": "Krampus grins wide and swings the basket down, lid opening, darkness inside",
+   "chunks": [
+    {
+     "t": "Krampus listens.",
+     "speed": 0.95,
+     "pause": 0.4,
+     "emo": ""
+    },
+    {
+     "t": "Then he smiles,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": ""
+    },
+    {
+     "t": "and opens his basket.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "at": "highlight-0.2"
+    },
+    {
+     "type": "drone_swell",
+     "at": 0.5,
+     "dur": 3.0
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s23_honesty",
+   "visual": "kr_honesty",
+   "text": "Thank you for your honesty, he growls.",
+   "highlight": "honesty",
+   "plan": "Krampus face very close, eyes glowing",
+   "chunks": [
+    {
+     "t": "Thank you for your honesty,",
+     "speed": 0.95,
+     "pause": 0.25,
+     "emo": "whisper:0.3"
+    },
+    {
+     "t": "he growls.",
+     "speed": 0.95,
+     "pause": 0.6,
+     "emo": ""
+    }
+   ],
+   "sfx": [
+    {
+     "type": "growl",
+     "at": "highlight+0.0",
+     "dur": 1.8
+    }
+   ],
+   "leadIn": 0.1
+  },
+  {
+   "id": "s24_save",
+   "visual": "kr_end",
+   "text": "But nobody said it would save you.",
+   "highlight": "save",
+   "plan": "The basket lid slams shut over the camera; black",
+   "chunks": [
+    {
+     "t": "But nobody said",
+     "speed": 0.95,
+     "pause": 0.2,
+     "emo": ""
+    },
+    {
+     "t": "it would save you.",
+     "speed": 0.95,
+     "pause": 1.8,
+     "emo": "whisper:0.4"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "slam",
+     "at": "highlight+0.2"
+    },
+    {
+     "type": "boom",
+     "at": "highlight+0.25"
+    },
+    {
+     "type": "drone_end",
+     "at": "end-1.6"
+    }
+   ],
+   "leadIn": 0.1
+  }
+ ]
+}

@@ -1,0 +1,1291 @@
+{
+  "fps": 30,
+  "totalFrames": 2328,
+  "scenes": [
+    {
+      "id": "s01_escaped",
+      "visual": "kr_lab",
+      "start": 0,
+      "duration": 88,
+      "highlightFrame": 62,
+      "chunks": [
+        {
+          "text": "One of these monsters has escaped.",
+          "start": 0.35,
+          "end": 2.519,
+          "words": [
+            {
+              "w": "One",
+              "start": 0.35,
+              "end": 0.614
+            },
+            {
+              "w": "of",
+              "start": 0.614,
+              "end": 0.819
+            },
+            {
+              "w": "these",
+              "start": 0.819,
+              "end": 1.2
+            },
+            {
+              "w": "monsters",
+              "start": 1.2,
+              "end": 1.757
+            },
+            {
+              "w": "has",
+              "start": 1.757,
+              "end": 2.021
+            },
+            {
+              "w": "escaped.",
+              "start": 2.021,
+              "end": 2.519
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02_fried",
+      "visual": "kr_lab",
+      "start": 88,
+      "duration": 78,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "You are fried.",
+          "start": 0.78,
+          "end": 1.766,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.78,
+              "end": 1.066
+            },
+            {
+              "w": "are",
+              "start": 1.066,
+              "end": 1.353
+            },
+            {
+              "w": "fried.",
+              "start": 1.353,
+              "end": 1.766
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03_title",
+      "visual": "kr_title",
+      "start": 166,
+      "duration": 56,
+      "highlightFrame": 11,
+      "chunks": [
+        {
+          "text": "Krampus.",
+          "start": 0.1,
+          "end": 0.871,
+          "words": [
+            {
+              "w": "Krampus.",
+              "start": 0.1,
+              "end": 0.871
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04_village",
+      "visual": "kr_aerial",
+      "start": 222,
+      "duration": 130,
+      "highlightFrame": 98,
+      "chunks": [
+        {
+          "text": "Austria, a village in the Alps, on the fifth of December.",
+          "start": 0.2,
+          "end": 3.817,
+          "words": [
+            {
+              "w": "Austria,",
+              "start": 0.2,
+              "end": 0.708
+            },
+            {
+              "w": "a",
+              "start": 0.708,
+              "end": 0.858
+            },
+            {
+              "w": "village",
+              "start": 0.858,
+              "end": 1.366
+            },
+            {
+              "w": "in",
+              "start": 1.366,
+              "end": 1.575
+            },
+            {
+              "w": "the",
+              "start": 1.575,
+              "end": 1.844
+            },
+            {
+              "w": "Alps,",
+              "start": 1.844,
+              "end": 2.173
+            },
+            {
+              "w": "on",
+              "start": 2.173,
+              "end": 2.382
+            },
+            {
+              "w": "the",
+              "start": 2.382,
+              "end": 2.651
+            },
+            {
+              "w": "fifth",
+              "start": 2.651,
+              "end": 3.04
+            },
+            {
+              "w": "of",
+              "start": 3.04,
+              "end": 3.249
+            },
+            {
+              "w": "December.",
+              "start": 3.249,
+              "end": 3.817
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05_gifts",
+      "visual": "kr_nicholas",
+      "start": 352,
+      "duration": 111,
+      "highlightFrame": 55,
+      "chunks": [
+        {
+          "text": "Tonight, Saint Nicholas brings gifts to the good children.",
+          "start": 0.1,
+          "end": 3.215,
+          "words": [
+            {
+              "w": "Tonight,",
+              "start": 0.1,
+              "end": 0.531
+            },
+            {
+              "w": "Saint",
+              "start": 0.531,
+              "end": 0.86
+            },
+            {
+              "w": "Nicholas",
+              "start": 0.86,
+              "end": 1.341
+            },
+            {
+              "w": "brings",
+              "start": 1.341,
+              "end": 1.721
+            },
+            {
+              "w": "gifts",
+              "start": 1.721,
+              "end": 2.05
+            },
+            {
+              "w": "to",
+              "start": 2.05,
+              "end": 2.227
+            },
+            {
+              "w": "the",
+              "start": 2.227,
+              "end": 2.455
+            },
+            {
+              "w": "good",
+              "start": 2.455,
+              "end": 2.734
+            },
+            {
+              "w": "children.",
+              "start": 2.734,
+              "end": 3.215
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06_friend",
+      "visual": "kr_friend",
+      "start": 463,
+      "duration": 62,
+      "highlightFrame": 31,
+      "chunks": [
+        {
+          "text": "And he brings a friend.",
+          "start": 0.1,
+          "end": 1.379,
+          "words": [
+            {
+              "w": "And",
+              "start": 0.1,
+              "end": 0.326
+            },
+            {
+              "w": "he",
+              "start": 0.326,
+              "end": 0.501
+            },
+            {
+              "w": "brings",
+              "start": 0.501,
+              "end": 0.877
+            },
+            {
+              "w": "a",
+              "start": 0.877,
+              "end": 1.003
+            },
+            {
+              "w": "friend.",
+              "start": 1.003,
+              "end": 1.379
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07_news",
+      "visual": "kr_news",
+      "start": 525,
+      "duration": 129,
+      "highlightFrame": 101,
+      "chunks": [
+        {
+          "text": "Krampus.",
+          "start": 0.1,
+          "end": 0.871,
+          "words": [
+            {
+              "w": "Krampus.",
+              "start": 0.1,
+              "end": 0.871
+            }
+          ]
+        },
+        {
+          "text": "Half goat, half demon, all bad news.",
+          "start": 1.271,
+          "end": 3.691,
+          "words": [
+            {
+              "w": "Half",
+              "start": 1.271,
+              "end": 1.626
+            },
+            {
+              "w": "goat,",
+              "start": 1.626,
+              "end": 1.981
+            },
+            {
+              "w": "half",
+              "start": 1.981,
+              "end": 2.336
+            },
+            {
+              "w": "demon,",
+              "start": 2.336,
+              "end": 2.755
+            },
+            {
+              "w": "all",
+              "start": 2.755,
+              "end": 3.045
+            },
+            {
+              "w": "bad",
+              "start": 3.045,
+              "end": 3.336
+            },
+            {
+              "w": "news.",
+              "start": 3.336,
+              "end": 3.691
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08_basket",
+      "visual": "kr_gear",
+      "start": 654,
+      "duration": 111,
+      "highlightFrame": 60,
+      "chunks": [
+        {
+          "text": "He has horns, chains, and a basket on his back.",
+          "start": 0.1,
+          "end": 3.191,
+          "words": [
+            {
+              "w": "He",
+              "start": 0.1,
+              "end": 0.316
+            },
+            {
+              "w": "has",
+              "start": 0.316,
+              "end": 0.595
+            },
+            {
+              "w": "horns,",
+              "start": 0.595,
+              "end": 0.996
+            },
+            {
+              "w": "chains,",
+              "start": 0.996,
+              "end": 1.46
+            },
+            {
+              "w": "and",
+              "start": 1.46,
+              "end": 1.738
+            },
+            {
+              "w": "a",
+              "start": 1.738,
+              "end": 1.893
+            },
+            {
+              "w": "basket",
+              "start": 1.893,
+              "end": 2.356
+            },
+            {
+              "w": "on",
+              "start": 2.356,
+              "end": 2.573
+            },
+            {
+              "w": "his",
+              "start": 2.573,
+              "end": 2.851
+            },
+            {
+              "w": "back.",
+              "start": 2.851,
+              "end": 3.191
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09_naughty",
+      "visual": "kr_naughty",
+      "start": 765,
+      "duration": 77,
+      "highlightFrame": 41,
+      "chunks": [
+        {
+          "text": "The basket is for the naughty kids.",
+          "start": 0.1,
+          "end": 2.069,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.33
+            },
+            {
+              "w": "basket",
+              "start": 0.33,
+              "end": 0.714
+            },
+            {
+              "w": "is",
+              "start": 0.714,
+              "end": 0.893
+            },
+            {
+              "w": "for",
+              "start": 0.893,
+              "end": 1.123
+            },
+            {
+              "w": "the",
+              "start": 1.123,
+              "end": 1.353
+            },
+            {
+              "w": "naughty",
+              "start": 1.353,
+              "end": 1.788
+            },
+            {
+              "w": "kids.",
+              "start": 1.788,
+              "end": 2.069
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10_picnic",
+      "visual": "kr_picnic",
+      "start": 842,
+      "duration": 76,
+      "highlightFrame": 27,
+      "chunks": [
+        {
+          "text": "It is not a picnic basket.",
+          "start": 0.1,
+          "end": 1.831,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.1,
+              "end": 0.309
+            },
+            {
+              "w": "is",
+              "start": 0.309,
+              "end": 0.518
+            },
+            {
+              "w": "not",
+              "start": 0.518,
+              "end": 0.787
+            },
+            {
+              "w": "a",
+              "start": 0.787,
+              "end": 0.936
+            },
+            {
+              "w": "picnic",
+              "start": 0.936,
+              "end": 1.384
+            },
+            {
+              "w": "basket.",
+              "start": 1.384,
+              "end": 1.831
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11_rule",
+      "visual": "kr_rule",
+      "start": 918,
+      "duration": 140,
+      "highlightFrame": 113,
+      "chunks": [
+        {
+          "text": "Your uncle warns you: when he asks if you've been good, never lie.",
+          "start": 0.1,
+          "end": 4.067,
+          "words": [
+            {
+              "w": "Your",
+              "start": 0.1,
+              "end": 0.409
+            },
+            {
+              "w": "uncle",
+              "start": 0.409,
+              "end": 0.775
+            },
+            {
+              "w": "warns",
+              "start": 0.775,
+              "end": 1.141
+            },
+            {
+              "w": "you:",
+              "start": 1.141,
+              "end": 1.394
+            },
+            {
+              "w": "when",
+              "start": 1.394,
+              "end": 1.704
+            },
+            {
+              "w": "he",
+              "start": 1.704,
+              "end": 1.901
+            },
+            {
+              "w": "asks",
+              "start": 1.901,
+              "end": 2.21
+            },
+            {
+              "w": "if",
+              "start": 2.21,
+              "end": 2.407
+            },
+            {
+              "w": "you've",
+              "start": 2.407,
+              "end": 2.829
+            },
+            {
+              "w": "been",
+              "start": 2.829,
+              "end": 3.139
+            },
+            {
+              "w": "good,",
+              "start": 3.139,
+              "end": 3.448
+            },
+            {
+              "w": "never",
+              "start": 3.448,
+              "end": 3.814
+            },
+            {
+              "w": "lie.",
+              "start": 3.814,
+              "end": 4.067
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12_year",
+      "visual": "kr_year",
+      "start": 1058,
+      "duration": 67,
+      "highlightFrame": 44,
+      "chunks": [
+        {
+          "text": "So you think about your year.",
+          "start": 0.1,
+          "end": 1.74,
+          "words": [
+            {
+              "w": "So",
+              "start": 0.1,
+              "end": 0.279
+            },
+            {
+              "w": "you",
+              "start": 0.279,
+              "end": 0.51
+            },
+            {
+              "w": "think",
+              "start": 0.51,
+              "end": 0.843
+            },
+            {
+              "w": "about",
+              "start": 0.843,
+              "end": 1.176
+            },
+            {
+              "w": "your",
+              "start": 1.176,
+              "end": 1.458
+            },
+            {
+              "w": "year.",
+              "start": 1.458,
+              "end": 1.74
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13_dog",
+      "visual": "kr_dog",
+      "start": 1125,
+      "duration": 138,
+      "highlightFrame": 114,
+      "chunks": [
+        {
+          "text": "You broke a window, ate your sister's chocolate, and blamed the dog.",
+          "start": 0.1,
+          "end": 4.104,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.35
+            },
+            {
+              "w": "broke",
+              "start": 0.35,
+              "end": 0.712
+            },
+            {
+              "w": "a",
+              "start": 0.712,
+              "end": 0.851
+            },
+            {
+              "w": "window,",
+              "start": 0.851,
+              "end": 1.268
+            },
+            {
+              "w": "ate",
+              "start": 1.268,
+              "end": 1.518
+            },
+            {
+              "w": "your",
+              "start": 1.518,
+              "end": 1.824
+            },
+            {
+              "w": "sister's",
+              "start": 1.824,
+              "end": 2.352
+            },
+            {
+              "w": "chocolate,",
+              "start": 2.352,
+              "end": 2.936
+            },
+            {
+              "w": "and",
+              "start": 2.936,
+              "end": 3.187
+            },
+            {
+              "w": "blamed",
+              "start": 3.187,
+              "end": 3.604
+            },
+            {
+              "w": "the",
+              "start": 3.604,
+              "end": 3.854
+            },
+            {
+              "w": "dog.",
+              "start": 3.854,
+              "end": 4.104
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14_forgiven",
+      "visual": "kr_forgiven",
+      "start": 1263,
+      "duration": 76,
+      "highlightFrame": 34,
+      "chunks": [
+        {
+          "text": "The dog has not forgiven you.",
+          "start": 0.1,
+          "end": 1.821,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.342
+            },
+            {
+              "w": "dog",
+              "start": 0.342,
+              "end": 0.584
+            },
+            {
+              "w": "has",
+              "start": 0.584,
+              "end": 0.826
+            },
+            {
+              "w": "not",
+              "start": 0.826,
+              "end": 1.068
+            },
+            {
+              "w": "forgiven",
+              "start": 1.068,
+              "end": 1.579
+            },
+            {
+              "w": "you.",
+              "start": 1.579,
+              "end": 1.821
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15_bells",
+      "visual": "kr_bells",
+      "start": 1339,
+      "duration": 100,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "Midnight.",
+          "start": 0.1,
+          "end": 0.907,
+          "words": [
+            {
+              "w": "Midnight.",
+              "start": 0.1,
+              "end": 0.907
+            }
+          ]
+        },
+        {
+          "text": "Bells ring in the street.",
+          "start": 1.307,
+          "end": 2.827,
+          "words": [
+            {
+              "w": "Bells",
+              "start": 1.307,
+              "end": 1.666
+            },
+            {
+              "w": "ring",
+              "start": 1.666,
+              "end": 1.97
+            },
+            {
+              "w": "in",
+              "start": 1.97,
+              "end": 2.164
+            },
+            {
+              "w": "the",
+              "start": 2.164,
+              "end": 2.413
+            },
+            {
+              "w": "street.",
+              "start": 2.413,
+              "end": 2.827
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16_hooves",
+      "visual": "kr_hooves",
+      "start": 1439,
+      "duration": 81,
+      "highlightFrame": 28,
+      "chunks": [
+        {
+          "text": "Then, heavy hooves on the stairs.",
+          "start": 0.1,
+          "end": 2.095,
+          "words": [
+            {
+              "w": "Then,",
+              "start": 0.1,
+              "end": 0.413
+            },
+            {
+              "w": "heavy",
+              "start": 0.413,
+              "end": 0.784
+            },
+            {
+              "w": "hooves",
+              "start": 0.784,
+              "end": 1.211
+            },
+            {
+              "w": "on",
+              "start": 1.211,
+              "end": 1.411
+            },
+            {
+              "w": "the",
+              "start": 1.411,
+              "end": 1.667
+            },
+            {
+              "w": "stairs.",
+              "start": 1.667,
+              "end": 2.095
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17_chains",
+      "visual": "kr_door",
+      "start": 1520,
+      "duration": 85,
+      "highlightFrame": 39,
+      "chunks": [
+        {
+          "text": "The door opens. Chains rattle.",
+          "start": 0.1,
+          "end": 2.23,
+          "words": [
+            {
+              "w": "The",
+              "start": 0.1,
+              "end": 0.404
+            },
+            {
+              "w": "door",
+              "start": 0.404,
+              "end": 0.776
+            },
+            {
+              "w": "opens.",
+              "start": 0.776,
+              "end": 1.216
+            },
+            {
+              "w": "Chains",
+              "start": 1.216,
+              "end": 1.723
+            },
+            {
+              "w": "rattle.",
+              "start": 1.723,
+              "end": 2.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18_good",
+      "visual": "kr_good",
+      "start": 1605,
+      "duration": 128,
+      "highlightFrame": 78,
+      "chunks": [
+        {
+          "text": "A voice like gravel asks: have you been good this year?",
+          "start": 0.1,
+          "end": 3.575,
+          "words": [
+            {
+              "w": "A",
+              "start": 0.1,
+              "end": 0.246
+            },
+            {
+              "w": "voice",
+              "start": 0.246,
+              "end": 0.626
+            },
+            {
+              "w": "like",
+              "start": 0.626,
+              "end": 0.947
+            },
+            {
+              "w": "gravel",
+              "start": 0.947,
+              "end": 1.385
+            },
+            {
+              "w": "asks:",
+              "start": 1.385,
+              "end": 1.706
+            },
+            {
+              "w": "have",
+              "start": 1.706,
+              "end": 2.027
+            },
+            {
+              "w": "you",
+              "start": 2.027,
+              "end": 2.29
+            },
+            {
+              "w": "been",
+              "start": 2.29,
+              "end": 2.612
+            },
+            {
+              "w": "good",
+              "start": 2.612,
+              "end": 2.933
+            },
+            {
+              "w": "this",
+              "start": 2.933,
+              "end": 3.254
+            },
+            {
+              "w": "year?",
+              "start": 3.254,
+              "end": 3.575
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19_truth",
+      "visual": "kr_truth",
+      "start": 1733,
+      "duration": 93,
+      "highlightFrame": 71,
+      "chunks": [
+        {
+          "text": "You remember the rule. So you tell the truth.",
+          "start": 0.1,
+          "end": 2.703,
+          "words": [
+            {
+              "w": "You",
+              "start": 0.1,
+              "end": 0.342
+            },
+            {
+              "w": "remember",
+              "start": 0.342,
+              "end": 0.851
+            },
+            {
+              "w": "the",
+              "start": 0.851,
+              "end": 1.093
+            },
+            {
+              "w": "rule.",
+              "start": 1.093,
+              "end": 1.388
+            },
+            {
+              "w": "So",
+              "start": 1.388,
+              "end": 1.576
+            },
+            {
+              "w": "you",
+              "start": 1.576,
+              "end": 1.817
+            },
+            {
+              "w": "tell",
+              "start": 1.817,
+              "end": 2.113
+            },
+            {
+              "w": "the",
+              "start": 2.113,
+              "end": 2.354
+            },
+            {
+              "w": "truth.",
+              "start": 2.354,
+              "end": 2.703
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s20_all",
+      "visual": "kr_all",
+      "start": 1826,
+      "duration": 96,
+      "highlightFrame": 73,
+      "chunks": [
+        {
+          "text": "All of it. The window, the chocolate, the dog.",
+          "start": 0.1,
+          "end": 2.687,
+          "words": [
+            {
+              "w": "All",
+              "start": 0.1,
+              "end": 0.345
+            },
+            {
+              "w": "of",
+              "start": 0.345,
+              "end": 0.536
+            },
+            {
+              "w": "it.",
+              "start": 0.536,
+              "end": 0.726
+            },
+            {
+              "w": "The",
+              "start": 0.726,
+              "end": 0.971
+            },
+            {
+              "w": "window,",
+              "start": 0.971,
+              "end": 1.38
+            },
+            {
+              "w": "the",
+              "start": 1.38,
+              "end": 1.625
+            },
+            {
+              "w": "chocolate,",
+              "start": 1.625,
+              "end": 2.197
+            },
+            {
+              "w": "the",
+              "start": 2.197,
+              "end": 2.442
+            },
+            {
+              "w": "dog.",
+              "start": 2.442,
+              "end": 2.687
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21_twenty",
+      "visual": "kr_twenty",
+      "start": 1922,
+      "duration": 65,
+      "highlightFrame": 20,
+      "chunks": [
+        {
+          "text": "It takes twenty minutes.",
+          "start": 0.1,
+          "end": 1.481,
+          "words": [
+            {
+              "w": "It",
+              "start": 0.1,
+              "end": 0.286
+            },
+            {
+              "w": "takes",
+              "start": 0.286,
+              "end": 0.631
+            },
+            {
+              "w": "twenty",
+              "start": 0.631,
+              "end": 1.03
+            },
+            {
+              "w": "minutes.",
+              "start": 1.03,
+              "end": 1.481
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22_basket",
+      "visual": "kr_open",
+      "start": 1987,
+      "duration": 140,
+      "highlightFrame": 109,
+      "chunks": [
+        {
+          "text": "Krampus listens.",
+          "start": 0.1,
+          "end": 1.295,
+          "words": [
+            {
+              "w": "Krampus",
+              "start": 0.1,
+              "end": 0.697
+            },
+            {
+              "w": "listens.",
+              "start": 0.697,
+              "end": 1.295
+            }
+          ]
+        },
+        {
+          "text": "Then he smiles, and opens his basket.",
+          "start": 1.695,
+          "end": 4.052,
+          "words": [
+            {
+              "w": "Then",
+              "start": 1.695,
+              "end": 2.023
+            },
+            {
+              "w": "he",
+              "start": 2.023,
+              "end": 2.232
+            },
+            {
+              "w": "smiles,",
+              "start": 2.232,
+              "end": 2.679
+            },
+            {
+              "w": "and",
+              "start": 2.679,
+              "end": 2.948
+            },
+            {
+              "w": "opens",
+              "start": 2.948,
+              "end": 3.336
+            },
+            {
+              "w": "his",
+              "start": 3.336,
+              "end": 3.604
+            },
+            {
+              "w": "basket.",
+              "start": 3.604,
+              "end": 4.052
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s23_honesty",
+      "visual": "kr_honesty",
+      "start": 2127,
+      "duration": 91,
+      "highlightFrame": 41,
+      "chunks": [
+        {
+          "text": "Thank you for your honesty, he growls.",
+          "start": 0.1,
+          "end": 2.428,
+          "words": [
+            {
+              "w": "Thank",
+              "start": 0.1,
+              "end": 0.474
+            },
+            {
+              "w": "you",
+              "start": 0.474,
+              "end": 0.732
+            },
+            {
+              "w": "for",
+              "start": 0.732,
+              "end": 0.991
+            },
+            {
+              "w": "your",
+              "start": 0.991,
+              "end": 1.307
+            },
+            {
+              "w": "honesty,",
+              "start": 1.307,
+              "end": 1.796
+            },
+            {
+              "w": "he",
+              "start": 1.796,
+              "end": 1.997
+            },
+            {
+              "w": "growls.",
+              "start": 1.997,
+              "end": 2.428
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s24_save",
+      "visual": "kr_end",
+      "start": 2218,
+      "duration": 110,
+      "highlightFrame": 43,
+      "chunks": [
+        {
+          "text": "But nobody said it would save you.",
+          "start": 0.1,
+          "end": 1.877,
+          "words": [
+            {
+              "w": "But",
+              "start": 0.1,
+              "end": 0.313
+            },
+            {
+              "w": "nobody",
+              "start": 0.313,
+              "end": 0.669
+            },
+            {
+              "w": "said",
+              "start": 0.669,
+              "end": 0.929
+            },
+            {
+              "w": "it",
+              "start": 0.929,
+              "end": 1.095
+            },
+            {
+              "w": "would",
+              "start": 1.095,
+              "end": 1.403
+            },
+            {
+              "w": "save",
+              "start": 1.403,
+              "end": 1.664
+            },
+            {
+              "w": "you.",
+              "start": 1.664,
+              "end": 1.877
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
