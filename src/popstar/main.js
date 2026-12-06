@@ -13,6 +13,7 @@
     TL = Timeline(S);
     WORLD = City.buildCity(S, TL);
     const th = S.theme;
+    City.setNight(th && th.night ? 1 : 0);
     if (th) {
       if (th.accent) Overlay.setAccent(th.accent);
       if (th.hero) {
@@ -63,6 +64,39 @@
     return s;
   }
 
+  // night sky: stars + moon (screen space, gentle parallax with the camera roll)
+  const STARS = (() => { const r = E.rng(99); return Array.from({ length: 140 }, () => [r() * 1300 - 110, r() * 1700, 0.8 + r() * 2.2, r() * 6.28]); })();
+  function nightSky(t, cam) {
+    let s = '';
+    const lim = cam.horizonY - 120;
+    for (const [x, y, rr, ph] of STARS) {
+      if (y > lim) continue;
+      const tw = 0.45 + 0.55 * Math.pow(Math.max(0, Math.sin(t * 1.7 + ph)), 2);
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr)}" fill="#ffffff" opacity="${tw.toFixed(2)}"/>`;
+    }
+    const my = Math.min(560, lim - 200);
+    s += `<circle cx="830" cy="${f(my)}" r="230" fill="url(#gMoonGlow)"/><circle cx="830" cy="${f(my)}" r="72" fill="#fdf6e3"/><circle cx="808" cy="${f(my - 14)}" r="14" fill="#e9dfc6"/><circle cx="852" cy="${f(my + 20)}" r="9" fill="#e9dfc6"/>`;
+    return s;
+  }
+
+  // sweeping searchlights from behind the skyline once she is a giant
+  function searchlights(t, cam, st) {
+    const amt = E.smoothstep(20, 26, t);
+    if (amt <= 0) return '';
+    let s = '';
+    const spots = [[-5200, 9000, 0.0], [4800, 12000, 2.1], [-1800, 16000, 4.2], [3000, 7000, 1.2]];
+    for (const [x, dz, ph] of spots) {
+      const p = cam.project(x, 0, st.z + dz);
+      if (!p) continue;
+      const ang = (-90 + 28 * Math.sin(t * 0.55 + ph)) * Math.PI / 180;
+      const L = 3600, w = 140;
+      const ex = p[0] + Math.cos(ang) * L, ey = p[1] + Math.sin(ang) * L;
+      const nx = -Math.sin(ang), ny = Math.cos(ang);
+      s += `<polygon points="${f(p[0] - nx * 8)},${f(p[1] - ny * 8)} ${f(p[0] + nx * 8)},${f(p[1] + ny * 8)} ${f(ex + nx * w)},${f(ey + ny * w)} ${f(ex - nx * w)},${f(ey - ny * w)}" fill="url(#gBeam)" style="mix-blend-mode:screen" opacity="${(0.75 * amt).toFixed(2)}"/>`;
+    }
+    return s;
+  }
+
   function shockwaves(st, cam) {
     let s = '';
     for (let i = 0; i < st.beats.length; i++) {
@@ -96,7 +130,8 @@
     let defs = '', w = '';
     defs += sky(cam, L);
     w += defs;
-    w += clouds(t, cam);
+    const night = S.theme && S.theme.night;
+    w += night ? nightSky(t, cam) + searchlights(t, cam, st) : clouds(t, cam);
     w += City.drawGround(cam, WORLD);
     // horizon haze band over the ground
     w += `<rect x="-700" y="${f(cam.horizonY - 260)}" width="2480" height="420" fill="url(#gHorizonHaze)"/>`;
@@ -116,6 +151,7 @@
     const items = [];
     for (const b of WORLD.buildings) items.push({ z: b.z0 < 0 && b.z1 > 0 ? b.z1 : b.z0, draw: () => City.drawBuilding(cam, b) });
     for (const tr of WORLD.trees) items.push({ z: tr.z, draw: () => City.drawTree(cam, tr) });
+    for (const l of WORLD.lamps || []) items.push({ z: l.z, draw: () => City.drawLamp(cam, l) });
     for (const c of WORLD.cars) { const z = City.carZ(c, t); items.push({ z, draw: () => City.drawCar(cam, c, z) }); }
     for (const p of WORLD.peds) {
       const pos = City.pedPos(p, t);

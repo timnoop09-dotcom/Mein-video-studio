@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "title": "Midnight Popstar",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 36
+  },
+  "scale": {
+    "unitsPerMeter": 40,
+    "startHeight": 12,
+    "endHeight": 12000
+  },
+  "beats": {
+    "first": 3.0,
+    "interval": 0.95,
+    "count": 32
+  },
+  "walk": {
+    "startZ": 6300,
+    "strideOfHeight": 0.22,
+    "start": 2.0,
+    "stopAfterLastBeat": 0.9
+  },
+  "clearZ": [
+    1700,
+    4800
+  ],
+  "traffic": {
+    "red": 16.0,
+    "stopBehindEnd": 900
+  },
+  "crowd": {
+    "mode": "none"
+  },
+  "camera": [
+    {
+      "t": 0.0,
+      "d": 250,
+      "k": 1.85,
+      "a": 0.36,
+      "ey": 10,
+      "roll": 2.2,
+      "cx": 120
+    },
+    {
+      "t": 2.6,
+      "d": 340,
+      "k": 2.15,
+      "a": 0.33,
+      "ey": 13,
+      "roll": 1.0,
+      "cx": 80
+    },
+    {
+      "t": 8.0,
+      "d": 820,
+      "k": 2.35,
+      "a": 0.32,
+      "ey": 30,
+      "roll": -1.6,
+      "cx": -160
+    },
+    {
+      "t": 14.0,
+      "d": 2000,
+      "k": 2.45,
+      "a": 0.31,
+      "ey": 110,
+      "roll": 1.6,
+      "cx": 200
+    },
+    {
+      "t": 20.0,
+      "d": 4600,
+      "k": 2.4,
+      "a": 0.3,
+      "ey": 450,
+      "roll": -1.8,
+      "cx": -260
+    },
+    {
+      "t": 26.0,
+      "d": 10000,
+      "k": 2.2,
+      "a": 0.3,
+      "ey": 2000,
+      "roll": 1.2,
+      "cx": 260
+    },
+    {
+      "t": 32.0,
+      "d": 20000,
+      "k": 2.05,
+      "a": 0.3,
+      "ey": 5600,
+      "roll": -1.2,
+      "cx": -300
+    },
+    {
+      "t": 36.0,
+      "d": 25500,
+      "k": 2.2,
+      "a": 0.31,
+      "ey": 7400,
+      "roll": 1.4,
+      "cx": -200
+    }
+  ],
+  "captions": [
+    {
+      "start": -0.4,
+      "end": 3.0,
+      "text": "Midnight.|One *TINY* star."
+    },
+    {
+      "start": 3.0,
+      "end": 7.6,
+      "text": "She started|*WALKING*..."
+    },
+    {
+      "start": 7.6,
+      "end": 12.0,
+      "text": "...and every step|was a *BEAT*."
+    },
+    {
+      "start": 12.0,
+      "end": 16.4,
+      "text": "Every beat,|she grew *BIGGER*."
+    },
+    {
+      "start": 16.4,
+      "end": 20.8,
+      "text": "Past the|*HEADLIGHTS*."
+    },
+    {
+      "start": 20.8,
+      "end": 25.2,
+      "text": "Above the|*STREETLIGHTS*."
+    },
+    {
+      "start": 25.2,
+      "end": 30.0,
+      "text": "Over the|*ROOFTOPS*."
+    },
+    {
+      "start": 30.0,
+      "end": 36.0,
+      "text": "Until she|*OWNED* the night."
+    }
+  ],
+  "freeArmPoses": [
+    "point",
+    "wave",
+    "up",
+    "out",
+    "hip",
+    "pump",
+    "wave",
+    "up",
+    "point",
+    "out",
+    "pump",
+    "hip",
+    "up",
+    "wave",
+    "point",
+    "pump",
+    "out",
+    "up",
+    "hip",
+    "wave"
+  ],
+  "belts": [
+    5,
+    11,
+    17,
+    23,
+    27,
+    31,
+    33
+  ],
+  "blinks": [
+    1.4,
+    4.9,
+    8.6,
+    12.1,
+    15.7,
+    19.2,
+    22.8,
+    26.3,
+    29.9,
+    34.6
+  ],
+  "theme": {
+    "night": true,
+    "accent": "#38e1ff",
+    "hero": {
+      "gradients": {
+        "gHair": [
+          "#ffffff",
+          "#e2dcff",
+          "#a596ea"
+        ],
+        "gHairBack": [
+          "#d9d1ff",
+          "#a99af0",
+          "#6f5fc2"
+        ],
+        "gDress": [
+          "#d6f0ff",
+          "#4aa8ff",
+          "#1f5fd8",
+          "#0c2a82"
+        ],
+        "gGold": [
+          "#f3ebff",
+          "#bea2ff",
+          "#7d55e6",
+          "#3f2496"
+        ],
+        "gIris": [
+          "#ffd6f6",
+          "#c04de0",
+          "#4a1066"
+        ],
+        "gAura": [
+          "#e8fbff",
+          "#38e1ff",
+          "#38e1ff"
+        ]
+      },
+      "sequin": [
+        "#e8f6ff",
+        "#123c9c",
+        "#ffffff"
+      ],
+      "belt": "#14d9c4",
+      "beltHi": "#8ff5ea",
+      "beltStars": "#ffffff",
+      "buckle": "star",
+      "buckleStroke": "#3f2496",
+      "trim": "#d6f0ff",
+      "fringe": "#9fd4ff",
+      "cuff": "#f3ebff",
+      "bracelet": "#38e1ff",
+      "burst": "#c9f6ff"
+    },
+    "sky": [
+      {
+        "t": 0,
+        "top": "#05071d",
+        "mid": "#141a52",
+        "hor": "#3b2c78",
+        "haze": "#232458",
+        "grade": 0,
+        "lights": 1.0,
+        "cloud": "#2a2d66"
+      },
+      {
+        "t": 36,
+        "top": "#04061a",
+        "mid": "#151b56",
+        "hor": "#4a2f86",
+        "haze": "#262660",
+        "grade": 0,
+        "lights": 1.0,
+        "cloud": "#2a2d66"
+      }
+    ]
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "reverse": true,
+    "night": true
+  }
+}

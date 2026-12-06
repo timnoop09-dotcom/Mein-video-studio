@@ -3,6 +3,10 @@
   const { f, poly, mix, shade, clamp, rng, smoothstep, lerp } = E;
   let HAZE = '#d3e9f8';
   const setHaze = (c) => { HAZE = c; };
+  let NIGHT = 0;
+  const setNight = (n) => { NIGHT = n; };
+  const N = (c) => (NIGHT > 0 ? mix(c, '#121534', 0.62 * NIGHT) : c);
+  const NEON = ['#ff3fa4', '#38e1ff', '#b14bff', '#ffd23f', '#3dff9e', '#ff6a3d'];
   const ROAD_HALF = 280, WALK_EDGE = 440;
   const GAP = [-6200, 1900]; // open plaza around the star (main avenue)
   const SIDE_AVES = [-8600, -4300, 4300, 8600]; // secondary avenues (x centre), half width 260
@@ -33,7 +37,8 @@
     };
     const add = (xa, xb, z0, z1, h) => {
       const st = STYLES[Math.floor(r() * STYLES.length)];
-      buildings.push({ kind: 'b', xa, xb, z0, z1, h, st, spire: h > 7500 && r() < 0.6, roof: r() < 0.7 ? [0.2 + r() * 0.3, 0.2 + r() * 0.3] : null });
+      buildings.push({ kind: 'b', xa, xb, z0, z1, h, st, spire: h > 7500 && r() < 0.6, roof: r() < 0.7 ? [0.2 + r() * 0.3, 0.2 + r() * 0.3] : null,
+        neon: r() < 0.5 ? { col: NEON[Math.floor(r() * NEON.length)], y: 0.08 + r() * 0.5, v: r() < 0.35 } : null });
     };
     // main avenue: continuous street walls
     for (const side of [-1, 1]) {
@@ -68,11 +73,21 @@
     for (const side of [-1, 1]) {
       for (let z = -60000; z < 60000; z += 900 + r() * 500) {
         if (z > GAP[0] + 300 && z < GAP[1] - 300) continue;
+        if (S.clearZ && z > S.clearZ[0] && z < S.clearZ[1]) continue;
         trees.push({ kind: 't', x: side * (380 + r() * 20), z, s: 0.85 + r() * 0.35, hue: r() });
       }
     }
     for (const [xl, xr, z0, z1] of parks) {
       for (let k = 0; k < 14; k++) trees.push({ kind: 't', x: xl + 300 + r() * (xr - xl - 600), z: z0 + 300 + r() * (z1 - z0 - 600), s: 1.6 + r() * 1.2, hue: r() });
+    }
+    // street lamps (night scenes)
+    const lamps = [];
+    if (S.theme && S.theme.night) {
+      for (const side of [-1, 1]) for (let z = -40000; z < 40000; z += 1100) {
+        if (z > GAP[0] - 200 && z < GAP[1] + 200) continue;
+        if (S.clearZ && z + side * 300 > S.clearZ[0] && z + side * 300 < S.clearZ[1]) continue;
+        lamps.push({ kind: 'l', side, x: side * 315, z: z + side * 300 });
+      }
     }
     // plaza trees in planters
     for (const p of [[-900, -1500], [900, -1700], [-1200, 1400], [1100, 1200], [-2000, -3800], [2100, -3400]]) {
@@ -159,7 +174,7 @@
         });
       });
       peds.forEach((p, i) => { if (!p.style) p.style = ringStyles[i % ringStyles.length]; });
-      return { buildings, trees, cars, peds, parks };
+      return { buildings, trees, cars, peds, parks, lamps };
     }
     const spots = [[-96, 520], [-72, 360], [-50, 640], [-28, 840], [28, 780], [52, 600], [76, 400], [98, 540], [-108, -110], [110, -80], [-120, 260], [122, 220]];
     const styles = ['short', 'long', 'bun', 'cap', 'long', 'short'];
@@ -174,7 +189,7 @@
     });
     peds.forEach((p, i) => { if (!p.style) p.style = styles[i % styles.length]; });
 
-    return { buildings, trees, cars, peds, parks };
+    return { buildings, trees, cars, peds, parks, lamps };
   }
 
   // ---------- Ground ----------
@@ -184,7 +199,7 @@
     if (z1 <= z0) return '';
     const pts = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map((p) => cam.project(p[0], 0, p[1]));
     if (pts.some((p) => !p)) return '';
-    return `<polygon points="${poly(pts)}" fill="${fill}" ${extra}/>`;
+    return `<polygon points="${poly(pts)}" fill="${fill.startsWith('url') ? fill : N(fill)}" ${extra}/>`;
   }
 
   function drawGround(cam, world) {
@@ -227,6 +242,15 @@
     for (const xc of [-400, 400]) {
       for (let z = -260; z < 260; z += 52) s += groundQuad(cam, xc - 70, xc + 70, z, z + 30, '#f6f7fb');
     }
+    // pools of lamp light on the ground
+    for (const l of world.lamps || []) {
+      const lx = l.x - l.side * 70;
+      const c = cam.project(lx, 0, l.z), a = cam.project(lx + 190, 0, l.z), b = cam.project(lx, 0, l.z - 190), bb = cam.project(lx, 0, l.z + 190);
+      if (!c || !a || !b || !bb) continue;
+      const rx = Math.abs(a[0] - c[0]), ry = Math.abs(b[1] - bb[1]) / 2;
+      if (rx < 1 || c[0] < -rx || c[0] > E.W + rx || c[1] < -200 || c[1] > E.H + 200) continue;
+      s += `<ellipse cx="${f(c[0])}" cy="${f((b[1] + bb[1]) / 2)}" rx="${f(rx)}" ry="${f(Math.max(1, ry))}" fill="url(#gPool)" style="mix-blend-mode:screen" opacity="${(0.85 * NIGHT).toFixed(2)}"/>`;
+    }
     // plaza tiles hint (lighter bands)
     for (let z = GAP[0] + 200; z < GAP[1] - 200; z += 420) {
       s += groundQuad(cam, -80000, -ROAD_HALF - 40, z, z + 14, '#d6dae3');
@@ -241,7 +265,7 @@
     if (b.z1 <= zn) return '';
     const dzf = Math.max(b.z0 - cam.cz, 1);
     const hz = haze(dzf);
-    const base = b.st.base;
+    const base = N(b.st.base);
     const za = Math.max(b.z0, zn);
     // cull: project the footprint + top
     const corners = [[b.xa, 0, za], [b.xb, 0, za], [b.xa, 0, b.z1], [b.xb, 0, b.z1], [b.xa, b.h, za], [b.xb, b.h, za], [b.xa, b.h, b.z1]]
@@ -296,6 +320,11 @@
       s += `<rect width="${f(w)}" height="${f(b.h)}" fill="url(#facadeShade)"/>`;
       s += `<rect width="${f(w)}" height="${f(Math.min(60, b.h))}" fill="${shade(base, 0.82)}"/>`;
       if (b.spire) s += `<rect x="${f(w / 2 - 14)}" y="-900" width="28" height="900" fill="${shade(base, 0.9)}"/><circle cx="${f(w / 2)}" cy="-900" r="26" fill="#ff4f5a"/>`;
+      if (NIGHT > 0 && b.neon && sc * b.h > 6) {
+        const ny = b.h * b.neon.y, nc = b.neon.col;
+        if (b.neon.v) s += `<rect x="${f(w * 0.1 - 40)}" y="${f(ny - 40)}" width="${f(70 + 80)}" height="${f(b.h * 0.35 + 80)}" fill="${nc}" opacity="0.22"/><rect x="${f(w * 0.1)}" y="${f(ny)}" width="70" height="${f(b.h * 0.35)}" fill="${nc}"/>`;
+        else s += `<rect y="${f(ny - 46)}" width="${f(w)}" height="120" fill="${nc}" opacity="0.22"/><rect y="${f(ny)}" width="${f(w)}" height="28" fill="${nc}"/><rect y="${f(ny + 4)}" width="${f(w)}" height="7" fill="#ffffff" opacity="0.55"/>`;
+      }
       if (hz > 0.01) s += `<rect y="${b.spire ? -900 : 0}" width="${f(w)}" height="${f(b.h + (b.spire ? 900 : 0))}" fill="${HAZE}" opacity="${hz.toFixed(3)}"/>`;
       s += `</g></g>`;
     }
@@ -309,12 +338,26 @@
     const sc = p[2] * tr.s;
     if (sc * 300 < 1.2) return '';
     const hz = haze(tr.z - cam.cz);
-    const g1 = mix(E.mix('#3cb371', '#7ccf5a', tr.hue), HAZE, hz), g2 = mix(E.mix('#23935a', '#55a83e', tr.hue), HAZE, hz), g3 = mix('#b6f08a', HAZE, hz);
+    const g1 = mix(N(E.mix('#3cb371', '#7ccf5a', tr.hue)), HAZE, hz), g2 = mix(N(E.mix('#23935a', '#55a83e', tr.hue)), HAZE, hz), g3 = mix(N('#b6f08a'), HAZE, hz);
     return `<g transform="translate(${f(p[0])},${f(p[1])}) scale(${sc.toPrecision(4)})">` +
       `<ellipse cx="18" cy="2" rx="80" ry="16" fill="#2a3260" opacity="0.18"/>` +
-      `<rect x="-10" y="-150" width="20" height="150" rx="8" fill="${mix('#8a5a3c', HAZE, hz)}"/>` +
+      `<rect x="-10" y="-150" width="20" height="150" rx="8" fill="${mix(N('#8a5a3c'), HAZE, hz)}"/>` +
       `<circle cx="0" cy="-230" r="100" fill="${g2}"/><circle cx="-38" cy="-262" r="70" fill="${g1}"/><circle cx="40" cy="-205" r="62" fill="${g1}"/>` +
       `<circle cx="-48" cy="-286" r="26" fill="${g3}" opacity="0.7"/></g>`;
+  }
+
+  function drawLamp(cam, l) {
+    const p = cam.project(l.x, 0, l.z);
+    if (!p || p[0] < -300 || p[0] > E.W + 300) return '';
+    const sc = p[2];
+    if (sc * 240 < 2) return '';
+    const hz = haze(l.z - cam.cz);
+    const pole = mix(N('#5a6275'), HAZE, hz);
+    const dx = -l.side * 70;
+    return `<g transform="translate(${f(p[0])},${f(p[1])}) scale(${sc.toPrecision(4)})">` +
+      `<path d="M0,0 L0,-236 Q0,-250 ${f(dx * 0.3)},-250 L${f(dx)},-250" stroke="${pole}" stroke-width="7" fill="none"/>` +
+      `<circle cx="${f(dx)}" cy="-244" r="${f(44 * Math.min(1, 0.45 + 0.55 * Math.min(1, 1.2 / sc)))}" fill="url(#gHead)" opacity="${(0.9 * (1 - hz * 0.5) * (0.45 + 0.55 * Math.min(1, 1.2 / sc))).toFixed(2)}"/>` +
+      `<rect x="${f(dx - 13)}" y="-252" width="26" height="9" rx="4" fill="#fff6d8"/></g>`;
   }
 
   function carZ(c, t) {
@@ -335,7 +378,7 @@
     const sc = p[2];
     if (sc * 80 < 1) return '';
     const hz = haze(z - cam.cz);
-    const body = mix(c.color, HAZE, hz), dark = mix(shade(c.color, 0.7), HAZE, hz), glass = mix('#22334f', HAZE, hz);
+    const body = mix(N(c.color), HAZE, hz), dark = mix(N(shade(c.color, 0.7)), HAZE, hz), glass = mix(N('#22334f'), HAZE, hz);
     const rear = c.lane.dir > 0;
     let g = `<g transform="translate(${f(p[0])},${f(p[1])}) scale(${sc.toPrecision(4)})">`;
     g += `<ellipse cx="6" cy="0" rx="50" ry="9" fill="#1c2340" opacity="0.28"/>`;
@@ -351,7 +394,12 @@
       g += `<rect x="-38" y="-22" width="76" height="5" fill="${dark}"/>`;
       if (rear) g += `<rect x="-35" y="-34" width="13" height="8" rx="2" fill="#ff3348"/><rect x="22" y="-34" width="13" height="8" rx="2" fill="#ff3348"/>`;
       else g += `<rect x="-35" y="-33" width="13" height="7" rx="3" fill="#fffbe0"/><rect x="22" y="-33" width="13" height="7" rx="3" fill="#fffbe0"/><rect x="-14" y="-31" width="28" height="7" rx="2" fill="${dark}"/>`;
-      g += `<rect x="-9" y="-17" width="18" height="7" rx="1" fill="#f3f3f3"/>`;
+      g += `<rect x="-9" y="-17" width="18" height="7" rx="1" fill="${N('#f3f3f3')}"/>`;
+      if (NIGHT > 0 && !rear) {
+        // tame glare at close range: glows shrink/dim when the car is big on screen
+        const gl = Math.min(1, Math.pow(2.5 / Math.max(sc, 0.01), 1.3)), gr = f(22 * (0.5 + 0.5 * gl));
+        g += `<ellipse cx="0" cy="8" rx="${f(40 + 30 * gl)}" ry="${f(6 + 6 * gl)}" fill="#fff1c4" opacity="${(0.35 * NIGHT * gl).toFixed(2)}"/><g opacity="${(0.35 + 0.65 * gl).toFixed(2)}"><circle cx="-28" cy="-30" r="${gr}" fill="url(#gHead)"/><circle cx="28" cy="-30" r="${gr}" fill="url(#gHead)"/></g>`;
+      }
       if (c.color === '#ffcc2e') g += `<rect x="-9" y="-70" width="18" height="6" rx="2" fill="#fff3b0"/>`;
       g += `<path d="M-36,-38 L36,-38" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>`;
     }
@@ -388,7 +436,7 @@
     const sc = (pr[2] * p.h) / 100;
     if (sc * 100 < 1.5) return '';
     const hz = haze(pos.z - cam.cz);
-    const c = (col) => (hz > 0.02 ? mix(col, HAZE, hz) : col);
+    const c = (col) => (hz > 0.02 ? mix(N(col), HAZE, hz) : N(col));
     const detail = sc * 100 > 60;
     const cad = p.fan ? 14 : 9;
     const sw = pos.walking ? Math.sin(t * cad + p.ph) : 0;
@@ -442,5 +490,5 @@
     return g;
   }
 
-  window.City = { setHaze, buildCity, drawGround, drawBuilding, drawTree, drawCar, carZ, pedPos, drawPed, HAZE, haze, GAP };
+  window.City = { setHaze, setNight, drawLamp, buildCity, drawGround, drawBuilding, drawTree, drawCar, carZ, pedPos, drawPed, HAZE, haze, GAP };
 })();

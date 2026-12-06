@@ -115,8 +115,10 @@ for tc, f0, ln, g, p in [(2.2, 415, 0.35, 0.05, -0.5), (9.8, 520, 0.22, 0.045, 0
     h = reverb(band(h, 250, 2500), 1.8, 3.0, 0.55)
     mix += stereo(norm(h) * g, p)
 
-# 5) birds (more audible early, up high)
-for i in range(14):
+NIGHT = bool(scenes['audio'].get('night'))
+
+# 5) birds (daytime only) (more audible early, up high)
+for i in range(0 if NIGHT else 14):
     tc = rng.uniform(0.3, 0.45 * D) if i < 9 else rng.uniform(0.45 * D, D - 1)
     if REV:
         tc = DUR - 1 - tc
@@ -133,6 +135,21 @@ for i in range(14):
         b[st:st + ln] += np.sin(ph) * np.sin(np.pi * tt / tt[-1]) ** 2
     g = 0.035 if (DUR - tc if REV else tc) < 0.45 * D else 0.02
     mix += stereo(reverb(b, 0.8, 4, 0.3) * g, p)
+
+# 5b) night: distant siren + low electrical city hum
+if NIGHT:
+    t0, ln = 0.3 * D, 7.0
+    n0, n1 = int(t0 * SR), int((t0 + ln) * SR)
+    tt = np.arange(n1 - n0) / SR
+    fr = 760 + 260 * np.sin(2 * np.pi * 0.42 * tt)
+    sir = np.sin(2 * np.pi * np.cumsum(fr) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(fr) / SR)
+    sir *= np.sin(np.pi * tt / ln) ** 2
+    sig = np.zeros(N)
+    sig[n0:n1] = sir
+    sig = reverb(band(sig, 400, 3000), 2.2, 2.5, 0.65)
+    mix += stereo(norm(sig) * 0.035, np.linspace(-0.6, 0.4, N))
+    hum = 0.6 * np.sin(2 * np.pi * 60 * t) + 0.3 * np.sin(2 * np.pi * 120 * t) + 0.15 * np.sin(2 * np.pi * 180 * t)
+    mix += stereo(hum * 0.012 * (0.8 + 0.2 * np.sin(2 * np.pi * 0.05 * t)), 0.0)
 
 # 6) crowd murmur (people gathering at street level)
 crowd_env = smooth_env([(0, 0.08), (0.4 * D, 0.15), (0.6 * D, 0.3), (0.75 * D, 0.75), (0.85 * D, 1.0), (D, 1.0)])
