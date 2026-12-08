@@ -2,7 +2,8 @@
 import glob, os, sys
 from PIL import Image, ImageDraw, ImageFont
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files = sorted(glob.glob(os.path.join(root, "stills", "*.png")))
+sd = os.path.join(root, "stills", os.environ.get("VIDEO_PROJECT", ""))
+files = sorted(glob.glob(os.path.join(sd, "*.png")))
 pat = sys.argv[1] if len(sys.argv) > 1 else ""
 files = [f for f in files if pat in os.path.basename(f)]
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, "stills", "sheets")

@@ -5,14 +5,14 @@
 import argparse, os, subprocess, sys, time, math
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from .paths import ROOT, BUILD, STILLS
 
 
 def stills(ids=None, at=(0.65,), scale=1.0):
     from .film import Film
     import cv2
     film = Film()
-    os.makedirs(os.path.join(ROOT, "stills"), exist_ok=True)
+    os.makedirs(STILLS, exist_ok=True)
     paths = []
     for n, sh in enumerate(film.shots):
         name = sh["sid"] or "intro"
@@ -24,7 +24,7 @@ def stills(ids=None, at=(0.65,), scale=1.0):
             t = sh["start"] + (sh["end"] - sh["start"]) * a
             t0 = time.time()
             img = film.frame(t, int(t * 30))
-            p = os.path.join(ROOT, "stills", f"{n:03d}_{name}_{int(a * 100)}.png")
+            p = os.path.join(STILLS, f"{n:03d}_{name}_{int(a * 100)}.png")
             cv2.imwrite(p, img[:, :, ::-1])
             paths.append(p)
             print(f"{name} t={t:.2f} {time.time() - t0:.2f}s", flush=True)
@@ -55,13 +55,13 @@ def _worker(args):
 def video(workers=4, fps=30, start=None, end=None, segs=None):
     import json
     from multiprocessing import get_context
-    timing = json.load(open(os.path.join(ROOT, "build", "timing.json")))
+    timing = json.load(open(os.path.join(BUILD, "timing.json")))
     total = int(math.ceil(timing["total"] * fps))
     f_start = int((start or 0) * fps); f_end = int(end * fps) if end else total
     nseg = segs or workers * 3
     bounds = np.linspace(f_start, f_end, nseg + 1).astype(int)
-    os.makedirs(os.path.join(ROOT, "build", "segs"), exist_ok=True)
-    jobs = [(i, bounds[i], bounds[i + 1], os.path.join(ROOT, "build", "segs", f"seg_{i:03d}.mp4"), fps)
+    os.makedirs(os.path.join(BUILD, "segs"), exist_ok=True)
+    jobs = [(i, bounds[i], bounds[i + 1], os.path.join(BUILD, "segs", f"seg_{i:03d}.mp4"), fps)
             for i in range(nseg)]
     todo = [j for j in jobs if not os.path.exists(j[3])]
     print(f"{len(todo)} of {len(jobs)} segments to render", flush=True)
@@ -69,11 +69,11 @@ def video(workers=4, fps=30, start=None, end=None, segs=None):
     with ctx.Pool(workers) as pool:
         for out in pool.imap_unordered(_worker, todo):
             print("done", out, flush=True)
-    lst = os.path.join(ROOT, "build", "segs", "list.txt")
+    lst = os.path.join(BUILD, "segs", "list.txt")
     with open(lst, "w") as f:
         for j in jobs:
             f.write(f"file '{j[3]}'\n")
-    out = os.path.join(ROOT, "build", "video_noaudio.mp4")
+    out = os.path.join(BUILD, "video_noaudio.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
     print("wrote", out)
 

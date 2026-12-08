@@ -1,0 +1,3378 @@
+{
+ "title": "What Is at the Edge of the Universe?",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "room": "light"
+ },
+ "palette": {
+  "bg": "#05060A",
+  "text": "#F3EFE8",
+  "accent": "#FF9B42"
+ },
+ "leadIn": 5.0,
+ "tail": 12.0,
+ "chapters": [
+  {
+   "id": 1,
+   "title": "THE HOOK"
+  },
+  {
+   "id": 2,
+   "title": "LOOKING BACK IN TIME"
+  },
+  {
+   "id": 3,
+   "title": "THE OBSERVABLE UNIVERSE"
+  },
+  {
+   "id": 4,
+   "title": "THE OLDEST LIGHT"
+  },
+  {
+   "id": 5,
+   "title": "FASTER THAN LIGHT?"
+  },
+  {
+   "id": 6,
+   "title": "IS THERE AN EDGE AT ALL?"
+  },
+  {
+   "id": 7,
+   "title": "EXPANDING INTO WHAT?"
+  },
+  {
+   "id": 8,
+   "title": "THE FINAL ANSWER"
+  }
+ ],
+ "intro": {
+  "kind": "cosmos",
+  "field": "web",
+  "cam": {
+   "from": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 18,
+    "pitch": 4,
+    "fov": 64,
+    "roll": 0
+   },
+   "to": {
+    "pos": [
+     6,
+     1,
+     0.5
+    ],
+    "yaw": 21,
+    "pitch": 3,
+    "fov": 60,
+    "roll": 0
+   }
+  },
+  "zred": 0.003,
+  "fadeIn": 3.5,
+  "bright": 0.9
+ },
+ "outro": {
+  "kind": "cosmos",
+  "field": "web",
+  "cam": {
+   "from": {
+    "pos": [
+     2400,
+     0,
+     0
+    ],
+    "yaw": 20,
+    "pitch": 4,
+    "fov": 62,
+    "roll": 0
+   },
+   "to": {
+    "pos": [
+     2412,
+     2,
+     1
+    ],
+    "yaw": 26,
+    "pitch": 6,
+    "fov": 58,
+    "roll": 0
+   }
+  },
+  "zred": 0.003,
+  "fadeIn": 1.5,
+  "fadeOut": 2.0,
+  "cards": [
+   {
+    "text": "THE UNIVERSE IS BIGGER THAN WHAT WE CAN SEE.",
+    "accent": "BIGGER",
+    "t0": 1.5,
+    "t1": 6.0
+   },
+   {
+    "text": "SUBSCRIBE FOR MORE SPACE MYSTERIES.",
+    "accent": "SPACE MYSTERIES",
+    "t0": 6.6,
+    "t1": 11.2
+   }
+  ]
+ },
+ "sentences": [
+  {
+   "id": "s01",
+   "ch": 1,
+   "text": "Imagine a spaceship that travels at almost the speed of light.",
+   "key": "speed of light",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.9,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 140,
+      "yaw": 8,
+      "pitch": 2,
+      "roll": 0,
+      "fov": 56
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 140,
+      "yaw": 2,
+      "pitch": 1,
+      "roll": 0,
+      "fov": 50
+     }
+    },
+    "craft": {
+     "from": {
+      "x": -9,
+      "y": 0.6,
+      "z": 30,
+      "yaw": 60,
+      "pitch": 10,
+      "roll": 8
+     },
+     "to": {
+      "x": 4,
+      "y": -0.6,
+      "z": 24,
+      "yaw": 78,
+      "pitch": 12,
+      "roll": 14
+     }
+    },
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "VELOCITY: 99.9% OF LIGHT SPEED",
+      "at": [
+       0.5,
+       0.84
+      ],
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "ch": 1,
+   "text": "You point it in one direction, and you never stop.",
+   "key": "never stop",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 1.0,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 60,
+      "yaw": -6,
+      "pitch": -3,
+      "roll": -4,
+      "fov": 60
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 60,
+      "yaw": -2,
+      "pitch": -2,
+      "roll": -1,
+      "fov": 52
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -1.4,
+      "y": -0.9,
+      "z": 5.8,
+      "yaw": 200,
+      "pitch": 12,
+      "roll": -6
+     },
+     "to": {
+      "x": -1.2,
+      "y": -0.8,
+      "z": 5.4,
+      "yaw": 206,
+      "pitch": 10,
+      "roll": -3
+     },
+     "pose": "reach"
+    }
+   }
+  },
+  {
+   "id": "s03",
+   "ch": 1,
+   "text": "You pass the Moon in about a second.",
+   "key": "Moon",
+   "pause": 0.5,
+   "shot": {
+    "kind": "moon",
+    "dist": [
+     3.4,
+     1.9
+    ],
+    "az": [
+     -55,
+     -10
+    ],
+    "el": [
+     8,
+     2
+    ],
+    "fov": 52,
+    "light": [
+     -0.4,
+     -0.9,
+     0.15
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "MOON  ·  PASSED IN 1.3 SECONDS",
+      "at": [
+       0.5,
+       0.84
+      ],
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "ch": 1,
+   "text": "Neptune, in about four hours.",
+   "key": "four hours",
+   "pause": 0.7,
+   "shot": {
+    "kind": "moon",
+    "style": "neptune",
+    "dist": [
+     4.6,
+     3.2
+    ],
+    "az": [
+     20,
+     50
+    ],
+    "el": [
+     10,
+     4
+    ],
+    "fov": 46,
+    "light": [
+     0.2,
+     -0.95,
+     0.2
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "NEPTUNE  ·  4 HOURS",
+      "at": [
+       0.5,
+       0.84
+      ],
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "ch": 1,
+   "text": "After thirty thousand years, the Milky Way is just a glowing spiral behind you.",
+   "key": "glowing spiral",
+   "pause": 0.8,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.55,
+     0.95
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "T + 30,000 YEARS",
+      "at": [
+       0.5,
+       0.86
+      ],
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "ch": 1,
+   "text": "And you keep going.",
+   "key": "keep going",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 2,
+      "fov": 64,
+      "roll": -3
+     },
+     "to": {
+      "pos": [
+       26,
+       2,
+       1
+      ],
+      "yaw": 2,
+      "pitch": 1,
+      "fov": 58,
+      "roll": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "s07",
+   "ch": 1,
+   "text": "Past millions of galaxies. Then billions.",
+   "key": "billions",
+   "pause": 1.0,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       30,
+       0,
+       0
+      ],
+      "yaw": 4,
+      "pitch": 1,
+      "fov": 70,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       110,
+       6,
+       4
+      ],
+      "yaw": 0,
+      "pitch": 2,
+      "fov": 76,
+      "roll": 0
+     }
+    },
+    "zred": 0.004,
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "GALAXIES PASSED",
+      "from": 1000000,
+      "to": 1000000000,
+      "suffix": "",
+      "t0": 0.05,
+      "t1": 0.9,
+      "decimals": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "ch": 1,
+   "text": "So here's a question humans have asked for thousands of years.",
+   "key": "question",
+   "pause": 0.6,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.04,
+     0.0
+    ],
+    "pull": [
+     1.3,
+     1.15
+    ],
+    "spin": [
+     40,
+     48
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "ch": 1,
+   "text": "If you keep flying, do you eventually hit the edge of the universe?",
+   "key": "edge",
+   "pause": 0.8,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.4,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 210,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "fov": 54
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 210,
+      "yaw": -2,
+      "pitch": 1,
+      "roll": 0,
+      "fov": 50
+     }
+    },
+    "field": {
+     "name": "web",
+     "from": [
+      140,
+      0,
+      0
+     ],
+     "to": [
+      150,
+      0,
+      0
+     ],
+     "bright": 0.9
+    },
+    "craft": {
+     "from": {
+      "x": 0.5,
+      "y": -1.2,
+      "z": 16,
+      "yaw": 172,
+      "pitch": -8,
+      "roll": 0
+     },
+     "to": {
+      "x": 0.0,
+      "y": -0.4,
+      "z": 60,
+      "yaw": 178,
+      "pitch": -4,
+      "roll": 6
+     }
+    },
+    "overlays": [
+     {
+      "type": "title",
+      "text": "THE EDGE OF THE UNIVERSE?",
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "ch": 1,
+   "text": "A wall? A cliff? A cosmic sign that says, sorry, we're closed?",
+   "key": "sorry, we're closed?",
+   "pause": 0.9,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       150,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 62,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       176,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 58,
+      "roll": 0
+     }
+    },
+    "wall": [
+     0.0,
+     1.0
+    ],
+    "wallX": 200,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "SORRY, WE'RE CLOSED",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "t0": 0.62
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "ch": 1,
+   "text": "The real answer is much stranger.",
+   "key": "stranger",
+   "pause": 1.4,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     8.0,
+     4.8
+    ],
+    "az": [
+     10,
+     24
+    ],
+    "el": [
+     12,
+     16
+    ],
+    "outside": 0.35,
+    "fov": 50
+   }
+  },
+  {
+   "id": "s12",
+   "ch": 2,
+   "text": "To find the edge, we first need to talk about light.",
+   "key": "light",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       300,
+       0,
+       0
+      ],
+      "yaw": 40,
+      "pitch": 6,
+      "fov": 60,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       304,
+       0,
+       0
+      ],
+      "yaw": 44,
+      "pitch": 6,
+      "fov": 58,
+      "roll": 0
+     }
+    },
+    "bright": 0.7,
+    "photon": {
+     "from": [
+      0.02,
+      0.62
+     ],
+     "to": [
+      0.98,
+      0.42
+     ],
+     "dur": 0.85
+    }
+   }
+  },
+  {
+   "id": "s13",
+   "ch": 2,
+   "text": "Light is fast, but not infinitely fast.",
+   "key": "not infinitely",
+   "pause": 0.7,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       310,
+       20,
+       0
+      ],
+      "yaw": 120,
+      "pitch": -4,
+      "fov": 60,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       312,
+       20,
+       0
+      ],
+      "yaw": 124,
+      "pitch": -4,
+      "fov": 58,
+      "roll": 0
+     }
+    },
+    "bright": 0.6,
+    "photon": {
+     "from": [
+      0.05,
+      0.4
+     ],
+     "to": [
+      0.95,
+      0.4
+     ],
+     "dur": 0.6
+    },
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "SPEED OF LIGHT",
+      "from": 0,
+      "to": 299792,
+      "suffix": " km/s",
+      "t0": 0.1,
+      "t1": 0.6,
+      "decimals": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "ch": 2,
+   "text": "You see the Moon as it was about one second ago.",
+   "key": "one second",
+   "pause": 0.5,
+   "shot": {
+    "kind": "moon",
+    "dist": [
+     3.0,
+     2.8
+    ],
+    "az": [
+     -40,
+     -36
+    ],
+    "el": [
+     4,
+     5
+    ],
+    "fov": 50,
+    "light": [
+     -0.6,
+     -0.8,
+     0.1
+    ],
+    "offset": [
+     -0.25,
+     0.0
+    ],
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "moon",
+      "text": "1.3 SECONDS AGO",
+      "sub": "light travel time Moon → Earth",
+      "at": [
+       0.72,
+       0.24
+      ],
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "ch": 2,
+   "text": "The Sun, as it was eight minutes ago.",
+   "key": "eight minutes",
+   "pause": 0.5,
+   "shot": {
+    "kind": "solar",
+    "swapAt": 5.0,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "SUNLIGHT  ·  8 MIN 20 S OLD",
+      "at": [
+       0.5,
+       0.84
+      ],
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "ch": 2,
+   "text": "The Andromeda galaxy, as it was two and a half million years ago.",
+   "key": "two and a half million",
+   "pause": 0.8,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.78,
+     0.68
+    ],
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "ANDROMEDA'S LIGHT IS THIS OLD",
+      "from": 0,
+      "to": 2500000,
+      "suffix": " years",
+      "t0": 0.15,
+      "t1": 0.75,
+      "decimals": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s17",
+   "ch": 2,
+   "text": "So every telescope is a time machine.",
+   "key": "time machine",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       420,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 56,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       424,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 30,
+      "roll": 0
+     }
+    },
+    "zred": 0.006,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "LOOKBACK TIME",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "ch": 2,
+   "text": "It only works in one direction, and you can't change a thing.",
+   "key": "one direction",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.5,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 300,
+      "yaw": 10,
+      "pitch": -4,
+      "roll": 0,
+      "fov": 50
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 300,
+      "yaw": 7,
+      "pitch": -3,
+      "roll": 0,
+      "fov": 47
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.9,
+      "y": -0.9,
+      "z": 5.0,
+      "yaw": 20,
+      "pitch": 6,
+      "roll": 4
+     },
+     "to": {
+      "x": 0.8,
+      "y": -0.9,
+      "z": 4.8,
+      "yaw": 28,
+      "pitch": 6,
+      "roll": 6
+     },
+     "pose": "shrug"
+    }
+   }
+  },
+  {
+   "id": "s19",
+   "ch": 2,
+   "text": "The farther away you look, the further back in time you see.",
+   "key": "back in time",
+   "pause": 1.2,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       500,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 60,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       506,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 54,
+      "roll": 0
+     }
+    },
+    "zred": 0.004,
+    "bright": 0.75,
+    "heroes": {
+     "g1": {
+      "pos": [
+       516,
+       -4,
+       1.0
+      ],
+      "r": 1.6,
+      "lum": 1.6
+     },
+     "g2": {
+      "pos": [
+       560,
+       9,
+       3.5
+      ],
+      "r": 1.6,
+      "lum": 1.4,
+      "n": [
+       0.8,
+       0.2,
+       0.55
+      ]
+     },
+     "g3": {
+      "pos": [
+       660,
+       -10,
+       -6
+      ],
+      "r": 1.4,
+      "lum": 1.2,
+      "type": "ell"
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "g1",
+      "text": "2.5 MILLION YEARS AGO",
+      "sub": null,
+      "at": [
+       0.3,
+       0.74
+      ],
+      "t0": 0.1
+     },
+     {
+      "type": "label",
+      "anchor": "g2",
+      "text": "1 BILLION YEARS AGO",
+      "sub": null,
+      "at": [
+       0.7,
+       0.3
+      ],
+      "t0": 0.35
+     },
+     {
+      "type": "label",
+      "anchor": "g3",
+      "text": "10 BILLION YEARS AGO",
+      "sub": null,
+      "at": [
+       0.72,
+       0.72
+      ],
+      "t0": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "ch": 3,
+   "text": "The universe is about thirteen point eight billion years old.",
+   "key": "thirteen point eight billion",
+   "pause": 0.6,
+   "shot": {
+    "kind": "timeline",
+    "pan": [
+     3.0,
+     5.5
+    ],
+    "reveal": [
+     2.0,
+     10.0
+    ],
+    "dist": [
+     11,
+     12.5
+    ],
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "AGE OF THE UNIVERSE",
+      "from": 0,
+      "to": 13.8,
+      "suffix": " billion years",
+      "t0": 0.1,
+      "t1": 0.7,
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s21",
+   "ch": 3,
+   "text": "So you might expect to see thirteen point eight billion light-years in every direction.",
+   "key": "every direction",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "radius": 0.3,
+    "dist": [
+     2.0,
+     1.7
+    ],
+    "az": [
+     40,
+     52
+    ],
+    "el": 14,
+    "outside": 0.3,
+    "shell": 0.9,
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "edge",
+      "text": "13.8 BILLION LIGHT-YEARS?",
+      "sub": "the naive guess",
+      "at": [
+       0.6,
+       0.22
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s22",
+   "ch": 3,
+   "text": "But space has been expanding the entire time.",
+   "key": "expanding",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "hubble",
+    "cam": {
+     "from": {
+      "pos": [
+       0,
+       -150,
+       60
+      ],
+      "yaw": 90,
+      "pitch": -21,
+      "fov": 55,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       0,
+       -150,
+       60
+      ],
+      "yaw": 92,
+      "pitch": -21,
+      "fov": 52,
+      "roll": 0
+     }
+    },
+    "scale": [
+     1.0,
+     1.32
+    ],
+    "arrows": 1.0,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPACE IS EXPANDING",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s23",
+   "ch": 3,
+   "text": "While that ancient light traveled toward us, space kept stretching, carrying its source farther away.",
+   "key": "stretching",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "radius": [
+     0.3,
+     1.0
+    ],
+    "dist": [
+     3.2,
+     3.0
+    ],
+    "az": [
+     60,
+     76
+    ],
+    "el": 18,
+    "rays": 1.0,
+    "outside": 0.0
+   }
+  },
+  {
+   "id": "s24",
+   "ch": 3,
+   "text": "Today, the most distant regions we can see are about forty-six billion light-years away.",
+   "key": "forty-six billion",
+   "pause": 0.7,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     4.6,
+     4.2
+    ],
+    "az": [
+     90,
+     100
+    ],
+    "el": 16,
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "DISTANCE TO THE EDGE OF WHAT WE CAN SEE",
+      "from": 0,
+      "to": 46,
+      "suffix": " billion light-years",
+      "t0": 0.15,
+      "t1": 0.7,
+      "decimals": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "ch": 3,
+   "text": "That makes a gigantic bubble, around ninety-three billion light-years across.",
+   "key": "bubble",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.0,
+     4.4
+    ],
+    "az": [
+     110,
+     140
+    ],
+    "el": [
+     16,
+     24
+    ],
+    "overlays": [
+     {
+      "type": "title",
+      "text": "93 BILLION LIGHT-YEARS ACROSS",
+      "t0": 0.3,
+      "y": 880
+     }
+    ]
+   }
+  },
+  {
+   "id": "s26",
+   "ch": 3,
+   "text": "Astronomers call it the observable universe.",
+   "key": "observable universe",
+   "pause": 0.8,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     4.2,
+     3.8
+    ],
+    "az": [
+     150,
+     160
+    ],
+    "el": 22,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "THE OBSERVABLE UNIVERSE",
+      "t0": 0.15,
+      "y": 880
+     }
+    ]
+   }
+  },
+  {
+   "id": "s27",
+   "ch": 3,
+   "text": "And yes, we are at the center of it. But don't get too excited.",
+   "key": "center",
+   "pause": 0.5,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.4,
+     1.3
+    ],
+    "az": [
+     170,
+     185
+    ],
+    "el": [
+     22,
+     30
+    ],
+    "shell": [
+     1.0,
+     0.6
+    ],
+    "overlays": [
+     {
+      "type": "pin",
+      "anchor": "center",
+      "text": "YOU ARE HERE",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s28",
+   "ch": 3,
+   "text": "Every observer, in every galaxy, sits at the center of their own observable bubble.",
+   "key": "their own",
+   "pause": 0.7,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.6,
+     6.2
+    ],
+    "az": [
+     200,
+     230
+    ],
+    "el": [
+     24,
+     30
+    ],
+    "multi": [
+     0.0,
+     1.0
+    ],
+    "outside": 0.5,
+    "fov": 55
+   }
+  },
+  {
+   "id": "s29",
+   "ch": 3,
+   "text": "So the edge of the observable universe is not a wall.",
+   "key": "not a wall",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       176,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 58,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       182,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 56,
+      "roll": 0
+     }
+    },
+    "wall": [
+     1.0,
+     0.0
+    ],
+    "wallX": 200,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "NOT A WALL",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s30",
+   "ch": 3,
+   "text": "It's a horizon.",
+   "key": "horizon",
+   "pause": 0.8,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     1.9,
+     1.7
+    ],
+    "az": [
+     200,
+     206
+    ],
+    "el": 10,
+    "fov": 56,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "A HORIZON",
+      "t0": 0.05,
+      "y": 860
+     }
+    ]
+   }
+  },
+  {
+   "id": "s31",
+   "ch": 3,
+   "text": "Like the horizon at sea, it isn't the end of the world. Only the end of what you can see.",
+   "key": "what you can see",
+   "pause": 1.3,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.8,
+     0.8
+    ],
+    "pull": [
+     1.2,
+     1.3
+    ],
+    "spin": [
+     4,
+     12
+    ]
+   }
+  },
+  {
+   "id": "s32",
+   "ch": 4,
+   "text": "So what do we see when we look toward that horizon?",
+   "key": "horizon",
+   "pause": 0.7,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       800,
+       0,
+       0
+      ],
+      "yaw": 200,
+      "pitch": 4,
+      "fov": 62,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       806,
+       0,
+       0
+      ],
+      "yaw": 200,
+      "pitch": 4,
+      "fov": 26,
+      "roll": 0
+     }
+    },
+    "zred": 0.008,
+    "bright": 0.8
+   }
+  },
+  {
+   "id": "s33",
+   "ch": 4,
+   "text": "Not darkness.",
+   "key": "darkness",
+   "pause": 0.7,
+   "shot": {
+    "kind": "cmb",
+    "stretch": 1.0,
+    "starsk": 0.6,
+    "dim": [
+     0.0,
+     0.38
+    ],
+    "yaw": [
+     0,
+     6
+    ],
+    "fov": 70
+   }
+  },
+  {
+   "id": "s34",
+   "ch": 4,
+   "text": "A faint glow, coming from every direction in the sky.",
+   "key": "faint glow",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cmb",
+    "stretch": 1.0,
+    "starsk": 0.5,
+    "dim": 0.4,
+    "yaw": [
+     20,
+     80
+    ],
+    "pitch": [
+     5,
+     20
+    ],
+    "fov": 72,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "FROM EVERY DIRECTION",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "ch": 4,
+   "text": "It's called the cosmic microwave background.",
+   "key": "cosmic microwave background",
+   "pause": 0.7,
+   "shot": {
+    "kind": "cmb",
+    "stretch": 1.0,
+    "map": [
+     0.0,
+     1.0
+    ],
+    "mapW": [
+     620,
+     780
+    ],
+    "dim": 0.6,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "COSMIC MICROWAVE BACKGROUND",
+      "t0": 0.3,
+      "y": 880
+     },
+     {
+      "type": "tag",
+      "text": "ILLUSTRATION",
+      "t0": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s36",
+   "ch": 4,
+   "text": "It's the oldest light in the universe, released about three hundred and eighty thousand years after the Big Bang.",
+   "key": "oldest light",
+   "pause": 0.6,
+   "shot": {
+    "kind": "timeline",
+    "pan": [
+     1.2,
+     2.2
+    ],
+    "dist": [
+     6.5,
+     7.5
+    ],
+    "az": [
+     -70,
+     -60
+    ],
+    "el": 16,
+    "highlight": "cmb",
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "cmb",
+      "text": "380,000 YEARS",
+      "sub": "the oldest light is released",
+      "at": [
+       0.62,
+       0.26
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s37",
+   "ch": 4,
+   "text": "Before that, the universe was a hot, glowing fog that light couldn't escape.",
+   "key": "glowing fog",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cmb",
+    "fog": 1.0,
+    "stretch": 0.0,
+    "yaw": [
+     0,
+     8
+    ],
+    "fov": 64,
+    "exposure": 0.75,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HOT, OPAQUE PLASMA",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s38",
+   "ch": 4,
+   "text": "When it cooled, the fog cleared, and that light has been traveling ever since.",
+   "key": "fog cleared",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cmb",
+    "fog": [
+     1.0,
+     0.0
+    ],
+    "stretch": [
+     0.0,
+     0.15
+    ],
+    "yaw": [
+     8,
+     16
+    ],
+    "fov": 64,
+    "exposure": 0.9
+   }
+  },
+  {
+   "id": "s39",
+   "ch": 4,
+   "text": "Over billions of years, the expansion of space stretched it into invisible microwaves.",
+   "key": "microwaves",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cmb",
+    "fog": 0.0,
+    "stretch": [
+     0.15,
+     1.0
+    ],
+    "dim": [
+     1.0,
+     0.45
+    ],
+    "yaw": [
+     16,
+     30
+    ],
+    "fov": 64,
+    "wave": [
+     70,
+     520
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "WAVELENGTH STRETCHED ~1,100×",
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s40",
+   "ch": 4,
+   "text": "A small part of the static on old analog TVs came from this ancient light.",
+   "key": "static",
+   "pause": 0.6,
+   "shot": {
+    "kind": "tv",
+    "zoom": [
+     0.92,
+     1.05
+    ],
+    "cmb": [
+     0.0,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "screen",
+      "text": "~1% OF THE STATIC",
+      "sub": "photons from the Big Bang",
+      "at": [
+       0.78,
+       0.2
+      ],
+      "t0": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "id": "s41",
+   "ch": 4,
+   "text": "So your grandparents may have watched the Big Bang. They just thought the antenna was broken.",
+   "key": "antenna",
+   "pause": 1.3,
+   "shot": {
+    "kind": "tv",
+    "zoom": [
+     1.05,
+     0.8
+    ],
+    "cmb": 1.0,
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "antenna",
+      "text": "NOT BROKEN",
+      "sub": "just picking up the Big Bang",
+      "at": [
+       0.72,
+       0.32
+      ],
+      "t0": 0.55
+     }
+    ]
+   }
+  },
+  {
+   "id": "s42",
+   "ch": 5,
+   "text": "Now it gets even stranger.",
+   "key": "stranger",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       900,
+       0,
+       0
+      ],
+      "yaw": 60,
+      "pitch": -8,
+      "fov": 60,
+      "roll": -6
+     },
+     "to": {
+      "pos": [
+       908,
+       4,
+       2
+      ],
+      "yaw": 75,
+      "pitch": 4,
+      "fov": 56,
+      "roll": 6
+     }
+    },
+    "zred": 0.003
+   }
+  },
+  {
+   "id": "s43",
+   "ch": 5,
+   "text": "The farther away a galaxy is, the faster it moves away from us.",
+   "key": "faster",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "hubble",
+    "cam": {
+     "from": {
+      "pos": [
+       0,
+       -150,
+       60
+      ],
+      "yaw": 90,
+      "pitch": -21,
+      "fov": 55,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       0,
+       -150,
+       60
+      ],
+      "yaw": 92,
+      "pitch": -21,
+      "fov": 52,
+      "roll": 0
+     }
+    },
+    "scale": [
+     1.0,
+     1.25
+    ],
+    "arrows": 1.4,
+    "heroes": {
+     "us": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "r": 0.5,
+      "bright": 0.0
+     }
+    },
+    "overlays": [
+     {
+      "type": "pin",
+      "anchor": "us",
+      "text": "US",
+      "t0": 0.1
+     },
+     {
+      "type": "tag",
+      "text": "HUBBLE'S LAW",
+      "t0": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s44",
+   "ch": 5,
+   "text": "And beyond a certain distance, galaxies recede faster than light.",
+   "key": "faster than light",
+   "pause": 0.8,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.0,
+     2.8
+    ],
+    "az": [
+     40,
+     50
+    ],
+    "el": 20,
+    "shell": 0.45,
+    "hubbleSphere": 0.31,
+    "arrows": 1.0,
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "hubble",
+      "text": "HUBBLE SPHERE",
+      "sub": "beyond it: receding faster than light",
+      "at": [
+       0.72,
+       0.2
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s45",
+   "ch": 5,
+   "text": "Isn't that impossible?",
+   "key": "impossible",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.6,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 20,
+      "yaw": -4,
+      "pitch": 2,
+      "roll": 0,
+      "fov": 44
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 20,
+      "yaw": -2,
+      "pitch": 2,
+      "roll": 0,
+      "fov": 40
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.6,
+      "y": -1.2,
+      "z": 6.2,
+      "yaw": 150,
+      "pitch": 4,
+      "roll": -10
+     },
+     "to": {
+      "x": 0.55,
+      "y": -1.2,
+      "z": 6.0,
+      "yaw": 144,
+      "pitch": 4,
+      "roll": -14
+     },
+     "pose": "shrug"
+    }
+   }
+  },
+  {
+   "id": "s46",
+   "ch": 5,
+   "text": "Not quite. Nothing is moving through space faster than light. Space itself is stretching.",
+   "key": "Space itself",
+   "pause": 0.7,
+   "shot": {
+    "kind": "balloon",
+    "R": [
+     0.75,
+     1.15
+    ],
+    "az": [
+     20,
+     34
+    ],
+    "el": 18,
+    "dist": 3.6,
+    "links": [
+     0.3,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPACE ITSELF STRETCHES",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s47",
+   "ch": 5,
+   "text": "And because that expansion is speeding up, some galaxies are already out of reach forever.",
+   "key": "out of reach",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.0,
+     3.3
+    ],
+    "az": [
+     70,
+     84
+    ],
+    "el": 18,
+    "shell": 0.45,
+    "hubbleSphere": 0.355,
+    "arrows": 1.0,
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "hubble",
+      "text": "COSMIC EVENT HORIZON",
+      "sub": "~16 billion light-years",
+      "at": [
+       0.72,
+       0.22
+      ],
+      "t0": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s48",
+   "ch": 5,
+   "text": "Light they send out today will never get here.",
+   "key": "never",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1000,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 40,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1001,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 36,
+      "roll": 0
+     }
+    },
+    "bright": 0.6,
+    "heroes": {
+     "far": {
+      "pos": [
+       1090,
+       6,
+       4
+      ],
+      "r": 2.5,
+      "lum": 1.5
+     }
+    },
+    "photon": {
+     "from": [
+      0.6,
+      0.38
+     ],
+     "to": [
+      0.2,
+      0.9
+     ],
+     "dur": 0.7,
+     "reach": 0.45
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "far",
+      "text": "OUT OF REACH",
+      "sub": "its new light never arrives",
+      "at": [
+       0.75,
+       0.22
+      ],
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s49",
+   "ch": 5,
+   "text": "Not even our near-light-speed spaceship could ever catch them.",
+   "key": "catch them",
+   "pause": 0.7,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.6,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 250,
+      "yaw": 0,
+      "pitch": 1,
+      "roll": 0,
+      "fov": 52
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 250,
+      "yaw": 1,
+      "pitch": 1,
+      "roll": 0,
+      "fov": 48
+     }
+    },
+    "field": {
+     "name": "web",
+     "from": [
+      1100,
+      0,
+      0
+     ],
+     "to": [
+      1110,
+      0,
+      0
+     ],
+     "bright": 0.9
+    },
+    "craft": {
+     "from": {
+      "x": -1.0,
+      "y": -1.0,
+      "z": 14,
+      "yaw": 165,
+      "pitch": -6,
+      "roll": -4
+     },
+     "to": {
+      "x": 0.6,
+      "y": -0.2,
+      "z": 52,
+      "yaw": 178,
+      "pitch": -2,
+      "roll": 10
+     }
+    },
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "TARGET STATUS: UNREACHABLE",
+      "at": [
+       0.5,
+       0.84
+      ],
+      "t0": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "id": "s50",
+   "ch": 5,
+   "text": "Over unimaginable time, distant galaxies will fade from view, one by one.",
+   "key": "fade",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1300,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 6,
+      "fov": 70,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1300,
+       0,
+       0
+      ],
+      "yaw": 30,
+      "pitch": 10,
+      "fov": 66,
+      "roll": 0
+     }
+    },
+    "fade": [
+     260,
+     45
+    ],
+    "fadeWidth": 30,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "THE FAR FUTURE",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s51",
+   "ch": 5,
+   "text": "Astronomers in the far future might see only a single giant galaxy, surrounded by darkness.",
+   "key": "darkness",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1400,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": -2,
+      "fov": 58,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1400,
+       0,
+       0
+      ],
+      "yaw": 6,
+      "pitch": 1,
+      "fov": 54,
+      "roll": 0
+     }
+    },
+    "fade": 12,
+    "fadeWidth": 8,
+    "heroes": {
+     "milkomeda": {
+      "pos": [
+       1430,
+       5,
+       0
+      ],
+      "r": 7.0,
+      "type": "ell",
+      "lum": 0.7
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "milkomeda",
+      "text": "ONE MERGED GALAXY",
+      "sub": "the Milky Way and Andromeda",
+      "at": [
+       0.73,
+       0.24
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s52",
+   "ch": 5,
+   "text": "They might conclude the universe is small and empty.",
+   "key": "small and empty",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1400,
+       -30,
+       6
+      ],
+      "yaw": 60,
+      "pitch": -8,
+      "fov": 70,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1400,
+       -36,
+       8
+      ],
+      "yaw": 64,
+      "pitch": -9,
+      "fov": 74,
+      "roll": 0
+     }
+    },
+    "fade": 12,
+    "fadeWidth": 8,
+    "heroes": {
+     "milkomeda": {
+      "pos": [
+       1430,
+       5,
+       0
+      ],
+      "r": 7.0,
+      "type": "ell",
+      "lum": 0.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s53",
+   "ch": 5,
+   "text": "And they would be completely wrong. Through no fault of their own.",
+   "key": "wrong",
+   "pause": 1.3,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1400,
+       -40,
+       8
+      ],
+      "yaw": 66,
+      "pitch": -10,
+      "fov": 74,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1398,
+       -52,
+       10
+      ],
+      "yaw": 70,
+      "pitch": -8,
+      "fov": 80,
+      "roll": 0
+     }
+    },
+    "fade": [
+     12,
+     320
+    ],
+    "fadeWidth": 40,
+    "heroes": {
+     "milkomeda": {
+      "pos": [
+       1430,
+       5,
+       0
+      ],
+      "r": 7.0,
+      "type": "ell",
+      "lum": 0.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s54",
+   "ch": 6,
+   "text": "But what about the universe beyond our bubble?",
+   "key": "beyond",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     4.0,
+     7.0
+    ],
+    "az": [
+     250,
+     262
+    ],
+    "el": [
+     18,
+     22
+    ],
+    "outside": [
+     0.0,
+     0.6
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "id": "s55",
+   "ch": 6,
+   "text": "Here we have to be honest. We can't observe it directly.",
+   "key": "can't observe",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     7.0,
+     6.6
+    ],
+    "az": [
+     262,
+     270
+    ],
+    "el": 22,
+    "outside": 0.35,
+    "fov": 52,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "BEYOND: UNOBSERVABLE",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s56",
+   "ch": 6,
+   "text": "Still, most cosmologists think there's no edge at all.",
+   "key": "no edge",
+   "pause": 0.7,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1600,
+       0,
+       0
+      ],
+      "yaw": 30,
+      "pitch": -6,
+      "fov": 66,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1604,
+       2,
+       6
+      ],
+      "yaw": 36,
+      "pitch": -12,
+      "fov": 64,
+      "roll": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "s57",
+   "ch": 6,
+   "text": "One possibility is that the universe is infinite, going on forever in every direction.",
+   "key": "infinite",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1700,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 72,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1770,
+       0,
+       0
+      ],
+      "yaw": 3,
+      "pitch": 1,
+      "fov": 66,
+      "roll": 0
+     }
+    },
+    "zred": 0.004,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "POSSIBILITY 1: INFINITE",
+      "t0": 0.25,
+      "y": 880
+     }
+    ]
+   }
+  },
+  {
+   "id": "s58",
+   "ch": 6,
+   "text": "Another is that it's finite, but has no boundary.",
+   "key": "no boundary",
+   "pause": 0.6,
+   "shot": {
+    "kind": "balloon",
+    "R": 1.0,
+    "az": [
+     300,
+     315
+    ],
+    "el": 22,
+    "dist": 3.5,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "POSSIBILITY 2: FINITE, NO EDGE",
+      "t0": 0.15,
+      "y": 880
+     }
+    ]
+   }
+  },
+  {
+   "id": "s59",
+   "ch": 6,
+   "text": "Think of an ant on a balloon. It can walk forever, never find an edge, and still end up where it started.",
+   "key": "where it started",
+   "pause": 0.6,
+   "shot": {
+    "kind": "balloon",
+    "R": 1.0,
+    "az": [
+     320,
+     340
+    ],
+    "el": 24,
+    "dist": 3.4,
+    "ant": [
+     0.0,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "start",
+      "text": "START",
+      "sub": null,
+      "at": [
+       0.25,
+       0.3
+      ],
+      "t0": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s60",
+   "ch": 6,
+   "text": "Space could, in principle, work the same way in three dimensions.",
+   "key": "three dimensions",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "wrap",
+    "cam": {
+     "from": {
+      "pos": [
+       17,
+       -70,
+       12
+      ],
+      "yaw": 80,
+      "pitch": -8,
+      "fov": 60,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       20,
+       -64,
+       12
+      ],
+      "yaw": 84,
+      "pitch": -7,
+      "fov": 58,
+      "roll": 0
+     }
+    },
+    "cells": 1.0,
+    "fog": 110,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "A 3D UNIVERSE THAT WRAPS AROUND",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s61",
+   "ch": 6,
+   "text": "Fly far enough, and you might come back from the opposite direction.",
+   "key": "opposite direction",
+   "pause": 0.7,
+   "shot": {
+    "kind": "cosmos",
+    "field": "wrap",
+    "cam": {
+     "from": {
+      "pos": [
+       0,
+       -26,
+       2
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "fov": 70,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       34,
+       -26,
+       2
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "fov": 70,
+      "roll": 0
+     }
+    },
+    "cells": 0.8,
+    "fog": 110,
+    "heroes": {
+     "copy": {
+      "pos": [
+       34,
+       0,
+       0
+      ],
+      "r": 2.2,
+      "bright": 0.0
+     }
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "copy",
+      "text": "THE SAME GALAXY",
+      "sub": "seen again, one lap later",
+      "at": [
+       0.68,
+       0.3
+      ],
+      "t0": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "s62",
+   "ch": 6,
+   "text": "So far, measurements show that space is extremely close to flat.",
+   "key": "flat",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       1800,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": -6,
+      "fov": 66,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       1808,
+       0,
+       0
+      ],
+      "yaw": 4,
+      "pitch": -6,
+      "fov": 62,
+      "roll": 0
+     }
+    },
+    "grid": 1.0,
+    "gridZ": -12,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "MEASURED CURVATURE: ≈ 0",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s63",
+   "ch": 6,
+   "text": "So if it does curve back on itself, the whole universe must be far larger than the part we can see.",
+   "key": "far larger",
+   "pause": 1.3,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.2,
+     10.5
+    ],
+    "az": [
+     280,
+     300
+    ],
+    "el": [
+     20,
+     28
+    ],
+    "outside": 0.85,
+    "fov": 50
+   }
+  },
+  {
+   "id": "s64",
+   "ch": 7,
+   "text": "Which brings us to the question everyone asks.",
+   "key": "question",
+   "pause": 0.5,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.6,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 100,
+      "yaw": -8,
+      "pitch": -2,
+      "roll": 0,
+      "fov": 46
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 100,
+      "yaw": -6,
+      "pitch": -2,
+      "roll": 0,
+      "fov": 42
+     }
+    },
+    "field": {
+     "name": "web",
+     "from": [
+      1900,
+      0,
+      0
+     ],
+     "to": [
+      1901,
+      0,
+      0
+     ],
+     "bright": 0.8
+    },
+    "astro": {
+     "from": {
+      "x": -0.5,
+      "y": -1.1,
+      "z": 6.0,
+      "yaw": 140,
+      "pitch": 2,
+      "roll": 6
+     },
+     "to": {
+      "x": -0.45,
+      "y": -1.1,
+      "z": 5.8,
+      "yaw": 146,
+      "pitch": 2,
+      "roll": 8
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s65",
+   "ch": 7,
+   "text": "If the universe is expanding, what is it expanding into?",
+   "key": "into",
+   "pause": 0.8,
+   "shot": {
+    "kind": "balloon",
+    "R": [
+     0.6,
+     0.95
+    ],
+    "az": [
+     40,
+     50
+    ],
+    "el": 16,
+    "dist": 4.4,
+    "stars": 0.25,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "EXPANDING INTO... WHAT?",
+      "t0": 0.3,
+      "y": 880
+     }
+    ]
+   }
+  },
+  {
+   "id": "s66",
+   "ch": 7,
+   "text": "Surprisingly, it doesn't have to expand into anything.",
+   "key": "anything",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "hubble",
+    "cam": {
+     "from": {
+      "pos": [
+       0,
+       -40,
+       10
+      ],
+      "yaw": 90,
+      "pitch": -8,
+      "fov": 70,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       0,
+       -40,
+       10
+      ],
+      "yaw": 92,
+      "pitch": -8,
+      "fov": 66,
+      "roll": 0
+     }
+    },
+    "scale": [
+     1.0,
+     1.3
+    ]
+   }
+  },
+  {
+   "id": "s67",
+   "ch": 7,
+   "text": "Expansion simply means that the distances between galaxies grow, everywhere at once.",
+   "key": "everywhere",
+   "pause": 0.6,
+   "shot": {
+    "kind": "balloon",
+    "R": [
+     0.9,
+     1.3
+    ],
+    "az": [
+     60,
+     75
+    ],
+    "el": 20,
+    "dist": 3.6,
+    "links": 1.0,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "EVERY DISTANCE GROWS",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s68",
+   "ch": 7,
+   "text": "And the Big Bang wasn't an explosion at one point in space.",
+   "key": "one point",
+   "pause": 0.5,
+   "shot": {
+    "kind": "abstract",
+    "mode": "core",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "NOT AN EXPLOSION IN SPACE",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s69",
+   "ch": 7,
+   "text": "It happened everywhere, including right where you're sitting now.",
+   "key": "where you're sitting",
+   "pause": 0.8,
+   "shot": {
+    "kind": "cmb",
+    "fog": 1.0,
+    "stretch": 0.0,
+    "yaw": [
+     40,
+     48
+    ],
+    "fov": 60,
+    "exposure": 0.75,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "EVERYWHERE AT ONCE",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s70",
+   "ch": 7,
+   "text": "Some physicists go further and imagine a vast multiverse beyond our universe.",
+   "key": "multiverse",
+   "pause": 0.5,
+   "shot": {
+    "kind": "abstract",
+    "mode": "bubble",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATION",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s71",
+   "ch": 7,
+   "text": "That's speculation. There's no evidence for it, at least not yet.",
+   "key": "speculation",
+   "pause": 0.6,
+   "shot": {
+    "kind": "abstract",
+    "mode": "bubble2",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATION · NO EVIDENCE",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s72",
+   "ch": 7,
+   "text": "Some even argue that in a truly infinite universe, everything would eventually repeat.",
+   "key": "repeat",
+   "pause": 0.5,
+   "shot": {
+    "kind": "cosmos",
+    "field": "wrap",
+    "cam": {
+     "from": {
+      "pos": [
+       0,
+       -40,
+       -6
+      ],
+      "yaw": 95,
+      "pitch": 6,
+      "fov": 66,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       10,
+       -40,
+       -6
+      ],
+      "yaw": 100,
+      "pitch": 6,
+      "fov": 64,
+      "roll": 0
+     }
+    },
+    "cells": 0.0,
+    "fog": 140,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATION",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s73",
+   "ch": 7,
+   "text": "Which means another version of you might be watching this exact video.",
+   "key": "another version of you",
+   "pause": 0.6,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.5,
+    "mirror": true,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 170,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "fov": 52
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 170,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "fov": 50
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -1.7,
+      "y": -1.0,
+      "z": 6.2,
+      "yaw": 60,
+      "pitch": 4,
+      "roll": 4
+     },
+     "to": {
+      "x": -1.6,
+      "y": -1.0,
+      "z": 6.0,
+      "yaw": 66,
+      "pitch": 4,
+      "roll": 6
+     },
+     "pose": "wave"
+    },
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "twin",
+      "text": "ANOTHER YOU",
+      "sub": "(speculative)",
+      "at": [
+       0.78,
+       0.24
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s74",
+   "ch": 7,
+   "text": "Hopefully, they already subscribed.",
+   "key": "subscribed",
+   "pause": 1.4,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.5,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 170,
+      "yaw": 4,
+      "pitch": -2,
+      "roll": 0,
+      "fov": 42
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 170,
+      "yaw": 3,
+      "pitch": -2,
+      "roll": 0,
+      "fov": 38
+     }
+    },
+    "astro": {
+     "from": {
+      "x": 0.5,
+      "y": -1.5,
+      "z": 6.6,
+      "yaw": 200,
+      "pitch": 4,
+      "roll": -4
+     },
+     "to": {
+      "x": 0.45,
+      "y": -1.5,
+      "z": 6.3,
+      "yaw": 196,
+      "pitch": 4,
+      "roll": -6
+     },
+     "pose": "wave"
+    },
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "SUBSCRIBED",
+      "at": [
+       0.22,
+       0.84
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s75",
+   "ch": 8,
+   "text": "So, what is at the edge of the universe?",
+   "key": "edge",
+   "pause": 0.8,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       2000,
+       0,
+       0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 66,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       2040,
+       0,
+       0
+      ],
+      "yaw": 2,
+      "pitch": 1,
+      "fov": 60,
+      "roll": 0
+     }
+    },
+    "zred": 0.005
+   }
+  },
+  {
+   "id": "s76",
+   "ch": 8,
+   "text": "As far as we can tell, there's no wall, no cliff, and no final boundary.",
+   "key": "no final boundary",
+   "pause": 0.6,
+   "shot": {
+    "kind": "cosmos",
+    "field": "web",
+    "cam": {
+     "from": {
+      "pos": [
+       2100,
+       0,
+       0
+      ],
+      "yaw": 40,
+      "pitch": -10,
+      "fov": 74,
+      "roll": 0
+     },
+     "to": {
+      "pos": [
+       2104,
+       -6,
+       8
+      ],
+      "yaw": 52,
+      "pitch": -18,
+      "fov": 72,
+      "roll": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "s77",
+   "ch": 8,
+   "text": "There is only a horizon, set by the speed of light and the age of the cosmos.",
+   "key": "horizon",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     5.6,
+     5.2
+    ],
+    "az": [
+     300,
+     320
+    ],
+    "el": 18,
+    "fov": 56,
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "edge",
+      "text": "THE HORIZON",
+      "sub": "set by light speed and cosmic age",
+      "at": [
+       0.74,
+       0.3
+      ],
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s78",
+   "ch": 8,
+   "text": "Beyond it, the universe almost certainly continues, with more galaxies, more stars, and maybe more worlds.",
+   "key": "continues",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     3.4,
+     9.0
+    ],
+    "az": [
+     320,
+     350
+    ],
+    "el": [
+     18,
+     26
+    ],
+    "outside": [
+     0.0,
+     0.9
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "id": "s79",
+   "ch": 8,
+   "text": "We just can't see them.",
+   "key": "can't see",
+   "pause": 0.8,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     9.0,
+     8.4
+    ],
+    "az": [
+     350,
+     354
+    ],
+    "el": 26,
+    "outside": [
+     0.9,
+     0.12
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "id": "s80",
+   "ch": 8,
+   "text": "The edge isn't a place out there in space.",
+   "key": "isn't a place",
+   "pause": 0.5,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.6,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 80,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "fov": 60
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 80,
+      "yaw": 3,
+      "pitch": 1,
+      "roll": 0,
+      "fov": 56
+     }
+    },
+    "field": {
+     "name": "web",
+     "from": [
+      2200,
+      0,
+      0
+     ],
+     "to": [
+      2203,
+      0,
+      0
+     ],
+     "bright": 1.0
+    },
+    "astro": {
+     "from": {
+      "x": 0.2,
+      "y": -0.3,
+      "z": 11,
+      "yaw": 170,
+      "pitch": 10,
+      "roll": 0
+     },
+     "to": {
+      "x": 0.1,
+      "y": -0.25,
+      "z": 12,
+      "yaw": 176,
+      "pitch": 12,
+      "roll": 6
+     },
+     "pose": "float"
+    }
+   }
+  },
+  {
+   "id": "s81",
+   "ch": 8,
+   "text": "It's the limit of how far light has traveled to reach us.",
+   "key": "limit",
+   "pause": 0.6,
+   "shot": {
+    "kind": "bubble",
+    "dist": [
+     5.0,
+     4.6
+    ],
+    "az": [
+     10,
+     20
+    ],
+    "el": 14,
+    "rays": 1.0,
+    "fov": 56
+   }
+  },
+  {
+   "id": "s82",
+   "ch": 8,
+   "text": "And every year, that limit moves a little farther out.",
+   "key": "farther out",
+   "pause": 0.9,
+   "shot": {
+    "kind": "bubble",
+    "radius": [
+     0.94,
+     1.0
+    ],
+    "dist": [
+     4.8,
+     5.4
+    ],
+    "fov": 56,
+    "az": [
+     20,
+     30
+    ],
+    "el": 16,
+    "glow": 0.9
+   }
+  },
+  {
+   "id": "s83",
+   "ch": 8,
+   "text": "The universe isn't hiding its edge.",
+   "key": "hiding",
+   "pause": 0.6,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.95,
+     0.75
+    ]
+   }
+  },
+  {
+   "id": "s84",
+   "ch": 8,
+   "text": "We just haven't been around long enough to see it.",
+   "key": "long enough",
+   "pause": 1.0,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.04,
+     0.0
+    ],
+    "pull": [
+     1.25,
+     1.4
+    ],
+    "spin": [
+     60,
+     66
+    ],
+    "fadeOut": 1.2
+   }
+  }
+ ]
+}

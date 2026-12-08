@@ -3,11 +3,13 @@ from PIL import ImageDraw
 from .typo import font, tracked, tracked_width, TEXT, ACCENT, ease
 
 
-def fmt(v):
+def fmt(v, decimals=0):
+    if decimals:
+        return f"{v:,.{decimals}f}"
     return f"{int(round(v)):,}"
 
 
-def draw_counter(layer, label, v0, v1, suffix, k, age, note=None, y=None):
+def draw_counter(layer, label, v0, v1, suffix, k, age, note=None, y=None, decimals=0):
     if age < 0:
         return
     W, H = layer.size
@@ -15,7 +17,7 @@ def draw_counter(layer, label, v0, v1, suffix, k, age, note=None, y=None):
     a = int(255 * ease(age / 0.4))
     y = y if y is not None else H - 300
     val = v0 + (v1 - v0) * ease(k)
-    s = fmt(val) + suffix
+    s = fmt(val, decimals) + suffix
     f = font(92, "Bold")
     # fixed-width digits so the number does not wobble while counting
     cw = max(d.textlength(c, font=f) for c in "0123456789")

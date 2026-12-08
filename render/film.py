@@ -9,12 +9,14 @@ from PIL import Image
 
 from . import blackhole as bh, sky as S, post, models, astronaut as A, bodies as B, diagrams as D
 from .noise import JIT
+from .film_cosmos import CosmosShots
+from . import cosmos as COS
 from .components.camera_rig import Camera, lerp_keys, ease, DEFAULT
 from .components import caption as CAP, timeline_header as TH, callout_label as CL, animated_counter as AC
-from .components import clocks as CK, text_fx as TX
+from .components import clocks as CK, text_fx as TX, map_pin as MP
 from .components.typo import font, tracked, tracked_width, TEXT, ACCENT
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from .paths import ROOT, SCRIPT, BUILD, CACHE
 LEAD = 0.25          # cut slightly before the sentence starts
 XF = 0.7             # cross-dissolve at chapter changes
 
@@ -73,12 +75,12 @@ def basis_lookat(pos, target=(0, 0, 0), fov=50, W=1920, H=1080, roll=0.0):
     return np.array([*f, *r, *u, tx, ty]), 2 * tx / W
 
 
-class Film:
+class Film(CosmosShots):
     def __init__(self, W=1920, H=1080, fps=30):
         self.W, self.H, self.fps = W, H, fps
-        self.script = json.load(open(os.path.join(ROOT, "script.json")))
-        self.timing = json.load(open(os.path.join(ROOT, "build", "timing.json")))
-        cache = os.path.join(ROOT, "cache")
+        self.script = json.load(open(SCRIPT))
+        self.timing = json.load(open(os.path.join(BUILD, "timing.json")))
+        cache = CACHE
         self.sky = S.build_sky(cache)
         self.tex = bh.build_disk_tex(cache)
         self.T = bh.Tables()
@@ -100,13 +102,14 @@ class Film:
             a = tm["start"] - LEAD
             b = (tim[i + 1]["start"] - LEAD) if i + 1 < len(tim) else tm["end"]
             spec = s["shot"]
-            if spec["kind"] == "space" and b - a > 7.6:
+            lim = 7.6 if spec["kind"] == "space" else 6.8
+            if spec["kind"] in ("space", "cosmos", "bubble", "cmb", "balloon") and b - a > lim:
                 m = (a + b) / 2
                 shots.append(dict(start=a, end=m, spec=spec, ch=s["ch"], sid=s["id"], part=(0.0, 0.5)))
                 shots.append(dict(start=m, end=b, spec=spec, ch=s["ch"], sid=s["id"], part=(0.5, 1.0), alt=True))
             else:
                 shots.append(dict(start=a, end=b, spec=spec, ch=s["ch"], sid=s["id"], part=(0.0, 1.0)))
-        shots.append(dict(start=tim[-1]["end"], end=self.timing["total"], spec=self.script["outro"], ch=8, sid="outro"))
+        shots.append(dict(start=tim[-1]["end"], end=self.timing["total"], spec=self.script["outro"], ch=max(self.chapters), sid="outro"))
         for i, sh in enumerate(shots):
             sh["xf"] = XF if i > 0 and sh["ch"] != shots[i - 1]["ch"] else 0.0
         self.shots = shots
@@ -135,7 +138,8 @@ class Film:
                     b = min(tm["speechEnd"] + 0.9, nxt - 0.12)
                 self.caps.append(dict(a=a, b=b, words=words, keys=ks))
                 off += len(words)
-        self._clock_table()
+        if any(o["type"] in ("clocks", "clock") for s in sents.values() for o in s["shot"].get("overlays", [])):
+            self._clock_table()
 
     def _clock_table(self):
         ids = ["s35", "s36", "s37", "s38", "s39"]
@@ -202,10 +206,38 @@ class Film:
         info = {"k": k, "k_raw": k_raw}
         fn = getattr(self, "_" + kind)
         img = fn(spec, sh, t, k, info)
+        if spec.get("photon") or spec.get("wave"):
+            self._light_fx(img, spec, k, t)
         if spec.get("fadeOut"):
             rem = sh["end"] - t
             info["fade"] = min(1.0, max(0.0, rem / spec["fadeOut"]))
+        if spec.get("fadeIn"):
+            info["fade"] = info.get("fade", 1.0) * min(1.0, max(0.0, (t - sh["start"]) / spec["fadeIn"])) ** 1.5
         return img, info
+
+    def _light_fx(self, img, spec, k, t):
+        """A travelling light pulse ('photon') and/or a sine wave whose wavelength stretches ('wave')."""
+        W, H = self.W, self.H
+        g = D.Glow(W, H)
+        ph = spec.get("photon")
+        if ph:
+            a = np.array(ph["from"]) * [W, H]; b = np.array(ph["to"]) * [W, H]
+            reach = ph.get("reach", 1.0)
+            q = min(ease(min(k / ph.get("dur", 0.8), 1.0)), 1.0) * reach
+            tail = 0.22
+            fadeq = 1.0 if reach >= 1 else max(0.0, 1 - max(0.0, k - ph.get("dur", 0.8)) / 0.25)
+            pts = [a + (b - a) * max(0.0, q - tail * u) for u in np.linspace(0, 1, 16)]
+            for i in range(len(pts) - 1):
+                g.line([pts[i], pts[i + 1]], D.WHITE if i < 2 else D.ACCENT, 4 - 2 * i / 15, fadeq * (1 - i / 16))
+            g.circle(pts[0], 5, D.WHITE, 0, fadeq, fill=True)
+        wv = spec.get("wave")
+        if wv:
+            lam = lerp(wv[0], wv[1], ease(k))
+            x = np.linspace(140, W - 140, 900)
+            y = H * 0.62 + 70 * np.sin(2 * np.pi * (x - 140) / lam - t * 3.0)
+            col = D.ACCENT * (1 - ease(k)) + np.array([0.75, 0.12, 0.06]) * ease(k)
+            g.line(np.stack([x, y], -1), col, 4, 0.95)
+        g.apply(img, gain=1.1, glow=0.5)
 
     def _space(self, spec, sh, t, k, info):
         W, H = self.W, self.H
@@ -239,6 +271,12 @@ class Film:
                     skyb=star, bh_on=1.0 if spec.get("bh", True) else 0.0)
         img = np.zeros((H, W, 3), np.float32)
         bh.render_bh(img, cam.vec(), P, self.T.rtab, self.T.phinf, self.T.alph, self.sky, self.tex, 0, W)
+        if "field" in spec:
+            fs = spec["field"]
+            G, per = self.field(fs.get("name", "web"))
+            fp = np.array([lerp(a, b, ek) for a, b in zip(fs["from"], fs.get("to", fs["from"]))])
+            COS.splat_galaxies(img, G, fp, cam.vec(), per, 1.0, float(fs.get("fog", 0.0)), fp, 0.0, 1.0, 0.0,
+                               float(fs.get("zred", 0.0)), float(fs.get("bright", 1.0)), t, 0.4)
         if spec.get("dust"):
             _splat_dust(img, self.dust, np.array([cam.tanx, cam.tany]), np.array([0.25, 0.08, -1.1]), t,
                         float(spec["dust"]), 0.5 * star)
@@ -261,6 +299,11 @@ class Film:
             info["anchors"]["astro"] = pos
             if spec.get("tidalArrows") and pos is not None:
                 D.draw_tidal_arrows(img, pos, 90, "tidal", strength=spec["tidalArrows"])
+        if spec.get("mirror"):
+            img[:, W // 2:] = img[:, :W - W // 2][:, ::-1]
+            if "astro" in info["anchors"] and info["anchors"]["astro"] is not None:
+                ax, ay = info["anchors"]["astro"]
+                info["anchors"]["twin"] = (W - ax, ay)
         if spec.get("glow"):
             info["bloom"] = 0.07 * spec["glow"]
         if spec.get("glints"):
@@ -518,9 +561,11 @@ class Film:
                 TX.draw_tag(layer, o["text"], age, o.get("quiet", False))
             elif typ == "label":
                 CL.draw_callout(layer, anchors.get(o["anchor"]), o["at"], o["text"], o.get("sub"), age)
+            elif typ == "pin":
+                MP.draw_pin(layer, anchors.get(o["anchor"]), o["text"], age, o.get("sub"))
             elif typ == "counter":
                 kk = (t - (full_start + o["t0"] * full_dur)) / ((o["t1"] - o["t0"]) * full_dur)
-                AC.draw_counter(layer, o["label"], o["from"], o["to"], o["suffix"], kk, age, o.get("note"))
+                AC.draw_counter(layer, o["label"], o["from"], o["to"], o["suffix"], kk, age, o.get("note"), decimals=o.get("decimals", 0))
             elif typ == "hud":
                 TX.draw_hud(layer, o["text"], o["at"], age, t)
             elif typ == "formula":

@@ -14,6 +14,8 @@ import numpy as np
 import soundfile as sf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from render.paths import SCRIPT, BUILD
 MODEL_DIR = os.environ.get("KOKORO_DIR", os.path.join(ROOT, "tts", "models"))
 MODEL = os.path.join(MODEL_DIR, "kokoro-v1.0.onnx")
 VOICES = os.path.join(MODEL_DIR, "voices-v1.0.bin")
@@ -23,7 +25,7 @@ for p in (MODEL, VOICES):
 
 from kokoro_onnx import Kokoro
 
-script = json.load(open(os.path.join(ROOT, "script.json")))
+script = json.load(open(SCRIPT))
 V = script["voice"]
 kokoro = Kokoro(MODEL, VOICES)
 SR = 24000
@@ -126,8 +128,8 @@ for i, s in enumerate(timing):
 
 audio = np.concatenate(out)
 audio = audio / max(1e-6, np.abs(audio).max()) * 0.9
-os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
-sf.write(os.path.join(ROOT, "build", "voice.wav"), audio, SR)
+os.makedirs(BUILD, exist_ok=True)
+sf.write(os.path.join(BUILD, "voice.wav"), audio, SR)
 json.dump({"total": round(t, 3), "leadIn": script["leadIn"], "tail": script["tail"], "sentences": timing},
-          open(os.path.join(ROOT, "build", "timing.json"), "w"), indent=1)
+          open(os.path.join(BUILD, "timing.json"), "w"), indent=1)
 print("TOTAL", round(t, 2), "s")
