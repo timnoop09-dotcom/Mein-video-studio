@@ -90,7 +90,7 @@ export const LivingRoom: React.FC<{lamp?: number}> = ({lamp = 1}) => {
 };
 
 /** Bedroom at night: moonlight, bed, desk with the charger in plain sight. */
-export const Bedroom: React.FC<{chargerGlow?: number}> = ({chargerGlow = 0}) => (
+export const Bedroom: React.FC<{chargerGlow?: number; day?: number}> = ({chargerGlow = 0, day = 0}) => (
   <g>
     <defs>
       <linearGradient id="brWall" x1="0" y1="0" x2="0" y2="1">
@@ -100,11 +100,11 @@ export const Bedroom: React.FC<{chargerGlow?: number}> = ({chargerGlow = 0}) => 
     </defs>
     <rect x={-400} y={-200} width={1880} height={1640} fill="url(#brWall)" />
     {/* window + moonbeam */}
-    <rect x={640} y={520} width={330} height={400} rx={12} fill="#0A1330" />
-    <circle cx={880} cy={620} r={44} fill="#F3F0DC" />
+    <rect x={640} y={520} width={330} height={400} rx={12} fill={day ? '#FFD9A0' : '#0A1330'} />
+    {day ? <circle cx={880} cy={640} r={56} fill="#FFF3D0" /> : <circle cx={880} cy={620} r={44} fill="#F3F0DC" />}
     <rect x={640} y={520} width={330} height={400} rx={12} fill="none" stroke="#33446E" strokeWidth={16} />
     <rect x={798} y={520} width={14} height={400} fill="#33446E" />
-    <path d="M650,930 L960,930 L1220,1920 L380,1920 Z" fill="url(#moonBeam)" />
+    <path d="M650,930 L960,930 L1220,1920 L380,1920 Z" fill={day ? '#FFD98A' : 'url(#moonBeam)'} opacity={day ? 0.18 : 1} />
     {/* posters */}
     <rect x={60} y={560} width={200} height={280} rx={6} fill="#2A3560" />
     <circle cx={160} cy={660} r={56} fill="#E2553A" opacity={0.75} />

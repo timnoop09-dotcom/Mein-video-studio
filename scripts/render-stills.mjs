@@ -6,8 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ep = process.argv[2];
-const COMP = {fridge: 'FridgeVideo', doorway: 'DoorwayVideo'}[ep];
-if (!COMP) throw new Error('usage: render-stills.mjs <fridge|doorway> [shots] [scale]');
+const COMP = {fridge: 'FridgeVideo', doorway: 'DoorwayVideo', snooze: 'SnoozeVideo'}[ep];
+if (!COMP) throw new Error('usage: render-stills.mjs <fridge|doorway|snooze> [shots] [scale]');
 const timing = JSON.parse(fs.readFileSync(`src/episodes/${ep}/timing.json`, 'utf8'));
 const fps = 30;
 const only = process.argv[3] && process.argv[3] !== 'all' ? process.argv[3].split(',') : null;

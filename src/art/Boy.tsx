@@ -21,6 +21,7 @@ export type Face = {
   open?: number; // 0..1 for open mouths
   sparkle?: number; // star highlights in the eyes 0..1
   blush?: number;
+  toast?: boolean; // slice of toast clenched in the mouth
 };
 export type Pose = {
   turn?: number; // head turn -1 (screen left) .. 1 (screen right)
@@ -30,10 +31,12 @@ export type Pose = {
   armR?: [number, number];
   step?: number; // walk: -1..1 which foot is lifted
   back?: boolean; // seen from behind
-  hold?: 'pizza' | null; // item in right hand
-  handL?: 'open' | 'fist';
-  handR?: 'open' | 'fist';
+  hold?: 'pizza' | 'phone' | null; // item in right hand
+  handL?: Hand;
+  handR?: Hand;
+  backwards?: boolean; // hoodie worn back to front
 };
+export type Hand = 'open' | 'fist' | 'point';
 export type Light = {key: number; dir?: number; amb?: number}; // key: fridge light 0..1, dir: -1 light from left, 1 from right, 0 front
 
 const SKIN = '#F4C39C';
@@ -64,7 +67,7 @@ const Grad: React.FC<{id: string; c: string; light: Light; boost?: number}> = ({
 
 const rad = (d: number) => (d * Math.PI) / 180;
 
-const Arm: React.FC<{side: -1 | 1; a: [number, number]; sleeve: string; cuff: string; skin: string; hand?: 'open' | 'fist'; children?: React.ReactNode}> = ({side, a, sleeve, cuff, skin, hand = 'open', children}) => {
+const Arm: React.FC<{side: -1 | 1; a: [number, number]; sleeve: string; cuff: string; skin: string; hand?: Hand; children?: React.ReactNode}> = ({side, a, sleeve, cuff, skin, hand = 'open', children}) => {
   const sx = 146 * side;
   const sy = -528;
   const L1 = 158;
@@ -87,7 +90,13 @@ const Arm: React.FC<{side: -1 | 1; a: [number, number]; sleeve: string; cuff: st
       <path d={`M${sx + 10 * side},${sy + 30} Q${(sx + ex) / 2 + 22 * side},${(sy + ey) / 2} ${ex + 6 * side},${ey}`} stroke="rgba(60,10,20,0.22)" strokeWidth={10} fill="none" strokeLinecap="round" />
       <path d={`M${cx},${cy} L${hx},${hy}`} stroke={cuff} strokeWidth={70} strokeLinecap="round" />
       <g transform={`translate(${handX},${handY}) rotate(${rot})`}>
-        {hand === 'fist' ? (
+        {hand === 'point' ? (
+          <>
+            <rect x={-10} y={10} width={20} height={70} rx={10} fill={skin} />
+            <ellipse cx={0} cy={2} rx={33} ry={31} fill={skin} />
+            <path d="M-20,-4 C-10,6 10,6 20,-4" stroke="rgba(90,40,30,0.25)" strokeWidth={4} fill="none" strokeLinecap="round" />
+          </>
+        ) : hand === 'fist' ? (
           <ellipse cx={0} cy={4} rx={33} ry={32} fill={skin} />
         ) : (
           <>
@@ -120,6 +129,14 @@ export const Pizza: React.FC<{s?: number; glow?: number}> = ({s = 1, glow = 0}) 
     <path d="M-70,-66 C-30,-78 30,-78 70,-66" stroke="#E8A050" strokeWidth={5} fill="none" strokeLinecap="round" />
     {/* cheese drip */}
     <path d="M-40,-50 C-40,-30 -32,-28 -32,-40 Z M38,-52 C40,-24 48,-26 48,-44 Z" fill="#FFE07F" />
+  </g>
+);
+
+/** Phone held in the hand (hand-local coords, screen faces the viewer). */
+export const PhoneSmall: React.FC<{k?: number; screen?: string}> = ({k = 1, screen = '#2B3556'}) => (
+  <g>
+    <rect x={-44} y={-20} width={88} height={160} rx={16} fill={tone('#1E2233', k)} />
+    <rect x={-38} y={-14} width={76} height={148} rx={11} fill={screen} />
   </g>
 );
 
@@ -171,6 +188,16 @@ export const Boy: React.FC<{id: string; face?: Face; pose?: Pose; light?: Light;
     const lidY = -ry + lid * 2 * ry + 2;
     const lowY = ry - (face.low ?? 0) * ry;
     const cid = g(`eye${side}`);
+    if (lid > 0.9) {
+      // fully shut: a soft curved lash line instead of a skin-coloured disc
+      return (
+        <g transform={`translate(${ex},${ey}) scale(${sxScale},1)`} key={side}>
+          <path d={`M${-rx},4 Q0,34 ${rx},4`} stroke="#2A1712" strokeWidth={8} fill="none" strokeLinecap="round" />
+          <path d={`M${-rx + 4},8 l-14,8 M${rx - 4},8 l14,8`} stroke="#2A1712" strokeWidth={6} strokeLinecap="round" />
+          <path d={`M${-rx + 6},-14 Q0,-30 ${rx - 6},-14`} stroke="rgba(90,40,30,0.18)" strokeWidth={6} fill="none" strokeLinecap="round" />
+        </g>
+      );
+    }
     return (
       <g transform={`translate(${ex},${ey}) scale(${sxScale},1)`} key={side}>
         <clipPath id={cid}>
@@ -278,7 +305,13 @@ export const Boy: React.FC<{id: string; face?: Face; pose?: Pose; light?: Light;
   };
 
   const lean = pose.lean ?? 0;
-  const pizzaHand = pose.hold === 'pizza' ? <g transform="translate(0,-30) rotate(-160)"><Pizza s={0.62} /></g> : null;
+  const pizzaHand =
+    pose.hold === 'pizza' ? (
+      <g transform="translate(0,-30) rotate(-160)"><Pizza s={0.62} /></g>
+    ) : pose.hold === 'phone' ? (
+      <g transform="translate(0,10)"><PhoneSmall k={k + 0.3} /></g>
+    ) : null;
+  const bw = !!pose.backwards && !back;
 
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
@@ -295,14 +328,26 @@ export const Boy: React.FC<{id: string; face?: Face; pose?: Pose; light?: Light;
       {leg(1, liftR)}
       <g transform={`rotate(${lean} 0 -270)`}>
         {/* hood behind the head (front view) */}
-        {!back && <path d="M-128,-548 C-150,-616 -90,-650 0,-650 C90,-650 150,-616 128,-548 C80,-570 -80,-570 -128,-548 Z" fill={tone('#A93A28', k * 0.7 + (light.amb ?? 0))} />}
+        {!back && !bw && <path d="M-128,-548 C-150,-616 -90,-650 0,-650 C90,-650 150,-616 128,-548 C80,-570 -80,-570 -128,-548 Z" fill={tone('#A93A28', k * 0.7 + (light.amb ?? 0))} />}
         {/* torso */}
         <path
           d="M-150,-548 C-196,-532 -212,-470 -206,-400 L-190,-282 C-190,-266 -180,-256 -162,-256 L162,-256 C180,-256 190,-266 190,-282 L206,-400 C212,-470 196,-532 150,-548 C100,-578 -100,-578 -150,-548 Z"
           fill={u('hood')}
         />
         <rect x={-190} y={-292} width={380} height={40} rx={18} fill={cuffC} />
-        {!back ? (
+        {bw ? (
+          <>
+            {/* hoodie on backwards: high back neckline, hood hanging over the chest */}
+            <path d="M-38,-612 L38,-612 L40,-576 L-40,-576 Z" fill={tone('#D99A75', k * 0.85)} />
+            <path d="M-60,-578 C-30,-566 30,-566 60,-578" stroke={tone('#A93A28', k * 0.7)} strokeWidth={14} fill="none" strokeLinecap="round" />
+            <path d="M-118,-574 C-150,-520 -130,-430 -64,-400 C-30,-386 30,-386 64,-400 C130,-430 150,-520 118,-574 C66,-598 -66,-598 -118,-574 Z" fill={tone('#B23A28', k * 0.8 + (light.amb ?? 0))} />
+            <path d="M-96,-566 C-120,-520 -104,-452 -54,-428 C-26,-416 26,-416 54,-428 C104,-452 120,-520 96,-566" fill={tone('#F0805E', k * 0.85 + (light.amb ?? 0))} />
+            <path d="M-118,-574 C-150,-520 -130,-430 -64,-400 C-30,-386 30,-386 64,-400 C130,-430 150,-520 118,-574" stroke="rgba(70,10,10,0.5)" strokeWidth={8} fill="none" />
+            <path d="M-70,-540 C-80,-500 -60,-460 -20,-446" stroke="rgba(90,15,15,0.3)" strokeWidth={8} fill="none" strokeLinecap="round" />
+            {/* tag sticking out */}
+            <rect x={-22} y={-600} width={44} height={36} rx={4} fill={tone('#F7F3EA', k + 0.2)} transform="rotate(-10 0 -582)" />
+          </>
+        ) : !back ? (
           <>
             <path d="M-112,-398 L112,-398 C124,-398 132,-390 136,-378 L156,-300 L-156,-300 L-136,-378 C-132,-390 -124,-398 -112,-398 Z" fill="rgba(110,20,20,0.22)" />
             <path d="M-108,-392 L108,-392" stroke="rgba(255,190,160,0.25)" strokeWidth={5} strokeLinecap="round" />
@@ -344,6 +389,14 @@ export const Boy: React.FC<{id: string; face?: Face; pose?: Pose; light?: Light;
               <path d={`M${dx * 1.1 - 14},-648 C${dx * 1.1 - 16},-630 ${dx * 1.1 + 16},-628 ${dx * 1.1 + 16},-646 C${dx * 1.1 + 12},-664 ${dx * 1.1 - 10},-668 ${dx * 1.1 - 14},-648 Z`} fill="rgba(170,80,55,0.35)" />
               <ellipse cx={dx * 1.1 - 3} cy={-652} rx={6} ry={4} fill="rgba(255,255,255,0.35)" />
               {MouthEl()}
+              {face.toast && (
+                <g transform={`translate(${dx * 1.05},-548) rotate(-6) scale(0.82)`}>
+                  <path d="M-96,-6 C-104,-60 -60,-82 -40,-60 C-30,-90 30,-90 40,-60 C60,-82 104,-60 96,-6 L90,92 C90,102 82,108 72,108 L-72,108 C-82,108 -90,102 -90,92 Z" fill="#C9792E" />
+                  <path d="M-80,0 C-86,-44 -54,-60 -36,-44 C-26,-70 26,-70 36,-44 C54,-60 86,-44 80,0 L76,86 C76,92 72,94 66,94 L-66,94 C-72,94 -76,92 -76,86 Z" fill="#F2C878" />
+                  <circle cx={-30} cy={20} r={5} fill="#D9A55A" /><circle cx={24} cy={46} r={4} fill="#D9A55A" /><circle cx={40} cy={4} r={4} fill="#D9A55A" />
+                  <path d="M-40,-16 C-10,-26 20,-24 40,-14" stroke="rgba(255,255,255,0.35)" strokeWidth={6} fill="none" strokeLinecap="round" />
+                </g>
+              )}
               {Brow(-1)}
               {Brow(1)}
               {/* hair */}
