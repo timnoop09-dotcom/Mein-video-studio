@@ -1,0 +1,312 @@
+{
+  "title": "How Does Money Laundering Work?",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "natural": true,
+    "room": "light"
+  },
+  "total": 85.5,
+  "leadIn": 0.35,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Imagine making millions from illegal activities.",
+      "tts": "Imagine making millions from illegal activities.",
+      "key": "millions",
+      "gap": 0.35
+    },
+    {
+      "id": "l2",
+      "text": "There's just one problem:",
+      "tts": "There's just one problem...",
+      "key": "problem",
+      "gap": 0.25
+    },
+    {
+      "id": "l3",
+      "text": "You can't explain where the money came from.",
+      "tts": "You can't explain where the money came from.",
+      "key": "explain",
+      "gap": 0.8
+    },
+    {
+      "id": "l4",
+      "text": "Banks are required to know their customers.",
+      "tts": "Banks are required to know their customers.",
+      "key": "know",
+      "gap": 0.25
+    },
+    {
+      "id": "l5",
+      "text": "Tax authorities expect income to have a real source.",
+      "tts": "Tax authorities expect income to have a real source.",
+      "key": "source",
+      "gap": 0.25
+    },
+    {
+      "id": "l6",
+      "text": "A sudden fortune out of nowhere raises red flags.",
+      "tts": "A sudden fortune out of nowhere raises red flags.",
+      "key": "red flags",
+      "gap": 0.35
+    },
+    {
+      "id": "l7",
+      "text": "So criminals try to disguise it.",
+      "tts": "So criminals try to disguise it.",
+      "key": "disguise",
+      "gap": 0.3
+    },
+    {
+      "id": "l8",
+      "text": "That process is called money laundering.",
+      "tts": "That process is called money laundering.",
+      "key": "money laundering",
+      "gap": 0.8
+    },
+    {
+      "id": "l9",
+      "text": "Experts describe it in three stages.",
+      "tts": "Experts describe it in three stages.",
+      "key": "three stages",
+      "gap": 0.45
+    },
+    {
+      "id": "l10",
+      "text": "Stage one: placement.",
+      "tts": "Stage one... placement.",
+      "key": "placement",
+      "gap": 0.3
+    },
+    {
+      "id": "l11",
+      "text": "Illegal cash is brought into the financial system.",
+      "tts": "Illegal cash is brought into the financial system.",
+      "key": "financial system",
+      "gap": 0.25
+    },
+    {
+      "id": "l12",
+      "text": "It's the riskiest step, and where many cases are caught.",
+      "tts": "It's the riskiest step, and where many cases are caught.",
+      "key": "riskiest",
+      "gap": 0.7
+    },
+    {
+      "id": "l13",
+      "text": "Stage two: layering.",
+      "tts": "Stage two... layering.",
+      "key": "layering",
+      "gap": 0.3
+    },
+    {
+      "id": "l14",
+      "text": "The money is moved again and again,",
+      "tts": "The money is moved again and again,",
+      "key": "again and again",
+      "gap": 0.15
+    },
+    {
+      "id": "l15",
+      "text": "to bury the trail back to the crime.",
+      "tts": "to bury the trail back to the crime.",
+      "key": "trail",
+      "gap": 0.7
+    },
+    {
+      "id": "l16",
+      "text": "Stage three: integration.",
+      "tts": "Stage three... integration.",
+      "key": "integration",
+      "gap": 0.3
+    },
+    {
+      "id": "l17",
+      "text": "The funds come back looking like legitimate income.",
+      "tts": "The funds come back looking like legitimate income.",
+      "key": "legitimate",
+      "gap": 0.25
+    },
+    {
+      "id": "l18",
+      "text": "Spent on property, cars, and businesses.",
+      "tts": "Spent on property, cars, and businesses.",
+      "key": "property cars businesses",
+      "gap": 0.8
+    },
+    {
+      "id": "l19",
+      "text": "But the trail never fully disappears.",
+      "tts": "But the trail never fully disappears.",
+      "key": "never",
+      "gap": 0.3
+    },
+    {
+      "id": "l20",
+      "text": "Banks use monitoring systems to flag unusual patterns.",
+      "tts": "Banks use monitoring systems to flag unusual patterns.",
+      "key": "unusual patterns",
+      "gap": 0.25
+    },
+    {
+      "id": "l21",
+      "text": "Suspicious activity is reported to financial intelligence units.",
+      "tts": "Suspicious activity is reported to financial intelligence units.",
+      "key": "reported",
+      "gap": 0.3
+    },
+    {
+      "id": "l22",
+      "text": "Investigators then follow the money.",
+      "tts": "Investigators then follow the money.",
+      "key": "follow",
+      "gap": 0.2
+    },
+    {
+      "id": "l23",
+      "text": "Account by account. Company by company.",
+      "tts": "Account by account... Company by company.",
+      "key": "account company",
+      "gap": 0.3
+    },
+    {
+      "id": "l24",
+      "text": "One loose thread can unravel an entire network.",
+      "tts": "One loose thread can unravel an entire network.",
+      "key": "unravel",
+      "gap": 1.0
+    },
+    {
+      "id": "l25",
+      "text": "Money laundering doesn't make dirty money clean.",
+      "tts": "Money laundering doesn't make dirty money clean.",
+      "key": "clean",
+      "gap": 0.6
+    },
+    {
+      "id": "l26",
+      "text": "It only tries to hide where it came from.",
+      "tts": "It only tries to hide where it came from.",
+      "key": "hide",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "problem",
+      "at": "l2-0.12"
+    },
+    {
+      "id": "explain",
+      "at": "l3-0.12"
+    },
+    {
+      "id": "bank",
+      "at": "l4-0.12"
+    },
+    {
+      "id": "tax",
+      "at": "l5-0.12"
+    },
+    {
+      "id": "flags",
+      "at": "l6-0.12"
+    },
+    {
+      "id": "disguise",
+      "at": "l7-0.12"
+    },
+    {
+      "id": "title",
+      "at": "l8-0.12"
+    },
+    {
+      "id": "stages",
+      "at": "l9-0.12"
+    },
+    {
+      "id": "s1",
+      "at": "l10-0.12"
+    },
+    {
+      "id": "placement",
+      "at": "l11-0.12"
+    },
+    {
+      "id": "cctv",
+      "at": "l12-0.12"
+    },
+    {
+      "id": "s2",
+      "at": "l13-0.12"
+    },
+    {
+      "id": "network",
+      "at": "l14-0.12"
+    },
+    {
+      "id": "bury",
+      "at": "l15-0.12"
+    },
+    {
+      "id": "s3",
+      "at": "l16-0.12"
+    },
+    {
+      "id": "legit",
+      "at": "l17-0.12"
+    },
+    {
+      "id": "spent",
+      "at": "l18-0.12"
+    },
+    {
+      "id": "trailBack",
+      "at": "l19-0.12"
+    },
+    {
+      "id": "monitor",
+      "at": "l20-0.12"
+    },
+    {
+      "id": "report",
+      "at": "l21-0.12"
+    },
+    {
+      "id": "desk",
+      "at": "l22-0.12"
+    },
+    {
+      "id": "graph",
+      "at": "l23-0.12"
+    },
+    {
+      "id": "unravel",
+      "at": "l24-0.12"
+    },
+    {
+      "id": "board",
+      "at": "l25-0.12"
+    },
+    {
+      "id": "hide",
+      "at": "l26-0.12"
+    },
+    {
+      "id": "end",
+      "at": "l26.end+0.45"
+    }
+  ],
+  "events": {
+    "endCard": "l26.end+0.45",
+    "boardIn": "l25:dirty"
+  }
+}

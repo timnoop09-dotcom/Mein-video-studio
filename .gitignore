@@ -1,0 +1,6 @@
+node_modules/
+out/
+voices/kokoro-v1.0.onnx
+voices/voices-v1.0.bin
+public/ambience.wav
+__pycache__/
