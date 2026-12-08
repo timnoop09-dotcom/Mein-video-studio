@@ -28,6 +28,9 @@ VARIANTS = {
     "C": dict(spec=street(**{**BUSY, "people": 44, "crossers": 8}, camz=4, camy=1.7, vanish=[0.0, 2.0]),
               k=0.13, exposure=1.12, zoom=(1.45, 0.5, 0.47),
               lines=[("8,000,000,000", TEXT, 170), ("→ 0", ACCENT, 340)]),
+    # ruined towers rising out of a forest at sunset
+    "D": dict(sid="s89", k=0.5, exposure=1.05, zoom=(1.75, 0.43, 0.40), grade=(1.22, 1.25, 0.55),
+              lines=[("WHAT HAPPENS IF", TEXT, 130), ("ALL HUMANS", TEXT, 175), ("DISAPPEAR?", ACCENT, 175)]),
 }
 
 
@@ -46,7 +49,22 @@ def render(film, v, spec=None):
         w, h = W / z, H / z
         x0 = min(max(cx * W - w / 2, 0), W - w); y0 = min(max(cy * H - h / 2, 0), H - h)
         out = out.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.LANCZOS)
+    if "grade" in v:  # punchier contrast / saturation + dark vignette
+        out = grade(out, *v["grade"])
     return out
+
+
+def grade(im, contrast, sat, vig):
+    import numpy as np
+    from PIL import ImageEnhance
+    im = ImageEnhance.Contrast(im).enhance(contrast)
+    im = ImageEnhance.Color(im).enhance(sat)
+    a = np.asarray(im).astype(np.float32) / 255.0
+    H, W = a.shape[:2]
+    y, x = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H * 0.45) / (H * 0.62)) ** 2)
+    a *= (1.0 - vig * np.clip(r - 0.55, 0, 1) ** 1.5)[..., None]
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype("uint8"))
 
 
 def split(left, right):
