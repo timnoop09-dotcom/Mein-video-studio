@@ -81,8 +81,11 @@ def word_times(text, x, s0, s1):
     """Per-word (word, start, end) in seconds relative to the trimmed chunk."""
     words = re.findall(r"[A-Za-z']+", text)
     phrases = [p for p in re.split(r"(?:\.\.\.|[.,…—;:?!])+", text) if re.search(r"[A-Za-z]", p)]
-    sp = spans(x)
-    if len(sp) != len(phrases):  # fall back to one phrase over the whole line
+    def ok(sp):  # same phrase count, and no phrase squeezed into an implausibly short span
+        return len(sp) == len(phrases) and all(
+            (b - a) >= 0.12 * len(re.findall(r"[A-Za-z']+", ph)) for ph, (a, b) in zip(phrases, sp))
+    sp = next((c for c in (spans(x, g) for g in (0.11, 0.16, 0.22, 0.3)) if ok(c)), [])
+    if not sp:  # fall back to one phrase over the whole line
         phrases, sp = [" ".join(words)], [(s0, s1)]
     res = []
     for ph, (a, b) in zip(phrases, sp):

@@ -1,0 +1,278 @@
+{
+  "title": "The Wirecard Scandal",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "natural": true,
+    "room": "light"
+  },
+  "total": 86.8,
+  "leadIn": 0.35,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "€1.9 billion simply vanished.",
+      "tts": "One point nine billion euros... simply vanished.",
+      "key": "vanished",
+      "gap": 0.3
+    },
+    {
+      "id": "l2",
+      "text": "Or rather, it never existed.",
+      "tts": "Or rather... it never existed.",
+      "key": "never existed",
+      "gap": 0.45
+    },
+    {
+      "id": "l3",
+      "text": "Wirecard was a payment giant from near Munich.",
+      "tts": "Wirecard was a payment giant from near Munich.",
+      "key": "Wirecard",
+      "gap": 0.25
+    },
+    {
+      "id": "l4",
+      "text": "In 2018, it joined the DAX.",
+      "tts": "In twenty eighteen, it joined the Dax.",
+      "key": "DAX",
+      "gap": 0.2
+    },
+    {
+      "id": "l5",
+      "text": "At its peak, it was worth more than Deutsche Bank.",
+      "tts": "At its peak, it was worth more than Doycha Bank.",
+      "key": "Deutsche Bank",
+      "gap": 0.45
+    },
+    {
+      "id": "l6",
+      "text": "But much of its profit supposedly came from partners in Asia.",
+      "tts": "But much of its profit supposedly came from partners in Asia.",
+      "key": "supposedly",
+      "gap": 0.2
+    },
+    {
+      "id": "l7",
+      "text": "The cash was said to sit in banks in the Philippines.",
+      "tts": "The cash was said to sit in banks in the Philippines.",
+      "key": "Philippines",
+      "gap": 0.45
+    },
+    {
+      "id": "l8",
+      "text": "Then the Financial Times started asking questions.",
+      "tts": "Then the Financial Times started asking questions.",
+      "key": "questions",
+      "gap": 0.2
+    },
+    {
+      "id": "l9",
+      "text": "German authorities investigated the journalists instead.",
+      "tts": "German authorities investigated the journalists instead.",
+      "key": "journalists",
+      "gap": 0.2
+    },
+    {
+      "id": "l10",
+      "text": "They even banned betting against the stock.",
+      "tts": "They even banned betting against the stock.",
+      "key": "banned",
+      "gap": 0.5
+    },
+    {
+      "id": "l11",
+      "text": "In June 2020, auditors demanded proof the money existed.",
+      "tts": "In June twenty twenty, auditors demanded proof the money existed.",
+      "key": "proof",
+      "gap": 0.2
+    },
+    {
+      "id": "l12",
+      "text": "The banks said the documents were fake.",
+      "tts": "The banks said the documents were fake.",
+      "key": "fake",
+      "gap": 0.3
+    },
+    {
+      "id": "l13",
+      "text": "The €1.9 billion had never been there.",
+      "tts": "The one point nine billion euros had never been there.",
+      "key": "never",
+      "gap": 0.45
+    },
+    {
+      "id": "l14",
+      "text": "Within days, Wirecard was bankrupt. A first in DAX history.",
+      "tts": "Within days, Wirecard was bankrupt... A first in Dax history.",
+      "key": "bankrupt",
+      "gap": 0.2
+    },
+    {
+      "id": "l15",
+      "text": "Its shares fell from over €100 to almost nothing.",
+      "tts": "Its shares fell from over a hundred euros to almost nothing.",
+      "key": "nothing",
+      "gap": 0.5
+    },
+    {
+      "id": "l16",
+      "text": "CEO Markus Braun was arrested. He has denied the allegations.",
+      "tts": "C.E.O. Markus Braun was arrested... He has denied the allegations.",
+      "key": "arrested",
+      "gap": 0.25
+    },
+    {
+      "id": "l17",
+      "text": "His number two, Jan Marsalek, fled to Belarus on a private jet.",
+      "tts": "His number two, Yan Marsalek, fled to Belarus on a private jet.",
+      "key": "Jan Marsalek",
+      "gap": 0.2
+    },
+    {
+      "id": "l18",
+      "text": "And then he disappeared.",
+      "tts": "And then he disappeared.",
+      "key": "disappeared",
+      "gap": 0.2
+    },
+    {
+      "id": "l19",
+      "text": "Reports say he's hiding in Russia. He is still on the run.",
+      "tts": "Reports say he's hiding in Russia... He is still on the run.",
+      "key": "still on the run",
+      "gap": 0.6
+    },
+    {
+      "id": "l20",
+      "text": "How did nobody notice for years?",
+      "tts": "How did nobody notice for years?",
+      "key": "nobody",
+      "gap": 0.3
+    },
+    {
+      "id": "l21",
+      "text": "Auditors signed off. Regulators looked away. Investors believed the story.",
+      "tts": "Auditors signed off... Regulators looked away... Investors believed the story.",
+      "key": "believed",
+      "gap": 0.45
+    },
+    {
+      "id": "l22",
+      "text": "Sometimes the biggest fraud isn't hidden at all.",
+      "tts": "Sometimes the biggest fraud isn't hidden at all.",
+      "key": "biggest fraud",
+      "gap": 0.25
+    },
+    {
+      "id": "l23",
+      "text": "It's just never checked.",
+      "tts": "It's just... never checked.",
+      "key": "never checked",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "never",
+      "at": "l2-0.12"
+    },
+    {
+      "id": "hq",
+      "at": "l3-0.12"
+    },
+    {
+      "id": "dax",
+      "at": "l4-0.12"
+    },
+    {
+      "id": "peak",
+      "at": "l5-0.12"
+    },
+    {
+      "id": "asia",
+      "at": "l6-0.12"
+    },
+    {
+      "id": "trust",
+      "at": "l7-0.12"
+    },
+    {
+      "id": "ft",
+      "at": "l8-0.12"
+    },
+    {
+      "id": "journos",
+      "at": "l9-0.12"
+    },
+    {
+      "id": "ban",
+      "at": "l10-0.12"
+    },
+    {
+      "id": "audit",
+      "at": "l11-0.12"
+    },
+    {
+      "id": "fake",
+      "at": "l12-0.12"
+    },
+    {
+      "id": "gone",
+      "at": "l13-0.12"
+    },
+    {
+      "id": "insolvent",
+      "at": "l14-0.12"
+    },
+    {
+      "id": "shares",
+      "at": "l15-0.12"
+    },
+    {
+      "id": "braun",
+      "at": "l16-0.12"
+    },
+    {
+      "id": "jet",
+      "at": "l17-0.12"
+    },
+    {
+      "id": "vanish",
+      "at": "l18-0.12"
+    },
+    {
+      "id": "russia",
+      "at": "l19-0.12"
+    },
+    {
+      "id": "why",
+      "at": "l20-0.12"
+    },
+    {
+      "id": "blind",
+      "at": "l21-0.12"
+    },
+    {
+      "id": "lesson",
+      "at": "l22-0.12"
+    },
+    {
+      "id": "checked",
+      "at": "l23-0.12"
+    },
+    {
+      "id": "end",
+      "at": "l23.end+0.45"
+    }
+  ],
+  "events": {
+    "endCard": "l23.end+0.45"
+  }
+}
