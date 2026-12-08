@@ -6,20 +6,21 @@ import {ACCENT, BG, FONT, INK, acc, tone} from '../theme';
 // SVG infographic pieces, drawn inside a stage (they move with the camera).
 
 /** Rolling money counter chip: counts from 0 to `to` between frames a and b. */
-export const AnimatedCounter: React.FC<{g: number; a: number; b: number; to: number; x: number; y: number; prefix?: string; s?: number}> = ({g, a, b, to, x, y, prefix = '$', s = 1}) => {
+export const AnimatedCounter: React.FC<{g: number; a: number; b: number; to: number; x: number; y: number; prefix?: string; suffix?: string; s?: number; w?: number; from0?: number; strike?: number}> = ({g, a, b, to, x, y, prefix = '$', suffix = '', s = 1, w = 600, from0 = 0, strike = 0}) => {
   const {fps} = useVideoConfig();
   if (g < a - 4) return null;
   const pop = spring({frame: g - a + 4, fps, config: {damping: 13, stiffness: 150}});
-  const v = Math.round(to * prog(g, a, b, easeInOut));
-  const txt = `${prefix}${v.toLocaleString('en-US')}`;
+  const v = Math.round(from0 + (to - from0) * prog(g, a, b, easeInOut));
+  const txt = `${prefix}${v.toLocaleString('en-US')}${suffix}`;
   const done = prog(g, b, b + 6);
   return (
     <g transform={`translate(${x},${y}) scale(${pop * s * (1 + 0.06 * Math.sin(done * Math.PI))})`}>
-      <rect x={-300} y={-70} width={600} height={140} rx={70} fill={BG} opacity={0.88} />
-      <rect x={-300} y={-70} width={600} height={140} rx={70} fill="none" stroke={ACCENT} strokeWidth={5} />
-      <text x={0} y={26} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={74} fill={done > 0.5 ? ACCENT : INK} style={{fontVariantNumeric: 'tabular-nums'}}>
+      <rect x={-w / 2} y={-70} width={w} height={140} rx={70} fill={BG} opacity={0.88} />
+      <rect x={-w / 2} y={-70} width={w} height={140} rx={70} fill="none" stroke={ACCENT} strokeWidth={5} />
+      <text x={0} y={26} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={w < 520 ? 66 : 74} fill={done > 0.5 ? ACCENT : INK} style={{fontVariantNumeric: 'tabular-nums'}}>
         {txt}
       </text>
+      {strike > 0 && <line x1={-w / 2 + 40} y1={0} x2={-w / 2 + 40 + (w - 80) * strike} y2={0} stroke={ACCENT} strokeWidth={10} strokeLinecap="round" />}
     </g>
   );
 };

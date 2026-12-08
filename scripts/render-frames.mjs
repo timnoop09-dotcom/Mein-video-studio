@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ep = process.argv[2];
-const COMP = {laundering: 'LaunderingVideo'}[ep];
+const COMP = {laundering: 'LaunderingVideo', ponzi: 'PonziVideo'}[ep];
 const secs = process.argv[3].split(',').map(Number);
 const scale = Number(process.argv[4] ?? 0.4);
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell';

@@ -41,13 +41,29 @@ export const Caption: React.FC<{line: Line}> = ({line}) => {
         }}
       >
         {tokens.map((tok, i) => {
+          // Match each written token to the spoken words. Numbers ("50%", "2008", "$65") are spoken as
+          // several words: they take the current word's time and consume words up to the next written word.
           const clean = tok.replace(/[^A-Za-z']/g, '').toLowerCase();
-          const word = line.words[wi];
-          const match = word && word.w.toLowerCase() === clean;
-          const spokenAt = match ? word.f : line.from;
-          if (match) wi++;
+          const raw = tok.replace(/[.,!?:;]/g, '').toLowerCase();
+          const hasDigit = /[0-9]/.test(tok);
+          let spokenAt = line.from;
+          if (hasDigit) {
+            const nextClean = (tokens[i + 1] ?? '').replace(/[^A-Za-z']/g, '').toLowerCase();
+            if (line.words[wi]) spokenAt = line.words[wi].f;
+            while (line.words[wi] && line.words[wi].w.toLowerCase() !== nextClean) wi++;
+          } else {
+            // allow up to 2 unwritten spoken words (e.g. "dollars") before the match
+            for (let k = 0; k < 3; k++) {
+              const word = line.words[wi + k];
+              if (word && word.w.toLowerCase() === clean) {
+                spokenAt = word.f;
+                wi += k + 1;
+                break;
+              }
+            }
+          }
           const lit = prog(g, spokenAt - 3, spokenAt + 3);
-          const isKey = keyWords.includes(clean);
+          const isKey = keyWords.includes(clean) || keyWords.includes(raw);
           const k = isKey ? prog(g, spokenAt - 1, spokenAt + 5) : 0;
           const pop = isKey ? 1 + 0.09 * Math.sin(prog(g, spokenAt - 1, spokenAt + 10) * Math.PI) : 1;
           return (

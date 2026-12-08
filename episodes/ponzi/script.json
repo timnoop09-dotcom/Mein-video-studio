@@ -1,0 +1,289 @@
+{
+  "title": "How Does a Ponzi Scheme Work?",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "natural": true,
+    "room": "light"
+  },
+  "total": 87.5,
+  "leadIn": 0.35,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Imagine an investment that pays you every single month.",
+      "tts": "Imagine an investment that pays you every single month.",
+      "key": "every single month",
+      "gap": 0.25
+    },
+    {
+      "id": "l2",
+      "text": "No losses. No bad years. Ever.",
+      "tts": "No losses... No bad years... Ever.",
+      "key": "Ever",
+      "gap": 0.3
+    },
+    {
+      "id": "l3",
+      "text": "Sounds perfect, right? That's exactly the trap.",
+      "tts": "Sounds perfect, right?... That's exactly the trap.",
+      "key": "trap",
+      "gap": 0.5
+    },
+    {
+      "id": "l4",
+      "text": "It's called a Ponzi scheme.",
+      "tts": "It's called a Ponzi scheme.",
+      "key": "Ponzi scheme",
+      "gap": 0.3
+    },
+    {
+      "id": "l5",
+      "text": "Named after Charles Ponzi, a Boston swindler a century ago.",
+      "tts": "Named after Charles Ponzi, a Boston swindler a century ago.",
+      "key": "Charles Ponzi",
+      "gap": 0.25
+    },
+    {
+      "id": "l6",
+      "text": "He promised investors 50% profit in just 45 days.",
+      "tts": "He promised investors fifty percent profit in just forty five days.",
+      "key": "50% 45",
+      "gap": 0.25
+    },
+    {
+      "id": "l7",
+      "text": "And at first, he actually paid.",
+      "tts": "And at first, he actually paid.",
+      "key": "paid",
+      "gap": 0.3
+    },
+    {
+      "id": "l8",
+      "text": "But there was no real business behind it.",
+      "tts": "But there was no real business behind it.",
+      "key": "no real business",
+      "gap": 0.5
+    },
+    {
+      "id": "l9",
+      "text": "Early investors put money in.",
+      "tts": "Early investors put money in.",
+      "key": "Early",
+      "gap": 0.15
+    },
+    {
+      "id": "l10",
+      "text": "Their profits are simply paid with money from newer investors.",
+      "tts": "Their profits are simply paid with money from newer investors.",
+      "key": "newer",
+      "gap": 0.25
+    },
+    {
+      "id": "l11",
+      "text": "Happy investors bring friends, and even more money flows in.",
+      "tts": "Happy investors bring friends, and even more money flows in.",
+      "key": "friends flows",
+      "gap": 0.2
+    },
+    {
+      "id": "l12",
+      "text": "But there's a catch.",
+      "tts": "But there's a catch.",
+      "key": "catch",
+      "gap": 0.3
+    },
+    {
+      "id": "l13",
+      "text": "To keep paying everyone, the scheme needs more and more new money.",
+      "tts": "To keep paying everyone, the scheme needs more and more new money.",
+      "key": "more and more",
+      "gap": 0.2
+    },
+    {
+      "id": "l14",
+      "text": "Every level must be bigger than the one before.",
+      "tts": "Every level must be bigger than the one before.",
+      "key": "bigger",
+      "gap": 0.25
+    },
+    {
+      "id": "l15",
+      "text": "So when new money slows down, the whole thing collapses.",
+      "tts": "So when new money slows down, the whole thing collapses.",
+      "key": "collapses",
+      "gap": 0.3
+    },
+    {
+      "id": "l16",
+      "text": "Usually, the people who joined last lose everything.",
+      "tts": "Usually, the people who joined last lose everything.",
+      "key": "last",
+      "gap": 0.5
+    },
+    {
+      "id": "l17",
+      "text": "The biggest one ever was run by Bernie Madoff.",
+      "tts": "The biggest one ever was run by Bernie Madoff.",
+      "key": "Bernie Madoff",
+      "gap": 0.25
+    },
+    {
+      "id": "l18",
+      "text": "For decades his fund reported smooth, steady gains.",
+      "tts": "For decades his fund reported smooth, steady gains.",
+      "key": "smooth steady",
+      "gap": 0.2
+    },
+    {
+      "id": "l19",
+      "text": "In 2008, the markets crashed, and investors wanted their money back.",
+      "tts": "In two thousand eight, the markets crashed, and investors wanted their money back.",
+      "key": "back",
+      "gap": 0.2
+    },
+    {
+      "id": "l20",
+      "text": "The money wasn't there.",
+      "tts": "The money wasn't there.",
+      "key": "wasn't",
+      "gap": 0.4
+    },
+    {
+      "id": "l21",
+      "text": "His statements showed about $65 billion that never existed.",
+      "tts": "His statements showed about sixty five billion dollars that never existed.",
+      "key": "never existed",
+      "gap": 0.3
+    },
+    {
+      "id": "l22",
+      "text": "He was sentenced to 150 years in prison.",
+      "tts": "He was sentenced to a hundred and fifty years in prison.",
+      "key": "150 years",
+      "gap": 0.6
+    },
+    {
+      "id": "l23",
+      "text": "So if the returns look too good to be true,",
+      "tts": "So if the returns look too good to be true...",
+      "key": "too good",
+      "gap": 0.2
+    },
+    {
+      "id": "l24",
+      "text": "they're probably paid with someone else's money.",
+      "tts": "they're probably paid with someone else's money.",
+      "key": "someone else's",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "smooth",
+      "at": "l2-0.12"
+    },
+    {
+      "id": "trap",
+      "at": "l3-0.12"
+    },
+    {
+      "id": "title",
+      "at": "l4-0.12"
+    },
+    {
+      "id": "boston",
+      "at": "l5-0.12"
+    },
+    {
+      "id": "promise",
+      "at": "l6-0.12"
+    },
+    {
+      "id": "paid",
+      "at": "l7-0.12"
+    },
+    {
+      "id": "empty1",
+      "at": "l8-0.12"
+    },
+    {
+      "id": "early",
+      "at": "l9-0.12"
+    },
+    {
+      "id": "newer",
+      "at": "l10-0.12"
+    },
+    {
+      "id": "flows",
+      "at": "l11-0.12"
+    },
+    {
+      "id": "catch",
+      "at": "l12-0.12"
+    },
+    {
+      "id": "pyramid",
+      "at": "l13-0.12"
+    },
+    {
+      "id": "levels",
+      "at": "l14-0.12"
+    },
+    {
+      "id": "collapse",
+      "at": "l15-0.12"
+    },
+    {
+      "id": "losers",
+      "at": "l16-0.12"
+    },
+    {
+      "id": "madoff",
+      "at": "l17-0.12"
+    },
+    {
+      "id": "chart",
+      "at": "l18-0.12"
+    },
+    {
+      "id": "crash",
+      "at": "l19-0.12"
+    },
+    {
+      "id": "vault",
+      "at": "l20-0.12"
+    },
+    {
+      "id": "billions",
+      "at": "l21-0.12"
+    },
+    {
+      "id": "prison",
+      "at": "l22-0.12"
+    },
+    {
+      "id": "lesson",
+      "at": "l23-0.12"
+    },
+    {
+      "id": "someone",
+      "at": "l24-0.12"
+    },
+    {
+      "id": "end",
+      "at": "l24.end+0.45"
+    }
+  ],
+  "events": {
+    "endCard": "l24.end+0.45"
+  }
+}

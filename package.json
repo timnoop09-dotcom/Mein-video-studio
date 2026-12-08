@@ -7,7 +7,9 @@
     "audio:laundering": "python3 tts/audio_laundering.py",
     "studio": "remotion studio src/index.ts",
     "stills": "node scripts/render-stills.mjs",
-    "render:laundering": "remotion render src/index.ts LaunderingVideo out/video.mp4 --concurrency=4"
+    "render:laundering": "remotion render src/index.ts LaunderingVideo out/video.mp4 --concurrency=4",
+    "audio:ponzi": "python3 tts/audio_ponzi.py",
+    "render:ponzi": "remotion render src/index.ts PonziVideo out/ponzi.mp4 --concurrency=4"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.548",
