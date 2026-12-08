@@ -1,10 +1,11 @@
 """Voiceover with kokoro-onnx (am_michael, speed 0.95, en-us) + all timing.
 
-Reads script.json, renders every caption line separately, trims silence with a soft
+Usage: python3 tts/generate_voice.py <episode>
+Reads episodes/<episode>/script.json, renders every caption line separately, trims silence with a soft
 tail, places the lines back to back with the scripted gaps and pads the track to
 exactly `total` seconds. Writes:
-  public/voiceover.wav   the narration (mono, 24 kHz)
-  src/timing.json        lines (start/end + per-word onsets), shots and sound events (seconds)
+  public/<episode>/voiceover.wav        the narration (mono, 24 kHz)
+  src/episodes/<episode>/timing.json    lines (start/end + per-word onsets), shots and sound events (seconds)
 
 Kokoro returns no word timings for this model, so word onsets are estimated: each
 line is split into phrases at its internal pauses (found in the audio), and words
@@ -23,7 +24,8 @@ for p in (MODEL, VOICES):
     if not os.path.exists(p):
         sys.exit(f"Missing {p}. Download it from the 'kokoro-voice' release (see CLAUDE.md).")
 
-script = json.load(open(os.path.join(ROOT, "script.json")))
+EP = sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: generate_voice.py <episode>")
+script = json.load(open(os.path.join(ROOT, "episodes", EP, "script.json")))
 v = script["voice"]
 kokoro = Kokoro(MODEL, VOICES)
 SR = 24000
@@ -116,7 +118,8 @@ if t > total - 0.6:
 audio = np.concatenate(out)
 audio = np.concatenate([audio, np.zeros(int(total * SR) - len(audio), np.float32)])
 audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
-sf.write(os.path.join(ROOT, "public", "voiceover.wav"), audio, SR)
+os.makedirs(os.path.join(ROOT, "public", EP), exist_ok=True)
+sf.write(os.path.join(ROOT, "public", EP, "voiceover.wav"), audio, SR)
 
 L = {l["id"]: l for l in lines}
 
@@ -145,7 +148,7 @@ for i, s in enumerate(shots):
     s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else total
 events = {k: round(resolve(e), 3) for k, e in script["events"].items()}
 json.dump({"total": total, "lines": lines, "shots": shots, "events": events},
-          open(os.path.join(ROOT, "src", "timing.json"), "w"), indent=1)
+          open(os.path.join(ROOT, "src", "episodes", EP, "timing.json"), "w"), indent=1)
 for l in lines:
     print(f"{l['id']:4} {l['start']:6.2f}-{l['end']:6.2f}  " + " ".join(f"{w['w']}@{w['t']:.2f}" for w in l["words"]))
 for s in shots:

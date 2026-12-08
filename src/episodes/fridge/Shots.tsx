@@ -1,37 +1,14 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {easeInOut, easeOut, flicker, noise1, prog, steps, walk} from '../anim';
-import {Boy, Pizza} from '../art/Boy';
-import {tone} from '../art/color';
-import {Fridge} from '../art/Fridge';
-import {FridgeFrame} from '../art/FridgeCam';
-import {Defs, Kitchen} from '../art/Kitchen';
-import {CamKey, CameraRig} from '../components/CameraRig';
-import {AnimatedCounter, CalloutLabel, EvidenceTag, GodRays, HistoryTimeline, Sparkles} from '../components/Infographics';
-import {E, Wd} from '../timeline';
-import {BG} from '../theme';
-
-type ShotProps = {from: number; dur: number};
-const useG = (from: number) => useCurrentFrame() + from;
-
-/** Full-frame SVG stage inside the virtual camera. */
-const Stage: React.FC<{cam: CamKey[]; origin?: string; shake?: (f: number) => number; children: React.ReactNode; over?: React.ReactNode}> = ({cam, origin, shake, children, over}) => (
-  <AbsoluteFill style={{background: BG}}>
-    <CameraRig keys={cam} origin={origin} shake={shake}>
-      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{overflow: 'visible'}}>
-        <Defs />
-        {children}
-      </svg>
-    </CameraRig>
-    {over}
-  </AbsoluteFill>
-);
-
-/** Warm flash when the fridge light hits the lens. */
-const Flash: React.FC<{g: number; at: number; amt?: number}> = ({g, at, amt = 0.55}) => {
-  const o = g < at ? 0 : amt * Math.exp(-(g - at) / 5);
-  return <AbsoluteFill style={{background: 'radial-gradient(circle at 60% 50%, #FFF3D0 0%, rgba(255,214,140,0.6) 45%, rgba(255,200,120,0) 80%)', opacity: o, mixBlendMode: 'screen'}} />;
-};
+import {interpolate, spring, useVideoConfig} from 'remotion';
+import {easeInOut, easeOut, flicker, noise1, prog, steps, walk} from '../../anim';
+import {Boy, Pizza} from '../../art/Boy';
+import {tone} from '../../art/color';
+import {Fridge} from '../../art/Fridge';
+import {FridgeFrame} from '../../art/FridgeCam';
+import {Kitchen} from '../../art/Kitchen';
+import {AnimatedCounter, CalloutLabel, EvidenceTag, GodRays, HistoryTimeline, Sparkles} from '../../components/Infographics';
+import {Flash, Over, ShotProps, Stage, breathe, useG} from '../../components/Stage';
+import {E, Wd} from './timeline';
 
 /** The kid's big foreground arm reaching into the fridge (fridge-cam shots). */
 const ForegroundArm: React.FC<{hx: number; hy: number; from?: [number, number]}> = ({hx, hy, from = [1300, 2200]}) => (
@@ -44,14 +21,6 @@ const ForegroundArm: React.FC<{hx: number; hy: number; from?: [number, number]}>
     <path d={`M${hx - 40},${hy - 90} L${hx - 40},${hy - 120} M${hx},${hy - 100} L${hx},${hy - 132} M${hx + 40},${hy - 90} L${hx + 40},${hy - 118}`} stroke="rgba(150,80,60,0.35)" strokeWidth={10} strokeLinecap="round" />
   </g>
 );
-
-const Over: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <AbsoluteFill style={{pointerEvents: 'none'}}>
-    <svg viewBox="0 0 1080 1920" width={1080} height={1920}>{children}</svg>
-  </AbsoluteFill>
-);
-
-const breathe = (g: number) => Math.sin(g / 15) * 5;
 
 // 1 ─ Late night. He shuffles in, yanks the door, light blasts his face.
 export const WalkIn: React.FC<ShotProps> = ({from, dur}) => {

@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "voice": "python3 tts/generate_voice.py",
-    "audio": "python3 tts/make_audio.py",
+    "audio:fridge": "python3 tts/audio_fridge.py",
+    "audio:doorway": "python3 tts/audio_doorway.py",
     "studio": "remotion studio src/index.ts",
     "stills": "node scripts/render-stills.mjs",
-    "render": "remotion render src/index.ts FridgeVideo out/video.mp4 --concurrency=4"
+    "render:fridge": "remotion render src/index.ts FridgeVideo out/fridge.mp4 --concurrency=4",
+    "render:doorway": "remotion render src/index.ts DoorwayVideo out/video.mp4 --concurrency=4"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.548",

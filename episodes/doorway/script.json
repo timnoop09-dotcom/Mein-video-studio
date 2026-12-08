@@ -1,0 +1,197 @@
+{
+  "title": "The Doorway Effect",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us"
+  },
+  "total": 30.0,
+  "leadIn": 0.08,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "You walk into a room on a mission…",
+      "tts": "You walk into a room on a mission...",
+      "key": "mission",
+      "gap": 0.1
+    },
+    {
+      "id": "l2",
+      "text": "and the second you step inside… it's gone.",
+      "tts": "and the second you step inside... it's gone.",
+      "key": "gone",
+      "gap": 0.18
+    },
+    {
+      "id": "l3",
+      "text": "You just stand there.",
+      "tts": "You just stand there.",
+      "key": "stand",
+      "gap": 0.08
+    },
+    {
+      "id": "l4",
+      "text": "Staring.",
+      "tts": "Staring.",
+      "key": "Staring",
+      "gap": 0.2
+    },
+    {
+      "id": "l5",
+      "text": "Like your brain just deleted the file.",
+      "tts": "Like your brain just deleted the file.",
+      "key": "deleted",
+      "gap": 0.24
+    },
+    {
+      "id": "l6",
+      "text": "So you walk back…",
+      "tts": "So you walk back...",
+      "key": "back",
+      "gap": 0.1
+    },
+    {
+      "id": "l7",
+      "text": "and BOOM. You remember instantly.",
+      "tts": "and boom. You remember instantly.",
+      "key": "BOOM",
+      "gap": 0.2
+    },
+    {
+      "id": "l8",
+      "text": "You march back in…",
+      "tts": "You march back in...",
+      "key": "march",
+      "gap": 0.06
+    },
+    {
+      "id": "l9",
+      "text": "and it's gone. Again.",
+      "tts": "and it's gone. Again.",
+      "key": "Again",
+      "gap": 0.28
+    },
+    {
+      "id": "l10",
+      "text": "Scientists call this the doorway effect.",
+      "tts": "Scientists call this the doorway effect.",
+      "key": "doorway effect",
+      "gap": 0.12
+    },
+    {
+      "id": "l11",
+      "text": "Your brain treats a door like a scene change…",
+      "tts": "Your brain treats a door like a scene change...",
+      "key": "scene change",
+      "gap": 0.04
+    },
+    {
+      "id": "l12",
+      "text": "and files the old one away.",
+      "tts": "and files the old one away.",
+      "key": "files",
+      "gap": 0.2
+    },
+    {
+      "id": "l13",
+      "text": "So the solution is simple…",
+      "tts": "So the solution is simple...",
+      "key": "simple",
+      "gap": 0.25
+    },
+    {
+      "id": "l14",
+      "text": "never use doors again.",
+      "tts": "never use doors again.",
+      "key": "never",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "cross1",
+      "at": "l2-0.1"
+    },
+    {
+      "id": "stand",
+      "at": "l3-0.08"
+    },
+    {
+      "id": "stare",
+      "at": "l4-0.06"
+    },
+    {
+      "id": "brainDelete",
+      "at": "l5-0.06"
+    },
+    {
+      "id": "walkBack",
+      "at": "l6-0.08"
+    },
+    {
+      "id": "boom",
+      "at": "l7:boom-0.12"
+    },
+    {
+      "id": "march",
+      "at": "l8-0.06"
+    },
+    {
+      "id": "again",
+      "at": "l9:again-0.08"
+    },
+    {
+      "id": "science",
+      "at": "l10-0.08"
+    },
+    {
+      "id": "scene",
+      "at": "l11-0.04"
+    },
+    {
+      "id": "fileAway",
+      "at": "l12-0.04"
+    },
+    {
+      "id": "scheme",
+      "at": "l13-0.08"
+    },
+    {
+      "id": "noDoors",
+      "at": "l14-0.04"
+    },
+    {
+      "id": "twist",
+      "at": "l14.end+0.05"
+    }
+  ],
+  "events": {
+    "battery": "0",
+    "jump": "l1:walk",
+    "bubble1": "l1:mission",
+    "pop1": "l2:gone",
+    "blink": "l4:staring",
+    "drag": "l5:deleted-0.25",
+    "trash": "l5:file",
+    "backStep": "l6:walk",
+    "boom": "l7:boom",
+    "remember": "l7:instantly",
+    "marchStep": "l8:march",
+    "pop2": "l9:gone",
+    "twitch": "l9:again",
+    "title": "l10:doorway",
+    "clap": "l11:scene",
+    "file": "l12:files",
+    "drawer": "l12:away",
+    "idea": "l13:simple",
+    "rip": "l14:never",
+    "strutEnd": "l14.end+0.1",
+    "huh": "l14.end+0.42",
+    "punch": "l14.end+1.05"
+  }
+}
