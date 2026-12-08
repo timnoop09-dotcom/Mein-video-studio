@@ -31,7 +31,8 @@ export type Pose = {
   armR?: [number, number];
   step?: number; // walk: -1..1 which foot is lifted
   back?: boolean; // seen from behind
-  hold?: 'pizza' | 'phone' | null; // item in right hand
+  hold?: 'pizza' | 'phone' | 'phoneBack' | null; // item in right hand
+  pockets?: boolean; // trouser pockets pulled inside out
   handL?: Hand;
   handR?: Hand;
   backwards?: boolean; // hoodie worn back to front
@@ -137,6 +138,18 @@ export const PhoneSmall: React.FC<{k?: number; screen?: string}> = ({k = 1, scre
   <g>
     <rect x={-44} y={-20} width={88} height={160} rx={16} fill={tone('#1E2233', k)} />
     <rect x={-38} y={-14} width={76} height={148} rx={11} fill={screen} />
+  </g>
+);
+
+/** Phone from behind: camera bump and a blazing flashlight LED (hand-local coords). */
+export const PhoneBack: React.FC<{k?: number; on?: boolean}> = ({k = 1, on = true}) => (
+  <g>
+    <rect x={-44} y={-20} width={88} height={160} rx={16} fill={tone('#3A4266', k)} />
+    <rect x={-34} y={-10} width={44} height={50} rx={12} fill={tone('#232842', k)} />
+    <circle cx={-22} cy={4} r={8} fill="#0A0D18" />
+    <circle cx={-2} cy={26} r={8} fill="#0A0D18" />
+    <circle cx={22} cy={4} r={9} fill={on ? '#FFF8E0' : '#5A5E70'} />
+    {on && <circle cx={22} cy={4} r={40} fill="url(#pizzaGlow)" />}
   </g>
 );
 
@@ -310,6 +323,8 @@ export const Boy: React.FC<{id: string; face?: Face; pose?: Pose; light?: Light;
       <g transform="translate(0,-30) rotate(-160)"><Pizza s={0.62} /></g>
     ) : pose.hold === 'phone' ? (
       <g transform="translate(0,10)"><PhoneSmall k={k + 0.3} /></g>
+    ) : pose.hold === 'phoneBack' ? (
+      <g transform="translate(0,10)"><PhoneBack k={k + 0.3} /></g>
     ) : null;
   const bw = !!pose.backwards && !back;
 
@@ -326,6 +341,14 @@ export const Boy: React.FC<{id: string; face?: Face; pose?: Pose; light?: Light;
       <ellipse cx={0} cy={4} rx={190} ry={30} fill="rgba(0,0,0,0.45)" />
       {leg(-1, liftL)}
       {leg(1, liftR)}
+      {pose.pockets && !back &&
+        [-1, 1].map((o) => (
+          <g key={o} transform={`translate(${o * 128},-262)`}>
+            <path d={`M${-44 * o},0 C${-50 * o},50 ${-30 * o},96 ${4 * o},104 C${36 * o},110 ${52 * o},70 ${48 * o},0 Z`} fill={tone('#EDE9DF', k + 0.1)} />
+            <path d={`M${-30 * o},20 C${-30 * o},60 ${-14 * o},84 ${8 * o},88`} stroke="rgba(120,110,90,0.35)" strokeWidth={5} fill="none" strokeLinecap="round" />
+            <circle cx={0} cy={70} r={5} fill="rgba(140,130,110,0.6)" />
+          </g>
+        ))}
       <g transform={`rotate(${lean} 0 -270)`}>
         {/* hood behind the head (front view) */}
         {!back && !bw && <path d="M-128,-548 C-150,-616 -90,-650 0,-650 C90,-650 150,-616 128,-548 C80,-570 -80,-570 -128,-548 Z" fill={tone('#A93A28', k * 0.7 + (light.amb ?? 0))} />}

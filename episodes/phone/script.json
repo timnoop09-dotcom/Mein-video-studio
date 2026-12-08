@@ -1,0 +1,196 @@
+{
+  "title": "Where Is My Phone",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us"
+  },
+  "total": 30.0,
+  "leadIn": 0.08,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "You're about to leave… and your phone is gone.",
+      "tts": "You're about to leave... and your phone is gone.",
+      "key": "gone",
+      "gap": 0.18
+    },
+    {
+      "id": "l2",
+      "text": "Not in your pocket.",
+      "tts": "Not in your pocket.",
+      "key": "pocket",
+      "gap": 0.08
+    },
+    {
+      "id": "l3",
+      "text": "Not on the couch.",
+      "tts": "Not on the couch.",
+      "key": "couch",
+      "gap": 0.08
+    },
+    {
+      "id": "l4",
+      "text": "Not in the fridge… for some reason.",
+      "tts": "Not in the fridge... for some reason.",
+      "key": "fridge",
+      "gap": 0.2
+    },
+    {
+      "id": "l5",
+      "text": "You turn the whole house upside down.",
+      "tts": "You turn the whole house upside down.",
+      "key": "upside down",
+      "gap": 0.16
+    },
+    {
+      "id": "l6",
+      "text": "Your heart starts racing.",
+      "tts": "Your heart starts racing.",
+      "key": "racing",
+      "gap": 0.12
+    },
+    {
+      "id": "l7",
+      "text": "Your entire life is on that thing.",
+      "tts": "Your entire life is on that thing.",
+      "key": "entire life",
+      "gap": 0.14
+    },
+    {
+      "id": "l8",
+      "text": "Photos. Passwords. Your streak.",
+      "tts": "Photos. Passwords. Your streak!",
+      "key": "streak",
+      "gap": 0.24
+    },
+    {
+      "id": "m1",
+      "text": "You beg your mom to call it…",
+      "tts": "You beg your mom to call it...",
+      "key": "call",
+      "gap": 0.14
+    },
+    {
+      "id": "m2",
+      "text": "It's on silent.",
+      "tts": "It's on silent.",
+      "key": "silent",
+      "gap": 0.3
+    },
+    {
+      "id": "l9",
+      "text": "You check under the bed…",
+      "tts": "You check under the bed...",
+      "key": "bed",
+      "gap": 0.06
+    },
+    {
+      "id": "l10",
+      "text": "with your flashlight on.",
+      "tts": "with your flashlight on.",
+      "key": "flashlight",
+      "gap": 0.34
+    },
+    {
+      "id": "l11",
+      "text": "And then it hits you…",
+      "tts": "And then it hits you...",
+      "key": "hits",
+      "gap": 0.5
+    },
+    {
+      "id": "l12",
+      "text": "the flashlight… is your phone.",
+      "tts": "the flashlight... is your phone.",
+      "key": "phone",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "pocket",
+      "at": "l2-0.06"
+    },
+    {
+      "id": "couch",
+      "at": "l3-0.06"
+    },
+    {
+      "id": "fridge",
+      "at": "l4-0.06"
+    },
+    {
+      "id": "chaos",
+      "at": "l5-0.06"
+    },
+    {
+      "id": "heart",
+      "at": "l6-0.06"
+    },
+    {
+      "id": "life",
+      "at": "l7-0.06"
+    },
+    {
+      "id": "items",
+      "at": "l8-0.06"
+    },
+    {
+      "id": "mom",
+      "at": "m1-0.06"
+    },
+    {
+      "id": "silent",
+      "at": "m2-0.06"
+    },
+    {
+      "id": "bed",
+      "at": "l9-0.06"
+    },
+    {
+      "id": "beam",
+      "at": "l10-0.04"
+    },
+    {
+      "id": "hits",
+      "at": "l11-0.08"
+    },
+    {
+      "id": "reveal",
+      "at": "l12-0.06"
+    }
+  ],
+  "events": {
+    "pat": "l1:leave",
+    "gone": "l1:gone",
+    "pocket": "l2:pocket",
+    "couch": "l3:couch",
+    "fridge": "l4:fridge",
+    "reason": "l4:reason",
+    "turn": "l5:turn",
+    "upside": "l5:upside",
+    "heart": "l6:heart",
+    "racing": "l6:racing",
+    "life": "l7:life",
+    "thing": "l7:thing",
+    "photos": "l8:photos",
+    "passwords": "l8:passwords",
+    "streak": "l8:streak",
+    "bed": "l9:bed",
+    "flash": "l10:flashlight",
+    "hits": "l11:hits",
+    "flash2": "l12:flashlight",
+    "phone": "l12:phone",
+    "turnPhone": "l12.end+0.25",
+    "punch": "l12.end+1.0",
+    "mom": "m1:mom",
+    "call": "m1:call",
+    "silent": "m2:silent"
+  }
+}

@@ -7,11 +7,13 @@
     "audio:fridge": "python3 tts/audio_fridge.py",
     "audio:doorway": "python3 tts/audio_doorway.py",
     "audio:snooze": "python3 tts/audio_snooze.py",
+    "audio:phone": "python3 tts/audio_phone.py",
     "studio": "remotion studio src/index.ts",
     "stills": "node scripts/render-stills.mjs",
     "render:fridge": "remotion render src/index.ts FridgeVideo out/fridge.mp4 --concurrency=4",
     "render:doorway": "remotion render src/index.ts DoorwayVideo out/doorway.mp4 --concurrency=4",
-    "render:snooze": "remotion render src/index.ts SnoozeVideo out/video.mp4 --concurrency=4"
+    "render:snooze": "remotion render src/index.ts SnoozeVideo out/snooze.mp4 --concurrency=4",
+    "render:phone": "remotion render src/index.ts PhoneVideo out/video.mp4 --concurrency=4"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.548",
