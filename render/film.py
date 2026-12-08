@@ -212,6 +212,8 @@ class Film(CosmosShots, WorldShots):
         img = fn(spec, sh, t, k, info)
         if spec.get("photon") or spec.get("wave"):
             self._light_fx(img, spec, k, t)
+        if "exposure" in spec and spec["kind"] == "space":
+            info["exposure"] = spec["exposure"]
         if spec.get("fadeOut"):
             rem = sh["end"] - t
             info["fade"] = min(1.0, max(0.0, rem / spec["fadeOut"]))
@@ -588,6 +590,28 @@ class Film(CosmosShots, WorldShots):
                 CK.draw_clocks(layer, far, near, rate, t - self.clock0, fast_years=fy)
             elif typ == "clock":
                 CK.draw_single(layer, o["at"], o["label"], t - self.clock0, age)
+            elif typ == "twin":  # special relativity: Earth clock vs ship clock (ship = earth / gamma)
+                kk = min(max((t - (full_start + o.get("t0", 0) * full_dur)) / ((o.get("t1", 0.9) - o.get("t0", 0)) * full_dur), 0), 1)
+                e = o["earth"][0] + (o["earth"][1] - o["earth"][0]) * ease(kk)
+                g = o["gamma"]
+                fmt = o.get("fmt", "{:.1f} YRS")
+                a = ease(age / 0.4) if age > 0 else 0.0
+                CK.panel(layer, W * 0.27, H - 300, o.get("left", "ON EARTH"), fmt.format(e), o.get("lsub", "time at home"), a)
+                CK.panel(layer, W * 0.73, H - 300, o.get("right", "ABOARD THE SHIP"), fmt.format(e / g), o.get("rsub", f"slower by ×{g:.1f}"), a, accent=True)
+        if info.get("texts"):
+            from PIL import ImageDraw
+            d = ImageDraw.Draw(layer)
+            ta = ease((t - sh["start"]) / 0.5)
+            for tx in info["texts"]:
+                col = ACCENT if tx["accent"] else TEXT
+                aa = int(255 * ta * tx.get("a", 1.0))
+                if aa <= 0:
+                    continue
+                f = font(tx["size"], tx["weight"])
+                if tx["track"] > 0 and tx["anchor"] == "mm":
+                    tracked(d, (tx["xy"][0], tx["xy"][1] - tx["size"] * 0.6), tx["text"], f, (*col, aa), tx["track"], anchor_center=True)
+                else:
+                    d.text(tx["xy"], tx["text"], font=f, fill=(*col, aa), anchor=tx["anchor"])
         if info.get("tagNTS"):
             TX.draw_tag(layer, "NOT TO SCALE", t - sh["start"], quiet=True)
         if "tidal" in info and info["tidal"]["labels"]:

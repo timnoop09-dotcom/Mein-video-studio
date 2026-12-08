@@ -1,0 +1,1633 @@
+{
+ "title": "What If You Traveled at the Speed of Light?",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "room": "light"
+ },
+ "palette": {
+  "bg": "#05060A",
+  "text": "#F3EFE8",
+  "accent": "#FF9B42"
+ },
+ "leadIn": 17.0,
+ "tail": 18.0,
+ "chapters": [
+  {
+   "id": 1,
+   "title": "THE IMPOSSIBLE JOURNEY"
+  },
+  {
+   "id": 2,
+   "title": "HOW FAST IS LIGHT?"
+  },
+  {
+   "id": 3,
+   "title": "TIME STARTS CHANGING"
+  },
+  {
+   "id": 4,
+   "title": "WHAT WOULD YOU SEE?"
+  },
+  {
+   "id": 5,
+   "title": "THE JOURNEY TO ANOTHER STAR"
+  },
+  {
+   "id": 6,
+   "title": "WHY YOU CANNOT REACH LIGHT SPEED"
+  },
+  {
+   "id": 7,
+   "title": "WHAT HAPPENS WHEN YOU RETURN?"
+  },
+  {
+   "id": 8,
+   "title": "FINAL REVELATION"
+  }
+ ],
+ "intro": {
+  "kind": "montage",
+  "shots": [
+   {
+    "kind": "earth",
+    "light": [
+     0.15,
+     0.9
+    ],
+    "pull": [
+     1.12,
+     1.22
+    ],
+    "spin": [
+     20,
+     23
+    ]
+   },
+   {
+    "kind": "rel",
+    "sub": "launch",
+    "pull": [
+     1.05,
+     1.5
+    ],
+    "spin": [
+     23,
+     25
+    ],
+    "x0": 0.48,
+    "x1": 0.56,
+    "y0": 0.7,
+    "y1": 0.4,
+    "s0": 220,
+    "s1": 70
+   },
+   {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "back",
+    "window": "warp",
+    "beta": 0.0,
+    "readout": "LEAVING EARTH ORBIT"
+   },
+   {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.0,
+     0.12
+    ],
+    "streak": [
+     0.0,
+     0.08
+    ],
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250
+   }
+  ],
+  "noSplit": true,
+  "fadeIn": 2.5
+ },
+ "outro": {
+  "kind": "black",
+  "cards": [
+   {
+    "text": "EVEN TIME ITSELF|DEPENDS ON HOW YOU MOVE.",
+    "accent": "HOW YOU MOVE.",
+    "t0": 1.0,
+    "t1": 14.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "sentences": [
+  {
+   "id": "s01",
+   "ch": 1,
+   "text": "What if you could travel through space at almost the speed of light?",
+   "key": "speed of light",
+   "pause": 3.05,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.12,
+     0.3
+    ],
+    "streak": [
+     0.08,
+     0.3
+    ],
+    "bank": [
+     -4,
+     3
+    ],
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250
+   }
+  },
+  {
+   "id": "s02",
+   "ch": 1,
+   "text": "Imagine leaving Earth behind, accelerating faster and faster until ordinary distances become meaningless.",
+   "key": "faster and faster",
+   "pause": 2.85,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "rel",
+      "sub": "launch",
+      "pull": [
+       1.6,
+       3.2
+      ],
+      "spin": [
+       25,
+       26
+      ],
+      "x0": 0.52,
+      "x1": 0.5,
+      "y0": 0.5,
+      "y1": 0.44,
+      "s0": 90,
+      "s1": 30
+     },
+     {
+      "kind": "rel",
+      "sub": "cockpit",
+      "view": "back",
+      "window": "warp",
+      "beta": [
+       0.2,
+       0.4
+      ],
+      "streak": [
+       0.1,
+       0.3
+      ],
+      "readout": "ACCELERATING"
+     },
+     {
+      "kind": "rel",
+      "sub": "warp",
+      "beta": [
+       0.4,
+       0.6
+      ],
+      "streak": [
+       0.3,
+       0.6
+      ],
+      "yaw": [
+       8,
+       0
+      ],
+      "ship": 1,
+      "shipx": 0.5,
+      "shipy": 0.74,
+      "ships": 250
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s03",
+   "ch": 1,
+   "text": "The nearest stars are suddenly within reach.",
+   "key": "within reach",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": [
+     1.25,
+     1.0
+    ],
+    "rings": 1.0,
+    "route": [
+     0.0,
+     1.0
+    ],
+    "names": true
+   }
+  },
+  {
+   "id": "s04",
+   "ch": 1,
+   "text": "But something extraordinary happens when you approach the universe's ultimate speed limit.",
+   "key": "ultimate speed limit",
+   "pause": 2.95,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.6,
+     0.85
+    ],
+    "streak": [
+     0.5,
+     0.8
+    ],
+    "tunnel": [
+     0.0,
+     0.3
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "APPROACHING THE SPEED OF LIGHT",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "ch": 1,
+   "text": "Time itself begins to behave differently.",
+   "key": "Time itself",
+   "pause": 3.05,
+   "shot": {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "watch",
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s06",
+   "ch": 1,
+   "text": "And the journey might change your understanding of reality forever.",
+   "key": "reality",
+   "pause": 6.15,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.88,
+     0.99
+    ],
+    "streak": [
+     0.8,
+     1.0
+    ],
+    "tunnel": [
+     0.3,
+     0.7
+    ],
+    "glow": [
+     0.0,
+     0.4
+    ],
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250
+   }
+  },
+  {
+   "id": "s07",
+   "ch": 2,
+   "text": "Light travels at approximately 300,000 kilometers every second.",
+   "key": "300,000 kilometers",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightpath",
+    "mode": "beam",
+    "speed": 1.3,
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "SPEED OF LIGHT",
+      "from": 0,
+      "to": 299792,
+      "suffix": " KM/S",
+      "t0": 0.1,
+      "t1": 0.6,
+      "decimals": 0,
+      "note": "≈ 300,000 KM EVERY SECOND"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "ch": 2,
+   "text": "That's fast enough to circle Earth more than seven times in a single second.",
+   "key": "seven times",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightpath",
+    "mode": "circle",
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s09",
+   "ch": 2,
+   "text": "Sunlight takes just over eight minutes to reach us.",
+   "key": "eight minutes",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightpath",
+    "mode": "sun",
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s10",
+   "ch": 2,
+   "text": "And yet, even this incredible speed is not enough to cross the universe quickly.",
+   "key": "not enough",
+   "pause": 2.85,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.45,
+     0.85
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "MILKY WAY  ·  ≈ 100,000 LIGHT-YEARS ACROSS",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "ch": 2,
+   "text": "The nearest star system, Alpha Centauri, is more than four light-years away.",
+   "key": "four light-years",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "route": [
+     0.0,
+     1.0
+    ],
+    "rings": 0.6,
+    "names": false
+   }
+  },
+  {
+   "id": "s12",
+   "ch": 2,
+   "text": "At ordinary spacecraft speeds, that journey would take tens of thousands of years.",
+   "key": "tens of thousands of years",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": 1.15,
+    "route": 1.0,
+    "rings": 0.4,
+    "names": false,
+    "travel": [
+     0.0,
+     0.004
+    ],
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "AT VOYAGER 1's SPEED (17 KM/S)",
+      "from": 0,
+      "to": 77000,
+      "suffix": " YEARS",
+      "t0": 0.1,
+      "t1": 0.75,
+      "decimals": 0,
+      "note": "TO ALPHA CENTAURI"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "ch": 2,
+   "text": "But approaching the speed of light changes the equation.",
+   "key": "changes the equation",
+   "pause": 6.05,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.3,
+     0.9
+    ],
+    "streak": [
+     0.2,
+     0.8
+    ],
+    "tunnel": [
+     0.0,
+     0.4
+    ],
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "CHANGES THE EQUATION",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "ch": 3,
+   "text": "Einstein's theory of special relativity reveals something extraordinary.",
+   "key": "special relativity",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": 0.0,
+    "dim": 1.0,
+    "yaw": [
+     20,
+     26
+    ],
+    "pitch": 8,
+    "fov": 60,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "SPECIAL RELATIVITY",
+      "t0": 0.15
+     },
+     {
+      "type": "tag",
+      "text": "ALBERT EINSTEIN  ·  1905",
+      "t0": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "ch": 3,
+   "text": "The faster you move relative to someone else, the slower time passes for you compared with them.",
+   "key": "slower",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.85,
+     0.9
+    ],
+    "streak": 0.5,
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250,
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       0,
+       2.3
+      ],
+      "gamma": 2.29,
+      "t0": 0.1,
+      "t1": 0.9,
+      "fmt": "{:.1f} YRS"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "ch": 3,
+   "text": "This phenomenon is called time dilation.",
+   "key": "time dilation",
+   "pause": 2.95,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightclock",
+    "beta": 0.8,
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s17",
+   "ch": 3,
+   "text": "Imagine traveling at 99 percent of the speed of light.",
+   "key": "99 percent",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.95,
+     0.99
+    ],
+    "streak": [
+     0.7,
+     0.9
+    ],
+    "tunnel": [
+     0.3,
+     0.5
+    ],
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "99% OF LIGHT SPEED  ·  γ ≈ 7.1",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "ch": 3,
+   "text": "You might experience a much shorter journey than people watching from Earth.",
+   "key": "much shorter journey",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": 1.1,
+    "route": 1.0,
+    "rings": 0.3,
+    "names": false,
+    "travel": [
+     0.0,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       0,
+       4.4
+      ],
+      "gamma": 7.09,
+      "t0": 0.05,
+      "t1": 0.95,
+      "fmt": "{:.1f} YRS",
+      "right": "ABOARD  ·  0.99 c",
+      "lsub": "4.37 light-years at 0.99 c"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "ch": 3,
+   "text": "Your clock and the clocks on Earth would no longer agree.",
+   "key": "no longer agree",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "side",
+    "window": "warp",
+    "beta": 0.99,
+    "tunnel": 0.4,
+    "noSplit": true,
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       0,
+       7.1
+      ],
+      "gamma": 7.09,
+      "t0": 0.05,
+      "t1": 0.95,
+      "fmt": "{:.1f} S",
+      "lsub": "seconds on Earth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "ch": 3,
+   "text": "You wouldn't feel your own time slowing down.",
+   "key": "wouldn't feel",
+   "pause": 2.45,
+   "shot": {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "back",
+    "window": "warp",
+    "beta": 0.99,
+    "tunnel": 0.5,
+    "readout": "VELOCITY  99.0% c  ·  ALL SYSTEMS NORMAL"
+   }
+  },
+  {
+   "id": "s21",
+   "ch": 3,
+   "text": "Your heartbeat would feel normal.",
+   "key": "heartbeat",
+   "pause": 2.25,
+   "shot": {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "heart"
+   }
+  },
+  {
+   "id": "s22",
+   "ch": 3,
+   "text": "Your watch would tick normally.",
+   "key": "tick normally",
+   "pause": 2.55,
+   "shot": {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "watch",
+    "t0": 40.0
+   }
+  },
+  {
+   "id": "s23",
+   "ch": 3,
+   "text": "But when you returned home, the difference could be enormous.",
+   "key": "enormous",
+   "pause": 6.05,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.6,
+     0.85
+    ],
+    "pull": [
+     1.15,
+     1.3
+    ],
+    "spin": [
+     40,
+     46
+    ],
+    "cities": 1.0,
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       0,
+       71
+      ],
+      "gamma": 7.09,
+      "t0": 0.08,
+      "t1": 0.9,
+      "fmt": "{:.0f} YRS",
+      "right": "YOU, AT 0.99 c",
+      "lsub": "the people you left"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s24",
+   "ch": 4,
+   "text": "Traveling close to light speed would also change how the universe appears.",
+   "key": "universe appears",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.0,
+     0.5
+    ],
+    "yaw": 0,
+    "fov": 90,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SIMULATED VIEW  ·  LOOKING FORWARD",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "ch": 4,
+   "text": "Light coming from different directions would appear distorted.",
+   "key": "distorted",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.5,
+     0.8
+    ],
+    "yaw": [
+     30,
+     18
+    ],
+    "fov": 95
+   }
+  },
+  {
+   "id": "s26",
+   "ch": 4,
+   "text": "Stars ahead of you would seem concentrated toward your direction of travel.",
+   "key": "concentrated",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "split": true,
+    "beta2": 0.9,
+    "fov": 100
+   }
+  },
+  {
+   "id": "s27",
+   "ch": 4,
+   "text": "Their light could become shifted toward higher frequencies.",
+   "key": "higher frequencies",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.85,
+     0.95
+    ],
+    "fov": 95,
+    "tunnel": [
+     0.1,
+     0.3
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "AHEAD  ·  SHIFTED TOWARD BLUE",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s28",
+   "ch": 4,
+   "text": "This is related to the relativistic Doppler effect.",
+   "key": "Doppler effect",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "doppler",
+    "beta": 0.55,
+    "noSplit": true,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "RELATIVISTIC DOPPLER EFFECT",
+      "t0": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "ch": 4,
+   "text": "The universe wouldn't simply look like a normal starry sky.",
+   "key": "normal starry sky",
+   "pause": 2.65,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": 0.7,
+    "yaw": 180,
+    "fov": 95,
+    "dim": 9.0,
+    "band": 3.0,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "LOOKING BACK  ·  REDDER AND DIMMER",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s30",
+   "ch": 4,
+   "text": "It would appear increasingly strange as your speed increased.",
+   "key": "increasingly strange",
+   "pause": 6.05,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.97,
+     0.995
+    ],
+    "fov": 100,
+    "tunnel": [
+     0.2,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "s31",
+   "ch": 5,
+   "text": "Now imagine traveling to Alpha Centauri.",
+   "key": "Alpha Centauri",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "system",
+    "mode": "far",
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "ALPHA CENTAURI  ·  4.37 LIGHT-YEARS",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s32",
+   "ch": 5,
+   "text": "At ordinary speeds, reaching our nearest stellar neighbors would take an enormous amount of time.",
+   "key": "enormous amount of time",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "route": 1.0,
+    "rings": 1.0,
+    "names": true,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "NEAREST STAR: PROXIMA CENTAURI  ·  4.24 LIGHT-YEARS",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s33",
+   "ch": 5,
+   "text": "But at a speed very close to light speed, the journey could take only a few years according to the astronaut's own clock.",
+   "key": "only a few years",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": 1.15,
+    "route": 1.0,
+    "rings": 0.3,
+    "names": false,
+    "travel": [
+     0.0,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       0,
+       6.0
+      ],
+      "gamma": 1.67,
+      "t0": 0.05,
+      "t1": 0.95,
+      "fmt": "{:.1f} YRS",
+      "right": "ABOARD  ·  1 g THERE",
+      "rsub": "≈ 3.6 years aboard",
+      "lsub": "≈ 6 years on Earth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "ch": 5,
+   "text": "For people remaining on Earth, the elapsed time would be longer.",
+   "key": "longer",
+   "pause": 2.75,
+   "shot": {
+    "kind": "street",
+    "env": "dusk",
+    "lit": 0.45,
+    "billboards": false,
+    "people": 30,
+    "crossers": 5,
+    "traffic": 3,
+    "carLights": 1.0,
+    "parked": 6,
+    "seed": 3,
+    "camz": [
+     0,
+     6
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "BACK ON EARTH  ·  TIME PASSES FASTER",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "ch": 5,
+   "text": "This is one of the most fascinating consequences of relativity.",
+   "key": "most fascinating",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "system",
+    "mode": "close",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "ARTIST'S IMPRESSION",
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s36",
+   "ch": 5,
+   "text": "A journey that feels relatively short to the traveler could span many more years for everyone waiting back home.",
+   "key": "many more years",
+   "pause": 6.05,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "rel",
+      "sub": "cockpit",
+      "view": "back",
+      "window": "system",
+      "beta": 0.0,
+      "readout": "ARRIVAL  ·  ALPHA CENTAURI",
+      "ax": 0.28
+     },
+     {
+      "kind": "rel",
+      "sub": "system",
+      "mode": "orbit",
+      "overlays": [
+       {
+        "type": "tag",
+        "text": "ARTIST'S IMPRESSION",
+        "t0": 0.1
+       }
+      ]
+     },
+     {
+      "kind": "street",
+      "env": "dusk",
+      "lit": 0.45,
+      "billboards": false,
+      "people": 30,
+      "crossers": 5,
+      "traffic": 3,
+      "carLights": 1.0,
+      "parked": 6,
+      "seed": 3,
+      "camz": [
+       2,
+       8
+      ],
+      "camy": [
+       1.7,
+       2.0
+      ]
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s37",
+   "ch": 6,
+   "text": "But there is one enormous problem.",
+   "key": "enormous problem",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": 0.99,
+    "streak": 0.9,
+    "tunnel": 0.5,
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.7,
+    "ships": 300,
+    "bank": [
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "id": "s38",
+   "ch": 6,
+   "text": "You cannot accelerate a spacecraft with mass all the way to the speed of light.",
+   "key": "cannot",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "gauge",
+    "nines": [
+     1.0,
+     2.0
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "ANYTHING WITH MASS  ·  ALWAYS BELOW c",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s39",
+   "ch": 6,
+   "text": "As its speed approaches this limit, the energy required to accelerate it further increases dramatically.",
+   "key": "energy",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "energy",
+    "beta": [
+     0.5,
+     0.99
+    ]
+   }
+  },
+  {
+   "id": "s40",
+   "ch": 6,
+   "text": "Reaching the exact speed of light would require unlimited energy.",
+   "key": "unlimited energy",
+   "pause": 2.95,
+   "shot": {
+    "kind": "rel",
+    "sub": "energy",
+    "beta": [
+     0.99,
+     0.9999
+    ]
+   }
+  },
+  {
+   "id": "s41",
+   "ch": 6,
+   "text": "And no known technology can overcome this fundamental physical limitation.",
+   "key": "fundamental",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": 0.999,
+    "streak": 1.0,
+    "tunnel": [
+     0.5,
+     0.9
+    ],
+    "glow": [
+     0.4,
+     1.0
+    ],
+    "ship": 1,
+    "shipx": 0.5,
+    "shipy": 0.74,
+    "ships": 250
+   }
+  },
+  {
+   "id": "s42",
+   "ch": 6,
+   "text": "The speed of light isn't simply a challenge for engineers.",
+   "key": "challenge for engineers",
+   "pause": 2.55,
+   "shot": {
+    "kind": "rel",
+    "sub": "gauge",
+    "nines": [
+     3.0,
+     5.0
+    ],
+    "strain": 1.0
+   }
+  },
+  {
+   "id": "s43",
+   "ch": 6,
+   "text": "It's built into the structure of our universe.",
+   "key": "structure of our universe",
+   "pause": 6.15,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": 0.0,
+    "dim": 0.35,
+    "band": 0.4,
+    "yaw": [
+     0,
+     4
+    ],
+    "fov": 60,
+    "overlays": [
+     {
+      "type": "title",
+      "text": "THE COSMIC SPEED LIMIT",
+      "t0": 0.08,
+      "y": 480
+     }
+    ]
+   }
+  },
+  {
+   "id": "s44",
+   "ch": 7,
+   "text": "Now imagine returning to Earth after your journey.",
+   "key": "returning to Earth",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "turn",
+    "heading": [
+     0,
+     180
+    ],
+    "thrust": [
+     0.3,
+     1.0
+    ],
+    "ships": 200
+   }
+  },
+  {
+   "id": "s45",
+   "ch": 7,
+   "text": "You might have experienced only a few years.",
+   "key": "a few years",
+   "pause": 2.65,
+   "shot": {
+    "kind": "rel",
+    "sub": "cockpit",
+    "view": "back",
+    "window": "earth",
+    "beta": 0.0,
+    "readout": "APPROACHING EARTH"
+   }
+  },
+  {
+   "id": "s46",
+   "ch": 7,
+   "text": "But considerably more time could have passed on Earth.",
+   "key": "considerably more time",
+   "pause": 2.85,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.3,
+     0.55
+    ],
+    "pull": [
+     1.7,
+     1.5
+    ],
+    "spin": [
+     0,
+     400
+    ],
+    "cities": 1.0,
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       0,
+       71
+      ],
+      "gamma": 7.09,
+      "t0": 0.05,
+      "t1": 0.9,
+      "fmt": "{:.0f} YRS",
+      "right": "ABOARD",
+      "lsub": "years passed on Earth",
+      "rsub": "years passed aboard"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s47",
+   "ch": 7,
+   "text": "Friends, family and entire generations might have moved on.",
+   "key": "entire generations",
+   "pause": 3.15,
+   "shot": {
+    "kind": "street",
+    "env": "day",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 1.0,
+    "billboards": false,
+    "people": 42,
+    "crossers": 9,
+    "traffic": 4,
+    "carLights": 0.0,
+    "parked": 6,
+    "clouds": 0.4,
+    "seed": 7,
+    "camz": [
+     0,
+     7
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "A NEW GENERATION",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s48",
+   "ch": 7,
+   "text": "You wouldn't have traveled into the past.",
+   "key": "past",
+   "pause": 2.55,
+   "shot": {
+    "kind": "rel",
+    "sub": "timeline",
+    "jump": 0.0,
+    "past": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s49",
+   "ch": 7,
+   "text": "You would have experienced less time than the people who stayed behind.",
+   "key": "less time",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "platform",
+    "overlays": [
+     {
+      "type": "twin",
+      "earth": [
+       71,
+       71
+      ],
+      "gamma": 7.09,
+      "t0": 0.0,
+      "t1": 0.05,
+      "fmt": "{:.0f} YRS",
+      "right": "YOU",
+      "rsub": "years you lived",
+      "lsub": "years they lived"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s50",
+   "ch": 7,
+   "text": "In a very real scientific sense, traveling near the speed of light could allow you to travel into Earth's future.",
+   "key": "Earth's future",
+   "pause": 6.35,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "rel",
+      "sub": "platform",
+      "dolly": [
+       330,
+       360
+      ],
+      "pan": [
+       6,
+       -4
+      ]
+     },
+     {
+      "kind": "skyline",
+      "env": "golden",
+      "lit": 0.3,
+      "dolly": [
+       200,
+       280
+      ],
+      "pan": [
+       -20,
+       10
+      ],
+      "sun": [
+       0.8,
+       0.35,
+       1.0,
+       26
+      ],
+      "fog": 0.0004,
+      "clouds": 0.3
+     },
+     {
+      "kind": "rel",
+      "sub": "timeline",
+      "jump": [
+       0.0,
+       1.0
+      ],
+      "past": 1.0,
+      "label": "EARTH'S FUTURE"
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s51",
+   "ch": 8,
+   "text": "The speed of light is more than just a number.",
+   "key": "more than just a number",
+   "pause": 2.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightpath",
+    "mode": "beam",
+    "speed": 1.0,
+    "q0": 0.1,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "c = 299,792,458 M/S",
+      "at": [
+       0.6,
+       0.91
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s52",
+   "ch": 8,
+   "text": "It defines a fundamental limit of our universe.",
+   "key": "fundamental limit",
+   "pause": 2.85,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.85,
+     0.85
+    ],
+    "pull": [
+     1.4,
+     3.0
+    ],
+    "spin": [
+     60,
+     64
+    ]
+   }
+  },
+  {
+   "id": "s53",
+   "ch": 8,
+   "text": "And it reveals something almost unbelievable.",
+   "key": "almost unbelievable",
+   "pause": 2.95,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.6,
+     0.9
+    ]
+   }
+  },
+  {
+   "id": "s54",
+   "ch": 8,
+   "text": "Time is not experienced identically by everyone.",
+   "key": "not experienced identically",
+   "pause": 2.85,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightclock",
+    "beta": 0.6,
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s55",
+   "ch": 8,
+   "text": "Your journey through space can change how much time passes for you compared with someone else.",
+   "key": "how much time passes",
+   "pause": 2.95,
+   "shot": {
+    "kind": "space",
+    "bh": false,
+    "dust": 0.9,
+    "exposure": 0.75,
+    "cam": {
+     "from": {
+      "r": 5000,
+      "incl": 18,
+      "az": 60,
+      "yaw": -6,
+      "pitch": -3,
+      "roll": -4,
+      "fov": 60
+     },
+     "to": {
+      "r": 5000,
+      "incl": 18,
+      "az": 60,
+      "yaw": -2,
+      "pitch": -2,
+      "roll": -1,
+      "fov": 52
+     }
+    },
+    "astro": {
+     "from": {
+      "x": -1.4,
+      "y": -0.9,
+      "z": 5.8,
+      "yaw": 200,
+      "pitch": 12,
+      "roll": -6
+     },
+     "to": {
+      "x": -1.2,
+      "y": -0.8,
+      "z": 5.4,
+      "yaw": 206,
+      "pitch": 10,
+      "roll": -3
+     },
+     "pose": "reach"
+    }
+   }
+  },
+  {
+   "id": "s56",
+   "ch": 8,
+   "text": "Perhaps the strangest part of the universe isn't how large it is.",
+   "key": "strangest part",
+   "pause": 2.55,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.9,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s57",
+   "ch": 8,
+   "text": "It's that even time itself depends on how you move through it.",
+   "key": "how you move",
+   "pause": 3.15,
+   "shot": {
+    "kind": "rel",
+    "sub": "warp",
+    "beta": [
+     0.97,
+     0.99
+    ],
+    "fov": 95,
+    "tunnel": [
+     0.2,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "s58",
+   "ch": 8,
+   "text": "And somewhere among the stars, the laws of physics are waiting to surprise us again.",
+   "key": "surprise us again",
+   "pause": 3.75,
+   "shot": {
+    "kind": "rel",
+    "sub": "lightpath",
+    "mode": "beam",
+    "speed": 0.9,
+    "q0": 0.0,
+    "fadeOut": 2.0
+   }
+  }
+ ]
+}

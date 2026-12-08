@@ -24,10 +24,12 @@ N = int(math.ceil(TOTAL * SR))
 
 
 def st(sid):
-    return SENT[sid]["start"]
+    return SENT[sid]["start"] if sid in SENT else 0.0  # default cue sheet ids may not exist in shorter projects
 
 
 def word(sid, w):
+    if sid not in SENT:
+        return 0.0
     for x in SENT[sid]["words"]:
         if x["w"].lower().strip(".,!?:;'\"").startswith(w.lower()):
             return x["t"]
@@ -63,7 +65,16 @@ def auto(points):
 
 
 # layer automation (time, level)
-S = {k: st(k) for k in SENT}
+def _sv(sid, key):
+    return SENT[sid][key] if sid in SENT else 0.0
+
+
+class _Starts(dict):
+    def __missing__(self, k):  # default cue sheet ids absent in shorter projects
+        return 0.0
+
+
+S = _Starts({k: st(k) for k in SENT})
 END = TOTAL
 LV = {
     "pad": auto([(0, 0), (3, 0.0), (12, 0.45), (S["s05"], 0.5), (S["s10"], 0.5), (S["s20"], 0.55), (S["s41"], 0.65),
@@ -92,18 +103,18 @@ LV = {
 DIPS = [
     (S["s05"] - 0.35, word("s05", "hole") + 0.25, 3.0),
     (S["s27"] - 0.3, word("s27", "light") + 0.4, 2.5),
-    (S["s42"] - 0.4, SENT["s42"]["speechEnd"] + 0.1, 2.0),
+    (S["s42"] - 0.4, _sv("s42", "speechEnd") + 0.1, 2.0),
     (S["s47"] - 0.2, S["s47"] + 0.4, 2.0),
-    (S["s61"] - 0.3, SENT["s61"]["speechEnd"] + 0.1, 1.5),
+    (S["s61"] - 0.3, _sv("s61", "speechEnd") + 0.1, 1.5),
     (word("s64", "singularity") - 0.5, word("s64", "singularity") + 0.9, 3.0),
-    (S["s71"] - 0.3, SENT["s71"]["speechEnd"] + 0.2, 1.5),
+    (S["s71"] - 0.3, _sv("s71", "speechEnd") + 0.2, 1.5),
     (S["s75"] - 0.6, S["s75"] + 0.3, 2.5),
 ]
 BOOMS = [word("s05", "hole") + 0.25, S["s12"] + 0.1, word("s42", "horizon") + 0.1, word("s44", "escaping"),
          word("s64", "singularity") + 0.9, S["s75"] + 0.3, S["s80"] + 0.05, S["s84"] + 0.2]
 WHOOSH = [S[k] for k in ("s10", "s20", "s31", "s41", "s53", "s63", "s75")] + [S["s46"], S["s54"], S["s68"]]
 RISERS = [(S["s04"] + 2.0, word("s05", "hole") + 0.2), (S["s41"], S["s42"]), (S["s79"], S["s80"])]
-TICKS = (S["s32"], SENT["s39"]["end"])
+TICKS = (S["s32"], _sv("s39", "end"))
 BLIP = word("s40", "message")
 EXTRA_SFX = None
 PIANO_FINAL = None
