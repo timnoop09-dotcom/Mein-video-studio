@@ -11,10 +11,13 @@ import soundfile as sf
 from scipy import signal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys
+sys.path.insert(0, ROOT)
+from render.paths import BUILD, PROJECT  # noqa: E402
 SR = 48000
 RNG = np.random.default_rng(7)
 
-TIMING = json.load(open(os.path.join(ROOT, "build", "timing.json")))
+TIMING = json.load(open(os.path.join(BUILD, "timing.json")))
 SENT = {s["id"]: s for s in TIMING["sentences"]}
 TOTAL = TIMING["total"]
 N = int(math.ceil(TOTAL * SR))
@@ -101,6 +104,13 @@ BOOMS = [word("s05", "hole") + 0.25, S["s12"] + 0.1, word("s42", "horizon") + 0.
 WHOOSH = [S[k] for k in ("s10", "s20", "s31", "s41", "s53", "s63", "s75")] + [S["s46"], S["s54"], S["s68"]]
 RISERS = [(S["s04"] + 2.0, word("s05", "hole") + 0.2), (S["s41"], S["s42"]), (S["s79"], S["s80"])]
 TICKS = (S["s32"], SENT["s39"]["end"])
+BLIP = word("s40", "message")
+EXTRA_SFX = None
+
+# project-specific cue sheet overrides everything above
+if PROJECT:
+    import importlib
+    globals().update(importlib.import_module(f"projects.{PROJECT}.cues").cues(S, SENT, word, auto, END))
 
 
 def gate():
@@ -395,6 +405,10 @@ def sfx():
         y = (tone + noise) * (tt ** 2.2)
         out[a:b] += y[:, None] * 0.6
     # clock ticks during the time-dilation chapter (two clocks: L steady, R slowing)
+    if EXTRA_SFX is not None:
+        EXTRA_SFX(out, SR, N, r, lp, hp, bp, sine)
+    if TICKS is None:
+        return out
     t0, t1 = TICKS
     click = (hp(r.standard_normal(int(0.03 * SR)).astype(np.float32), 3000) * np.exp(-np.arange(int(0.03 * SR)) / SR * 260)) * 0.22
     t = t0
@@ -408,7 +422,7 @@ def sfx():
             per *= 1.07
         t += per
     # "inbox empty" blip (s40)
-    tb = word("s40", "message")
+    tb = BLIP
     for k, f in enumerate((1318.5, 987.8)):
         n = int(0.12 * SR); a = int((tb + 0.15 + k * 0.14) * SR)
         y = sine(f * np.ones(n)) * env_adsr(n, 0.005, 0.08) * 0.08
@@ -418,7 +432,7 @@ def sfx():
 
 # --------------------------------------------------------------------------- voice
 def voice():
-    v, sr = sf.read(os.path.join(ROOT, "build", "voice.wav"), dtype="float32")
+    v, sr = sf.read(os.path.join(BUILD, "voice.wav"), dtype="float32")
     v = signal.resample_poly(v, SR, sr).astype(np.float32)
     v = np.pad(v, (0, max(0, N - len(v))))[:N]
     v = hp(v, 65, 2)
@@ -495,9 +509,9 @@ def main():
     # gentle bus limiter
     pk = np.abs(mix).max()
     mix = np.tanh(mix / pk * 1.4) / np.tanh(1.4) * 0.89
-    out = os.path.join(ROOT, "build", "mix.wav")
+    out = os.path.join(BUILD, "mix.wav")
     sf.write(out, mix.astype(np.float32), SR, subtype="PCM_24")
-    sf.write(os.path.join(ROOT, "build", "music_only.wav"), (music + fx).astype(np.float32) / (np.abs(music + fx).max() + 1e-9) * 0.8, SR, subtype="PCM_16")
+    sf.write(os.path.join(BUILD, "music_only.wav"), (music + fx).astype(np.float32) / (np.abs(music + fx).max() + 1e-9) * 0.8, SR, subtype="PCM_16")
     print("wrote", out, f"{len(mix) / SR:.2f}s")
 
 
