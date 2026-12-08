@@ -187,11 +187,11 @@ export const Boom: React.FC<ShotProps> = ({from, dur}) => {
       <Stage cam={[{f: 0, s: 1.3, x: -60, y: -40}, {f: bm - from, s: 1.42, x: -90, y: -40}, {f: bm - from + 6, s: 1.5, x: -100, y: -50}, {f: dur, s: 1.52, x: -100, y: -50}]} shake={(f) => 7 * Math.exp(-Math.max(0, f + from - bm) / 4) * (f + from >= bm ? 1 : 0)}>
         <LivingRoom lamp={1} />
         <Phone x={800} y={1140} s={0.22} r={-70} blink={blink} />
-        <Burst x={hx - 200} y={hy + 90} p={burst * 0.95} />
+        <Burst x={hx - 250} y={hy - 10} p={burst * 0.8} />
         <Boy id="d7" x={600} y={1660 + breathe(g)} s={0.96} light={{key: 0.55, dir: -1, amb: 0.05}}
           pose={{turn: 0.55 - point * 0.1, armR: hit > 0.5 ? [150 - point * 70, -10 + point * 10] : [10, 8], armL: [10, 8], tilt: hit * -4}}
           face={hit < 0.5 ? {lid: 0.3, px: 1, py: 0.8, mouth: 'flat'} : {lid: 0, pupil: 1.25, sparkle: 0.8 * (1 - point), px: point > 0.5 ? 0.9 : 0.4, py: -0.2, mouth: point > 0.5 ? 'grin' : 'smileOpen', open: 0.7, browY: 24 - point * 10, browA: point * -10}} />
-        <ThoughtBubble x={hx - 200} y={hy + 90} hx={hx - 60} hy={hy} appear={burst} content="charger" s={1.1} />
+        <ThoughtBubble x={hx - 250} y={hy - 10} hx={hx - 80} hy={hy + 20} appear={burst} content="charger" s={0.9} />
       </Stage>
       <Flash g={g} at={bm} amt={0.5} />
     </>
