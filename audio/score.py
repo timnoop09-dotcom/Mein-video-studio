@@ -106,6 +106,8 @@ RISERS = [(S["s04"] + 2.0, word("s05", "hole") + 0.2), (S["s41"], S["s42"]), (S[
 TICKS = (S["s32"], SENT["s39"]["end"])
 BLIP = word("s40", "message")
 EXTRA_SFX = None
+PIANO_FINAL = None
+DRONE_K = 1.0
 
 # project-specific cue sheet overrides everything above
 if PROJECT:
@@ -342,6 +344,51 @@ def layer_shimmer(chords):
     return out
 
 
+def piano_note(m, dur=3.2, vel=1.0):
+    n = int(dur * SR); tt = np.arange(n) / SR
+    f = mtof(m)
+    y = np.zeros(n, np.float32)
+    for h, (amp, dec) in enumerate(((1.0, 1.6), (0.45, 2.6), (0.22, 3.6), (0.12, 5.0), (0.06, 6.5)), start=1):
+        inh = 1 + 0.0004 * h * h  # slight inharmonicity
+        y += (amp * np.sin(2 * np.pi * f * h * inh * tt) * np.exp(-tt * dec * (0.6 + 0.4 * f / 300))).astype(np.float32)
+    att = np.minimum(1, tt / 0.004)
+    hammer = lp(RNG.standard_normal(n).astype(np.float32), 3000) * np.exp(-tt * 60) * 0.15
+    return ((y * att + hammer) * vel * 0.09).astype(np.float32)
+
+
+def layer_piano(chords):
+    """sparse, emotional piano arpeggios over the chord timeline (+ a final note)"""
+    out = np.zeros((N, 2), np.float32)
+    r = np.random.default_rng(23)
+    for t0, t1, name in chords:
+        tones = CH[name]
+        pat = [0, 2, 3, 2, 4, 2, 3, 1]
+        step = 0.62
+        t = t0
+        i = 0
+        while t < t1 - 0.2:
+            m = D + 12 + tones[pat[i % len(pat)] % len(tones)]
+            if i % len(pat) == 0:
+                bass = piano_note(D + tones[0] - 12, 4.5, 0.9)
+                a = int(t * SR); e = min(N - a, len(bass))
+                if e > 0:
+                    out[a:a + e] += bass[:e, None] * np.array([0.6, 0.5])
+            x = piano_note(m, 3.0, 0.55 + 0.25 * r.random())
+            a = int((t + r.normal() * 0.008) * SR); e = min(N - a, len(x))
+            if e > 0 and a >= 0:
+                pan = 0.35 + 0.3 * ((m - D) / 30)
+                out[a:a + e, 0] += x[:e] * (1 - pan); out[a:a + e, 1] += x[:e] * pan
+            t += step * (1.35 if i % len(pat) == len(pat) - 1 else 1.0)
+            i += 1
+    if PIANO_FINAL is not None:
+        for m, v in ((D - 12, 1.2), (D, 0.9), (D + 7, 0.7), (D + 16, 0.6), (D + 24, 0.8)):
+            x = piano_note(m, 8.0, v)
+            a = int(PIANO_FINAL * SR); e = min(N - a, len(x))
+            if e > 0:
+                out[a:a + e] += x[:e, None] * 0.7
+    return out
+
+
 def layer_rumble():
     w = RNG.standard_normal((N, 2)).astype(np.float32)
     b = np.cumsum(w, axis=0)
@@ -480,15 +527,18 @@ def main():
         print(name, flush=True)
         layers[name] = fn(chords)
     print("drums/rumble/drone", flush=True)
+    if "piano" in LV:
+        print("piano", flush=True)
+        layers["piano"] = layer_piano(chords)
     layers["drums"] = layer_drums()
     layers["rumble"] = layer_rumble()
     dr = drone()
     music = np.zeros((N, 2), np.float32)
-    gains = {"pad": 1.0, "strings": 1.0, "brass": 0.9, "ostinato": 0.8, "shimmer": 0.9, "drums": 0.75, "rumble": 0.35}
+    gains = {"pad": 1.0, "strings": 1.0, "brass": 0.9, "ostinato": 0.8, "shimmer": 0.9, "drums": 0.75, "rumble": 0.35, "piano": 1.0}
     for k, x in layers.items():
         music += x * (LV[k] * gains[k])[:, None]
     t = np.arange(N) / SR
-    dr_lv = np.interp(t, [0, 2, 10, S["s10"], END - 3, END], [0, 0.0, 0.22, 0.12, 0.12, 0]).astype(np.float32)
+    dr_lv = np.interp(t, [0, 2, 10, S["s10"], END - 3, END], [0, 0.0, 0.22, 0.12, 0.12, 0]).astype(np.float32) * DRONE_K
     music += dr * dr_lv[:, None]
     print("music reverb", flush=True)
     music = music * 0.72 + convolve_st(music, reverb_ir(4.5, 3.6, 0.4, seed=1)) * 0.55

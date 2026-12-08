@@ -88,22 +88,34 @@ def draw_pair(layer, left, right, age):
     d.text(((W - wq) / 2, H / 2 - 70), q, font=fq, fill=(*ACCENT, int(255 * aQ)))
 
 
-def draw_card(layer, text, accent, age, dur):
+def draw_card(layer, text, accent, age, dur, y_frac=0.70):
+    """centred end card. '|' breaks lines; the accent phrase (its last occurrence) is highlighted."""
     if age < 0 or age > dur:
         return
     W, H = layer.size
     d = ImageDraw.Draw(layer)
     a = ease(age / 0.9) * (1 - ease((age - dur + 0.8) / 0.8))
     f = font(66, "Bold")
-    words = text.split(" ")
-    acc = set(accent.split(" "))
+    lines = [ln.strip().split(" ") for ln in text.split("|")]
+    flat = [w for ln in lines for w in ln]
+    accw = accent.split(" ")
+    acc_idx = set()
+    for i in range(len(flat) - len(accw), -1, -1):
+        if [w.strip(".,") for w in flat[i:i + len(accw)]] == [w.strip(".,") for w in accw]:
+            acc_idx = set(range(i, i + len(accw)))
+            break
     tr = 3
     space = d.textlength(" ", font=f) + 8
-    ws = [tracked_width(d, w, f, tr) for w in words]
-    total = sum(ws) + space * (len(words) - 1)
-    x = (W - total) / 2
-    y = H * 0.70 + (1 - ease(age / 1.2)) * 16
-    for w, wd in zip(words, ws):
-        col = ACCENT if w.strip(".,") in acc else TEXT
-        tracked(d, (x, y), w, f, (*col, int(255 * a)), tr)
-        x += wd + space
+    lh = 92
+    y0 = H * y_frac - (len(lines) - 1) * lh / 2 + (1 - ease(age / 1.2)) * 16
+    gi = 0
+    for li, words in enumerate(lines):
+        ws = [tracked_width(d, w, f, tr) for w in words]
+        total = sum(ws) + space * (len(words) - 1)
+        x = (W - total) / 2
+        y = y0 + li * lh
+        for w, wd in zip(words, ws):
+            col = ACCENT if gi in acc_idx else TEXT
+            tracked(d, (x, y), w, f, (*col, int(255 * a)), tr)
+            x += wd + space
+            gi += 1

@@ -1,0 +1,2369 @@
+{
+ "title": "What If Every Human Suddenly Disappeared?",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "room": "light"
+ },
+ "palette": {
+  "bg": "#05060A",
+  "text": "#F3EFE8",
+  "accent": "#FF9B42"
+ },
+ "leadIn": 10.0,
+ "tail": 14.0,
+ "chapters": [
+  {
+   "id": 1,
+   "title": "THE DISAPPEARANCE"
+  },
+  {
+   "id": 2,
+   "title": "THE FIRST HOUR"
+  },
+  {
+   "id": 3,
+   "title": "AFTER 24 HOURS"
+  },
+  {
+   "id": 4,
+   "title": "AFTER ONE WEEK"
+  },
+  {
+   "id": 5,
+   "title": "AFTER ONE YEAR"
+  },
+  {
+   "id": 6,
+   "title": "AFTER 100 YEARS"
+  },
+  {
+   "id": 7,
+   "title": "AFTER 1,000 YEARS"
+  },
+  {
+   "id": 8,
+   "title": "THE FINAL MESSAGE"
+  }
+ ],
+ "intro": {
+  "kind": "skyline",
+  "env": "night",
+  "lit": 0.5,
+  "dolly": [
+   0,
+   260
+  ],
+  "pan": [
+   -60,
+   40
+  ],
+  "rise": [
+   60,
+   0
+  ],
+  "fog": 0.0003,
+  "fadeIn": 3.0,
+  "birds": 0
+ },
+ "outro": {
+  "kind": "black",
+  "cards": [
+   {
+    "text": "THE PLANET NEVER NEEDED US.|WE NEEDED IT.",
+    "accent": "WE NEEDED IT.",
+    "t0": 1.2,
+    "t1": 11.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "sentences": [
+  {
+   "id": "s01",
+   "ch": 1,
+   "text": "Imagine waking up tomorrow... except nobody wakes up.",
+   "key": "nobody",
+   "pause": 1.45,
+   "shot": {
+    "kind": "street",
+    "env": "night",
+    "lit": 0.55,
+    "billboards": true,
+    "people": 34,
+    "crossers": 6,
+    "traffic": 12,
+    "carLights": 1.0,
+    "parked": 6,
+    "seed": 3,
+    "camz": [
+     0,
+     8
+    ],
+    "yaw": [
+     30,
+     0
+    ],
+    "pitch": [
+     -20,
+     0
+    ],
+    "camy": [
+     2.2,
+     1.8
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "ch": 1,
+   "text": "Every human being on Earth has suddenly disappeared.",
+   "key": "disappeared",
+   "pause": 1.45,
+   "shot": {
+    "kind": "street",
+    "env": "night",
+    "lit": 0.55,
+    "billboards": true,
+    "people": 34,
+    "crossers": 6,
+    "traffic": 12,
+    "carLights": 1.0,
+    "parked": 6,
+    "seed": 3,
+    "camz": [
+     4,
+     10
+    ],
+    "camy": [
+     6.0,
+     5.0
+    ],
+    "pitch": [
+     -160,
+     -140
+    ],
+    "vanish": [
+     0.18,
+     1.1
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s03",
+   "ch": 1,
+   "text": "No warning. No explanation. No survivors.",
+   "key": "No survivors",
+   "pause": 1.55,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "vignette",
+      "sub": "dinner",
+      "vanish": 0.35,
+      "vdur": 0.9
+     },
+     {
+      "kind": "vignette",
+      "sub": "cockpit",
+      "vanish": 0.3,
+      "env": "dusk"
+     },
+     {
+      "kind": "vignette",
+      "sub": "laptop",
+      "vanish": 0.4
+     }
+    ],
+    "noSplit": true,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HYPOTHETICAL SCENARIO",
+      "t0": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "ch": 1,
+   "text": "In just one second, billions of lives vanish.",
+   "key": "vanish",
+   "pause": 2.05,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.06,
+     0.04
+    ],
+    "pull": [
+     1.0,
+     1.25
+    ],
+    "spin": [
+     20,
+     32
+    ],
+    "cities": [
+     1.0,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "PEOPLE ON EARTH",
+      "from": 8000000000,
+      "to": 0,
+      "suffix": "",
+      "t0": 0.18,
+      "t1": 0.62,
+      "decimals": 0,
+      "note": "≈ 8 BILLION"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "ch": 1,
+   "text": "Cities remain standing.",
+   "key": "standing",
+   "pause": 1.05,
+   "shot": {
+    "kind": "skyline",
+    "env": "night",
+    "lit": 0.5,
+    "dolly": [
+     0,
+     120
+    ],
+    "pan": [
+     0,
+     30
+    ],
+    "fog": 0.0003
+   }
+  },
+  {
+   "id": "s06",
+   "ch": 1,
+   "text": "Cars are still on the roads.",
+   "key": "roads",
+   "pause": 1.05,
+   "shot": {
+    "kind": "street",
+    "env": "night",
+    "lit": 0.55,
+    "billboards": true,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 8,
+    "carLights": 1.0,
+    "parked": 10,
+    "seed": 3,
+    "stopCars": 0.5,
+    "camy": [
+     1.0,
+     1.4
+    ],
+    "camz": [
+     0,
+     3
+    ],
+    "yaw": [
+     -120,
+     -80
+    ],
+    "hazard": 0.0
+   }
+  },
+  {
+   "id": "s07",
+   "ch": 1,
+   "text": "Millions of machines continue operating.",
+   "key": "machines",
+   "pause": 1.35,
+   "shot": {
+    "kind": "vignette",
+    "sub": "factory",
+    "fail": 0.0
+   }
+  },
+  {
+   "id": "s08",
+   "ch": 1,
+   "text": "But something is missing.",
+   "key": "missing",
+   "pause": 1.45,
+   "shot": {
+    "kind": "vignette",
+    "sub": "office",
+    "spin0": 3.5
+   }
+  },
+  {
+   "id": "s09",
+   "ch": 1,
+   "text": "Humanity.",
+   "key": "Humanity",
+   "pause": 2.05,
+   "shot": {
+    "kind": "vignette",
+    "sub": "phone",
+    "drop": 0.3
+   }
+  },
+  {
+   "id": "s10",
+   "ch": 1,
+   "text": "And the strangest part?",
+   "key": "strangest",
+   "pause": 1.35,
+   "shot": {
+    "kind": "street",
+    "env": "night",
+    "lit": 0.55,
+    "billboards": true,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "seed": 3,
+    "camz": [
+     14,
+     4
+    ],
+    "camy": [
+     3.2,
+     2.0
+    ],
+    "pitch": [
+     -60,
+     -10
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "ch": 1,
+   "text": "The planet doesn't stop.",
+   "key": "doesn't stop",
+   "pause": 1.25,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.35,
+     0.5
+    ],
+    "pull": [
+     1.15,
+     1.05
+    ],
+    "spin": [
+     40,
+     52
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "ch": 1,
+   "text": "It simply begins moving on without us.",
+   "key": "without us",
+   "pause": 5.25,
+   "shot": {
+    "kind": "skyline",
+    "env": "dawn",
+    "lit": [
+     0.25,
+     0.05
+    ],
+    "dolly": [
+     0,
+     140
+    ],
+    "pan": [
+     30,
+     -20
+    ],
+    "birds": 14,
+    "sun": [
+     0.7,
+     0.36,
+     1.0,
+     30
+    ],
+    "god": 0.5,
+    "fog": 0.0005,
+    "clouds": 0.3
+   }
+  },
+  {
+   "id": "s13",
+   "ch": 2,
+   "text": "During the first hour, the world is still running.",
+   "key": "still running",
+   "pause": 1.25,
+   "shot": {
+    "kind": "vignette",
+    "sub": "airliner",
+    "env": "golden"
+   }
+  },
+  {
+   "id": "s14",
+   "ch": 2,
+   "text": "Airplanes continue flying, vehicles continue moving, and machines continue performing their programmed tasks.",
+   "key": "programmed",
+   "pause": 1.25,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "vignette",
+      "sub": "airliner",
+      "env": "day"
+     },
+     {
+      "kind": "land",
+      "sub": "highway",
+      "traffic": 26,
+      "env": "day",
+      "camz": [
+       0,
+       20
+      ]
+     },
+     {
+      "kind": "vignette",
+      "sub": "factory"
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s15",
+   "ch": 2,
+   "text": "But many of these systems depend on people.",
+   "key": "people",
+   "pause": 1.35,
+   "shot": {
+    "kind": "vignette",
+    "sub": "cockpit",
+    "pilots": false,
+    "env": "dusk",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "AUTOPILOT",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "ch": 2,
+   "text": "Aircraft would eventually run into serious problems without pilots.",
+   "key": "without pilots",
+   "pause": 1.25,
+   "shot": {
+    "kind": "vignette",
+    "sub": "cockpit",
+    "pilots": false,
+    "warn": [
+     0.3,
+     1.0
+    ],
+    "env": "storm",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "NO PILOT",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s17",
+   "ch": 2,
+   "text": "Cars would crash or stop.",
+   "key": "crash",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "highway",
+    "traffic": 16,
+    "stopped": 1.0,
+    "crashed": 1.0,
+    "hazard": 1.0,
+    "smoke": 1.0,
+    "env": "dusk",
+    "carLights": 1.0,
+    "camz": [
+     0,
+     15
+    ],
+    "camy": [
+     18,
+     14
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "ch": 2,
+   "text": "Industrial facilities would experience failures.",
+   "key": "failures",
+   "pause": 1.25,
+   "shot": {
+    "kind": "vignette",
+    "sub": "factory",
+    "fail": [
+     0.4,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "ch": 2,
+   "text": "The electrical grid would also begin facing problems.",
+   "key": "electrical grid",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "pylons",
+    "env": "dusk",
+    "sun": [
+     0.72,
+     0.56,
+     1.0
+    ],
+    "flicker": [
+     0.0,
+     0.9
+    ],
+    "city": 0.6
+   }
+  },
+  {
+   "id": "s20",
+   "ch": 2,
+   "text": "Power stations need monitoring, maintenance and fuel.",
+   "key": "monitoring",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "power",
+    "env": "dusk",
+    "sun": [
+     0.82,
+     0.5,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "MONITORING · MAINTENANCE · FUEL",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s21",
+   "ch": 2,
+   "text": "Some automated systems could continue operating temporarily.",
+   "key": "temporarily",
+   "pause": 1.05,
+   "shot": {
+    "kind": "vignette",
+    "sub": "doors"
+   }
+  },
+  {
+   "id": "s22",
+   "ch": 2,
+   "text": "Others would shut down.",
+   "key": "shut down",
+   "pause": 1.25,
+   "shot": {
+    "kind": "vignette",
+    "sub": "traffic",
+    "offAt": 0.5
+   }
+  },
+  {
+   "id": "s23",
+   "ch": 2,
+   "text": "And soon, entire cities would begin losing electricity.",
+   "key": "losing electricity",
+   "pause": 5.05,
+   "shot": {
+    "kind": "skyline",
+    "env": "night",
+    "lit": [
+     0.42,
+     0.02
+    ],
+    "dolly": [
+     0,
+     100
+    ],
+    "pan": [
+     -20,
+     20
+    ],
+    "fog": 0.0003,
+    "tl_flicker": 0.0
+   }
+  },
+  {
+   "id": "s24",
+   "ch": 3,
+   "text": "After just 24 hours, the world starts looking very different.",
+   "key": "24 hours",
+   "pause": 1.25,
+   "shot": {
+    "kind": "street",
+    "env": "day",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "camz": [
+     0,
+     10
+    ],
+    "yaw": [
+     0,
+     40
+    ],
+    "camy": 1.7,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "DAY 1",
+      "at": [
+       0.9,
+       0.9
+      ],
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "ch": 3,
+   "text": "Without maintenance and human intervention, electrical networks begin experiencing widespread failures.",
+   "key": "widespread failures",
+   "pause": 1.25,
+   "shot": {
+    "kind": "land",
+    "sub": "pylons",
+    "env": "dusk",
+    "sun": [
+     0.75,
+     0.6,
+     0.6
+    ],
+    "power": [
+     1.0,
+     0.0
+    ],
+    "flicker": [
+     0.5,
+     1.0
+    ],
+    "city": [
+     0.6,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s26",
+   "ch": 3,
+   "text": "Not every power station would stop immediately.",
+   "key": "Not every",
+   "pause": 1.05,
+   "shot": {
+    "kind": "land",
+    "sub": "power",
+    "env": "night",
+    "running": 1.0,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SOME KEEP RUNNING",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s27",
+   "ch": 3,
+   "text": "Some systems are automated, and certain facilities could continue operating.",
+   "key": "automated",
+   "pause": 1.15,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "land",
+      "sub": "wind",
+      "env": "day",
+      "spin": 1.0
+     },
+     {
+      "kind": "land",
+      "sub": "power",
+      "env": "dusk",
+      "running": 0.6,
+      "sun": [
+       0.82,
+       0.5,
+       1.0
+      ]
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s28",
+   "ch": 3,
+   "text": "But electricity would become increasingly unreliable.",
+   "key": "unreliable",
+   "pause": 1.25,
+   "shot": {
+    "kind": "street",
+    "env": "night",
+    "lit": 0.12,
+    "billboards": false,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "seed": 3,
+    "lampsOn": [
+     1.0,
+     0.25
+    ],
+    "camz": [
+     0,
+     6
+    ],
+    "camy": 2.2,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "UNRELIABLE POWER",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "ch": 3,
+   "text": "Hospitals would lose normal support systems.",
+   "key": "Hospitals",
+   "pause": 1.15,
+   "shot": {
+    "kind": "corridor",
+    "sub": "hospital",
+    "flicker": [
+     0.2,
+     0.7
+    ],
+    "lights": [
+     1.0,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "s30",
+   "ch": 3,
+   "text": "Food stored in refrigerators would begin warming.",
+   "key": "warming",
+   "pause": 1.15,
+   "shot": {
+    "kind": "corridor",
+    "sub": "aisle",
+    "fridge": [
+     1.0,
+     0.0
+    ],
+    "lights": [
+     1.0,
+     0.45
+    ]
+   }
+  },
+  {
+   "id": "s31",
+   "ch": 3,
+   "text": "Communication networks would gradually become unreliable as backup power systems run out.",
+   "key": "backup power",
+   "pause": 1.25,
+   "shot": {
+    "kind": "corridor",
+    "sub": "datacenter",
+    "leds": [
+     1.0,
+     0.15
+    ],
+    "lights": [
+     1.0,
+     0.1
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "BACKUP POWER RUNS OUT",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s32",
+   "ch": 3,
+   "text": "The modern world was built around the assumption that someone would always be there to keep everything running.",
+   "key": "someone",
+   "pause": 1.45,
+   "shot": {
+    "kind": "vignette",
+    "sub": "control",
+    "alarm": [
+     0.2,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s33",
+   "ch": 3,
+   "text": "Now, nobody is.",
+   "key": "nobody",
+   "pause": 5.25,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.06,
+     0.04
+    ],
+    "pull": [
+     1.0,
+     1.3
+    ],
+    "spin": [
+     60,
+     70
+    ],
+    "cities": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "ch": 4,
+   "text": "After one week, nature begins taking advantage of the silence.",
+   "key": "nature",
+   "pause": 1.25,
+   "shot": {
+    "kind": "skyline",
+    "env": "day",
+    "lit": 0.0,
+    "dolly": [
+     0,
+     140
+    ],
+    "pan": [
+     0,
+     40
+    ],
+    "birds": 10,
+    "clouds": 0.5,
+    "fog": 0.0004,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "DAY 7",
+      "at": [
+       0.9,
+       0.9
+      ],
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "ch": 4,
+   "text": "Animals move into places they previously avoided.",
+   "key": "Animals",
+   "pause": 1.15,
+   "shot": {
+    "kind": "street",
+    "env": "day",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "veg": 0.05,
+    "camz": [
+     0,
+     4
+    ],
+    "camy": 1.4,
+    "animals": [
+     {
+      "type": "deer",
+      "x": -1.5,
+      "z": 22,
+      "facing": 1,
+      "walk": 1.0,
+      "vz": -0.6
+     },
+     {
+      "type": "deer",
+      "x": 1.5,
+      "z": 30,
+      "facing": -1,
+      "walk": 0.0,
+      "graze": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s36",
+   "ch": 4,
+   "text": "Birds build nests on buildings.",
+   "key": "nests",
+   "pause": 1.15,
+   "shot": {
+    "kind": "macro",
+    "sub": "nest",
+    "veg": 0.3,
+    "land": 1.0
+   }
+  },
+  {
+   "id": "s37",
+   "ch": 4,
+   "text": "Wild animals begin exploring roads and neighborhoods.",
+   "key": "exploring",
+   "pause": 1.15,
+   "shot": {
+    "kind": "street",
+    "env": "overcast",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "camz": [
+     0,
+     3
+    ],
+    "camy": 1.2,
+    "animals": [
+     {
+      "type": "dog",
+      "x": -1.0,
+      "z": 18,
+      "facing": 1,
+      "walk": 1.0,
+      "vz": -1.2,
+      "col": "#4a3a2a"
+     },
+     {
+      "type": "dog",
+      "x": 0.6,
+      "z": 21,
+      "facing": 1,
+      "walk": 1.0,
+      "vz": -1.2,
+      "col": "#2a2420"
+     },
+     {
+      "type": "deer",
+      "x": 4.0,
+      "z": 40,
+      "facing": -1,
+      "walk": 0.0,
+      "graze": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s38",
+   "ch": 4,
+   "text": "Pets that were left behind face a difficult struggle to find food and water.",
+   "key": "left behind",
+   "pause": 1.35,
+   "shot": {
+    "kind": "street",
+    "env": "dusk",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "camz": [
+     0,
+     2
+    ],
+    "camy": 0.9,
+    "pitch": [
+     20,
+     10
+    ],
+    "animals": [
+     {
+      "type": "dog",
+      "x": 0.5,
+      "z": 9,
+      "facing": -1,
+      "walk": 0.4,
+      "sniff": 1.0,
+      "col": "#6a4a2a",
+      "vx": -0.3
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s39",
+   "ch": 4,
+   "text": "Plants don't need permission to grow.",
+   "key": "permission",
+   "pause": 1.15,
+   "shot": {
+    "kind": "macro",
+    "sub": "crack",
+    "grow": [
+     0.0,
+     0.55
+    ],
+    "hmax": 160
+   }
+  },
+  {
+   "id": "s40",
+   "ch": 4,
+   "text": "Seeds begin settling into cracks in roads and sidewalks.",
+   "key": "cracks",
+   "pause": 1.15,
+   "shot": {
+    "kind": "macro",
+    "sub": "crack",
+    "grow": [
+     0.2,
+     0.45
+    ],
+    "seeds": 14,
+    "surface": "concrete",
+    "seed": 9
+   }
+  },
+  {
+   "id": "s41",
+   "ch": 4,
+   "text": "And without humans constantly controlling the environment, the balance between nature and civilization starts changing.",
+   "key": "balance",
+   "pause": 5.05,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "land",
+      "sub": "highway",
+      "traffic": 0,
+      "veg": 0.4,
+      "decay": 0.2,
+      "env": "overcast",
+      "camz": [
+       0,
+       8
+      ],
+      "camy": 6,
+      "pitch": -120
+     },
+     {
+      "kind": "macro",
+      "sub": "carrain",
+      "veg": 0.0
+     },
+     {
+      "kind": "street",
+      "env": "day",
+      "lit": 0.0,
+      "lampsOn": 0.0,
+      "tlOn": 0.0,
+      "people": 0,
+      "crossers": 0,
+      "traffic": 0,
+      "carLights": 0.0,
+      "parked": 10,
+      "clouds": 0.5,
+      "veg": 0.3,
+      "decay": 0.1,
+      "camz": [
+       0,
+       4
+      ],
+      "camy": 1.6,
+      "trees": 0.4
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s42",
+   "ch": 5,
+   "text": "After one year, the transformation becomes impossible to ignore.",
+   "key": "impossible to ignore",
+   "pause": 1.25,
+   "shot": {
+    "kind": "street",
+    "env": "day",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "season": "spring",
+    "veg": 0.35,
+    "decay": 0.15,
+    "trees": 0.7,
+    "camz": [
+     0,
+     8
+    ],
+    "camy": 2.0,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "YEAR 1",
+      "at": [
+       0.9,
+       0.9
+      ],
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s43",
+   "ch": 5,
+   "text": "Nature is slowly reclaiming the spaces humans once controlled.",
+   "key": "reclaiming",
+   "pause": 1.25,
+   "shot": {
+    "kind": "street",
+    "env": "day",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "veg": [
+     0.35,
+     0.6
+    ],
+    "decay": 0.2,
+    "trees": 0.9,
+    "camz": [
+     2,
+     8
+    ],
+    "camy": [
+     5,
+     3
+    ],
+    "pitch": [
+     -80,
+     -30
+    ]
+   }
+  },
+  {
+   "id": "s44",
+   "ch": 5,
+   "text": "Plants spread through abandoned buildings.",
+   "key": "abandoned buildings",
+   "pause": 1.15,
+   "shot": {
+    "kind": "skyline",
+    "env": "day",
+    "lit": 0.0,
+    "veg": [
+     0.1,
+     0.55
+    ],
+    "dolly": [
+     200,
+     260
+    ],
+    "pan": [
+     0,
+     20
+    ],
+    "fog": 0.0004,
+    "clouds": 0.4
+   }
+  },
+  {
+   "id": "s45",
+   "ch": 5,
+   "text": "Rainwater damages roads, roofs and infrastructure.",
+   "key": "Rainwater",
+   "pause": 1.15,
+   "shot": {
+    "kind": "vignette",
+    "sub": "house"
+   }
+  },
+  {
+   "id": "s46",
+   "ch": 5,
+   "text": "Without maintenance, bridges and structures begin deteriorating.",
+   "key": "deteriorating",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "bridge",
+    "veg": 0.45,
+    "decay": 0.4,
+    "env": "overcast",
+    "sun": null
+   }
+  },
+  {
+   "id": "s47",
+   "ch": 5,
+   "text": "Some buildings remain almost untouched.",
+   "key": "untouched",
+   "pause": 1.05,
+   "shot": {
+    "kind": "skyline",
+    "env": "golden",
+    "lit": 0.0,
+    "veg": 0.2,
+    "decay": 0.1,
+    "dolly": [
+     300,
+     380
+    ],
+    "pan": [
+     -20,
+     10
+    ],
+    "sun": [
+     0.8,
+     0.35,
+     1.0,
+     26
+    ],
+    "fog": 0.0005,
+    "clouds": 0.3
+   }
+  },
+  {
+   "id": "s48",
+   "ch": 5,
+   "text": "Others experience serious damage from weather, flooding and fire.",
+   "key": "flooding and fire",
+   "pause": 1.15,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "vignette",
+      "sub": "house"
+     },
+     {
+      "kind": "vignette",
+      "sub": "fire"
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s49",
+   "ch": 5,
+   "text": "Wildlife populations change as animals adapt to their new surroundings.",
+   "key": "adapt",
+   "pause": 1.25,
+   "shot": {
+    "kind": "land",
+    "sub": "highway",
+    "traffic": 10,
+    "stopped": 1.0,
+    "veg": 0.5,
+    "decay": 0.4,
+    "env": "day",
+    "camz": [
+     0,
+     6
+    ],
+    "camy": [
+     12,
+     10
+    ],
+    "animals": [
+     {
+      "type": "deer",
+      "x": -14,
+      "z": 50,
+      "facing": 1,
+      "walk": 1.0,
+      "vx": 2.2
+     },
+     {
+      "type": "deer",
+      "x": -17,
+      "z": 54,
+      "facing": 1,
+      "walk": 1.0,
+      "vx": 2.2
+     },
+     {
+      "type": "deer",
+      "x": -20,
+      "z": 48,
+      "facing": 1,
+      "walk": 1.0,
+      "vx": 2.2
+     },
+     {
+      "type": "deer",
+      "x": -23,
+      "z": 56,
+      "facing": 1,
+      "walk": 1.0,
+      "vx": 2.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s50",
+   "ch": 5,
+   "text": "But this is only the beginning.",
+   "key": "beginning",
+   "pause": 1.45,
+   "shot": {
+    "kind": "street",
+    "env": "overcast",
+    "lit": 0.0,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 10,
+    "clouds": 0.5,
+    "season": "winter",
+    "veg": 0.4,
+    "decay": 0.3,
+    "snow": 0.8,
+    "snowfall": 0.8,
+    "trees": 0.6,
+    "camz": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "s51",
+   "ch": 5,
+   "text": "The real transformation takes centuries.",
+   "key": "centuries",
+   "pause": 5.25,
+   "shot": {
+    "kind": "corridor",
+    "sub": "mall",
+    "decay": 0.6,
+    "veg": 0.6,
+    "trees": 0.8,
+    "dolly": [
+     0,
+     14
+    ]
+   }
+  },
+  {
+   "id": "s52",
+   "ch": 6,
+   "text": "A hundred years later, many of the world's greatest cities would be almost unrecognizable.",
+   "key": "unrecognizable",
+   "pause": 1.35,
+   "shot": {
+    "kind": "skyline",
+    "env": "day",
+    "lit": 0.0,
+    "veg": [
+     0.0,
+     0.85
+    ],
+    "decay": [
+     0.0,
+     0.7
+    ],
+    "forest": [
+     0.0,
+     0.9
+    ],
+    "dolly": [
+     100,
+     180
+    ],
+    "fog": 0.0004,
+    "clouds": 0.4,
+    "noSplit": true,
+    "overlays": [
+     {
+      "type": "counter",
+      "label": "YEARS WITHOUT HUMANS",
+      "from": 1,
+      "to": 100,
+      "suffix": "",
+      "t0": 0.05,
+      "t1": 0.85,
+      "decimals": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "s53",
+   "ch": 6,
+   "text": "Plants, trees and forests would cover enormous areas.",
+   "key": "forests",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "day",
+    "ruins": 0.8,
+    "camh": [
+     30,
+     80
+    ],
+    "sun": [
+     0.75,
+     0.25,
+     1.0
+    ],
+    "birds": 8
+   }
+  },
+  {
+   "id": "s54",
+   "ch": 6,
+   "text": "Buildings would gradually collapse as weather, corrosion and vegetation weaken their structures.",
+   "key": "collapse",
+   "pause": 1.25,
+   "shot": {
+    "kind": "skyline",
+    "env": "overcast",
+    "lit": 0.0,
+    "veg": 0.85,
+    "decay": 0.8,
+    "forest": 0.9,
+    "ruin": [
+     0.2,
+     0.8
+    ],
+    "dolly": [
+     150,
+     210
+    ],
+    "fog": 0.0005,
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s55",
+   "ch": 6,
+   "text": "Metal would rust.",
+   "key": "rust",
+   "pause": 1.05,
+   "shot": {
+    "kind": "macro",
+    "sub": "rust",
+    "rust": [
+     0.3,
+     0.75
+    ]
+   }
+  },
+  {
+   "id": "s56",
+   "ch": 6,
+   "text": "Wood would decay.",
+   "key": "decay",
+   "pause": 1.05,
+   "shot": {
+    "kind": "macro",
+    "sub": "wood",
+    "rot": [
+     0.4,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "s57",
+   "ch": 6,
+   "text": "Concrete would crack.",
+   "key": "crack",
+   "pause": 1.35,
+   "shot": {
+    "kind": "macro",
+    "sub": "concrete",
+    "roots": [
+     0.2,
+     0.75
+    ]
+   }
+  },
+  {
+   "id": "s58",
+   "ch": 6,
+   "text": "Some massive structures could survive for much longer than others.",
+   "key": "much longer",
+   "pause": 1.25,
+   "shot": {
+    "kind": "skyline",
+    "env": "golden",
+    "lit": 0.0,
+    "veg": 0.85,
+    "decay": 0.7,
+    "forest": 0.9,
+    "ruin": 0.6,
+    "dolly": [
+     240,
+     300
+    ],
+    "sun": [
+     0.8,
+     0.35,
+     1.0,
+     26
+    ],
+    "fog": 0.0005
+   }
+  },
+  {
+   "id": "s59",
+   "ch": 6,
+   "text": "And beneath all this destruction, something interesting would remain.",
+   "key": "remain",
+   "pause": 1.45,
+   "shot": {
+    "kind": "macro",
+    "sub": "strata",
+    "depth": [
+     0.0,
+     0.25
+    ],
+    "objects": []
+   }
+  },
+  {
+   "id": "s60",
+   "ch": 6,
+   "text": "Evidence of humanity.",
+   "key": "Evidence",
+   "pause": 1.55,
+   "shot": {
+    "kind": "macro",
+    "sub": "strata",
+    "depth": [
+     0.25,
+     0.4
+    ],
+    "objects": [
+     "bottle",
+     "glass"
+    ]
+   }
+  },
+  {
+   "id": "s61",
+   "ch": 6,
+   "text": "Roads, tunnels, foundations and objects buried underground could survive for thousands of years.",
+   "key": "thousands of years",
+   "pause": 1.25,
+   "shot": {
+    "kind": "corridor",
+    "sub": "tunnel",
+    "water": [
+     0.3,
+     0.8
+    ],
+    "lights": 0.4,
+    "flicker": 0.5,
+    "decay": 0.8,
+    "drips": 1,
+    "amb": 1.2
+   }
+  },
+  {
+   "id": "s62",
+   "ch": 6,
+   "text": "Even after a century, the planet would still carry our fingerprints.",
+   "key": "fingerprints",
+   "pause": 5.25,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "land",
+      "sub": "stadium",
+      "forest": 1.0,
+      "birds": 6
+     },
+     {
+      "kind": "macro",
+      "sub": "buriedcar",
+      "buried": [
+       0.3,
+       0.7
+      ]
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s63",
+   "ch": 7,
+   "text": "One thousand years pass.",
+   "key": "thousand years",
+   "pause": 1.55,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "golden",
+    "camh": [
+     60,
+     140
+    ],
+    "sun": [
+     0.72,
+     0.34,
+     1.0
+    ],
+    "mist": 0.15,
+    "birds": 6,
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "YEAR 1,000",
+      "at": [
+       0.9,
+       0.9
+      ],
+      "t0": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "s64",
+   "ch": 7,
+   "text": "The world has changed dramatically.",
+   "key": "dramatically",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "day",
+    "river": 1.0,
+    "camh": [
+     120,
+     260
+    ],
+    "sun": [
+     0.75,
+     0.25,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s65",
+   "ch": 7,
+   "text": "Many structures have collapsed or disappeared.",
+   "key": "collapsed",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "dawn",
+    "ruins": 0.5,
+    "camh": [
+     40,
+     60
+    ],
+    "sun": [
+     0.3,
+     0.4,
+     1.0
+    ],
+    "mist": 0.2
+   }
+  },
+  {
+   "id": "s66",
+   "ch": 7,
+   "text": "Forests cover places that once held millions of people.",
+   "key": "millions of people",
+   "pause": 1.25,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "day",
+    "ruins": 0.25,
+    "camh": [
+     80,
+     100
+    ],
+    "panv": 10,
+    "overlays": [
+     {
+      "type": "pin",
+      "anchor": "center",
+      "text": "WHERE A CITY ONCE STOOD",
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s67",
+   "ch": 7,
+   "text": "Rivers have changed their courses.",
+   "key": "Rivers",
+   "pause": 1.05,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "golden",
+    "river": 1.0,
+    "camh": [
+     300,
+     220
+    ],
+    "sun": [
+     0.7,
+     0.34,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s68",
+   "ch": 7,
+   "text": "Ecosystems have adapted.",
+   "key": "adapted",
+   "pause": 1.35,
+   "shot": {
+    "kind": "land",
+    "sub": "clearing",
+    "env": "day",
+    "god": 0.0
+   }
+  },
+  {
+   "id": "s69",
+   "ch": 7,
+   "text": "But would every trace of humanity really be gone?",
+   "key": "every trace",
+   "pause": 1.55,
+   "shot": {
+    "kind": "macro",
+    "sub": "strata",
+    "depth": [
+     0.4,
+     0.55
+    ],
+    "objects": [
+     "can",
+     "ceramic"
+    ]
+   }
+  },
+  {
+   "id": "s70",
+   "ch": 7,
+   "text": "Not necessarily.",
+   "key": "Not necessarily",
+   "pause": 1.35,
+   "shot": {
+    "kind": "macro",
+    "sub": "strata",
+    "depth": [
+     0.55,
+     0.62
+    ],
+    "objects": [
+     "can",
+     "ceramic",
+     "brick"
+    ]
+   }
+  },
+  {
+   "id": "s71",
+   "ch": 7,
+   "text": "Certain materials, underground structures and enormous monuments could survive for much longer.",
+   "key": "monuments",
+   "pause": 1.15,
+   "shot": {
+    "kind": "corridor",
+    "sub": "tunnel",
+    "water": 0.6,
+    "lights": 0.35,
+    "flicker": 0.3,
+    "decay": 0.9,
+    "amb": 1.3,
+    "dolly": [
+     0,
+     10
+    ]
+   }
+  },
+  {
+   "id": "s72",
+   "ch": 7,
+   "text": "Plastic fragments, glass, ceramics and some buried objects might remain.",
+   "key": "Plastic",
+   "pause": 1.15,
+   "shot": {
+    "kind": "macro",
+    "sub": "strata",
+    "depth": [
+     0.26,
+     0.32
+    ],
+    "objects": [
+     "bottle",
+     "glass",
+     "ceramic",
+     "can"
+    ],
+    "overlays": [
+     {
+      "type": "label",
+      "anchor": "bottle",
+      "text": "PLASTIC",
+      "sub": "breaks into fragments, persists",
+      "at": [
+       0.22,
+       0.7
+      ],
+      "t0": 0.1
+     },
+     {
+      "type": "label",
+      "anchor": "glass",
+      "text": "GLASS",
+      "sub": "extremely slow to degrade",
+      "at": [
+       0.82,
+       0.3
+      ],
+      "t0": 0.35
+     },
+     {
+      "type": "label",
+      "anchor": "ceramic",
+      "text": "CERAMICS",
+      "sub": "found intact after millennia",
+      "at": [
+       0.66,
+       0.8
+      ],
+      "t0": 0.6
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s73",
+   "ch": 7,
+   "text": "Our satellites and spacecraft would still be moving through space.",
+   "key": "satellites",
+   "pause": 1.25,
+   "shot": {
+    "kind": "land",
+    "sub": "orbit",
+    "sats": 7,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "STILL IN ORBIT",
+      "t0": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "s74",
+   "ch": 7,
+   "text": "And some of the most durable evidence of our civilization could outlast almost everything else.",
+   "key": "outlast",
+   "pause": 1.45,
+   "shot": {
+    "kind": "land",
+    "sub": "orbit",
+    "sats": 10,
+    "tumble": 1,
+    "drop": 1.0
+   }
+  },
+  {
+   "id": "s75",
+   "ch": 7,
+   "text": "The Earth would not remember us.",
+   "key": "remember",
+   "pause": 1.45,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "dusk",
+    "camh": [
+     50,
+     70
+    ],
+    "sun": [
+     0.5,
+     0.4,
+     1.0
+    ],
+    "mist": 0.2
+   }
+  },
+  {
+   "id": "s76",
+   "ch": 7,
+   "text": "But the physical evidence of our existence could remain.",
+   "key": "remain",
+   "pause": 5.25,
+   "shot": {
+    "kind": "skyline",
+    "env": "dusk",
+    "lit": 0.0,
+    "veg": 0.95,
+    "decay": 0.85,
+    "forest": 1.0,
+    "ruin": 0.7,
+    "dolly": [
+     260,
+     330
+    ],
+    "sun": [
+     0.62,
+     0.32,
+     1.2,
+     30
+    ],
+    "god": 0.8,
+    "fog": 0.0005,
+    "birds": 6
+   }
+  },
+  {
+   "id": "s77",
+   "ch": 8,
+   "text": "And perhaps that is the most fascinating part of this entire story.",
+   "key": "fascinating",
+   "pause": 1.45,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "dawn",
+    "ruins": 0.6,
+    "camh": [
+     40,
+     90
+    ],
+    "sun": [
+     0.62,
+     0.38,
+     1.2
+    ],
+    "god": 0.6,
+    "mist": 0.25
+   }
+  },
+  {
+   "id": "s78",
+   "ch": 8,
+   "text": "The Earth would not suddenly explode.",
+   "key": "explode",
+   "pause": 1.25,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.6,
+     0.7
+    ],
+    "pull": [
+     1.2,
+     1.05
+    ],
+    "spin": [
+     80,
+     92
+    ]
+   }
+  },
+  {
+   "id": "s79",
+   "ch": 8,
+   "text": "The oceans would continue moving.",
+   "key": "oceans",
+   "pause": 1.05,
+   "shot": {
+    "kind": "land",
+    "sub": "ocean",
+    "env": "day",
+    "sun": [
+     0.6,
+     0.3,
+     1.0,
+     26
+    ]
+   }
+  },
+  {
+   "id": "s80",
+   "ch": 8,
+   "text": "The seasons would continue changing.",
+   "key": "seasons",
+   "pause": 1.05,
+   "shot": {
+    "kind": "land",
+    "sub": "seasons",
+    "cycles": 1.0
+   }
+  },
+  {
+   "id": "s81",
+   "ch": 8,
+   "text": "Plants would continue growing.",
+   "key": "growing",
+   "pause": 1.05,
+   "shot": {
+    "kind": "macro",
+    "sub": "crack",
+    "grow": [
+     0.3,
+     1.0
+    ],
+    "surface": "asphalt",
+    "seed": 13,
+    "hmax": 240
+   }
+  },
+  {
+   "id": "s82",
+   "ch": 8,
+   "text": "Animals would continue evolving.",
+   "key": "evolving",
+   "pause": 1.15,
+   "shot": {
+    "kind": "land",
+    "sub": "clearing",
+    "env": "dawn",
+    "god": 0.4
+   }
+  },
+  {
+   "id": "s83",
+   "ch": 8,
+   "text": "Life would find new ways to survive.",
+   "key": "survive",
+   "pause": 1.45,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "golden",
+    "camh": [
+     60,
+     90
+    ],
+    "sun": [
+     0.66,
+     0.36,
+     1.2
+    ],
+    "birds": 24,
+    "god": 0.4
+   }
+  },
+  {
+   "id": "s84",
+   "ch": 8,
+   "text": "Humanity built extraordinary cities, developed incredible technology and changed the entire planet.",
+   "key": "entire planet",
+   "pause": 1.35,
+   "shot": {
+    "kind": "skyline",
+    "env": "night",
+    "lit": 0.6,
+    "dolly": [
+     0,
+     200
+    ],
+    "pan": [
+     -40,
+     30
+    ],
+    "rise": [
+     0,
+     40
+    ],
+    "fog": 0.0003
+   }
+  },
+  {
+   "id": "s85",
+   "ch": 8,
+   "text": "But we were never in control of everything.",
+   "key": "never in control",
+   "pause": 1.35,
+   "shot": {
+    "kind": "skyline",
+    "env": "storm",
+    "lit": 0.0,
+    "veg": 0.9,
+    "decay": 0.8,
+    "forest": 1.0,
+    "ruin": 0.6,
+    "dolly": [
+     200,
+     240
+    ],
+    "fog": 0.0006,
+    "clouds": 0.9,
+    "lightning": 1
+   }
+  },
+  {
+   "id": "s86",
+   "ch": 8,
+   "text": "We were only one part of a much larger system.",
+   "key": "much larger system",
+   "pause": 1.75,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.7,
+     0.8
+    ],
+    "pull": [
+     1.3,
+     1.6
+    ],
+    "spin": [
+     100,
+     106
+    ]
+   }
+  },
+  {
+   "id": "s87",
+   "ch": 8,
+   "text": "And if every human suddenly disappeared...",
+   "key": "disappeared",
+   "pause": 1.75,
+   "shot": {
+    "kind": "street",
+    "env": "dawn",
+    "lit": 0.0,
+    "billboards": false,
+    "lampsOn": 0.0,
+    "tlOn": 0.0,
+    "people": 0,
+    "crossers": 0,
+    "traffic": 0,
+    "carLights": 0.0,
+    "parked": 8,
+    "veg": 0.85,
+    "decay": 0.75,
+    "trees": 1.0,
+    "ruin": 0.3,
+    "camz": [
+     0,
+     6
+    ],
+    "camy": [
+     2,
+     3
+    ],
+    "sun": [
+     0.6,
+     0.4,
+     1.0
+    ],
+    "fogk": 0.35,
+    "seed": 3
+   }
+  },
+  {
+   "id": "s88",
+   "ch": 8,
+   "text": "The Earth would keep turning.",
+   "key": "keep turning",
+   "pause": 1.25,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.3,
+     0.45
+    ],
+    "pull": [
+     1.1,
+     1.2
+    ],
+    "spin": [
+     110,
+     124
+    ]
+   }
+  },
+  {
+   "id": "s89",
+   "ch": 8,
+   "text": "The sun would rise tomorrow.",
+   "key": "sun would rise",
+   "pause": 1.35,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "dawn",
+    "ruins": 0.6,
+    "camh": [
+     50,
+     60
+    ],
+    "sun": [
+     0.5,
+     0.42,
+     1.4
+    ],
+    "god": 0.7
+   }
+  },
+  {
+   "id": "s90",
+   "ch": 8,
+   "text": "And life would continue.",
+   "key": "continue",
+   "pause": 1.85,
+   "shot": {
+    "kind": "land",
+    "sub": "forest",
+    "env": "golden",
+    "camh": [
+     80,
+     120
+    ],
+    "sun": [
+     0.65,
+     0.34,
+     1.2
+    ],
+    "birds": 30
+   }
+  },
+  {
+   "id": "s91",
+   "ch": 8,
+   "text": "Just without us.",
+   "key": "without us",
+   "pause": 2.45,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.75,
+     0.75
+    ],
+    "pull": [
+     1.4,
+     3.4
+    ],
+    "spin": [
+     126,
+     130
+    ],
+    "fadeOut": 1.6
+   }
+  }
+ ]
+}

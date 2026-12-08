@@ -157,7 +157,7 @@ def render_solar(img, cam, o, sunR, sunI, earth, earthR, light, bh_on, t, P, sky
 
 
 @nb.njit(parallel=True, **JIT)
-def render_earth(img, cam, o, light, frost, t, P, sky):
+def render_earth(img, cam, o, light, frost, t, P, sky, cities=1.0):
     """Earth (radius 1) close up: sunlight fades, city lights appear, then frost."""
     H = img.shape[0]; W = img.shape[1]
     ox = o[0]; oy = o[1]; oz = o[2]
@@ -196,6 +196,7 @@ def render_earth(img, cam, o, light, frost, t, P, sky):
                     c1 = hash3(int(qx * 260) + 999, int(qy * 260) + 999, int(qz * 260) + 999, 81)
                     c2 = fbm3(qx * 14, qy * 14, qz * 14, 3, 83)
                     city = smoothstep(0.93, 1.0, c1) * smoothstep(0.45, 0.7, c2) * night * (1 - cl * 0.8)
+                    city *= cities
                     r_ += city * 2.2; g_ += city * 1.5; b_ += city * 0.6
                 atm = (1 - mu) ** 3 * (0.08 + max(ndl, 0.0) * light)
                 r_ += atm * 0.22; g_ += atm * 0.45; b_ += atm * 1.0

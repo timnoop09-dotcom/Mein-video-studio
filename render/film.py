@@ -10,6 +10,7 @@ from PIL import Image
 from . import blackhole as bh, sky as S, post, models, astronaut as A, bodies as B, diagrams as D
 from .noise import JIT
 from .film_cosmos import CosmosShots
+from .film_world import WorldShots
 from . import cosmos as COS
 from .components.camera_rig import Camera, lerp_keys, ease, DEFAULT
 from .components import caption as CAP, timeline_header as TH, callout_label as CL, animated_counter as AC
@@ -75,7 +76,7 @@ def basis_lookat(pos, target=(0, 0, 0), fov=50, W=1920, H=1080, roll=0.0):
     return np.array([*f, *r, *u, tx, ty]), 2 * tx / W
 
 
-class Film(CosmosShots):
+class Film(CosmosShots, WorldShots):
     def __init__(self, W=1920, H=1080, fps=30):
         self.W, self.H, self.fps = W, H, fps
         self.script = json.load(open(SCRIPT))
@@ -103,7 +104,10 @@ class Film(CosmosShots):
             b = (tim[i + 1]["start"] - LEAD) if i + 1 < len(tim) else tm["end"]
             spec = s["shot"]
             lim = 7.6 if spec["kind"] == "space" else 6.8
-            if spec["kind"] in ("space", "cosmos", "bubble", "cmb", "balloon") and b - a > lim:
+            if spec["kind"] in ("street", "skyline", "vignette", "corridor", "land", "macro"):
+                lim = spec.get("splitAt", 6.2)
+            if spec["kind"] in ("space", "cosmos", "bubble", "cmb", "balloon", "street", "skyline", "vignette", "corridor",
+                                "land", "macro") and b - a > lim and not spec.get("noSplit"):
                 m = (a + b) / 2
                 shots.append(dict(start=a, end=m, spec=spec, ch=s["ch"], sid=s["id"], part=(0.0, 0.5)))
                 shots.append(dict(start=m, end=b, spec=spec, ch=s["ch"], sid=s["id"], part=(0.5, 1.0), alt=True))
@@ -457,7 +461,8 @@ class Film(CosmosShots):
         light = lerp(*spec.get("light", [1, 1]), smooth(k))
         img = np.zeros((H, W, 3), np.float32)
         spin = lerp(*spec.get("spin", [0, 10]), k)
-        B.render_earth(img, camv, o, light, spec.get("frost", 0) * smooth(k), spin, P, self.sky)
+        cities = lerp(*spec.get("cities", [1.0, 1.0]), smooth(k)) if isinstance(spec.get("cities", 1.0), list) else spec.get("cities", 1.0)
+        B.render_earth(img, camv, o, light, spec.get("frost", 0) * smooth(k), spin, P, self.sky, float(cities))
         info["glint"] = 0.0
         info["exposure"] = 1.1
         return img
@@ -595,7 +600,7 @@ class Film(CosmosShots):
             self._funnel_labels(layer, info["labels"])
         if sh.get("sid") == "outro":
             for c in spec["cards"]:
-                TX.draw_card(layer, c["text"], c["accent"], t - sh["start"] - c["t0"], c["t1"] - c["t0"])
+                TX.draw_card(layer, c["text"], c["accent"], t - sh["start"] - c["t0"], c["t1"] - c["t0"], c.get("y", 0.70))
         # caption: adaptive top scrim when the plate behind the sentence is bright
         if any(cp["a"] <= t < cp["b"] for cp in self.caps):
             band = out[:170].astype(np.float32)
