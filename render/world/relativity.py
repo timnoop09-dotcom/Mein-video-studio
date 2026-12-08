@@ -803,7 +803,8 @@ def timeline(W, H, p, t, k, info):
 # ============================================================================ launch
 def launch(W, H, p, t, k, info):
     film = info["film"]
-    spec = dict(kind="earth", light=p.get("light", [0.9, 0.9]), pull=p.get("pull", [1.0, 1.4]), spin=p.get("spin", [30, 34]))
+    two = lambda v: list(v) if isinstance(v, (list, tuple)) else [v, v]  # values arrive already interpolated
+    spec = dict(kind="earth", light=two(p.get("light", 0.9)), pull=two(p.get("pull", 1.2)), spin=two(p.get("spin", 30)))
     sh = info["sh"]
     img = film._earth(spec, sh, info["tabs"], k, info)
     q = ease(k)

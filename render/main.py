@@ -38,7 +38,7 @@ def _worker(args):
     film = Film()
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{film.W}x{film.H}",
            "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p",
-           "-threads", "1", out]
+           "-threads", "1", out + ".part.mp4"]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
     for fi in range(f0, f1):
@@ -49,6 +49,7 @@ def _worker(args):
             done = fi - f0 + 1
             print(f"[w{wid}] {done}/{f1 - f0} frames  {el / done:.2f}s/f", flush=True)
     pr.stdin.close(); pr.wait()
+    os.replace(out + ".part.mp4", out)  # only complete segments count as done
     return out
 
 
