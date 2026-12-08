@@ -24,6 +24,10 @@ VARIANTS = {
     # empty dawn street, nobody left
     "B": dict(sid="s87", k=0.5, exposure=1.05,
               lines=[("EARTH", TEXT, 200), ("WITHOUT", TEXT, 200), ("US", ACCENT, 330)]),
+    # busy night street caught mid-disappearance + the population counter
+    "C": dict(spec=street(**{**BUSY, "people": 44, "crossers": 8}, camz=4, camy=1.7, vanish=[0.0, 2.0]),
+              k=0.13, exposure=1.12, zoom=(1.45, 0.5, 0.47),
+              lines=[("8,000,000,000", TEXT, 170), ("→ 0", ACCENT, 340)]),
 }
 
 
@@ -35,8 +39,14 @@ def render(film, v, spec=None):
     img = film.render_shot(sh, t)
     if isinstance(img, tuple):
         img = img[0]
-    out = post.finish(img, 0, exposure=v["exposure"], bloom_k=0.08, grain=0.008)
-    return Image.fromarray(out)
+    out = Image.fromarray(post.finish(img, 0, exposure=v["exposure"], bloom_k=0.08, grain=0.008))
+    if "zoom" in v:  # punch in on (cx, cy) so the people read larger
+        z, cx, cy = v["zoom"]
+        W, H = out.size
+        w, h = W / z, H / z
+        x0 = min(max(cx * W - w / 2, 0), W - w); y0 = min(max(cy * H - h / 2, 0), H - h)
+        out = out.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.LANCZOS)
+    return out
 
 
 def split(left, right):
@@ -59,7 +69,7 @@ def main():
         if "split" in v:
             im = split(render(film, v, v["split"][0]), render(film, v, v["split"][1]))
         else:
-            im = render(film, v)
+            im = render(film, v, v.get("spec"))
         im, _ = headline(im, v["lines"], 80, 70, 900)
         big = os.path.join(ROOT, "out", f"humans_thumbnail_{name}.png")
         im.save(big)
