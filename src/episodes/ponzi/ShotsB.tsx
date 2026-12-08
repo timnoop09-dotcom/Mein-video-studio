@@ -123,9 +123,11 @@ export const Levels: React.FC<ShotProps> = ({from, dur}) => {
       {[5, 6, 7].map((lv) => (
         <Band key={lv} lv={lv} g={g} on={prog(g, from + (lv - 5) * 10, from + 8 + (lv - 5) * 10)} />
       ))}
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((lv) => (
-        <LevelTag key={lv} lv={lv} on={1} />
-      ))}
+      {[0, 1, 2, 3, 4, 5, 6].map((lv) => {
+        // wide levels' tags fade in only once the zoom-out has brought them fully on screen
+        const at = [0, 0, 0, 0, 0.2, 0.42, 0.88][lv];
+        return <LevelTag key={lv} lv={lv} on={lv < 4 ? 1 : prog(g, from + dur * at, from + dur * (at + 0.1))} />;
+      })}
       <g transform={`translate(540,${TOP + 8 * ROW + 230})`}>
         <g transform={`scale(${1.9})`}>
           <text y={-100} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={40} letterSpacing="0.2em" fill={INK} opacity={0.85}>
