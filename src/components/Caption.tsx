@@ -50,12 +50,13 @@ export const Caption: React.FC<{line: Line}> = ({line}) => {
           if (hasDigit) {
             const nextClean = (tokens[i + 1] ?? '').replace(/[^A-Za-z']/g, '').toLowerCase();
             if (line.words[wi]) spokenAt = line.words[wi].f;
-            while (line.words[wi] && line.words[wi].w.toLowerCase() !== nextClean) wi++;
+            if (!nextClean) wi++; // next token is a number too ("July 11, 2015"): take one spoken word
+            else while (line.words[wi] && line.words[wi].w.toLowerCase() !== nextClean) wi++;
           } else {
-            // allow up to 3 unwritten spoken words (e.g. "dollars", "C E O") before the match;
+            // allow up to 5 unwritten spoken words (e.g. "dollars", "C E O", "Wah keen Gooz mahn") before the match;
             // a written word spelled differently for the voice ("Jan" → "Yan") lights with the next spoken word
             if (line.words[wi]) spokenAt = line.words[wi].f;
-            for (let k = 0; k < 4; k++) {
+            for (let k = 0; k < 6; k++) {
               const word = line.words[wi + k];
               if (word && word.w.toLowerCase() === clean) {
                 spokenAt = word.f;

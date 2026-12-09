@@ -153,3 +153,20 @@ export const along = (pts: [number, number][], t: number): [number, number] => {
 export const polyLen = (pts: [number, number][]) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
 export {acc};
+
+/** Pop-in label chip (time stamps, places); `solid` = gold fill. */
+export const Chip: React.FC<{g: number; at: number; x: number; y: number; text: string; size?: number; solid?: boolean}> = ({g, at, x, y, text, size = 34, solid}) => {
+  if (g < at) return null;
+  const k = spring({frame: g - at, fps: 30, config: {damping: 13, stiffness: 170}});
+  const w = text.length * size * 0.7 + 56;
+  const h = size * 1.9;
+  return (
+    <g transform={`translate(${x},${y}) scale(${k})`}>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill={solid ? ACCENT : BG} opacity={solid ? 1 : 0.9} />
+      {!solid && <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={10} fill="none" stroke={ACCENT} strokeWidth={4} />}
+      <text y={size * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={size} letterSpacing="0.14em" fill={solid ? BG : INK}>
+        {text}
+      </text>
+    </g>
+  );
+};

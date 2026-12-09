@@ -11,7 +11,11 @@
     "audio:ponzi": "python3 tts/audio_ponzi.py",
     "render:ponzi": "remotion render src/index.ts PonziVideo out/ponzi.mp4 --concurrency=4",
     "audio:wirecard": "python3 tts/audio_wirecard.py",
-    "render:wirecard": "remotion render src/index.ts WirecardVideo out/wirecard.mp4 --concurrency=4"
+    "render:wirecard": "remotion render src/index.ts WirecardVideo out/wirecard.mp4 --concurrency=4",
+    "audio:escobar": "python3 tts/audio_escobar.py",
+    "render:escobar": "remotion render src/index.ts EscobarVideo out/escobar.mp4 --concurrency=4",
+    "audio:chapo": "python3 tts/audio_chapo.py",
+    "render:chapo": "remotion render src/index.ts ChapoVideo out/chapo.mp4 --concurrency=4"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.548",

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ep = process.argv[2];
-const COMP = {laundering: 'LaunderingVideo', ponzi: 'PonziVideo', wirecard: 'WirecardVideo'}[ep];
+const COMP = {laundering: 'LaunderingVideo', ponzi: 'PonziVideo', wirecard: 'WirecardVideo', escobar: 'EscobarVideo', chapo: 'ChapoVideo'}[ep];
 if (!COMP) throw new Error('usage: render-stills.mjs <laundering> [shots] [scale]');
 const timing = JSON.parse(fs.readFileSync(`src/episodes/${ep}/timing.json`, 'utf8'));
 const fps = 30;

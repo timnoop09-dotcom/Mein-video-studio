@@ -1,0 +1,278 @@
+{
+  "title": "The Escape of El Chapo",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "natural": true,
+    "room": "light"
+  },
+  "total": 87.4,
+  "leadIn": 0.35,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "July 11, 2015. Mexico's most secure prison.",
+      "tts": "July eleventh, twenty fifteen. Mexico's most secure prison.",
+      "key": "most secure",
+      "gap": 0.3
+    },
+    {
+      "id": "l2",
+      "text": "A prisoner walks into his shower and never comes out.",
+      "tts": "A prisoner walks into his shower... and never comes out.",
+      "key": "never",
+      "gap": 0.4
+    },
+    {
+      "id": "l3",
+      "text": "This is the escape of El Chapo.",
+      "tts": "This is the escape of El Chapo.",
+      "key": "El Chapo",
+      "gap": 0.4
+    },
+    {
+      "id": "l4",
+      "text": "Joaquín Guzmán ran the Sinaloa Cartel, a global drug empire.",
+      "tts": "Wah-keen Gooz-mahn ran the Sinaloa Cartel, a global drug empire.",
+      "key": "Sinaloa",
+      "gap": 0.2
+    },
+    {
+      "id": "l5",
+      "text": "His nickname means Shorty. His empire was anything but small.",
+      "tts": "His nickname means Shorty... His empire was anything but small.",
+      "key": "Shorty",
+      "gap": 0.3
+    },
+    {
+      "id": "l6",
+      "text": "His cartel was famous for tunnels under the US border.",
+      "tts": "His cartel was famous for tunnels under the U.S. border.",
+      "key": "tunnels",
+      "gap": 0.3
+    },
+    {
+      "id": "l7",
+      "text": "He had escaped before, reportedly hidden in a laundry cart.",
+      "tts": "He had escaped before... reportedly hidden in a laundry cart.",
+      "key": "laundry",
+      "gap": 0.2
+    },
+    {
+      "id": "l8",
+      "text": "Thirteen years later, he was caught again.",
+      "tts": "Thirteen years later, he was caught again.",
+      "key": "caught",
+      "gap": 0.4
+    },
+    {
+      "id": "l9",
+      "text": "This time, cameras watched him around the clock.",
+      "tts": "This time, cameras watched him around the clock.",
+      "key": "cameras",
+      "gap": 0.2
+    },
+    {
+      "id": "l10",
+      "text": "Except for one spot: the corner of his shower.",
+      "tts": "Except for one spot... the corner of his shower.",
+      "key": "shower",
+      "gap": 0.3
+    },
+    {
+      "id": "l11",
+      "text": "Under that shower, a hole was waiting.",
+      "tts": "Under that shower, a hole was waiting.",
+      "key": "hole",
+      "gap": 0.3
+    },
+    {
+      "id": "l12",
+      "text": "It led into a tunnel 1.5 kilometers long.",
+      "tts": "It led into a tunnel... one and a half kilometers long.",
+      "key": "1.5",
+      "gap": 0.2
+    },
+    {
+      "id": "l13",
+      "text": "It had lights, air pipes, and a motorcycle on rails.",
+      "tts": "It had lights, air pipes, and a motorcycle on rails.",
+      "key": "motorcycle",
+      "gap": 0.3
+    },
+    {
+      "id": "l14",
+      "text": "The security footage even recorded loud hammering.",
+      "tts": "The security footage even recorded loud hammering.",
+      "key": "hammering",
+      "gap": 0.2
+    },
+    {
+      "id": "l15",
+      "text": "By the time guards checked, he was gone.",
+      "tts": "By the time guards checked... he was gone.",
+      "key": "gone",
+      "gap": 0.4
+    },
+    {
+      "id": "l16",
+      "text": "The tunnel ended in a half-built house outside the walls.",
+      "tts": "The tunnel ended in a half-built house outside the walls.",
+      "key": "house",
+      "gap": 0.3
+    },
+    {
+      "id": "l17",
+      "text": "Mexico launched a massive manhunt.",
+      "tts": "Mexico launched a massive manhunt.",
+      "key": "manhunt",
+      "gap": 0.25
+    },
+    {
+      "id": "l18",
+      "text": "Six months later, marines stormed his hideout.",
+      "tts": "Six months later, marines stormed his hideout.",
+      "key": "marines",
+      "gap": 0.2
+    },
+    {
+      "id": "l19",
+      "text": "He fled through a storm drain, but was caught on a highway.",
+      "tts": "He fled through a storm drain... but was caught on a highway.",
+      "key": "highway",
+      "gap": 0.4
+    },
+    {
+      "id": "l20",
+      "text": "This time, Mexico sent him to the United States.",
+      "tts": "This time, Mexico sent him to the United States.",
+      "key": "United States",
+      "gap": 0.2
+    },
+    {
+      "id": "l21",
+      "text": "In 2019, a New York court sentenced him to life in prison.",
+      "tts": "In twenty nineteen, a New York court sentenced him to life in prison.",
+      "key": "life",
+      "gap": 0.3
+    },
+    {
+      "id": "l22",
+      "text": "Today, he sits in America's most secure prison.",
+      "tts": "Today, he sits in America's most secure prison.",
+      "key": "most secure",
+      "gap": 0.3
+    },
+    {
+      "id": "l23",
+      "text": "And this time, there's no tunnel out.",
+      "tts": "And this time... there's no tunnel out.",
+      "key": "no tunnel",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "shower",
+      "at": "l2-0.12"
+    },
+    {
+      "id": "title",
+      "at": "l3-0.12"
+    },
+    {
+      "id": "boss",
+      "at": "l4-0.12"
+    },
+    {
+      "id": "shorty",
+      "at": "l5-0.12"
+    },
+    {
+      "id": "tunnels",
+      "at": "l6-0.12"
+    },
+    {
+      "id": "laundry",
+      "at": "l7-0.12"
+    },
+    {
+      "id": "caught",
+      "at": "l8-0.12"
+    },
+    {
+      "id": "watched",
+      "at": "l9-0.12"
+    },
+    {
+      "id": "blind",
+      "at": "l10-0.12"
+    },
+    {
+      "id": "hole",
+      "at": "l11-0.12"
+    },
+    {
+      "id": "tunnel",
+      "at": "l12-0.12"
+    },
+    {
+      "id": "motor",
+      "at": "l13-0.12"
+    },
+    {
+      "id": "noise",
+      "at": "l14-0.12"
+    },
+    {
+      "id": "gone",
+      "at": "l15-0.12"
+    },
+    {
+      "id": "house",
+      "at": "l16-0.12"
+    },
+    {
+      "id": "manhunt",
+      "at": "l17-0.12"
+    },
+    {
+      "id": "marines",
+      "at": "l18-0.12"
+    },
+    {
+      "id": "drain",
+      "at": "l19-0.12"
+    },
+    {
+      "id": "usa",
+      "at": "l20-0.12"
+    },
+    {
+      "id": "life",
+      "at": "l21-0.12"
+    },
+    {
+      "id": "adx",
+      "at": "l22-0.12"
+    },
+    {
+      "id": "end",
+      "at": "l23-0.12"
+    },
+    {
+      "id": "outro",
+      "at": "l23.end+0.45"
+    }
+  ],
+  "events": {
+    "endCard": "l23.end+0.45"
+  }
+}

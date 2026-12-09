@@ -1,0 +1,267 @@
+{
+  "title": "Pablo Escobar",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 0.95,
+    "lang": "en-us",
+    "fixedSpeed": 0.95,
+    "natural": true,
+    "room": "light"
+  },
+  "total": 87.6,
+  "leadIn": 0.35,
+  "lines": [
+    {
+      "id": "l1",
+      "text": "He reportedly spent $2,500 a month just on rubber bands.",
+      "tts": "He reportedly spent twenty five hundred dollars a month... just on rubber bands.",
+      "key": "rubber bands",
+      "gap": 0.25
+    },
+    {
+      "id": "l2",
+      "text": "To hold together his cash.",
+      "tts": "To hold together... his cash.",
+      "key": "cash",
+      "gap": 0.4
+    },
+    {
+      "id": "l3",
+      "text": "This is Pablo Escobar.",
+      "tts": "This is Pablo Escobar.",
+      "key": "Escobar",
+      "gap": 0.4
+    },
+    {
+      "id": "l4",
+      "text": "In the 1970s, he began smuggling cocaine into the United States.",
+      "tts": "In the nineteen seventies, he began smuggling cocaine into the United States.",
+      "key": "cocaine",
+      "gap": 0.2
+    },
+    {
+      "id": "l5",
+      "text": "His Medellín Cartel turned it into an industry.",
+      "tts": "His Meh-deh-yeen Cartel turned it into an industry.",
+      "key": "industry",
+      "gap": 0.2
+    },
+    {
+      "id": "l6",
+      "text": "At its peak, it reportedly supplied 80 percent of the cocaine in the US.",
+      "tts": "At its peak, it reportedly supplied eighty percent of the cocaine in the U.S.",
+      "key": "80",
+      "gap": 0.4
+    },
+    {
+      "id": "l7",
+      "text": "The cash piled up faster than it could be hidden.",
+      "tts": "The cash piled up faster than it could be hidden.",
+      "key": "hidden",
+      "gap": 0.2
+    },
+    {
+      "id": "l8",
+      "text": "Bundles were buried in fields and stuffed into walls.",
+      "tts": "Bundles were buried in fields and stuffed into walls.",
+      "key": "buried",
+      "gap": 0.2
+    },
+    {
+      "id": "l9",
+      "text": "Some of it was eaten by rats.",
+      "tts": "Some of it was eaten by rats.",
+      "key": "rats",
+      "gap": 0.4
+    },
+    {
+      "id": "l10",
+      "text": "He was listed among the richest people on Earth.",
+      "tts": "He was listed among the richest people on Earth.",
+      "key": "richest",
+      "gap": 0.2
+    },
+    {
+      "id": "l11",
+      "text": "He bought planes, a private zoo, and even hippos.",
+      "tts": "He bought planes, a private zoo, and even hippos.",
+      "key": "hippos",
+      "gap": 0.3
+    },
+    {
+      "id": "l12",
+      "text": "For Medellín's poor, he built houses and football fields.",
+      "tts": "For Meh-deh-yeen's poor, he built houses and football fields.",
+      "key": "houses",
+      "gap": 0.2
+    },
+    {
+      "id": "l13",
+      "text": "Everyone else got a choice: silver or lead.",
+      "tts": "Everyone else got a choice... silver, or lead.",
+      "key": "silver or lead",
+      "gap": 0.2
+    },
+    {
+      "id": "l14",
+      "text": "Take the bribe, or take the bullet.",
+      "tts": "Take the bribe... or take the bullet.",
+      "key": "bullet",
+      "gap": 0.3
+    },
+    {
+      "id": "l15",
+      "text": "Judges, police and politicians were threatened or killed.",
+      "tts": "Judges, police and politicians were threatened or killed.",
+      "key": "killed",
+      "gap": 0.4
+    },
+    {
+      "id": "l16",
+      "text": "Terrified of American prisons, he made a deal: a prison in Colombia he built himself.",
+      "tts": "Terrified of American prisons, he made a deal... a prison in Colombia... he built himself.",
+      "key": "built himself",
+      "gap": 0.2
+    },
+    {
+      "id": "l17",
+      "text": "It had a bar, a jacuzzi, and a view over the city.",
+      "tts": "It had a bar, a jacuzzi, and a view over the city.",
+      "key": "jacuzzi",
+      "gap": 0.3
+    },
+    {
+      "id": "l18",
+      "text": "When the government tried to move him, he walked out.",
+      "tts": "When the government tried to move him, he walked out.",
+      "key": "walked out",
+      "gap": 0.4
+    },
+    {
+      "id": "l19",
+      "text": "A special police unit hunted him for 16 months.",
+      "tts": "A special police unit hunted him for sixteen months.",
+      "key": "hunted",
+      "gap": 0.2
+    },
+    {
+      "id": "l20",
+      "text": "In December 1993, they traced a phone call.",
+      "tts": "In December nineteen ninety three, they traced a phone call.",
+      "key": "phone call",
+      "gap": 0.2
+    },
+    {
+      "id": "l21",
+      "text": "He died on a rooftop in Medellín, one day after his 44th birthday.",
+      "tts": "He died on a rooftop in Meh-deh-yeen, one day after his forty fourth birthday.",
+      "key": "rooftop",
+      "gap": 0.4
+    },
+    {
+      "id": "l22",
+      "text": "He had billions. But in the end, he couldn't buy his way out.",
+      "tts": "He had billions... But in the end, he couldn't buy his way out.",
+      "key": "buy his way out",
+      "gap": 0
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook",
+      "at": "0"
+    },
+    {
+      "id": "cash",
+      "at": "l2-0.12"
+    },
+    {
+      "id": "title",
+      "at": "l3-0.12"
+    },
+    {
+      "id": "start",
+      "at": "l4-0.12"
+    },
+    {
+      "id": "cartel",
+      "at": "l5-0.12"
+    },
+    {
+      "id": "peak",
+      "at": "l6-0.12"
+    },
+    {
+      "id": "hide",
+      "at": "l7-0.12"
+    },
+    {
+      "id": "buried",
+      "at": "l8-0.12"
+    },
+    {
+      "id": "rats",
+      "at": "l9-0.12"
+    },
+    {
+      "id": "richest",
+      "at": "l10-0.12"
+    },
+    {
+      "id": "zoo",
+      "at": "l11-0.12"
+    },
+    {
+      "id": "poor",
+      "at": "l12-0.12"
+    },
+    {
+      "id": "choice",
+      "at": "l13-0.12"
+    },
+    {
+      "id": "bribe",
+      "at": "l14-0.12"
+    },
+    {
+      "id": "killed",
+      "at": "l15-0.12"
+    },
+    {
+      "id": "deal",
+      "at": "l16-0.12"
+    },
+    {
+      "id": "jacuzzi",
+      "at": "l17-0.12"
+    },
+    {
+      "id": "walked",
+      "at": "l18-0.12"
+    },
+    {
+      "id": "hunt",
+      "at": "l19-0.12"
+    },
+    {
+      "id": "call",
+      "at": "l20-0.12"
+    },
+    {
+      "id": "rooftop",
+      "at": "l21-0.12"
+    },
+    {
+      "id": "end",
+      "at": "l22-0.12"
+    },
+    {
+      "id": "outro",
+      "at": "l22.end+0.45"
+    }
+  ],
+  "events": {
+    "endCard": "l22.end+0.45"
+  }
+}
