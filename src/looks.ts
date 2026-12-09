@@ -14,6 +14,7 @@ export const ESCOBAR_LOOK: Look = {
   skyMid: '#6E2B58',
   skyLow: '#F0873A',
   depth: true,
+  motion: true,
 };
 
 /** Sinaloa night: indigo prison blues, sodium-amber lights, teal CCTV screens, red alarms. */
@@ -30,4 +31,5 @@ export const CHAPO_LOOK: Look = {
   skyMid: '#3A2A6E',
   skyLow: '#E46F3A',
   depth: true,
+  motion: true,
 };

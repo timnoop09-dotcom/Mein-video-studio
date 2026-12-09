@@ -19,7 +19,8 @@ export type Look = {
   skyTop?: string;
   skyMid?: string;
   skyLow?: string;
-  depth?: boolean; // perspective camera, relief lighting, parallax particles
+  depth?: boolean; // drop-shadow relief lighting, parallax particles
+  motion?: boolean; // dynamics.md layer: curved camera paths, idle life on every figure
 };
 
 const DEFAULT: Look = {bg: '#0B0B0D', ink: '#F1ECE2', accent: '#D9AE4E'};

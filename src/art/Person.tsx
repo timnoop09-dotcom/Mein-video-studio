@@ -1,5 +1,7 @@
 import React from 'react';
-import {ACCENT, gold, tone} from '../theme';
+import {useCurrentFrame} from 'remotion';
+import {noise1} from '../anim';
+import {ACCENT, LOOK, gold, tone} from '../theme';
 
 // Stylised 2D silhouette with a gold rim light. Origin = between the feet, ~600 units tall at s=1.
 // Arm/leg angles are absolute degrees from straight down; positive = away from the body's centre line.
@@ -91,7 +93,20 @@ const Figure: React.FC<{p: Required<Pose>; coat: string; hat: boolean; bag: Prop
 };
 
 export const Person: React.FC<Props> = ({x, y, s = 1, pose = {}, coat = 'suit', hat = false, bag = null, rim = 1, rimSide = -1, body, flip, opacity = 1, blur}) => {
-  const p: Required<Pose> = {la: [8, 4], ra: [8, 4], ll: [3, 2], rl: [3, 2], lean: 0, head: 0, bob: 0, ...pose};
+  const f = useCurrentFrame();
+  const p0: Required<Pose> = {la: [8, 4], ra: [8, 4], ll: [3, 2], rl: [3, 2], lean: 0, head: 0, bob: 0, ...pose};
+  // idle life (dynamics.md): never a frozen statue — breathing, head drift, arm sway, weight shift
+  const sd = `${Math.round(x)}`;
+  const p: Required<Pose> = LOOK.motion
+    ? {
+        ...p0,
+        head: p0.head + 3 * noise1(`hd${sd}`, f / 24),
+        lean: p0.lean + 1.2 * noise1(`ln${sd}`, f / 40),
+        la: [p0.la[0] + 3 * noise1(`la${sd}`, f / 20), p0.la[1] + 4 * noise1(`lf${sd}`, f / 17)],
+        ra: [p0.ra[0] + 3 * noise1(`ra${sd}`, f / 21), p0.ra[1] + 4 * noise1(`rf${sd}`, f / 18)],
+        bob: p0.bob + 2.5 * Math.sin(f / 15 + x),
+      }
+    : p0;
   const c = body ?? tone(0.1);
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`} opacity={opacity} filter={blur ? 'url(#blur4)' : undefined}>

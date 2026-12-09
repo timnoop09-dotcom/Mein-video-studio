@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {noise1, smooth} from '../anim';
 import {LOOK} from '../theme';
 
@@ -20,10 +20,30 @@ const track = (keys: CamKey[], f: number, prop: 's' | 'x' | 'y' | 'r' | 'rx' | '
     const a = pts[i];
     const b = pts[i + 1];
     if (f <= b.f || i === pts.length - 2) {
-      return interpolate(f, [a.f, b.f], [a.v, b.v], {easing: smooth, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+      // motion looks: fast pans (whips) wind up against the move first and overshoot a touch (dynamics.md)
+      const whip = LOOK.motion && (prop === 'x' || prop === 'y') && Math.abs(b.v - a.v) / Math.max(1, b.f - a.f) > 20;
+      return interpolate(f, [a.f, b.f], [a.v, b.v], {easing: whip ? WHIP : smooth, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     }
   }
   return def;
+};
+
+const WHIP = Easing.bezier(0.55, -0.32, 0.3, 1.1);
+
+/** Curved camera path: each move bows sideways (sin arc) instead of travelling in a straight line. */
+const bow = (keys: CamKey[], f: number): [number, number] => {
+  const fs = [...new Set(keys.filter((k) => k.x !== undefined || k.y !== undefined || k.s !== undefined).map((k) => k.f))].sort((a, b) => a - b);
+  for (let i = 0; i < fs.length - 1; i++) {
+    const a = fs[i];
+    const b = fs[i + 1];
+    if (f < a || f > b || b <= a) continue;
+    const k = Math.sin(Math.PI * smooth((f - a) / (b - a)));
+    const dx = track(keys, b, 'x', 0) - track(keys, a, 'x', 0);
+    const dy = track(keys, b, 'y', 0) - track(keys, a, 'y', 0);
+    const ds = track(keys, b, 's', 1) - track(keys, a, 's', 1);
+    return [(-dy * 0.12 + ds * 160) * k, (dx * 0.12 - Math.abs(ds) * 70) * k];
+  }
+  return [0, 0];
 };
 
 /** Camera values for a frame (used by the parallax layers). */
@@ -32,10 +52,11 @@ export const camAt = (keys: CamKey[], f: number) => {
   const u = Math.min(1, Math.max(0, f / end));
   // 2.5D look: a slow orbit (yaw swings across the shot) and a slight backward tilt
   const orbit = LOOK.depth ? 5 * Math.cos(Math.PI * smooth(u)) : 0;
+  const [bx, by] = LOOK.motion ? bow(keys, f) : [0, 0];
   return {
     s: track(keys, f, 's', 1),
-    x: track(keys, f, 'x', 0),
-    y: track(keys, f, 'y', 0),
+    x: track(keys, f, 'x', 0) + bx,
+    y: track(keys, f, 'y', 0) + by,
     r: track(keys, f, 'r', 0),
     rx: track(keys, f, 'rx', LOOK.depth ? 5 : 0),
     ry: track(keys, f, 'ry', 0) + orbit,

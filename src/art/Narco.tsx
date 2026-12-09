@@ -1,4 +1,5 @@
 import React from 'react';
+import {useCurrentFrame} from 'remotion';
 import {noise1} from '../anim';
 import {ACCENT, BG, COOL, FONT, GREEN, INK, LOOK, RED, acc, gold, rgba, shade, tone} from '../theme';
 
@@ -73,7 +74,38 @@ export const AmMap: React.FC<{g: number; reveal?: number; dim?: number; hi?: (x:
 // ── people & faces ────────────────────────────────────────────
 
 /** Bust portrait silhouette (head + shoulders). Origin = bottom centre; ~420 tall at s=1. */
-export const Portrait: React.FC<{x: number; y: number; s?: number; hair?: 'curly' | 'cap' | 'short'; mustache?: boolean; rim?: number; head?: number}> = ({x, y, s = 1, hair = 'short', mustache, rim = 1, head = 0}) => {
+export const Portrait: React.FC<{x: number; y: number; s?: number; hair?: 'curly' | 'cap' | 'short'; mustache?: boolean; rim?: number; head?: number; expr?: 'calm' | 'stern' | 'shock'; look?: number}> = ({
+  x,
+  y,
+  s = 1,
+  hair = 'short',
+  mustache,
+  rim = 1,
+  head: head0 = 0,
+  expr = 'stern',
+  look = 0,
+}) => {
+  const f = useCurrentFrame();
+  const mo = !!LOOK.motion;
+  // idle life: breathing (chest scale), head drift, blinks, eyes that glance; brows carry the expression
+  const head = head0 + (mo ? 2.5 * noise1(`ph${Math.round(x)}`, f / 30) : 0);
+  const breathe = mo ? 1 + 0.012 * Math.sin(f / 16) : 1;
+  const ph = (f + Math.round(x)) % 96;
+  const blink = ph < 2 ? 0.12 : ph < 4 ? 0.5 : 1;
+  const glance = look + (mo ? 5 * noise1(`pg${Math.round(x)}`, f / 45) : 0);
+  const brow = expr === 'shock' ? -12 : expr === 'calm' ? -2 : 9;
+  const browY = expr === 'shock' ? -344 : -334;
+  const eyes = mo && (
+    <g>
+      {[-1, 1].map((sd) => (
+        <g key={sd} transform={`translate(${sd * 34},-306)`}>
+          <ellipse rx={15} ry={(expr === 'shock' ? 11 : 8) * blink} fill={tone(0.75)} opacity={0.85} />
+          {blink > 0.4 && <circle cx={glance} cy={0} r={5.5} fill={tone(0.04)} />}
+          <path d={`M-20,${browY + 306 - sd * 0} L20,${browY + 306}`} transform={`rotate(${sd * -brow} 0 ${browY + 306})`} stroke={tone(0.02)} strokeWidth={9} strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  );
   const fig = (c: string, detail: boolean) => (
     <g>
       <path d="M-200,0 Q-200,-150 -90,-180 L90,-180 Q200,-150 200,0 Z" fill={c} />
@@ -91,12 +123,13 @@ export const Portrait: React.FC<{x: number; y: number; s?: number; hair?: 'curly
         )}
         {hair === 'short' && <path d="M-86,-320 Q-88,-404 0,-406 Q88,-404 86,-320 Q60,-370 0,-372 Q-60,-370 -86,-320 Z" fill={c} />}
         {mustache && detail && <path d="M-46,-262 Q0,-284 46,-262 Q30,-248 0,-256 Q-30,-248 -46,-262 Z" fill={tone(0.03)} />}
+        {detail && eyes}
       </g>
       {detail && <path d="M-40,-180 L0,-110 L40,-180 Z" fill={tone(0.2)} />}
     </g>
   );
   return (
-    <g transform={`translate(${x},${y}) scale(${s})`}>
+    <g transform={`translate(${x},${y}) scale(${s * breathe},${s})`}>
       {rim > 0 && (
         <g transform="translate(-7,-5)" opacity={rim}>
           {fig(ACCENT, false)}

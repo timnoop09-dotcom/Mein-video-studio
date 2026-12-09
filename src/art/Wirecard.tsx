@@ -74,9 +74,9 @@ export const DotMap: React.FC<{g: number; reveal?: number; dim?: number}> = ({g,
 );
 
 /** Arc between two map points, drawn to fraction p (dashed = "supposedly"). */
-export const Route: React.FC<{a: [number, number]; b: [number, number]; p: number; lift?: number; dashed?: boolean; w?: number; g?: number}> = ({a, b, p, lift = 120, dashed, w = 5, g = 0}) => {
+export const Route: React.FC<{a: [number, number]; b: [number, number]; p: number; lift?: number; side?: number; dashed?: boolean; w?: number; g?: number}> = ({a, b, p, lift = 120, side = 0, dashed, w = 5, g = 0}) => {
   if (p <= 0) return null;
-  const mx = (a[0] + b[0]) / 2;
+  const mx = (a[0] + b[0]) / 2 + side;
   const my = (a[1] + b[1]) / 2 - lift;
   const N = 40;
   const pts: string[] = [];
@@ -87,8 +87,8 @@ export const Route: React.FC<{a: [number, number]; b: [number, number]; p: numbe
   return <polyline points={pts.join(' ')} fill="none" stroke={ACCENT} strokeWidth={w} strokeLinecap="round" strokeDasharray={dashed ? '4 16' : undefined} strokeDashoffset={dashed ? -g * 1.5 : 0} />;
 };
 /** Point on the same arc at t. */
-export const arcAt = (a: [number, number], b: [number, number], t: number, lift = 120): [number, number] => {
-  const mx = (a[0] + b[0]) / 2;
+export const arcAt = (a: [number, number], b: [number, number], t: number, lift = 120, side = 0): [number, number] => {
+  const mx = (a[0] + b[0]) / 2 + side;
   const my = (a[1] + b[1]) / 2 - lift;
   return [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * mx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * my + t * t * b[1]];
 };

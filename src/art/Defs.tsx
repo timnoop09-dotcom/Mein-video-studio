@@ -2,7 +2,8 @@ import React from 'react';
 import {ACCENT, COOL, INK, LOOK, acc, gold, rgba, shade, tone} from '../theme';
 
 /** Shared gradients and filters for every stage SVG. */
-export const Defs: React.FC = () => (
+/** `region`: world-space area the relief filter covers (kept tight so the browser renders it at full resolution). */
+export const Defs: React.FC<{region?: {x: number; y: number; w: number; h: number}}> = ({region = {x: -260, y: -300, w: 1600, h: 2520}}) => (
   <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stopColor={tone(0.035)} />
@@ -66,7 +67,7 @@ export const Defs: React.FC = () => (
       <feDropShadow dx="0" dy="0" stdDeviation="10" floodColor={ACCENT} floodOpacity="0.85" />
     </filter>
     {/* 2.5D relief: brightness is used as a height map and lit from the top left, so every flat shape gets a lit and a shaded edge */}
-    <filter id="relief" x="-260" y="-300" width="1600" height="2520" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+    <filter id="relief" x={region.x} y={region.y} width={region.w} height={region.h} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
       {/* crisp depth: bright shapes cast a soft drop shadow onto what lies behind them; their own edges stay untouched */}
       <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.45 0.75 0.15 0 -0.12" result="lum" />
       <feGaussianBlur in="lum" stdDeviation="9" result="soft" />

@@ -1,6 +1,7 @@
 import React from 'react';
+import {useCurrentFrame} from 'remotion';
 import {noise1} from '../anim';
-import {ACCENT, FONT, INK, gold, tone} from '../theme';
+import {ACCENT, FONT, INK, LOOK, gold, tone} from '../theme';
 
 // Art for the Ponzi episode: crowds, people pyramids, coins, charts, poster, vault, bars, hook, skyline.
 
@@ -35,8 +36,10 @@ export const MiniPerson: React.FC<{x: number; y: number; s?: number; pose?: 'sta
       {hat && <path d={`M-26,${headY - 8} L26,${headY - 8} L16,${headY - 13} Q14,${headY - 32} 0,${headY - 31} Q-14,${headY - 32} -16,${headY - 13} Z`} fill={fill} />}
     </g>
   );
+  const f = useCurrentFrame();
+  const idle = LOOK.motion ? {r: 2.2 * noise1(`mp${Math.round(x)}`, f / 18), b: -3 * Math.abs(Math.sin(f / 14 + x))} : {r: 0, b: 0};
   return (
-    <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`} opacity={opacity}>
+    <g transform={`translate(${x},${y + idle.b * s}) rotate(${r + idle.r}) scale(${s})`} opacity={opacity}>
       {rim > 0 && (
         <g transform="translate(-2.5,-1.5)" opacity={rim}>
           {fig(ACCENT)}
