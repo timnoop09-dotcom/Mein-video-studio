@@ -35,3 +35,13 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
 - Check for `kokoro-v1.0.onnx` and `voices-v1.0.bin` locally first; if missing, download them from the repository release tag `kokoro-voice` (`https://github.com/timnoop09-dotcom/Mein-video-studio/releases/download/kokoro-voice/kokoro-v1.0.onnx` and `https://github.com/timnoop09-dotcom/Mein-video-studio/releases/download/kokoro-voice/voices-v1.0.bin`).
 - NEVER use `edge-tts`, NEVER use Piper TTS, NEVER call `update environment`, and NEVER connect to `bing.com` or `huggingface.co`.
 - Sync all scene durations and subtitles directly to the generated voiceover track.
+## Motion Director Harness (MANDATORY FOR ALL VIDEOS)
+Before writing any Remotion / animation code, ALWAYS act as `/motion-director` and execute this exact pipeline:
+1. **Structured Prompt Spec:** Break the request down into:
+   - `CONCEPT` (scene, characters, mood, duration, `30 fps`)
+   - `BEATS` (frame-by-frame timeline: idle → anticipation → curved action → hit-stop impact → reaction)
+   - `RULES` (strictly obey `dynamics.md`: anticipation, curved arcs, spring/bezier easing, squash & stretch, 4–5 frame hit-stop, idle breathing/glow)
+   - `AVOID` (no straight paths, no linear tweens, no frozen characters)
+2. **Design Tokens & Rig:** Define consistent color tokens, lighting/glow layers, multi-part character rigs (body, hood/outfit, expressive eyes/brows, hands/props, particle emitters) so every element animates independently as `f(frame)`.
+3. **Render & Review Check:** Render a contact sheet / keyframe stills across the beats first, verify motion arcs, expressions, and visual polish, refine at least once, and only then output the final MP4.
+
