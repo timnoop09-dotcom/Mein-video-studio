@@ -53,7 +53,7 @@ export const Hole: React.FC<ShotProps> = ({from, dur}) => {
 export const Tunnel: React.FC<ShotProps> = ({from, dur}) => {
   const g = useG(from);
   const tu = Wd('l12', 'tunnel');
-  const len = prog(g, tu - 4, Wd('l12', 'long') + 6, easeInOut);
+  const len = prog(g, Wd('l12', 'one') - 2, Wd('l12', 'long') + 4, easeInOut);
   const y0 = 1150;
   const ty = 1450;
   const x0 = 260;
@@ -75,8 +75,8 @@ export const Tunnel: React.FC<ShotProps> = ({from, dur}) => {
         <rect x={x1 - 110} y={y0 - 170} width={220} height={170} fill={tone(0.16)} />
         <path d={`M${x1 - 130},${y0 - 170} L${x1},${y0 - 250} L${x1 + 130},${y0 - 170} Z`} fill={tone(0.2)} />
       </g>
-      <AnimatedCounter g={g} a={Wd('l12', 'one') - 2} b={Wd('l12', 'long') + 4} to={1500} prefix="" suffix=" M" x={1100} y={1720} w={560} s={1.3} />
-      <Chip g={g} at={Wd('l12', 'kilometers')} x={700} y={1600} text="≈10 M DEEP" size={44} />
+      <AnimatedCounter g={g} a={Wd('l12', 'one') - 2} b={Wd('l12', 'long') + 4} to={1500} prefix="" suffix=" M" x={540} y={1700} w={560} s={1.3} />
+      <Chip g={g} at={Wd('l12', 'kilometers')} x={540} y={1570} text="≈10 M DEEP" size={44} />
     </Stage>
   );
 };
@@ -234,7 +234,7 @@ export const Manhunt: React.FC<ShotProps> = ({from, dur}) => {
           </g>
         );
       })}
-      <Chip g={g} at={Wd('l17', 'manhunt') - 4} x={540} y={1760} text="MEXICO-WIDE MANHUNT" size={28} solid />
+      <Chip g={g} at={Wd('l17', 'manhunt') - 4} x={540} y={1720} text="MEXICO-WIDE MANHUNT" size={40} solid />
     </Stage>
   );
 };
@@ -417,7 +417,7 @@ export const EndCard: React.FC = () => {
       <div style={{textAlign: 'center', marginTop: -60, padding: '0 80px'}}>
         <div style={{fontSize: 34, fontWeight: 700, letterSpacing: '0.3em', color: ACCENT, opacity: t1, marginBottom: 28}}>EXPLAINED</div>
         <div style={{fontSize: 104, fontWeight: 800, lineHeight: 1.04, letterSpacing: '-0.03em', color: INK, opacity: t1, transform: `translateY(${(1 - t1) * 30}px)`, filter: `blur(${(1 - t1) * 8}px)`, textShadow: '0 8px 30px rgba(0,0,0,0.9)'}}>
-          THE ESCAPE OF <span style={{color: ACCENT}}>EL CHAPO</span>
+          THE ESCAPE OF<br /><span style={{color: ACCENT}}>EL CHAPO</span>
         </div>
         <div style={{height: 6, width: 520 * line, background: ACCENT, margin: '44px auto 40px', borderRadius: 3, boxShadow: `0 0 24px ${acc(0.7)}`}} />
         <div style={{fontSize: 52, fontWeight: 800, letterSpacing: '0.08em', color: INK, opacity: t2, transform: `translateY(${(1 - t2) * 20}px)`}}>

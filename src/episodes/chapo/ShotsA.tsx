@@ -134,13 +134,15 @@ export const Shorty: React.FC<ShotProps> = ({from, dur}) => {
   const grow = prog(g, em - 6, Wd('l5', 'small') + 6, easeInOut);
   return (
     <Stage cam={[{f: 0, s: 1.15, y: 60}, {f: dur, s: 1.0, y: 0}]} origin="50% 70%">
+      <g transform="translate(0,-240)">
       <Room horizon={1700} />
       <ellipse cx={300} cy={1700} rx={160} ry={40} fill="url(#pool)" opacity={0.8} />
       <g opacity={0.15 + 0.6 * grow} transform={`translate(640,1700) scale(${0.6 + 1.5 * grow}) translate(-640,-1700)`}>
         <Person x={640} y={1700} s={1.0} coat="jacket" hat body={tone(0.05)} rim={0.5} pose={{bob: breath(g)}} />
       </g>
-      <Person x={430} y={1720} s={0.5} coat="jacket" hat pose={{bob: breath(g), head: 4}} rim={1} />
-      <Chip g={g} at={Wd('l5', 'nickname') - 2} x={430} y={1820} text="“EL CHAPO”" size={30} solid />
+      <Person x={430} y={1720} s={0.7} coat="jacket" hat pose={{bob: breath(g), head: 4}} rim={1} />
+      <Chip g={g} at={Wd('l5', 'nickname') - 2} x={430} y={1790} text="“EL CHAPO”" size={36} solid />
+      </g>
     </Stage>
   );
 };
