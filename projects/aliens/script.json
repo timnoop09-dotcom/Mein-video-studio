@@ -1,0 +1,1707 @@
+{
+ "title": "What If We Discovered Alien Life Tomorrow?",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "room": "aliens"
+ },
+ "palette": {
+  "bg": "#05060A",
+  "text": "#F3EFE8",
+  "accent": "#FF9B42"
+ },
+ "leadIn": 17.0,
+ "tail": 18.0,
+ "chapters": [
+  {
+   "id": 1,
+   "title": "THE MESSAGE"
+  },
+  {
+   "id": 2,
+   "title": "HOW WOULD WE FIND ALIENS?"
+  },
+  {
+   "id": 3,
+   "title": "THE FIRST CONFIRMATION"
+  },
+  {
+   "id": 4,
+   "title": "HOW WOULD THE WORLD REACT?"
+  },
+  {
+   "id": 5,
+   "title": "WHAT IF THEY ARE INTELLIGENT?"
+  },
+  {
+   "id": 6,
+   "title": "WOULD THEY VISIT EARTH?"
+  },
+  {
+   "id": 7,
+   "title": "HOW WOULD HUMANITY CHANGE?"
+  },
+  {
+   "id": 8,
+   "title": "THE FINAL QUESTION"
+  }
+ ],
+ "intro": {
+  "kind": "montage",
+  "shots": [
+   {
+    "kind": "seti",
+    "sub": "deep",
+    "zoom": [
+     1.0,
+     1.18
+    ]
+   },
+   {
+    "kind": "earth",
+    "light": [
+     0.5,
+     0.9
+    ],
+    "pull": [
+     2.6,
+     1.5
+    ],
+    "spin": [
+     40,
+     44
+    ]
+   },
+   {
+    "kind": "seti",
+    "sub": "dish",
+    "mode": "single",
+    "tilt": [
+     -30,
+     -22
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.6
+   },
+   {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "wide",
+    "sig": 0.0,
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  ],
+  "noSplit": true,
+  "fadeIn": 2.5
+ },
+ "outro": {
+  "kind": "black",
+  "cards": [
+   {
+    "text": "WE ARE NOT ALONE?",
+    "accent": "NOT ALONE?",
+    "t0": 1.0,
+    "t1": 14.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "sentences": [
+  {
+   "id": "s01",
+   "ch": 1,
+   "text": "Imagine waking up tomorrow to one announcement.",
+   "key": "one announcement",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "dish",
+    "mode": "single",
+    "tilt": [
+     -22,
+     -16
+    ],
+    "zoom": [
+     1.04,
+     1.12
+    ],
+    "cy": 0.55,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HYPOTHETICAL SCENARIO",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "ch": 1,
+   "text": "Scientists have discovered something extraordinary.",
+   "key": "extraordinary",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "wide",
+    "sig": [
+     0.0,
+     0.6
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "ch": 1,
+   "text": "A signal has been detected coming from deep space.",
+   "key": "signal",
+   "pause": 2.15,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "screen",
+    "panel": "waterfall",
+    "sig": [
+     0.2,
+     1.0
+    ],
+    "mark": [
+     0.0,
+     1.0
+    ],
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.6
+   }
+  },
+  {
+   "id": "s04",
+   "ch": 1,
+   "text": "And it doesn't appear to be natural.",
+   "key": "natural",
+   "pause": 2.65,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "screen",
+    "panel": "pulses",
+    "sig": 1.0,
+    "mark": [
+     0.0,
+     1.0
+    ],
+    "zoom": [
+     1.08,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "ch": 1,
+   "text": "For the first time in human history, we might have evidence that we are not alone.",
+   "key": "not alone",
+   "pause": 2.65,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "face",
+    "shock": 0.18,
+    "alt_view": "wide",
+    "stand": [
+     0.0,
+     1.0
+    ],
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "cx": 0.45,
+    "cy": 0.4
+   }
+  },
+  {
+   "id": "s06",
+   "ch": 1,
+   "text": "But what happens next?",
+   "key": "next",
+   "pause": 1.85,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.25,
+     0.4
+    ],
+    "pull": [
+     1.25,
+     1.4
+    ],
+    "spin": [
+     60,
+     62
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "ch": 1,
+   "text": "Would the world celebrate?",
+   "key": "celebrate",
+   "pause": 1.65,
+   "shot": {
+    "kind": "seti",
+    "sub": "square",
+    "mood": "cheer",
+    "zoom": [
+     1.02,
+     1.1
+    ],
+    "cy": 0.6
+   }
+  },
+  {
+   "id": "s08",
+   "ch": 1,
+   "text": "Would governments panic?",
+   "key": "panic",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "facade",
+    "bld": "gov",
+    "env": "night",
+    "people": 5,
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.6
+   }
+  },
+  {
+   "id": "s09",
+   "ch": 1,
+   "text": "And most importantly...",
+   "key": "most importantly",
+   "pause": 1.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "mountain",
+    "pan": 0.05,
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cy": 0.3
+   }
+  },
+  {
+   "id": "s10",
+   "ch": 1,
+   "text": "What exactly have we discovered?",
+   "key": "discovered",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "waves",
+    "label": false,
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cx": 0.2
+   }
+  },
+  {
+   "id": "s11",
+   "ch": 2,
+   "text": "Scientists are already searching for signs of extraterrestrial life.",
+   "key": "already searching",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "dish",
+    "mode": "array",
+    "env": "dusk",
+    "tilt": [
+     -18,
+     -10
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "alt_mode": "single"
+   }
+  },
+  {
+   "id": "s12",
+   "ch": 2,
+   "text": "One approach involves listening for unusual radio signals from distant stars.",
+   "key": "radio signals",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "waves",
+    "text": "RADIO SIGNALS",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "altCam": false
+   }
+  },
+  {
+   "id": "s13",
+   "ch": 2,
+   "text": "Another involves studying planets outside our solar system.",
+   "key": "planets",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "transit",
+    "mode": "system",
+    "orbits": 0.5,
+    "ph0": -1.4,
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "ch": 2,
+   "text": "These planets are called exoplanets.",
+   "key": "exoplanets",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "transit",
+    "mode": "planet",
+    "label": "EXOPLANETS",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "ARTIST'S IMPRESSION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "ch": 2,
+   "text": "Scientists can sometimes analyze the light passing through their atmospheres.",
+   "key": "light",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "transit",
+    "mode": "close",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "altCam": false
+   }
+  },
+  {
+   "id": "s16",
+   "ch": 2,
+   "text": "Certain chemical combinations could potentially provide clues about biological activity.",
+   "key": "biological activity",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "spectrum",
+    "mode": "chart",
+    "label": "ATMOSPHERIC BIOSIGNATURES",
+    "speed": 1.4,
+    "alt_mode": "screen",
+    "p0": 0.0,
+    "altCam": false
+   }
+  },
+  {
+   "id": "s17",
+   "ch": 2,
+   "text": "But finding life is extremely difficult.",
+   "key": "extremely difficult",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "deep",
+    "zoom": [
+     1.25,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "ch": 2,
+   "text": "A strange signal isn't automatically an alien message.",
+   "key": "isn't automatically",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "screen",
+    "panel": "candidates",
+    "sig": 0.8,
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "ch": 2,
+   "text": "And a potentially interesting atmosphere doesn't prove that organisms exist.",
+   "key": "doesn't prove",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "spectrum",
+    "mode": "chart",
+    "doubt": 1.0,
+    "p0": 1.0,
+    "speed": 0.0,
+    "alt_mode": "chart",
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "ch": 3,
+   "text": "Imagine that scientists carefully verify the discovery.",
+   "key": "verify",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "team",
+    "panel": "graphs",
+    "zoom": [
+     1.0,
+     1.07
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HYPOTHETICAL SCENARIO",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s21",
+   "ch": 3,
+   "text": "Independent observatories detect the same signal.",
+   "key": "same signal",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "verify",
+    "zoom": [
+     1.0,
+     1.04
+    ]
+   }
+  },
+  {
+   "id": "s22",
+   "ch": 3,
+   "text": "The data is examined again and again.",
+   "key": "again and again",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "ctrl",
+    "view": "screen",
+    "panel": "graphs",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.4
+   }
+  },
+  {
+   "id": "s23",
+   "ch": 3,
+   "text": "Eventually, the scientific community announces that the evidence strongly supports the existence of extraterrestrial life.",
+   "key": "extraterrestrial life",
+   "pause": 2.35,
+   "shot": {
+    "kind": "seti",
+    "sub": "conference",
+    "mode": "press",
+    "alt_mode": "press",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.45,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HYPOTHETICAL SCENARIO",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s24",
+   "ch": 3,
+   "text": "Within hours, the news spreads across the planet.",
+   "key": "across the planet",
+   "pause": 1.95,
+   "shot": {
+    "kind": "seti",
+    "sub": "globe",
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "ch": 3,
+   "text": "People stop what they're doing.",
+   "key": "stop",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "square",
+    "mood": "still",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "cy": 0.4
+   }
+  },
+  {
+   "id": "s26",
+   "ch": 3,
+   "text": "News channels interrupt their normal programming.",
+   "key": "interrupt",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "news",
+    "mode": "broadcast",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HYPOTHETICAL SCENARIO",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s27",
+   "ch": 3,
+   "text": "Governments issue statements.",
+   "key": "statements",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "conference",
+    "mode": "gov",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.45
+   }
+  },
+  {
+   "id": "s28",
+   "ch": 3,
+   "text": "And one question dominates every conversation.",
+   "key": "one question",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "feed",
+    "speed": 90,
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "ch": 3,
+   "text": "Who... or what... is out there?",
+   "key": "out there",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "mountain",
+    "pan": 0.2,
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "cy": 0.35,
+    "cx": 0.5
+   }
+  },
+  {
+   "id": "s30",
+   "ch": 4,
+   "text": "The reaction would probably be enormous.",
+   "key": "enormous",
+   "pause": 1.95,
+   "shot": {
+    "kind": "seti",
+    "sub": "square",
+    "mood": "phones",
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "cy": 0.55
+   }
+  },
+  {
+   "id": "s31",
+   "ch": 4,
+   "text": "Some people would feel excitement.",
+   "key": "excitement",
+   "pause": 1.65,
+   "shot": {
+    "kind": "seti",
+    "sub": "square",
+    "mood": "cheer",
+    "seed": 45,
+    "zoom": [
+     1.06,
+     1.16
+    ],
+    "cy": 0.7
+   }
+  },
+  {
+   "id": "s32",
+   "ch": 4,
+   "text": "Others might feel fear or confusion.",
+   "key": "fear or confusion",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "square",
+    "mood": "worry",
+    "seed": 46,
+    "zoom": [
+     1.12,
+     1.04
+    ],
+    "cy": 0.7
+   }
+  },
+  {
+   "id": "s33",
+   "ch": 4,
+   "text": "Scientists would want more information.",
+   "key": "more information",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "lab",
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "ch": 4,
+   "text": "Governments would likely coordinate with international organizations.",
+   "key": "international",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "conference",
+    "mode": "summit",
+    "label": "INTERNATIONAL COORDINATION",
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "ch": 4,
+   "text": "Universities would receive enormous attention.",
+   "key": "Universities",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "facade",
+    "bld": "university",
+    "env": "dusk",
+    "people": 8,
+    "crew": true,
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.6
+   }
+  },
+  {
+   "id": "s36",
+   "ch": 4,
+   "text": "Philosophers, historians and religious communities would discuss what the discovery means for humanity.",
+   "key": "humanity",
+   "pause": 2.25,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "seti",
+      "sub": "facade",
+      "bld": "temple",
+      "env": "dusk",
+      "people": 6,
+      "zoom": [
+       1.0,
+       1.06
+      ],
+      "cy": 0.6
+     },
+     {
+      "kind": "seti",
+      "sub": "facade",
+      "bld": "dome",
+      "env": "dusk",
+      "people": 6,
+      "zoom": [
+       1.04,
+       1.0
+      ],
+      "cy": 0.6
+     },
+     {
+      "kind": "seti",
+      "sub": "news",
+      "mode": "home",
+      "zoom": [
+       1.0,
+       1.06
+      ]
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s37",
+   "ch": 4,
+   "text": "But there would also be an important distinction.",
+   "key": "important distinction",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "microbe",
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "s38",
+   "ch": 4,
+   "text": "Discovering simple microbial life would be very different from detecting an intelligent civilization.",
+   "key": "intelligent civilization",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "split",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "altCam": false,
+    "noSplit": true,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s39",
+   "ch": 4,
+   "text": "The implications would depend on exactly what we found.",
+   "key": "exactly what we found",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "transit",
+    "mode": "planet",
+    "seed": 12,
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "ARTIST'S IMPRESSION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s40",
+   "ch": 5,
+   "text": "But what if the signal came from an intelligent civilization?",
+   "key": "intelligent civilization",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "far",
+    "zoom": [
+     1.0,
+     1.25
+    ],
+    "cx": 0.58,
+    "cy": 0.46,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s41",
+   "ch": 5,
+   "text": "Imagine receiving a message containing a mathematical pattern.",
+   "key": "mathematical pattern",
+   "pause": 1.95,
+   "shot": {
+    "kind": "seti",
+    "sub": "pattern",
+    "mode": "pulses",
+    "speed": 1.2,
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "altCam": false
+   }
+  },
+  {
+   "id": "s42",
+   "ch": 5,
+   "text": "Something that appears deliberately structured.",
+   "key": "deliberately structured",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "pattern",
+    "mode": "grid",
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   }
+  },
+  {
+   "id": "s43",
+   "ch": 5,
+   "text": "That would raise enormous questions.",
+   "key": "enormous questions",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "ring",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s44",
+   "ch": 5,
+   "text": "How advanced are they?",
+   "key": "advanced",
+   "pause": 1.55,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "swarm",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s45",
+   "ch": 5,
+   "text": "How long have they existed?",
+   "key": "existed",
+   "pause": 1.55,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "lights",
+    "alive": 1.0,
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s46",
+   "ch": 5,
+   "text": "Are they still alive?",
+   "key": "still alive",
+   "pause": 1.75,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "lights",
+    "alive": [
+     1.0,
+     0.15
+    ],
+    "zoom": [
+     1.06,
+     1.12
+    ],
+    "cx": 0.4,
+    "cy": 0.7
+   }
+  },
+  {
+   "id": "s47",
+   "ch": 5,
+   "text": "And how far away are they?",
+   "key": "how far away",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "beam",
+    "mode": "where",
+    "zoom_": [
+     1.25,
+     1.0
+    ],
+    "rings": [
+     0.3,
+     1.0
+    ],
+    "route": [
+     0.0,
+     1.0
+    ],
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "s48",
+   "ch": 5,
+   "text": "One important problem is distance.",
+   "key": "distance",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "beam",
+    "mode": "where",
+    "zoom_": [
+     1.0,
+     0.8
+    ],
+    "rings": 1.0,
+    "route": 1.0,
+    "dist": "? LIGHT-YEARS",
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "s49",
+   "ch": 5,
+   "text": "Even if we detected an intelligent civilization, communicating with it could take decades, centuries or even longer.",
+   "key": "decades, centuries",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "beam",
+    "mode": "table",
+    "noSplit": true,
+    "zoom": [
+     1.0,
+     1.04
+    ]
+   }
+  },
+  {
+   "id": "s50",
+   "ch": 5,
+   "text": "A message traveling thousands of light-years would not produce an immediate conversation.",
+   "key": "immediate conversation",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "beam",
+    "mode": "timeline",
+    "noSplit": true,
+    "zoom": [
+     1.0,
+     1.03
+    ]
+   }
+  },
+  {
+   "id": "s51",
+   "ch": 6,
+   "text": "And what about the possibility of an alien spacecraft arriving on Earth?",
+   "key": "alien spacecraft",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "emptysky",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "cy": 0.3
+   }
+  },
+  {
+   "id": "s52",
+   "ch": 6,
+   "text": "It is a fascinating idea.",
+   "key": "fascinating idea",
+   "pause": 1.85,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "approach",
+    "zoom": [
+     1.0,
+     1.04
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "FICTIONAL SPACECRAFT",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s53",
+   "ch": 6,
+   "text": "But interstellar travel presents enormous scientific challenges.",
+   "key": "enormous scientific challenges",
+   "pause": 1.95,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": [
+     1.2,
+     1.0
+    ],
+    "rings": 1.0,
+    "route": [
+     0.0,
+     1.0
+    ],
+    "names": true,
+    "travel": [
+     0.0,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "s54",
+   "ch": 6,
+   "text": "Distances between stars are incredibly large.",
+   "key": "incredibly large",
+   "pause": 1.95,
+   "shot": {
+    "kind": "rel",
+    "sub": "starmap",
+    "zoom": [
+     1.0,
+     0.7
+    ],
+    "rings": 1.0,
+    "route": 1.0,
+    "names": true
+   }
+  },
+  {
+   "id": "s55",
+   "ch": 6,
+   "text": "Even traveling at a significant fraction of light speed would require advanced technology and enormous amounts of energy.",
+   "key": "enormous amounts of energy",
+   "pause": 2.25,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "rel",
+      "sub": "warp",
+      "beta": [
+       0.05,
+       0.3
+      ],
+      "streak": [
+       0.0,
+       0.25
+      ],
+      "ship": 1,
+      "shipx": 0.5,
+      "shipy": 0.74,
+      "ships": 250
+     },
+     {
+      "kind": "rel",
+      "sub": "energy",
+      "beta": [
+       0.1,
+       0.9
+      ]
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s56",
+   "ch": 6,
+   "text": "A civilization capable of crossing these distances might be far more technologically advanced than ours.",
+   "key": "far more",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "swarm",
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "cx": 0.5,
+    "alt_mode": "ring",
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s57",
+   "ch": 6,
+   "text": "But we have no confirmed evidence that extraterrestrial visitors have ever reached Earth.",
+   "key": "no confirmed evidence",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "emptysky",
+    "env": "dusk",
+    "seed": 8,
+    "zoom": [
+     1.04,
+     1.0
+    ],
+    "cy": 0.3
+   }
+  },
+  {
+   "id": "s58",
+   "ch": 6,
+   "text": "For now, this remains speculation.",
+   "key": "speculation",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "dome",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.6,
+    "alt_mode": "dome"
+   }
+  },
+  {
+   "id": "s59",
+   "ch": 7,
+   "text": "The discovery of extraterrestrial life could change humanity forever.",
+   "key": "forever",
+   "pause": 2.05,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.15,
+     0.9
+    ],
+    "pull": [
+     1.15,
+     1.25
+    ],
+    "spin": [
+     30,
+     34
+    ]
+   }
+  },
+  {
+   "id": "s60",
+   "ch": 7,
+   "text": "Science would enter a completely new era.",
+   "key": "new era",
+   "pause": 1.85,
+   "shot": {
+    "kind": "montage",
+    "shots": [
+     {
+      "kind": "seti",
+      "sub": "lab",
+      "zoom": [
+       1.0,
+       1.06
+      ]
+     },
+     {
+      "kind": "seti",
+      "sub": "nightsky",
+      "mode": "dome",
+      "zoom": [
+       1.0,
+       1.06
+      ],
+      "cy": 0.6
+     },
+     {
+      "kind": "seti",
+      "sub": "launchpad",
+      "t0": 0.05,
+      "zoom": [
+       1.0,
+       1.04
+      ]
+     }
+    ],
+    "noSplit": true
+   }
+  },
+  {
+   "id": "s61",
+   "ch": 7,
+   "text": "Biologists would study how life developed elsewhere.",
+   "key": "elsewhere",
+   "pause": 1.75,
+   "shot": {
+    "kind": "seti",
+    "sub": "lab",
+    "zoom": [
+     1.08,
+     1.16
+    ],
+    "cx": 0.45,
+    "cy": 0.55
+   }
+  },
+  {
+   "id": "s62",
+   "ch": 7,
+   "text": "Astronomers would investigate the origins of the discovery.",
+   "key": "origins",
+   "pause": 1.75,
+   "shot": {
+    "kind": "seti",
+    "sub": "dish",
+    "mode": "array",
+    "env": "night",
+    "tilt": [
+     -14,
+     -24
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   }
+  },
+  {
+   "id": "s63",
+   "ch": 7,
+   "text": "Philosophers would reconsider humanity's place in the universe.",
+   "key": "humanity's place",
+   "pause": 2.05,
+   "shot": {
+    "kind": "galaxy",
+    "pull": [
+     0.5,
+     0.85
+    ],
+    "overlays": [
+     {
+      "type": "hud",
+      "text": "WE ARE HERE",
+      "at": [
+       0.62,
+       0.62
+      ],
+      "t0": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "s64",
+   "ch": 7,
+   "text": "And future generations might grow up knowing that life exists beyond Earth.",
+   "key": "beyond Earth",
+   "pause": 2.15,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "students",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cy": 0.7,
+    "alt_mode": "students"
+   }
+  },
+  {
+   "id": "s65",
+   "ch": 7,
+   "text": "Even a tiny microscopic organism on another world would change one of the biggest questions in human history.",
+   "key": "biggest questions",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "microbe",
+    "seed": 13,
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "HYPOTHETICAL MICROBES · ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s66",
+   "ch": 7,
+   "text": "Are we alone?",
+   "key": "alone",
+   "pause": 2.25,
+   "shot": {
+    "kind": "earth",
+    "light": [
+     0.6,
+     0.6
+    ],
+    "pull": [
+     1.6,
+     3.4
+    ],
+    "spin": [
+     70,
+     72
+    ]
+   }
+  },
+  {
+   "id": "s67",
+   "ch": 7,
+   "text": "For the first time, we might have a scientifically supported answer.",
+   "key": "scientifically supported answer",
+   "pause": 4.45,
+   "shot": {
+    "kind": "seti",
+    "sub": "construct",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cy": 0.4,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "ARTIST'S IMPRESSION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s68",
+   "ch": 8,
+   "text": "Perhaps somewhere, millions or billions of light-years away, another form of life is looking toward the stars.",
+   "key": "another form of life",
+   "pause": 2.35,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "surface",
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "cx": 0.3,
+    "cy": 0.6,
+    "overlays": [
+     {
+      "type": "tag",
+      "text": "SPECULATIVE ILLUSTRATION",
+      "t0": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "s69",
+   "ch": 8,
+   "text": "Perhaps they are asking the exact same question we are.",
+   "key": "exact same question",
+   "pause": 2.15,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "mountain",
+    "pan": 0.25,
+    "x": 0.42,
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.42,
+    "cy": 0.75
+   }
+  },
+  {
+   "id": "s70",
+   "ch": 8,
+   "text": "Is there anyone out there?",
+   "key": "anyone out there",
+   "pause": 2.65,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "mountain",
+    "pan": 0.3,
+    "x": 0.5,
+    "zoom": [
+     1.25,
+     1.45
+    ],
+    "cx": 0.5,
+    "cy": 0.82
+   }
+  },
+  {
+   "id": "s71",
+   "ch": 8,
+   "text": "We don't know.",
+   "key": "don't know",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "mountain",
+    "pan": 0.1,
+    "x": 0.62,
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "cx": 0.5,
+    "cy": 0.4
+   }
+  },
+  {
+   "id": "s72",
+   "ch": 8,
+   "text": "But the universe contains an extraordinary number of stars and planets.",
+   "key": "extraordinary number",
+   "pause": 2.05,
+   "shot": {
+    "kind": "seti",
+    "sub": "deep",
+    "zoom": [
+     1.0,
+     1.25
+    ],
+    "cx": 0.45
+   }
+  },
+  {
+   "id": "s73",
+   "ch": 8,
+   "text": "And every new discovery gives scientists another reason to keep searching.",
+   "key": "keep searching",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "dish",
+    "mode": "array",
+    "env": "night",
+    "tilt": [
+     -28,
+     -18
+    ],
+    "waves": 1.0,
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   }
+  },
+  {
+   "id": "s74",
+   "ch": 8,
+   "text": "One day, we might receive an answer.",
+   "key": "receive an answer",
+   "pause": 2.25,
+   "shot": {
+    "kind": "seti",
+    "sub": "alien",
+    "mode": "far",
+    "zoom": [
+     1.3,
+     1.5
+    ],
+    "cx": 0.58,
+    "cy": 0.46
+   }
+  },
+  {
+   "id": "s75",
+   "ch": 8,
+   "text": "And when that day comes...",
+   "key": "that day",
+   "pause": 1.65,
+   "shot": {
+    "kind": "seti",
+    "sub": "waves",
+    "label": false,
+    "zoom": [
+     1.05,
+     1.15
+    ],
+    "cx": 0.8
+   }
+  },
+  {
+   "id": "s76",
+   "ch": 8,
+   "text": "Humanity will never look at the night sky in quite the same way again.",
+   "key": "night sky",
+   "pause": 3.95,
+   "shot": {
+    "kind": "seti",
+    "sub": "nightsky",
+    "mode": "mountain",
+    "pan": 0.18,
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "cy": 0.6,
+    "noSplit": true,
+    "fadeOut": 2.5
+   }
+  }
+ ]
+}

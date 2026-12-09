@@ -140,6 +140,21 @@ class WorldShots:
         info.setdefault("bloom", spec.get("bloom", 0.08))
         return img
 
+    def _seti(self, spec, sh, t, k, info):
+        """alien-life scenes (render/world/seti*.py); labels in info["texts"] follow the camera"""
+        from .world import seti as SE
+        p = resolve(spec, k, {})
+        if sh.get("alt"):
+            p["alt"] = True
+        info["film"] = self; info["sh"] = sh; info["tabs"] = t
+        img = SE.render(self.W, self.H, spec["sub"], p, t - sh["start"], k, info)
+        for key in ("film", "sh", "tabs"):
+            info.pop(key, None)
+        info["glint"] = 0.0
+        info.setdefault("exposure", spec.get("exposure", 1.0))
+        info.setdefault("bloom", spec.get("bloom", 0.08))
+        return img
+
     def _montage(self, spec, sh, t, k, info):
         """several sub-shots in one sentence (equal parts)"""
         parts = spec["shots"]

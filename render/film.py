@@ -104,10 +104,10 @@ class Film(CosmosShots, WorldShots):
             b = (tim[i + 1]["start"] - LEAD) if i + 1 < len(tim) else tm["end"]
             spec = s["shot"]
             lim = 7.6 if spec["kind"] == "space" else 6.8
-            if spec["kind"] in ("street", "skyline", "vignette", "corridor", "land", "macro"):
+            if spec["kind"] in ("street", "skyline", "vignette", "corridor", "land", "macro", "seti"):
                 lim = spec.get("splitAt", 6.2)
             if spec["kind"] in ("space", "cosmos", "bubble", "cmb", "balloon", "street", "skyline", "vignette", "corridor",
-                                "land", "macro") and b - a > lim and not spec.get("noSplit"):
+                                "land", "macro", "seti") and b - a > lim and not spec.get("noSplit"):
                 m = (a + b) / 2
                 shots.append(dict(start=a, end=m, spec=spec, ch=s["ch"], sid=s["id"], part=(0.0, 0.5)))
                 shots.append(dict(start=m, end=b, spec=spec, ch=s["ch"], sid=s["id"], part=(0.5, 1.0), alt=True))
