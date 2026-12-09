@@ -53,13 +53,14 @@ export const CameraRig: React.FC<Props> = ({keys, shake, origin = '50% 55%', chi
   const dx = noise1('cx', f / 40) * drift + noise1('sx', f / 1.7) * amp;
   const dy = noise1('cy', f / 47) * drift + noise1('sy', f / 1.9) * amp;
   const dr = noise1('sr', f / 2.3) * amp * 0.04;
-  const persp = LOOK.depth ? `perspective(1700px) rotateX(${rx}deg) rotateY(${ry}deg) ` : '';
-  const comp = LOOK.depth ? 1.07 : 1; // cover the frame edges while tilted
+  // depth looks: the orbit is a sideways glide (2D only, so the browser paints it at full resolution)
+  const glide = LOOK.depth ? ry * 7 : 0;
+  void rx;
   return (
     <AbsoluteFill
       style={{
         transformOrigin: origin,
-        transform: `translate(${x + dx}px, ${y + dy}px) ${persp}scale(${s * comp}) rotate(${r + dr}deg)`,
+        transform: `translate(${x + dx + glide}px, ${y + dy}px) scale(${LOOK.depth ? s * 1.04 : s}) rotate(${r + dr}deg)`,
       }}
     >
       {children}

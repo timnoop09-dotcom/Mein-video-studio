@@ -66,18 +66,24 @@ export const Defs: React.FC = () => (
       <feDropShadow dx="0" dy="0" stdDeviation="10" floodColor={ACCENT} floodOpacity="0.85" />
     </filter>
     {/* 2.5D relief: brightness is used as a height map and lit from the top left, so every flat shape gets a lit and a shaded edge */}
-    <filter id="relief" x="-2000" y="-2000" width="5080" height="5920" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.35 0.55 0.1 0 0" result="lum" />
-      <feGaussianBlur in="lum" stdDeviation="5" result="bump" />
-      <feDiffuseLighting in="bump" surfaceScale="9" diffuseConstant="1" lightingColor="#ffffff" result="diff">
-        <feDistantLight azimuth="225" elevation="50" />
-      </feDiffuseLighting>
-      <feSpecularLighting in="bump" surfaceScale="9" specularConstant="0.55" specularExponent="22" lightingColor={LOOK.ink} result="spec">
-        <feDistantLight azimuth="225" elevation="50" />
-      </feSpecularLighting>
-      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
-      <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1.32" k2="0" k3="0" k4="0" result="lit" />
-      <feComposite in="lit" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.5" k4="0" />
+    <filter id="relief" x="-260" y="-300" width="1600" height="2520" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+      {/* crisp depth: bright shapes cast a soft drop shadow onto what lies behind them; their own edges stay untouched */}
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.45 0.75 0.15 0 -0.12" result="lum" />
+      <feGaussianBlur in="lum" stdDeviation="9" result="soft" />
+      <feOffset in="soft" dx="10" dy="16" result="off" />
+      <feComposite in="off" in2="lum" operator="out" result="cut" />
+      <feFlood floodColor="#000000" floodOpacity="0.75" />
+      <feComposite in2="cut" operator="in" result="shadow" />
+      {/* thin sharp rim light on the upper-left edges of bright shapes */}
+      <feOffset in="lum" dx="2.5" dy="3" result="lumOff" />
+      <feComposite in="lum" in2="lumOff" operator="out" result="edge" />
+      <feFlood floodColor="#FFF6E6" floodOpacity="0.38" />
+      <feComposite in2="edge" operator="in" result="rim" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="shadow" />
+        <feMergeNode in="rim" />
+      </feMerge>
     </filter>
     <radialGradient id="haze" cx="0.5" cy="0.62" r="0.6">
       <stop offset="0" stopColor={LOOK.skyLow ?? ACCENT} stopOpacity={0.1} />
