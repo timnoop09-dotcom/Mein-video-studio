@@ -1,0 +1,26 @@
+# Motion & Animation House Rules (dynamics.md)
+
+## 1. Core Animation Principles (MANDATORY)
+- **Anticipation (Ausholen):** Every fast action (throw, jump, strike, camera whip) MUST start with a brief wind-up/anticipation pose (e.g. pulling back 6–12 frames) before the release.
+- **Arcs & Curved Paths:** NEVER move projectiles, limbs, characters, or cameras in straight lines (`linear` interpolation). Always use curved Bezier/parabolic arcs and organic secondary motion.
+- **Easing & Timing:** NEVER use `linear` easing for character motion. Use snappy `cubic-bezier` / spring curves (slow-in, fast-out for bursts; soft ease-out for settling).
+- **Squash & Stretch + Smear:** Fast-moving objects stretch along their velocity vector (or use motion-smear frames) and squash slightly on impact.
+- **Hit-Stop & Impact Frames:** On every collision, hit, or dramatic reveal, freeze/hold the impact frame for 3–5 frames (`hit-stop`) with a radial shockwave, flash, screen-shake, and particle burst before the reaction plays out.
+- **Secondary Motion & Idle Life:** Characters are NEVER frozen statues. Even during idle beats, include subtle breathing/hovering, glowing/flickering aura/particles, blinking/eye tracking, and reactive facial expressions (surprise, anger, cheer).
+
+## 2. Beat-Based Scene Structure (Frame-Accurate)
+Every scene or clip must be planned in explicit frame beats (`30 fps`) before coding:
+- `0–20%`: Establish & idle motion (hover, glance, ambient particles)
+- `20–45%`: Anticipation / wind-up (charge energy, pull back, tension build)
+- `45–65%`: Fast action along curved arc + smear
+- `65–72%`: Impact + 4–5 frame hit-stop + flash/shockwave
+- `72–100%`: Follow-through, reaction expression, and settle
+
+## 3. Strict Avoid List
+- NO straight-line projectile or camera paths
+- NO unmotivated static poses or frozen characters
+- NO flat linear tweens (`interpolate` without easing)
+- NO generic fade-in/fade-out on impacts (use sharp flash + impact frames instead)
+
+## 4. Mandatory Visual Review Loop
+- Before rendering the final MP4, render keyframe stills / a contact sheet (`0%`, `25%`, `50%`, `68%`, `85%`) and inspect framing, contrast, character expressions, arcs, and readability. Fix any stiff motion before final output.
