@@ -1,8 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {noise1, smooth} from '../anim';
+import {LOOK} from '../theme';
 
-export type CamKey = {f: number; s?: number; x?: number; y?: number; r?: number};
+export type CamKey = {f: number; s?: number; x?: number; y?: number; r?: number; rx?: number; ry?: number};
 
 type Props = {
   keys: CamKey[]; // camera keyframes (frame-relative); x/y in px, s = zoom
@@ -11,7 +12,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-const track = (keys: CamKey[], f: number, prop: 's' | 'x' | 'y' | 'r', def: number) => {
+const track = (keys: CamKey[], f: number, prop: 's' | 'x' | 'y' | 'r' | 'rx' | 'ry', def: number) => {
   const pts = keys.map((k) => ({f: k.f, v: k[prop]})).filter((k) => k.v !== undefined) as {f: number; v: number}[];
   if (pts.length === 0) return def;
   if (pts.length === 1) return pts[0].v;
@@ -25,24 +26,40 @@ const track = (keys: CamKey[], f: number, prop: 's' | 'x' | 'y' | 'r', def: numb
   return def;
 };
 
-/** Virtual camera: eased push-ins, pans, tilts and an optional nervous handheld shake. */
+/** Camera values for a frame (used by the parallax layers). */
+export const camAt = (keys: CamKey[], f: number) => {
+  const end = Math.max(1, ...keys.map((k) => k.f));
+  const u = Math.min(1, Math.max(0, f / end));
+  // 2.5D look: a slow orbit (yaw swings across the shot) and a slight backward tilt
+  const orbit = LOOK.depth ? 5 * Math.cos(Math.PI * smooth(u)) : 0;
+  return {
+    s: track(keys, f, 's', 1),
+    x: track(keys, f, 'x', 0),
+    y: track(keys, f, 'y', 0),
+    r: track(keys, f, 'r', 0),
+    rx: track(keys, f, 'rx', LOOK.depth ? 5 : 0),
+    ry: track(keys, f, 'ry', 0) + orbit,
+    u,
+  };
+};
+
+/** Virtual camera: eased push-ins, pans, tilts, an optional handheld shake; in depth looks a perspective orbit. */
 export const CameraRig: React.FC<Props> = ({keys, shake, origin = '50% 55%', children}) => {
   const f = useCurrentFrame();
-  const s = track(keys, f, 's', 1);
-  const x = track(keys, f, 'x', 0);
-  const y = track(keys, f, 'y', 0);
-  const r = track(keys, f, 'r', 0);
+  const {s, x, y, r, rx, ry} = camAt(keys, f);
   // gentle breathing drift so the frame is never fully still
   const drift = 3;
   const amp = shake ? shake(f) : 0;
   const dx = noise1('cx', f / 40) * drift + noise1('sx', f / 1.7) * amp;
   const dy = noise1('cy', f / 47) * drift + noise1('sy', f / 1.9) * amp;
   const dr = noise1('sr', f / 2.3) * amp * 0.04;
+  const persp = LOOK.depth ? `perspective(1700px) rotateX(${rx}deg) rotateY(${ry}deg) ` : '';
+  const comp = LOOK.depth ? 1.07 : 1; // cover the frame edges while tilted
   return (
     <AbsoluteFill
       style={{
         transformOrigin: origin,
-        transform: `translate(${x + dx}px, ${y + dy}px) scale(${s}) rotate(${r + dr}deg)`,
+        transform: `translate(${x + dx}px, ${y + dy}px) ${persp}scale(${s * comp}) rotate(${r + dr}deg)`,
       }}
     >
       {children}

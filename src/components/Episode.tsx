@@ -1,14 +1,14 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Timeline} from '../timeline';
-import {BG} from '../theme';
+import {BG, Look, bg, setLook} from '../theme';
 import {Caption} from './Caption';
 import {TimelineHeader} from './TimelineHeader';
 
 // Shared episode frame: shots in order, chapter header + caption on top, end card, mixed audio.
 
 export type ShotView = React.FC<{from: number; dur: number}>;
-export type Chapter = {label: string; from: number; to: number};
+export type Chapter = {label: string; from: number; to: number; grade?: [string, string]};
 
 /** Soft cross-dissolve + short settle on every cut so edits feel smooth, never a static frame. */
 const CutIn: React.FC<{children: React.ReactNode; first: boolean}> = ({children, first}) => {
@@ -18,11 +18,18 @@ const CutIn: React.FC<{children: React.ReactNode; first: boolean}> = ({children,
   return <AbsoluteFill style={{transform: `scale(${s})`, opacity: o}}>{children}</AbsoluteFill>;
 };
 
+/** Chapter colour grade: a two-tone soft-light wash that gives every chapter its own colour mood. */
+const Grade: React.FC<{c: [string, string]; dur: number}> = ({c, dur}) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [0, 14, dur - 14, dur], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return <AbsoluteFill style={{background: `linear-gradient(170deg, ${c[0]} 0%, ${c[0]} 25%, ${c[1]} 100%)`, mixBlendMode: 'soft-light', opacity: 0.62 * o, pointerEvents: 'none'}} />;
+};
+
 const Vignette: React.FC = () => (
   <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 56%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.62) 100%)', pointerEvents: 'none'}} />
 );
 const TopShade: React.FC = () => (
-  <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,6,8,0.78) 0%, rgba(6,6,8,0.45) 20%, rgba(6,6,8,0) 33%)', pointerEvents: 'none'}} />
+  <AbsoluteFill style={{background: `linear-gradient(180deg, ${bg(0.8)} 0%, ${bg(0.45)} 20%, ${bg(0)} 33%)`, pointerEvents: 'none'}} />
 );
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
@@ -38,14 +45,16 @@ const Grain: React.FC = () => {
   );
 };
 
-export const Episode: React.FC<{tl: Timeline; views: Record<string, ShotView>; chapters: Chapter[]; finalAt: number; final: React.ReactNode; audio: string}> = ({
+export const Episode: React.FC<{tl: Timeline; views: Record<string, ShotView>; chapters: Chapter[]; finalAt: number; final: React.ReactNode; audio: string; look?: Look}> = ({
   tl,
   views,
   chapters,
   finalAt,
   final,
   audio,
+  look,
 }) => {
+  setLook(look);
   const f = useCurrentFrame();
   const fadeIn = interpolate(f, [0, 10], [1, 0], {extrapolateRight: 'clamp'});
   return (
@@ -60,6 +69,16 @@ export const Episode: React.FC<{tl: Timeline; views: Record<string, ShotView>; c
             <CutIn first={i === 0}>
               <View from={s.from - pre} dur={s.dur + pre} />
             </CutIn>
+          </Sequence>
+        );
+      })}
+      {chapters.map((c, i) => {
+        if (!c.grade) return null;
+        // the last chapter's grade carries on under the end card
+        const dur = i === chapters.length - 1 ? tl.TOTAL - (c.from - 10) : c.to - c.from + 22;
+        return (
+          <Sequence key={`grade ${c.label}`} from={c.from - 10} durationInFrames={dur} name={`grade ${c.label}`}>
+            <Grade c={c.grade} dur={i === chapters.length - 1 ? dur + 30 : dur} />
           </Sequence>
         );
       })}

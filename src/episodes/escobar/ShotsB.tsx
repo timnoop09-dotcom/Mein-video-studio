@@ -92,7 +92,7 @@ export const Killed: React.FC<ShotProps> = ({from, dur}) => {
   const kd = Wd('l15', 'killed');
   const words = [Wd('l15', 'Judges'), Wd('l15', 'police'), Wd('l15', 'politicians')];
   const labels = ['JUDGES', 'POLICE', 'POLITICIANS'];
-  const xs = [220, 540, 860];
+  const xs = [250, 540, 830];
   return (
     <Stage cam={[{f: 0, s: 1.04, y: 0}, {f: dur, s: 1.14, y: 20}]} origin="50% 62%">
       <Room horizon={1560} />
@@ -106,7 +106,7 @@ export const Killed: React.FC<ShotProps> = ({from, dur}) => {
             <g opacity={0.25 + 0.75 * on - 0.5 * off}>
               <Person x={x} y={1560} s={0.66} coat={i === 0 ? 'coat' : i === 1 ? 'coat' : 'suit'} hat={i === 1} pose={{bob: breath(g, i), head: i === 2 ? 4 : -4}} rim={light} />
             </g>
-            <text x={x} y={1650} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} letterSpacing="0.12em" fill={INK} opacity={on * (1 - 0.6 * off)}>
+            <text x={x} y={1650} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} letterSpacing="0.08em" fill={INK} opacity={on * (1 - 0.6 * off)}>
               {labels[i]}
             </text>
           </g>
@@ -335,10 +335,10 @@ export const End: React.FC<ShotProps> = ({from, dur}) => {
       <Room horizon={1600} />
       <ellipse cx={540} cy={1300} rx={560} ry={420} fill="url(#glow)" opacity={0.9 * (1 - dim * 0.8)} />
       <CashStack x={430} y={1600} s={1.0} levels={[5, 4, 3, 2, 1]} lit={1 - dim * 0.6} />
+      <BarsPanel x={130} y={600 - (1 - bars) * 1300} w={820} h={1300} n={7} />
       <g opacity={1 - 0.6 * dim}>
         <Chip g={g} at={Wd('l22', 'billions') - 4} x={540} y={760} text="$ BILLIONS" size={52} solid />
       </g>
-      <BarsPanel x={130} y={600 - (1 - bars) * 1300} w={820} h={1300} n={7} />
     </Stage>
   );
 };

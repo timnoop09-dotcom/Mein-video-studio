@@ -158,7 +158,7 @@ export {acc};
 export const Chip: React.FC<{g: number; at: number; x: number; y: number; text: string; size?: number; solid?: boolean}> = ({g, at, x, y, text, size = 34, solid}) => {
   if (g < at) return null;
   const k = spring({frame: g - at, fps: 30, config: {damping: 13, stiffness: 170}});
-  const w = text.length * size * 0.7 + 56;
+  const w = text.length * size * 0.8 + 56;
   const h = size * 1.9;
   return (
     <g transform={`translate(${x},${y}) scale(${k})`}>

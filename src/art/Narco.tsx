@@ -1,6 +1,6 @@
 import React from 'react';
 import {noise1} from '../anim';
-import {ACCENT, BG, FONT, INK, acc, gold, tone} from '../theme';
+import {ACCENT, BG, COOL, FONT, GREEN, INK, LOOK, RED, acc, gold, rgba, shade, tone} from '../theme';
 
 // Shared art for the Escobar and El Chapo episodes: Americas dot map, plane, portrait, animals,
 // prison pieces, tunnel, CCTV, candles, rooftops.
@@ -149,7 +149,7 @@ export const Hippo: React.FC<{x: number; y: number; s?: number; g: number; flip?
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <ellipse cx={0} cy={6} rx={200} ry={20} fill="#000" opacity={0.5} />
       <g transform="translate(-4,-4)">{body(ACCENT)}</g>
-      {body(tone(0.17))}
+      {body(LOOK.depth ? '#5E4F7E' : tone(0.17))}
       <circle cx={170} cy={-150} r={6} fill={ACCENT} />
     </g>
   );
@@ -178,10 +178,10 @@ export const Bundle: React.FC<{x: number; y: number; s?: number; r?: number; ban
   <g transform={`translate(${x},${y}) rotate(${r}) scale(${s})`}>
     <rect x={-104} y={-38} width={220} height={86} rx={8} fill="#000" opacity={0.45} filter="url(#blur4)" />
     {[0, 1, 2, 3].map((i) => (
-      <rect key={i} x={-110 + i * 1.5} y={-40 + i * 9} width={220} height={22} rx={4} fill={tone(0.62 + i * 0.06)} />
+      <rect key={i} x={-110 + i * 1.5} y={-40 + i * 9} width={220} height={22} rx={4} fill={LOOK.depth ? shade(GREEN, 0.55 + i * 0.08) : tone(0.62 + i * 0.06)} />
     ))}
-    <rect x={-96} y={-34} width={192} height={70} rx={4} fill="none" stroke={tone(0.48)} strokeWidth={2} />
-    <ellipse cx={0} cy={0} rx={22} ry={26} fill="none" stroke={tone(0.48)} strokeWidth={3} />
+    <rect x={-96} y={-34} width={192} height={70} rx={4} fill="none" stroke={LOOK.depth ? shade(GREEN, 0.35) : tone(0.48)} strokeWidth={2} />
+    <ellipse cx={0} cy={0} rx={22} ry={26} fill="none" stroke={LOOK.depth ? shade(GREEN, 0.35) : tone(0.48)} strokeWidth={3} />
     {band > 0 && <rect x={-14 - (1 - band) * 40} y={-46} width={28 + (1 - band) * 80} height={94} rx={6} fill={ACCENT} opacity={Math.min(1, band * 2)} />}
   </g>
 );
@@ -290,7 +290,7 @@ export const CCTV: React.FC<{x: number; y: number; s?: number; r?: number; g: nu
       <rect x={-150} y={-36} width={170} height={72} rx={12} fill={tone(0.26)} />
       <rect x={-170} y={-28} width={30} height={56} rx={8} fill={tone(0.12)} />
       <circle cx={-160} cy={0} r={14} fill={tone(0.05)} />
-      <circle cx={-10} cy={-16} r={7} fill={ACCENT} opacity={Math.sin(g / 4) > 0 ? 1 : 0.2} />
+      <circle cx={-10} cy={-16} r={7} fill={RED} opacity={Math.sin(g / 4) > 0 ? 1 : 0.2} />
     </g>
   </g>
 );
@@ -300,7 +300,7 @@ export const Monitor: React.FC<{x: number; y: number; w: number; h: number; g: n
   <g transform={`translate(${x},${y})`}>
     <rect x={-24} y={-24} width={w + 48} height={h + 48} rx={18} fill={tone(0.14)} />
     <svg x={0} y={0} width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-      <rect width={w} height={h} fill={tone(0.06)} />
+      <rect width={w} height={h} fill={LOOK.depth ? shade(COOL, 0.09) : tone(0.06)} />
       {children}
       <rect width={w} height={h} fill="url(#scan)" />
       {noise > 0 &&
@@ -308,10 +308,11 @@ export const Monitor: React.FC<{x: number; y: number; w: number; h: number; g: n
           <rect key={i} x={((i * 97 + g * 53) % w)} y={((i * 61 + g * 37) % h)} width={30 + (i % 4) * 20} height={3} fill={INK} opacity={0.25 * noise} />
         ))}
     </svg>
-    <circle cx={34} cy={34} r={10} fill={ACCENT} opacity={Math.sin(g / 5) > 0 ? 1 : 0.3} />
+    <circle cx={34} cy={34} r={10} fill={RED} opacity={Math.sin(g / 5) > 0 ? 1 : 0.3} />
     <text x={54} y={44} fontFamily={FONT} fontWeight={800} fontSize={28} letterSpacing="0.12em" fill={INK}>
       REC
     </text>
+    <rect x={w - 20 - stamp.length * 17.5} y={h - 56} width={stamp.length * 17.5 + 12} height={44} rx={6} fill={BG} opacity={0.72} />
     <text x={w - 20} y={h - 22} textAnchor="end" fontFamily={FONT} fontWeight={700} fontSize={26} letterSpacing="0.06em" fill={INK} opacity={0.85} style={{fontVariantNumeric: 'tabular-nums'}}>
       {stamp}
     </text>
@@ -358,8 +359,8 @@ export const Rooftops: React.FC<{g: number; base: number; seed?: string}> = ({g,
           <rect x={x} y={base - h} width={176} height={h + 400} fill={tone(0.1 + (i % 2) * 0.03)} />
           <path d={`M${x - 6},${base - h} L${x + 88},${base - h - 50} L${x + 182},${base - h} Z`} fill={tone(0.16)} />
           <path d={`M${x - 6},${base - h} L${x + 88},${base - h - 50}`} stroke={ACCENT} strokeWidth={3} opacity={0.5} />
-          <rect x={x + 40} y={base - h + 60} width={36} height={50} fill={noise1(`${seed}${i}`, g / 90) > 0.1 ? acc(0.35) : tone(0.05)} />
-          <rect x={x + 100} y={base - h + 60} width={36} height={50} fill={noise1(`${seed}${i}b`, g / 90) > 0.1 ? acc(0.35) : tone(0.05)} />
+          <rect x={x + 40} y={base - h + 60} width={36} height={50} fill={noise1(`${seed}${i}`, g / 90) > 0.1 ? acc(0.4) : tone(0.05)} />
+          <rect x={x + 100} y={base - h + 60} width={36} height={50} fill={noise1(`${seed}${i}b`, g / 90) > 0.1 ? (LOOK.depth && i % 2 ? rgba(COOL, 0.45) : acc(0.4)) : tone(0.05)} />
         </g>
       );
     })}
@@ -371,7 +372,7 @@ export const Waves: React.FC<{x: number; y: number; g: number; r?: number; o?: n
   <g opacity={o}>
     {[0, 1, 2].map((i) => {
       const t = ((g / 30 + i / 3) % 1);
-      return <circle key={i} cx={x} cy={y} r={20 + r * t} fill="none" stroke={ACCENT} strokeWidth={4} opacity={1 - t} />;
+      return <circle key={i} cx={x} cy={y} r={20 + r * t} fill="none" stroke={LOOK.depth ? COOL : ACCENT} strokeWidth={4} opacity={1 - t} />;
     })}
   </g>
 );
