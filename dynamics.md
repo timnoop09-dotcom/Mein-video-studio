@@ -24,3 +24,7 @@ Every scene or clip must be planned in explicit frame beats (`30 fps`) before co
 
 ## 4. Mandatory Visual Review Loop
 - Before rendering the final MP4, render keyframe stills / a contact sheet (`0%`, `25%`, `50%`, `68%`, `85%`) and inspect framing, contrast, character expressions, arcs, and readability. Fix any stiff motion before final output.
+## 5. Readability, Contrast & Character Life
+- **Subtitle Readability:** Never dim inactive words so heavily that they disappear on dark backgrounds (keep inactive words clearly legible, e.g. at least 55–65% opacity). Highlight the active keyword clearly with color/contrast and a subtle scale pop, and keep line breaks clean and concise.
+- **Visual Contrast & Punch:** Avoid flat, low-contrast shapes or washed-out fills against light/dark backgrounds. Give moving objects, waves, wind/weather effects, and hazards crisp outlines/shadows, directional speedlines, and strong contrast.
+- **Expressive Characters:** Characters must react to what happens in the scene (shock/bracing on sudden stops or impacts, leaning/holding on against strong wind, curious/questioning poses at endings) rather than moving stiffly as background props.
