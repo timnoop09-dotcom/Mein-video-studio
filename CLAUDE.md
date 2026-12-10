@@ -30,9 +30,14 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
   2. Implementiere sauberen, modularen Code im bestehenden Repo-Setup.
   3. Rendere **Standbilder jeder Szene**, prüfe Lesbarkeit, Abstände und Kontraste und führe mindestens einen **Polish-Durchlauf** durch, bevor du das finale Video ausgibst.
 
-## Voiceover / TTS (CRITICAL)
+
+
 ## Video Style & Voice Presets (Choose based on User Prompt)
-- **Default Style (if not specified):** 2D documentary style (Fern/Vox), `Inter` font, max 3 colors, large sentence at top with highlighted keyword, new visual beat every 2–3 seconds.
+
+
+- **Default Style (Vibrant Illustrated Explainer):** Rich, colorful 2D/2.5D illustrated documentary style (no plain black-and-white or flat monochrome screens). Use a deep navy/cosmic gradient background (`#0B1021` to `#162040`) with subtle atmospheric glow and stars/particles, paired with vibrant, high-contrast colors (cyan `#38BDF8`, warm amber/gold `#FBBF24`, coral orange `#FB7185`, emerald green `#34D399`).
+- **Illustrated Visuals & Multi-Color Keywords:** Render detailed, colorful vector/illustrated objects (e.g., textured globe with city lights, expressive illustrated characters with colored outfits, glowing motion arrows, icons) instead of bare white stick figures. Display the spoken sentence cleanly at the top in `Inter` Bold and highlight key words in matching vibrant accent colors (cyan, coral, gold) with a subtle glow.
+
 - **Horror / Stickman / Lore Preset:** When requested (e.g., Horror, Stickman, Tokoloshe, Aka Manto), allow bold display fonts like `Anton`, dark 3D/horror aesthetics, and red/yellow keyword highlights.
 - **Music / Rap Overlay Preset:** When the user says "ohne Voiceover", "kein TTS", or provides a song to overlay manually, generate **NO TTS audio** and render synchronized lyric/UI visuals only.
 - **Voice Selection (`kokoro-onnx`):**
