@@ -45,3 +45,6 @@ Before writing any Remotion / animation code, ALWAYS act as `/motion-director` a
 2. **Design Tokens & Rig:** Define consistent color tokens, lighting/glow layers, multi-part character rigs (body, hood/outfit, expressive eyes/brows, hands/props, particle emitters) so every element animates independently as `f(frame)`.
 3. **Render & Review Check:** Render a contact sheet / keyframe stills across the beats first, verify motion arcs, expressions, and visual polish, refine at least once, and only then output the final MP4.
 
+## Skill Discovery & UI Motion Graphics Rules
+- **Auto Skill Discovery (`find-skills`):** Use the local skill `.claude/skills/find-skills/SKILL.md` (`npx skills find <query>` / `npx skills add <repo> --skill <name>`) whenever a prompt asks for a new visual style, UI animation, 3D effect, or workflow not yet in the repo. Always keep installed skills inside `.claude/skills/` so they remain available in GitHub.
+- **UI & Tech Motion Graphics Style:** When building tech, app, or UI explainer videos (9:16, 30 fps), use crisp dark studio backgrounds, spring-eased glass cards, live animated counters, terminal/UI mockups, and clean white sans-serif subtitles where the active keyword is framed by a bright blue selection box with corner handles.
