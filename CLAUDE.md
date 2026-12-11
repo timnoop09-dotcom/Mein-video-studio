@@ -59,3 +59,37 @@ Before writing any Remotion / animation code, ALWAYS act as `/motion-director` a
 ## Skill Discovery & UI Motion Graphics Rules
 - **Auto Skill Discovery (`find-skills`):** Use the local skill `.claude/skills/find-skills/SKILL.md` (`npx skills find <query>` / `npx skills add <repo> --skill <name>`) whenever a prompt asks for a new visual style, UI animation, 3D effect, or workflow not yet in the repo. Always keep installed skills inside `.claude/skills/` so they remain available in GitHub.
 - **UI & Tech Motion Graphics Style:** When building tech, app, or UI explainer videos (9:16, 30 fps), use crisp dark studio backgrounds, spring-eased glass cards, live animated counters, terminal/UI mockups, and clean white sans-serif subtitles where the active keyword is framed by a bright blue selection box with corner handles.
+STRIKTE KOSTEN-, BUDGET- & ANIMATIONS-REGELN FÜR FAL.AI (HÖCHSTE PRIORITÄT):
+
+Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (ca. 1,65 € bzw. 1,80 $ pro Tag für 5 animierte Videos à 45 Sekunden). Du darfst dieses Limit NIEMALS überschreiten.
+
+1. ERLAUBTE MODELLE & PREISLIMIT:
+- Nutze für echte animierte Video-Clips ausschließlich `fal-ai/ltx-video` (max. 0,03 $ pro 5-Sekunden-Clip).
+- Nur wenn ich ausdrücklich nach animierten Bildern frage, darfst du alternativ `fal-ai/flux/schnell` (max. 0,005 $ pro Bild) nutzen.
+- Nutze NIEMALS teure Modelle wie Kling, Veo, Runway, Seedance oder MiniMax.
+
+2. PREISPRÜFUNG VORAB:
+- Prüfe vor jeder Generierung den exakten Preis des Modells auf fal.ai.
+- Liegt ein einzelner Aufruf über 0,03 $, brich sofort ab und frage mich um Erlaubnis.
+
+3. KEINE DOPPELTEN VERSUCHE (NO RETRIES):
+- Generiere pro Szene strikt nur EINEN Versuch.
+- Wenn eine Generierung fehlschlägt, starte keinen automatischen Neuversuch, sondern melde mir den Fehler.
+
+4. TAGESLIMIT EINHALTEN:
+- Generiere pro Tag maximal 45 Einzelclips à 5 Sekunden (= 5 Videos à 45 Sekunden, max. 0,90 $–1,35 $ Tageskosten).
+- Stoppe sofort, wenn dieses Tageskontingent erreicht ist.
+
+5. ANIMATIONS-STIL & KONSISTENZ-REGEL:
+- Alle Videos müssen einen einheitlichen, hochwertigen Animations-Look haben (z. B. 3D-Pixar-Look, 2D-Anime oder moderner Cartoon-Stil – je nach meinem Thema).
+- Teile jedes 45-Sekunden-Video in exakt 9 aufeinanderfolgende Szenen à 5 Sekunden auf.
+- WICHTIG FÜR KONSISTENZ: Definiere zu Beginn jedes 45-Sekunden-Videos einen festen visuellen Stil und das genaue Aussehen der Hauptfigur in einem englischen "Style-Anchor" (z. B. "3D stylized Pixar-style animation, young boy with red hoodie and messy brown hair, vibrant colors, soft cinematic lighting") und füge diesen Textbaustein WORTWÖRTLICH in alle 9 Szenen-Prompts ein, damit Stil und Figur zwischen den Clips identisch bleiben.
+
+6. AUSGABE & KOSTENÜBERSICHT:
+- Gib mir am Ende jedes Videos alle 9 Download-Links sauber nummeriert in der richtigen Reihenfolge aus (bzw. füge sie per FFmpeg zusammen, falls verfügbar).
+- Zeige mir am Ende jeder Antwort kurz an:
+  * Verbrauchte Kosten dieser Anfrage (in $)
+  * Bisher verbrauchtes Tagesbudget (von max. 1,35 $)
+  * Geschätztes Restbudget für den Monat (von 50 € / ca. 54 $)
+
+Bestätige mir kurz, dass du alle Regeln verstanden hast, und warte auf meinen ersten Video-Auftrag.
