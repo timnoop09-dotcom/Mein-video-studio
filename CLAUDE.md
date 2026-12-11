@@ -3,6 +3,8 @@ Du erstellst ein hochwertiges, erzählerisches 2D-Motion-Graphics- und Dokumenta
 Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Architektur:
 
 ### Die 5 Grundregeln
+**Länge:** Jedes Video (gezeichnet oder KI) ist immer **30–45 Sekunden** lang.
+
 1. **Jeder Satz eine eigene Szene:** Jeder Satz im Skript bekommt eine eigene Szene mit eigener, passender Animation.
 2. **Hohes visuelles Tempo:** Alle **2–3 Sekunden** passiert etwas Neues (sanfter Kamera-Zoom, Kameraschwenk, neue 2D-Elemente/Figurenbewegungen, Fokus-Wechsel oder Szenenübergang) – niemals ein statisches Bild.
 3. **Klarer Text-Fokus oben:** Der aktuelle Satz steht **groß und kontrastreich oben**, und das **wichtigste Wort ist in der Akzentfarbe hervorgehoben**. Keine doppelten Untertitel unten, wenn der Satz bereits oben steht.
@@ -60,7 +62,7 @@ Before writing any Remotion / animation code, ALWAYS act as `/motion-director` a
 - **UI & Tech Motion Graphics Style:** When building tech, app, or UI explainer videos (9:16, 30 fps), use crisp dark studio backgrounds, spring-eased glass cards, live animated counters, terminal/UI mockups, and clean white sans-serif subtitles where the active keyword is framed by a bright blue selection box with corner handles.
 STRIKTE KOSTEN-, BUDGET- & ANIMATIONS-REGELN FÜR FAL.AI (HÖCHSTE PRIORITÄT):
 
-Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 3 KI-Videos über fal.ai à 6 Clips à 0,025 $ = ca. 0,45 $ pro Tag, die anderen 2 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
+Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 3 KI-Videos über fal.ai à 6–9 Clips à 0,025 $ = ca. 0,45–0,68 $ pro Tag, die anderen 2 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
 
 1. ERLAUBTE MODELLE & PREISLIMIT:
 - Nutze für echte animierte Video-Clips ausschließlich `fal-ai/wan/v2.2-5b/text-to-video/fast-wan` (aktuell 0,025 $ pro Clip, max. 0,04 $ pro 5-Sekunden-Clip).
@@ -79,16 +81,16 @@ Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 
 - Wenn eine Generierung fehlschlägt, starte keinen automatischen Neuversuch, sondern melde mir den Fehler.
 
 4. TAGESLIMIT EINHALTEN:
-- Pro Tag höchstens 3 Videos über fal.ai, also maximal 18 Einzelclips à 5 Sekunden (ca. 0,45 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 2 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
+- Pro Tag höchstens 3 Videos über fal.ai, also maximal 27 Einzelclips à 5 Sekunden (ca. 0,68 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 2 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
 - Stoppe sofort, wenn dieses Tageskontingent erreicht ist.
 
 5. ANIMATIONS-STIL & KONSISTENZ-REGEL:
 - Alle Videos müssen einen einheitlichen, hochwertigen Animations-Look haben (z. B. 3D-Pixar-Look, 2D-Anime oder moderner Cartoon-Stil – je nach meinem Thema).
-- Teile jedes 30-Sekunden-Video in exakt 6 aufeinanderfolgende Szenen à 5 Sekunden auf.
-- WICHTIG FÜR KONSISTENZ: Definiere zu Beginn jedes 30-Sekunden-Videos einen festen visuellen Stil und das genaue Aussehen der Hauptfigur in einem englischen "Style-Anchor" (z. B. "3D stylized Pixar-style animation, young boy with red hoodie and messy brown hair, vibrant colors, soft cinematic lighting") und füge diesen Textbaustein WORTWÖRTLICH in alle 6 Szenen-Prompts ein, damit Stil und Figur zwischen den Clips identisch bleiben.
+- Jedes Video ist 30–45 Sekunden lang: 6 bis 9 aufeinanderfolgende Szenen à 5 Sekunden, je nachdem was die Story braucht.
+- WICHTIG FÜR KONSISTENZ: Definiere zu Beginn jedes Videos einen festen visuellen Stil und das genaue Aussehen der Hauptfigur in einem englischen "Style-Anchor" (z. B. "3D stylized Pixar-style animation, young boy with red hoodie and messy brown hair, vibrant colors, soft cinematic lighting") und füge diesen Textbaustein WORTWÖRTLICH in alle Szenen-Prompts ein, damit Stil und Figur zwischen den Clips identisch bleiben.
 
 6. AUSGABE & KOSTENÜBERSICHT:
-- Gib mir am Ende jedes Videos alle 6 Download-Links sauber nummeriert in der richtigen Reihenfolge aus (bzw. füge sie per FFmpeg zusammen, falls verfügbar).
+- Gib mir am Ende jedes Videos alle Download-Links sauber nummeriert in der richtigen Reihenfolge aus (bzw. füge sie per FFmpeg zusammen, falls verfügbar).
 - Zeige mir am Ende jeder Antwort kurz an:
   * Verbrauchte Kosten dieser Anfrage (in $)
   * Bisher verbrauchtes Tagesbudget (von max. 1,35 $)

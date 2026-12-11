@@ -33,3 +33,13 @@ Every scene or clip must be planned in explicit frame beats (`30 fps`) before co
 - **Fast Early Pacing:** Keep opening sentences punchy and trigger a visual cut, camera push-in, or motion shift roughly every 1.5–2 seconds during the first 5 seconds.
 - **Immediate Visual & Keyword Pop:** Highlight a high-impact keyword within the first 2 seconds using vibrant accent color (`#38BDF8`, `#FBBF24`, or `#FB7185`) and a crisp scale pop, while pairing it with an eye-catching central focal element.
 - **Open Loop Past Second 5:** Set up tension or an unanswered payoff in the first 5 seconds that only resolves later in the video.
+
+## 7. Story Rules (Pflicht für jedes Video)
+Videos mit langweiliger, vorhersehbarer Story gehen nicht viral (Beispiel-Flop: „Nobody wanted the broken robot“ – trauriger Anfang, Held am Ende, nach 5 Sekunden klar, wie es ausgeht).
+- **Hook = Frage, Schock oder Widerspruch (Sekunde 0–2):** z. B. „This robot was built to destroy… so why is it crying?“, „He had 24 hours to live. He spent it doing THIS.“ Nie nur eine Stimmung beschreiben („Nobody wanted…“).
+- **Konflikt sofort:** Die Hauptfigur will etwas und wird aktiv daran gehindert (Gegner, Zeitdruck, Gefahr, Geheimnis). Jede Szene erhöht den Einsatz.
+- **Echter Twist am Ende:** Das Ende muss überraschen und den Anfang in neuem Licht zeigen (Rolle vertauscht, Geheimnis gelüftet, unerwarteter Gewinner). Kein „und dann wurde alles gut“.
+- **Zeigen statt erzählen:** Der Erzähler sagt nur, was man nicht sieht. Kurze, harte Sätze. Handlung und Mimik tragen die Story.
+- **Kommentar-Auslöser:** Am Ende eine Frage oder ein offener Punkt, über den Leute streiten wollen („Was hättest du gemacht?“, „Wer war wirklich schuld?“).
+- **Selbsttest vor der Produktion (und bevor fal.ai Geld kostet):** Schreibe die Story in 3 Sätzen auf und prüfe: (1) Will man nach Sekunde 2 wissen, wie es weitergeht? (2) Ist das Ende überraschend? (3) Würde jemand das Video an einen Freund schicken? Wenn eine Antwort „nein“ ist: neue Story schreiben.
+
