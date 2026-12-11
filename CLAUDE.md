@@ -9,7 +9,7 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
 - **KI-Pixar-Storys** mit Figur, Konflikt und Twist (über fal.ai)
 - **What-if** (gezeichnet oder als KI-Kinoszene)
 - **True Crime** (Stimme `bm_george`, Fakten vorher prüfen, keine echten identifizierbaren Personen zeigen, respektvoll gegenüber Opfern)
-Keine Motivation, kein Mindset, keine Stickman-Sprüche, kein Geld/Finanzen, keine sonstigen Themen. Tagesplan: 8:32 What-if (gezeichnet), 11:32 KI-Pixar-Story (fal), 13:32 True Crime (gezeichnet), 18:32 What-if als KI-Kinoszene (fal), 21:32 KI-Pixar-Story (fal, gern als Serie/Part 2).
+Keine Motivation, kein Mindset, keine Stickman-Sprüche, kein Geld/Finanzen, keine sonstigen Themen. Tagesplan (3 gezeichnet gratis + 2 KI mit fal.ai): 8:32 What-if (gezeichnet), 11:32 KI-Pixar-Story (fal), 13:32 True Crime (gezeichnet), 18:32 What-if als KI-Kinoszene (fal), 21:32 Cartoon-Story mit Twist (gezeichnet, gern als Serie/Part 2).
 
 1. **Jeder Satz eine eigene Szene:** Jeder Satz im Skript bekommt eine eigene Szene mit eigener, passender Animation.
 2. **Hohes visuelles Tempo:** Alle **2–3 Sekunden** passiert etwas Neues (sanfter Kamera-Zoom, Kameraschwenk, neue 2D-Elemente/Figurenbewegungen, Fokus-Wechsel oder Szenenübergang) – niemals ein statisches Bild.
@@ -40,7 +40,7 @@ Keine Motivation, kein Mindset, keine Stickman-Sprüche, kein Geld/Finanzen, kei
 
 ## Video Style & Voice Presets (Choose based on User Prompt)
 
-- **Cartoon-Story-Preset (PFLICHT für alle gratis gezeichneten Videos, also 8:32 What-if und 13:32 True Crime; hat für diese Videos Vorrang vor dem Default Style):** Stil wie virale 2D-Cartoon-Story-Kanäle (z. B. Look von @ricksclip – nur den Stil übernehmen, NIE deren Figuren oder Storys kopieren):
+- **Cartoon-Story-Preset (PFLICHT für alle gratis gezeichneten Videos, also 8:32 What-if, 13:32 True Crime und 21:32 Cartoon-Story; hat für diese Videos Vorrang vor dem Default Style):** Stil wie virale 2D-Cartoon-Story-Kanäle (z. B. Look von @ricksclip – nur den Stil übernehmen, NIE deren Figuren oder Storys kopieren):
   - **Figuren:** große runde weiße Köpfe mit dicken dunklen Umrissen (ca. 6–8 px), große ausdrucksstarke Augen mit Pupillen, dicke Augenbrauen, kleiner Mund, Schweißtropfen/Erröten bei Emotionen; dünne Strich-Arme und -Beine mit Händen; Kopfbedeckung/Kleidung als Erkennungsmerkmal (Mütze, Hut, Uniform, Schürze). Jede Figur bekommt Idle-Atmen, Blinzeln und klare Reaktionen (Augen aufreißen, Brauen hoch, zurückzucken).
   - **Hintergründe:** satte, warme Cartoon-Kulissen mit Umrissen, flächigen Farben, weichem Licht und Tiefe (Vordergrund-Requisiten, Mittelgrund-Figuren, Hintergrund-Set mit Parallax); viele passende Details (Holzplanken, Fenster, Lampen, Wellen, Straßen, Räume).
   - **Kamera & Schnitt:** schnelle Schnitte (alle 1,5–3 s neue Einstellung), Nah-/Halbnah-/Totale abwechseln, Push-ins auf Reaktionen, Whip-Pans zwischen Orten.
@@ -76,7 +76,7 @@ Before writing any Remotion / animation code, ALWAYS act as `/motion-director` a
 - **UI & Tech Motion Graphics Style:** When building tech, app, or UI explainer videos (9:16, 30 fps), use crisp dark studio backgrounds, spring-eased glass cards, live animated counters, terminal/UI mockups, and clean white sans-serif subtitles where the active keyword is framed by a bright blue selection box with corner handles.
 STRIKTE KOSTEN-, BUDGET- & ANIMATIONS-REGELN FÜR FAL.AI (HÖCHSTE PRIORITÄT):
 
-Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 3 KI-Videos über fal.ai à 6–9 Clips à 0,025 $ = ca. 0,45–0,68 $ pro Tag, die anderen 2 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
+Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 2 KI-Videos über fal.ai à 6–9 Clips à 0,025 $ = ca. 0,30–0,45 $ pro Tag, die anderen 3 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
 
 1. ERLAUBTE MODELLE & PREISLIMIT:
 - Nutze für echte animierte Video-Clips ausschließlich `fal-ai/wan/v2.2-5b/text-to-video/fast-wan` (aktuell 0,025 $ pro Clip, max. 0,04 $ pro 5-Sekunden-Clip).
@@ -95,7 +95,7 @@ Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 
 - Wenn eine Generierung fehlschlägt, starte keinen automatischen Neuversuch, sondern melde mir den Fehler.
 
 4. TAGESLIMIT EINHALTEN:
-- Pro Tag höchstens 3 Videos über fal.ai, also maximal 27 Einzelclips à 5 Sekunden (ca. 0,68 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 2 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
+- Pro Tag höchstens 2 Videos über fal.ai, also maximal 18 Einzelclips à 5 Sekunden (ca. 0,45 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 3 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
 - Stoppe sofort, wenn dieses Tageskontingent erreicht ist.
 
 5. ANIMATIONS-STIL & KONSISTENZ-REGEL:
