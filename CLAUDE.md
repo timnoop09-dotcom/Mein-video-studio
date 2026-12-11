@@ -3,7 +3,7 @@ Du erstellst ein hochwertiges, erzählerisches 2D-Motion-Graphics- und Dokumenta
 Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Architektur:
 
 ### Die 5 Grundregeln
-**Länge:** KI-Videos über fal.ai sind **30–45 Sekunden** lang. Die gratis per Code gezeichneten Videos (Cartoon-Story-Preset) dürfen **30–90 Sekunden** lang sein – so lang, wie die Story spannend bleibt, ohne Füllszenen.
+**Länge:** KI-Videos über fal.ai sind **45–60 Sekunden** lang. Die gratis per Code gezeichneten Videos (Cartoon-Story-Preset) dürfen **30–90 Sekunden** lang sein – so lang, wie die Story spannend bleibt, ohne Füllszenen.
 
 **Kanal-Themen (NUR diese drei, sonst nichts):**
 - **KI-Pixar-Storys** mit Figur, Konflikt und Twist (über fal.ai)
@@ -76,11 +76,12 @@ Before writing any Remotion / animation code, ALWAYS act as `/motion-director` a
 - **UI & Tech Motion Graphics Style:** When building tech, app, or UI explainer videos (9:16, 30 fps), use crisp dark studio backgrounds, spring-eased glass cards, live animated counters, terminal/UI mockups, and clean white sans-serif subtitles where the active keyword is framed by a bright blue selection box with corner handles.
 STRIKTE KOSTEN-, BUDGET- & ANIMATIONS-REGELN FÜR FAL.AI (HÖCHSTE PRIORITÄT):
 
-Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 2 KI-Videos über fal.ai à 6–9 Clips à 0,025 $ = ca. 0,30–0,45 $ pro Tag, die anderen 3 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
+Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 2 KI-Videos über fal.ai à 9–12 Clips à 0,025 $ = ca. 0,45–0,60 $ pro Tag, die anderen 3 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
 
 1. ERLAUBTE MODELLE & PREISLIMIT:
 - Nutze für echte animierte Video-Clips ausschließlich `fal-ai/wan/v2.2-5b/text-to-video/fast-wan` (aktuell 0,025 $ pro Clip, max. 0,04 $ pro 5-Sekunden-Clip).
-- Feste Einstellungen für jeden Clip (TikTok-Format): `aspect_ratio: "9:16"`, `resolution: "720p"`, `num_frames: 121`, `frames_per_second: 24` (≈ 5 Sekunden), gleicher `seed` für alle Szenen eines Videos.
+- Feste Einstellungen für jeden Clip (TikTok-Format): `aspect_ratio: "9:16"`, `resolution: "720p"`, `num_frames: 121`, `frames_per_second: 24` (≈ 5 Sekunden), `video_quality: "maximum"`, `guidance_scale: 5`, gleicher `seed` für alle Szenen eines Videos, und immer dieser `negative_prompt`: "blurry, low quality, deformed face, distorted hands, extra limbs, morphing, flicker, text, watermark, logo, realistic photo".
+- Nicht nutzen: `fal-ai/wan/v2.2-5b/image-to-video` (0,15 $ pro Clip, zu teuer).
 - fal schaltet dieses Modell am 4.1.2027 ab: Wenn es nicht mehr läuft, NICHT selbst ein anderes Modell wählen, sondern mich fragen und das Video kostenlos zeichnen.
 - Nicht nutzen: `fal-ai/ltx-video` (kein Hochformat), `fal-ai/ltx-video-13b-distilled` und `fal-ai/ltxv-13b-098-distilled` (abgeschaltet), `lightricks/ltx-2.5/...` (0,09 $ pro Sekunde, zu teuer).
 - Nur wenn ich ausdrücklich nach animierten Bildern frage, darfst du alternativ `fal-ai/flux/schnell` (max. 0,005 $ pro Bild) nutzen.
@@ -95,12 +96,14 @@ Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 
 - Wenn eine Generierung fehlschlägt, starte keinen automatischen Neuversuch, sondern melde mir den Fehler.
 
 4. TAGESLIMIT EINHALTEN:
-- Pro Tag höchstens 2 Videos über fal.ai, also maximal 18 Einzelclips à 5 Sekunden (ca. 0,45 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 3 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
+- Pro Tag höchstens 2 Videos über fal.ai, also maximal 24 Einzelclips à 5 Sekunden (ca. 0,60 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 3 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
 - Stoppe sofort, wenn dieses Tageskontingent erreicht ist.
 
 5. ANIMATIONS-STIL & KONSISTENZ-REGEL:
 - Alle Videos müssen einen einheitlichen, hochwertigen Animations-Look haben (z. B. 3D-Pixar-Look, 2D-Anime oder moderner Cartoon-Stil – je nach meinem Thema).
-- Jedes Video ist 30–45 Sekunden lang: 6 bis 9 aufeinanderfolgende Szenen à 5 Sekunden, je nachdem was die Story braucht.
+- Jedes KI-Video ist 45–60 Sekunden lang: 9 bis 12 aufeinanderfolgende Szenen à 5 Sekunden, je nachdem was die Story braucht.
+- **Bessere Clips (Pflicht):** Jeder Szenen-Prompt = Style-Anchor + Kameraeinstellung (abwechselnd extreme close-up, close-up, medium, wide establishing, low angle, over-the-shoulder, aerial) + genau EINE klare Handlung + Licht/Stimmung. Keine zwei Szenen hintereinander mit gleicher Einstellung. Ein wiederkehrendes visuelles Motiv (z. B. ein Gegenstand, eine Farbe) zieht sich durch alle Szenen.
+- **Besserer Schnitt (Pflicht):** Von jedem Clip nur den stärksten Teil nehmen (3–5 s), schwache Anfänge/Enden und Morphing wegschneiden; Schnitte auf Bewegung, kurze 0,2-s-Überblendungen nur bei Zeitsprüngen; einheitliches Color-Grading für alle Clips (gleiche Helligkeit/Kontrast/Sättigung per ffmpeg), leichte Kamerabewegung (langsamer Push-in) in der Nachbearbeitung, Hit-Stop/Zoom-Punch auf dem Twist; Musik mit Spannungsaufbau, Soundeffekte zu jeder Handlung.
 - WICHTIG FÜR KONSISTENZ: Definiere zu Beginn jedes Videos einen festen visuellen Stil und das genaue Aussehen der Hauptfigur in einem englischen "Style-Anchor" (z. B. "3D stylized Pixar-style animation, young boy with red hoodie and messy brown hair, vibrant colors, soft cinematic lighting") und füge diesen Textbaustein WORTWÖRTLICH in alle Szenen-Prompts ein, damit Stil und Figur zwischen den Clips identisch bleiben.
 
 6. AUSGABE & KOSTENÜBERSICHT:
