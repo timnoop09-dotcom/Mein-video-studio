@@ -60,12 +60,13 @@ Before writing any Remotion / animation code, ALWAYS act as `/motion-director` a
 - **UI & Tech Motion Graphics Style:** When building tech, app, or UI explainer videos (9:16, 30 fps), use crisp dark studio backgrounds, spring-eased glass cards, live animated counters, terminal/UI mockups, and clean white sans-serif subtitles where the active keyword is framed by a bright blue selection box with corner handles.
 STRIKTE KOSTEN-, BUDGET- & ANIMATIONS-REGELN FÜR FAL.AI (HÖCHSTE PRIORITÄT):
 
-Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; geplant sind 5 animierte Videos à 30 Sekunden im TikTok-Hochformat 9:16 = ca. 1,20 $ pro Tag). Du darfst dieses Limit NIEMALS überschreiten.
+Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 50 € pro Monat (Tageslimit 1,35 $; pro Tag 3 KI-Videos über fal.ai à 6 Clips à 0,025 $ = ca. 0,45 $ pro Tag, die anderen 2 Videos kostenlos per Code gezeichnet). Du darfst dieses Limit NIEMALS überschreiten.
 
 1. ERLAUBTE MODELLE & PREISLIMIT:
-- Nutze für echte animierte Video-Clips ausschließlich `fal-ai/ltx-video-13b-distilled` (aktuell 0,04 $ pro Clip, max. 0,04 $ pro 5-Sekunden-Clip).
-- Feste Einstellungen für jeden Clip (TikTok-Format): `aspect_ratio: "9:16"`, `resolution: "720p"`, `num_frames: 121`, `frame_rate: 24` (≈ 5 Sekunden), `enable_detail_pass: false` (der Detail-Pass verdoppelt die Kosten und ist verboten).
-- Das alte `fal-ai/ltx-video` nicht mehr nutzen: es kann kein Hochformat.
+- Nutze für echte animierte Video-Clips ausschließlich `fal-ai/wan/v2.2-5b/text-to-video/fast-wan` (aktuell 0,025 $ pro Clip, max. 0,04 $ pro 5-Sekunden-Clip).
+- Feste Einstellungen für jeden Clip (TikTok-Format): `aspect_ratio: "9:16"`, `resolution: "720p"`, `num_frames: 121`, `frames_per_second: 24` (≈ 5 Sekunden), gleicher `seed` für alle Szenen eines Videos.
+- fal schaltet dieses Modell am 4.1.2027 ab: Wenn es nicht mehr läuft, NICHT selbst ein anderes Modell wählen, sondern mich fragen und das Video kostenlos zeichnen.
+- Nicht nutzen: `fal-ai/ltx-video` (kein Hochformat), `fal-ai/ltx-video-13b-distilled` und `fal-ai/ltxv-13b-098-distilled` (abgeschaltet), `lightricks/ltx-2.5/...` (0,09 $ pro Sekunde, zu teuer).
 - Nur wenn ich ausdrücklich nach animierten Bildern frage, darfst du alternativ `fal-ai/flux/schnell` (max. 0,005 $ pro Bild) nutzen.
 - Nutze NIEMALS teure Modelle wie Kling, Veo, Runway, Seedance oder MiniMax.
 
@@ -78,7 +79,7 @@ Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 
 - Wenn eine Generierung fehlschlägt, starte keinen automatischen Neuversuch, sondern melde mir den Fehler.
 
 4. TAGESLIMIT EINHALTEN:
-- Generiere pro Tag maximal 30 Einzelclips à 5 Sekunden (= 5 Videos à 30 Sekunden, max. 1,20 $ Tageskosten, harte Obergrenze 1,35 $).
+- Pro Tag höchstens 3 Videos über fal.ai, also maximal 18 Einzelclips à 5 Sekunden (ca. 0,45 $ Tageskosten, harte Obergrenze 1,35 $). Die übrigen 2 Videos des Tages werden kostenlos per Code gezeichnet und animiert.
 - Stoppe sofort, wenn dieses Tageskontingent erreicht ist.
 
 5. ANIMATIONS-STIL & KONSISTENZ-REGEL:
