@@ -56,4 +56,7 @@ Videos mit langweiliger, vorhersehbarer Story gehen nicht viral (Beispiel-Flop: 
    - *Sehr spannend:* echtes Geheimnis, Gefahr oder Rätsel, Verfolgung, Countdown, unerwarteter Täter/Twist (z. B. eine geheimnisvolle Stimme, die sich als der Hund entpuppt).
    - *Sehr lehrreich:* ein überraschender, wenig bekannter Fakt, den man sofort weitererzählen will („What if the Moon disappeared?“, „How a single typo cost $125 million“) – mit echtem Aha-Moment, nicht Allgemeinwissen.
    - Langweilig und damit verboten: vorhersehbare Wohlfühl-Storys ohne Spannung, Alltagsbeobachtungen ohne Twist, Fakten, die jeder schon kennt.
+9. **Das Thema steht im Bild im Mittelpunkt, nicht eine Person:** Bei What-if- und Wissensvideos ist das Thema selbst der Hauptdarsteller (z. B. bei „What if the Sun disappeared?“ die Sonne, die Erde, der Himmel, die gefrierenden Ozeane). Es füllt groß die Bildmitte und wird in jeder Szene gezeigt, wie es sich verändert. Menschen erscheinen nur klein als Reaktion oder Größenvergleich (Silhouetten, Menschenmengen, Stadt), nie als großes Porträt im Vordergrund.
+   - Für fal.ai: Den Style-Anchor dann auf das Thema und den Look ausrichten (z. B. „cinematic 3D animation, giant glowing Sun dominating the sky over Earth …“), keine Hauptfigur-Beschreibung. Szenen-Prompts zuerst das Thema nennen, Personen höchstens als „tiny silhouettes looking up“.
+   - Eine Hauptfigur gibt es nur bei echten Storys (KI-Pixar-Story, gezeichnete Cartoon-Storys, True Crime).
 
