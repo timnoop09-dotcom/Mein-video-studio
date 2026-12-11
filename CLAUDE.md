@@ -11,9 +11,8 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
 
 ---
 
-### 1. Visueller Stil (2D-Szenen mit echten Personen – kein 3D)
+### 1. Visueller Stil (Szenen mit echten Personen)
 - **Stilisierte 2D-Charaktere & echte Szenen:** Nutze nicht nur abstrakte Karten, Diagramme oder Punkte! Zeichne in den meisten Szenen detaillierte **2D-Personen, ausdrucksstarke Silhouetten mit klarer Körpersprache, Gesichts-Umrisse, Hände, Menschenmengen und atmosphärische Schauplätze** (wie in modernen YouTube-Dokumentationen von Fern oder Vox).
-- **Kein billiges 3D:** Baue kein Low-Poly-3D und keine 3D-Charaktermodelle – nutze ausschließlich gestochen scharfe 2D-Vektorgrafiken/SVGs mit Lichtkanten, Schatten und Tiefenwirkung.
 - **Ergänzende Infografik-Elemente:** Nutze bei passenden Szenen Zeitstempel, Ortsangaben, Timeline-Balken, animierte Zähler (`AnimatedCounter`) oder Callout-Boxen mit Führungslinien als Ergänzung zu den 2D-Szenen.
 - **Tiefenwirkung in 2D:** Hebe das Hauptmotiv (z. B. die Hauptfigur) durch Abdunkeln/Unschärfe des Hintergrunds und einen klaren Fokus-Rahmen oder sanften Lichtschein hervor.
 
