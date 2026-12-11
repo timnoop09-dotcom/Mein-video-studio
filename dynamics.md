@@ -28,3 +28,8 @@ Every scene or clip must be planned in explicit frame beats (`30 fps`) before co
 - **Subtitle Readability:** Never dim inactive words so heavily that they disappear on dark backgrounds (keep inactive words clearly legible, e.g. at least 55–65% opacity). Highlight the active keyword clearly with color/contrast and a subtle scale pop, and keep line breaks clean and concise.
 - **Visual Contrast & Punch:** Avoid flat, low-contrast shapes or washed-out fills against light/dark backgrounds. Give moving objects, waves, wind/weather effects, and hazards crisp outlines/shadows, directional speedlines, and strong contrast.
 - **Expressive Characters:** Characters must react to what happens in the scene (shock/bracing on sudden stops or impacts, leaning/holding on against strong wind, curious/questioning poses at endings) rather than moving stiffly as background props.
+## 6. First 3–5 Seconds Hook Rules
+- **Zero Slow Intro:** Start immediately in second 0–1 with a bold claim, surprising contrast, concrete number, or high-stakes "what if" question—no slow fade-ins or long throat-clearing intros.
+- **Fast Early Pacing:** Keep opening sentences punchy and trigger a visual cut, camera push-in, or motion shift roughly every 1.5–2 seconds during the first 5 seconds.
+- **Immediate Visual & Keyword Pop:** Highlight a high-impact keyword within the first 2 seconds using vibrant accent color (`#38BDF8`, `#FBBF24`, or `#FB7185`) and a crisp scale pop, while pairing it with an eye-catching central focal element.
+- **Open Loop Past Second 5:** Set up tension or an unanswered payoff in the first 5 seconds that only resolves later in the video.
