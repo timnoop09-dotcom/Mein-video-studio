@@ -52,3 +52,8 @@ Videos mit langweiliger, vorhersehbarer Story gehen nicht viral (Beispiel-Flop: 
 5. **Serien statt Einzelvideos:** Wenn ein Format/eine Figur gut läuft, daraus eine Serie mit wiederkehrender Figur machen („Part 2“ im Titel, Ende mit offener Frage „Follow for Part 2“).
 6. **Caption & Hashtags:** Erste Zeile der Caption = neugieriger Satz oder Frage (nicht der Titel wiederholen). 3–5 passende Hashtags statt vieler allgemeiner.
 7. **Lieber weglassen als schwach posten:** Wenn das fertige Video den Selbsttest aus Abschnitt 7 nicht klar besteht, lieber nicht posten und mir sagen warum.
+8. **Nur sehr spannend ODER sehr lehrreich:** Jedes Thema muss eins von beidem klar erfüllen – sonst wird es nicht produziert.
+   - *Sehr spannend:* echtes Geheimnis, Gefahr oder Rätsel, Verfolgung, Countdown, unerwarteter Täter/Twist (z. B. eine geheimnisvolle Stimme, die sich als der Hund entpuppt).
+   - *Sehr lehrreich:* ein überraschender, wenig bekannter Fakt, den man sofort weitererzählen will („What if the Moon disappeared?“, „How a single typo cost $125 million“) – mit echtem Aha-Moment, nicht Allgemeinwissen.
+   - Langweilig und damit verboten: vorhersehbare Wohlfühl-Storys ohne Spannung, Alltagsbeobachtungen ohne Twist, Fakten, die jeder schon kennt.
+
