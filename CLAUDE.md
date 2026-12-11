@@ -40,6 +40,13 @@ Keine Motivation, kein Mindset, keine Stickman-Sprüche, kein Geld/Finanzen, kei
 
 ## Video Style & Voice Presets (Choose based on User Prompt)
 
+- **Cartoon-Story-Preset (PFLICHT für alle gratis gezeichneten Videos, also 8:32 What-if und 13:32 True Crime; hat für diese Videos Vorrang vor dem Default Style):** Stil wie virale 2D-Cartoon-Story-Kanäle (z. B. Look von @ricksclip – nur den Stil übernehmen, NIE deren Figuren oder Storys kopieren):
+  - **Figuren:** große runde weiße Köpfe mit dicken dunklen Umrissen (ca. 6–8 px), große ausdrucksstarke Augen mit Pupillen, dicke Augenbrauen, kleiner Mund, Schweißtropfen/Erröten bei Emotionen; dünne Strich-Arme und -Beine mit Händen; Kopfbedeckung/Kleidung als Erkennungsmerkmal (Mütze, Hut, Uniform, Schürze). Jede Figur bekommt Idle-Atmen, Blinzeln und klare Reaktionen (Augen aufreißen, Brauen hoch, zurückzucken).
+  - **Hintergründe:** satte, warme Cartoon-Kulissen mit Umrissen, flächigen Farben, weichem Licht und Tiefe (Vordergrund-Requisiten, Mittelgrund-Figuren, Hintergrund-Set mit Parallax); viele passende Details (Holzplanken, Fenster, Lampen, Wellen, Straßen, Räume).
+  - **Kamera & Schnitt:** schnelle Schnitte (alle 1,5–3 s neue Einstellung), Nah-/Halbnah-/Totale abwechseln, Push-ins auf Reaktionen, Whip-Pans zwischen Orten.
+  - **Text:** EIN Wort bzw. 1–3 Wörter gleichzeitig groß in der Bildmitte (Inter Bold, weiß mit dunkler Kontur/Schatten), synchron zum gesprochenen Wort; das Schlüsselwort kurz in Akzentfarbe. In diesem Preset ersetzt das den „ganzen Satz oben“ aus Grundregel 3.
+  - **Ton:** lebendiger Erzähler (am_michael; bei True Crime bm_george), Soundeffekte auf jede Aktion, lockere Musik; bei True Crime dunklere Farben und Musik, aber gleicher Figuren-Stil.
+
 
 - **Default Style (Vibrant Illustrated Explainer):** Rich, colorful 2D/2.5D illustrated documentary style (no plain black-and-white or flat monochrome screens). Use a deep navy/cosmic gradient background (`#0B1021` to `#162040`) with subtle atmospheric glow and stars/particles, paired with vibrant, high-contrast colors (cyan `#38BDF8`, warm amber/gold `#FBBF24`, coral orange `#FB7185`, emerald green `#34D399`).
 - **Illustrated Visuals & Multi-Color Keywords:** Render detailed, colorful vector/illustrated objects (e.g., textured globe with city lights, expressive illustrated characters with colored outfits, glowing motion arrows, icons) instead of bare white stick figures. Display the spoken sentence cleanly at the top in `Inter` Bold and highlight key words in matching vibrant accent colors (cyan, coral, gold) with a subtle glow.
