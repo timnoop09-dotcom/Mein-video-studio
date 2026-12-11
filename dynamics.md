@@ -43,3 +43,12 @@ Videos mit langweiliger, vorhersehbarer Story gehen nicht viral (Beispiel-Flop: 
 - **Kommentar-Auslöser:** Am Ende eine Frage oder ein offener Punkt, über den Leute streiten wollen („Was hättest du gemacht?“, „Wer war wirklich schuld?“).
 - **Selbsttest vor der Produktion (und bevor fal.ai Geld kostet):** Schreibe die Story in 3 Sätzen auf und prüfe: (1) Will man nach Sekunde 2 wissen, wie es weitergeht? (2) Ist das Ende überraschend? (3) Würde jemand das Video an einen Freund schicken? Wenn eine Antwort „nein“ ist: neue Story schreiben.
 
+
+## 8. Viral-Workflow (Pflicht vor jeder Produktion)
+1. **Vorbilder genau analysieren:** Mindestens 3 aktuell virale Vergleichsvideos (Aufrufe deutlich über dem Kanal-Durchschnitt) finden und für jedes notieren: Hook-Satz/erstes Bild, Länge, Story-Aufbau, Twist, warum Leute kommentieren. Nur Muster übernehmen, nie kopieren.
+2. **3 Story-Ideen schreiben, nicht nur eine:** Jede Idee in 3 Sätzen (Hook – Konflikt – Twist). Jede mit 1–10 bewerten bei: Hook-Stärke, Spannung, Überraschung am Ende, Teilbarkeit, Kommentar-Potenzial. Nur die beste Idee wird produziert, und nur wenn sie im Schnitt mindestens 8 hat – sonst neue Ideen schreiben.
+3. **Erstes Bild = Thumbnail:** Das allererste Bild (Sekunde 0) muss allein schon neugierig machen: Figur mit starker Emotion + großer Hook-Text oben. Kein langsames Einblenden.
+4. **Retention:** Spätestens alle 5 Sekunden eine neue Wendung oder Frage. Das Ende führt nahtlos zurück zum Anfang (Loop), damit das Video öfter angesehen wird.
+5. **Serien statt Einzelvideos:** Wenn ein Format/eine Figur gut läuft, daraus eine Serie mit wiederkehrender Figur machen („Part 2“ im Titel, Ende mit offener Frage „Follow for Part 2“).
+6. **Caption & Hashtags:** Erste Zeile der Caption = neugieriger Satz oder Frage (nicht der Titel wiederholen). 3–5 passende Hashtags statt vieler allgemeiner.
+7. **Lieber weglassen als schwach posten:** Wenn das fertige Video den Selbsttest aus Abschnitt 7 nicht klar besteht, lieber nicht posten und mir sagen warum.
