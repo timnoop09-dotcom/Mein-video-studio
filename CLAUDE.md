@@ -6,9 +6,8 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
 1. **Jeder Satz eine eigene Szene:** Jeder Satz im Skript bekommt eine eigene Szene mit eigener, passender Animation.
 2. **Hohes visuelles Tempo:** Alle **2–3 Sekunden** passiert etwas Neues (sanfter Kamera-Zoom, Kameraschwenk, neue 2D-Elemente/Figurenbewegungen, Fokus-Wechsel oder Szenenübergang) – niemals ein statisches Bild.
 3. **Klarer Text-Fokus oben:** Der aktuelle Satz steht **groß und kontrastreich oben**, und das **wichtigste Wort ist in der Akzentfarbe hervorgehoben**. Keine doppelten Untertitel unten, wenn der Satz bereits oben steht.
-4. **Eine Schrift, drei Farben:** Nutze im gesamten Video konsequent **nur eine Schriftart** (`Inter`) und **maximal drei Farben** (dunkler Hintergrund, heller
-   Haupttext und eine kräftige Akzentfarbe für das wichtigste Wort und Highlights).
-6. **Visuelle Selbstkontrolle vor dem Final-Render:** Erstelle von jeder Szene mindestens ein Standbild (Screenshot/Frame), prüfe selbst kritisch, ob jeder Text scharf lesbar ist, nichts überlappt oder abgeschnitten wird, und korrigiere alle Fehler, bevor du das finale Video renderst.
+4. **Eine Schrift, klare Farbregeln:** Nutze im gesamten Video konsequent **nur eine Schriftart** (`Inter`; nur im Horror/Stickman-Preset ist `Anton` erlaubt). Die Farben kommen aus dem gewählten Stil-Preset (Standard: dunkler Navy-Verlauf als Hintergrund, heller Haupttext und die Akzentfarben Cyan, Gold, Koralle, Grün). Im Satz oben ist pro Satz **ein** Schlüsselwort in **einer** Akzentfarbe hervorgehoben; die restlichen Farben sind für Figuren, Objekte und Highlights in der Szene da.
+5. **Visuelle Selbstkontrolle vor dem Final-Render:** Erstelle von jeder Szene mindestens ein Standbild (Screenshot/Frame), prüfe selbst kritisch, ob jeder Text scharf lesbar ist, nichts überlappt oder abgeschnitten wird, und korrigiere alle Fehler, bevor du das finale Video renderst.
 
 ---
 
@@ -46,7 +45,7 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
   - Check for `kokoro-v1.0.onnx` and `voices-v1.0.bin` locally first; if missing, download them directly from the official `thewh1teagle/kokoro-onnx` GitHub release (`https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx` and `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin`).
   - NEVER use `edge-tts`, NEVER use Piper TTS, NEVER call `update environment`, and NEVER connect to `bing.com` or `huggingface.co`.
   - When voiceover is enabled, sync all scene durations and subtitles directly to the generated voiceover track.
- .
+
 ## Motion Director Harness (MANDATORY FOR ALL VIDEOS)
 Before writing any Remotion / animation code, ALWAYS act as `/motion-director` and execute this exact pipeline:
 1. **Structured Prompt Spec:** Break the request down into:
