@@ -5,6 +5,12 @@ Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Archit
 ### Die 5 Grundregeln
 **Länge:** Jedes Video (gezeichnet oder KI) ist immer **30–45 Sekunden** lang.
 
+**Kanal-Themen (NUR diese drei, sonst nichts):**
+- **KI-Pixar-Storys** mit Figur, Konflikt und Twist (über fal.ai)
+- **What-if** (gezeichnet oder als KI-Kinoszene)
+- **True Crime** (Stimme `bm_george`, Fakten vorher prüfen, keine echten identifizierbaren Personen zeigen, respektvoll gegenüber Opfern)
+Keine Motivation, kein Mindset, keine Stickman-Sprüche, kein Geld/Finanzen, keine sonstigen Themen. Tagesplan: 8:32 What-if (gezeichnet), 11:32 KI-Pixar-Story (fal), 13:32 True Crime (gezeichnet), 18:32 What-if als KI-Kinoszene (fal), 21:32 KI-Pixar-Story (fal, gern als Serie/Part 2).
+
 1. **Jeder Satz eine eigene Szene:** Jeder Satz im Skript bekommt eine eigene Szene mit eigener, passender Animation.
 2. **Hohes visuelles Tempo:** Alle **2–3 Sekunden** passiert etwas Neues (sanfter Kamera-Zoom, Kameraschwenk, neue 2D-Elemente/Figurenbewegungen, Fokus-Wechsel oder Szenenübergang) – niemals ein statisches Bild.
 3. **Klarer Text-Fokus oben:** Der aktuelle Satz steht **groß und kontrastreich oben**, und das **wichtigste Wort ist in der Akzentfarbe hervorgehoben**. Keine doppelten Untertitel unten, wenn der Satz bereits oben steht.
