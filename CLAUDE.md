@@ -3,7 +3,7 @@ Du erstellst ein hochwertiges, erzählerisches 2D-Motion-Graphics- und Dokumenta
 Halte dich bei jedem Video strikt an diese 5 Grundregeln und die folgende Architektur:
 
 ### Die 5 Grundregeln
-**Länge:** Jedes Video (gezeichnet oder KI) ist immer **30–45 Sekunden** lang.
+**Länge:** KI-Videos über fal.ai sind **30–45 Sekunden** lang. Die gratis per Code gezeichneten Videos (Cartoon-Story-Preset) dürfen **30–90 Sekunden** lang sein – so lang, wie die Story spannend bleibt, ohne Füllszenen.
 
 **Kanal-Themen (NUR diese drei, sonst nichts):**
 - **KI-Pixar-Storys** mit Figur, Konflikt und Twist (über fal.ai)
