@@ -110,3 +110,4 @@ Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 
   * Geschätztes Restbudget für den Monat (von 50 € / ca. 54 $)
 
 Bestätige mir kurz, dass du alle Regeln verstanden hast, und warte auf meinen ersten Video-Auftrag.
+- **Cel-Shaded Toon / Stickman Story Preset:** When requested, use bold black outlines, vibrant cel-shaded colors, expressive character reactions, dynamic camera angles/cuts every few seconds, dramatic lighting/weather effects, and large high-contrast captions positioned in the lower-middle area with colored keyword highlights.
