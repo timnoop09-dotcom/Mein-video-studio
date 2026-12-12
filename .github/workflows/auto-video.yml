@@ -24,7 +24,11 @@ jobs:
 
       - name: Pakete & CLI installieren
         run: |
-          npm install
+          if [ -f "package.json" ]; then
+            npm install
+          else
+            echo "Keine package.json im Root gefunden – überspringe npm install"
+          fi
           npm install -g @google/gemini-cli
 
       - name: Video-Code mit kostenloser KI erstellen
@@ -33,7 +37,7 @@ jobs:
           TOPIC: ${{ github.event.issue.title }}
           DETAILS: ${{ github.event.issue.body }}
         run: |
-          gemini -p "Lies CLAUDE.md und dynamics.md. Erstelle basierend darauf ein vollständiges Remotion-Video zum Thema: $TOPIC. Details: $DETAILS. Halte dich strikt an die 8-Blöcke-Struktur und das aktive Design-Preset." --yolo
+          gemini -p "Schau dir die Struktur im Repository an (falls vorhanden CLAUDE.md und dynamics.md). Erstelle oder aktualisiere ein vollständiges Remotion-Video-Skript/Projekt zum Thema: $TOPIC. Details: $DETAILS. Halte dich strikt an die 8-Blöcke-Struktur ohne feste Zeitangaben." --yolo
 
       - name: Änderungen auf GitHub speichern
         run: |
@@ -51,5 +55,5 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '✅ Video-Code wurde erstellt und gepusht! Dein Render-Workflow läuft jetzt an.'
+              body: '✅ Video-Code wurde erstellt und gepusht!'
             })
