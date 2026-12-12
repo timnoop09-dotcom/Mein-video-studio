@@ -1,0 +1,55 @@
+name: Auto Video Generator (Free API)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build-video:
+    if: contains(github.event.issue.title, '[VIDEO]')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pakete & CLI installieren
+        run: |
+          npm install
+          npm install -g @google/gemini-cli
+
+      - name: Video-Code mit kostenloser KI erstellen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPIC: ${{ github.event.issue.title }}
+          DETAILS: ${{ github.event.issue.body }}
+        run: |
+          gemini -p "Lies CLAUDE.md und dynamics.md. Erstelle basierend darauf ein vollständiges Remotion-Video zum Thema: $TOPIC. Details: $DETAILS. Halte dich strikt an die 8-Blöcke-Struktur und das aktive Design-Preset." --yolo
+
+      - name: Änderungen auf GitHub speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
+          git push
+
+      - name: Im Issue Bescheid geben
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Video-Code wurde erstellt und gepusht! Dein Render-Workflow läuft jetzt an.'
+            })
