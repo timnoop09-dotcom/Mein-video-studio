@@ -22,29 +22,98 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Pakete & CLI installieren
+      - name: Remotion-Grundgerüst einmalig anlegen (spart API-Quota)
         run: |
-          if [ -f "package.json" ]; then
-            npm install
-          else
-            echo "Keine package.json im Root gefunden – überspringe npm install"
+          if [ ! -f "package.json" ]; then
+            echo "Erstelle Remotion-Basisprojekt ohne KI-Quota..."
+            cat << 'EOF' > package.json
+          {
+            "name": "mein-video-studio",
+            "version": "1.0.0",
+            "scripts": {
+              "build": "remotion bundle",
+              "render": "remotion render src/index.ts MainVideo out/video.mp4"
+            },
+            "dependencies": {
+              "@remotion/cli": "^4.0.0",
+              "react": "^18.2.0",
+              "react-dom": "^18.2.0",
+              "remotion": "^4.0.0"
+            },
+            "devDependencies": {
+              "@types/react": "^18.2.0",
+              "typescript": "^5.0.0"
+            }
+          }
+          EOF
+            mkdir -p src out
+            cat << 'EOF' > src/index.ts
+          import { registerRoot } from 'remotion';
+          import { RemotionRoot } from './Root';
+          registerRoot(RemotionRoot);
+          EOF
+            cat << 'EOF' > src/Root.tsx
+          import React from 'react';
+          import { Composition } from 'remotion';
+          import { MainVideo } from './Video';
+
+          export const RemotionRoot: React.FC = () => {
+            return (
+              <Composition
+                id="MainVideo"
+                component={MainVideo}
+                durationInFrames={900}
+                fps={30}
+                width={1080}
+                height={1920}
+              />
+            );
+          };
+          EOF
+            cat << 'EOF' > src/Video.tsx
+          import React from 'react';
+          import { AbsoluteFill } from 'remotion';
+
+          export const MainVideo: React.FC = () => {
+            return (
+              <AbsoluteFill style={{ backgroundColor: '#09090b', color: '#fff', justifyContent: 'center', alignItems: 'center', fontSize: 60 }}>
+                Video Platzhalter
+              </AbsoluteFill>
+            );
+          };
+          EOF
           fi
+
+      - name: Pakete & Gemini CLI installieren
+        run: |
+          npm install
           npm install -g @google/gemini-cli
 
-      - name: Video-Code mit kostenloser KI erstellen
+      - name: Video-Code gezielt mit Gemini 2.5 Flash erstellen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"
           TOPIC: ${{ github.event.issue.title }}
           DETAILS: ${{ github.event.issue.body }}
         run: |
-          gemini -p "Schau dir die Struktur im Repository an (falls vorhanden CLAUDE.md und dynamics.md). Erstelle oder aktualisiere ein vollständiges Remotion-Video-Skript/Projekt zum Thema: $TOPIC. Details: $DETAILS. Halte dich strikt an die 8-Blöcke-Struktur ohne feste Zeitangaben." --yolo --skip-trust
+          gemini -m gemini-2.5-flash -p "Lies CLAUDE.md und dynamics.md. Das Remotion-Projekt ist bereits fertig eingerichtet (Entry: src/index.ts, Root: src/Root.tsx mit Composition id='MainVideo' 1080x1920 30fps). Ändere NICHT package.json oder src/index.ts. Schreibe das vollständige, animierte Remotion-Video zum Thema '$TOPIC' (Details: '$DETAILS') direkt in src/Video.tsx (und passe in src/Root.tsx nur durationInFrames an, falls nötig). Halte dich strikt an die 8-Blöcke-Struktur ohne feste Zeitangaben." --yolo --skip-trust
+
+      - name: MP4-Video rendern
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts MainVideo out/video.mp4
+
+      - name: Fertiges MP4 als Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: fertiges-video-mp4
+          path: out/video.mp4
 
       - name: Änderungen auf GitHub speichern
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add package.json package-lock.json src/
           git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
           git push
 
@@ -56,5 +125,5 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '✅ Video-Code wurde erstellt und gepusht!'
+              body: '✅ Video-Code wurde erstellt und als MP4 gerendert! Du findest die Datei `fertiges-video-mp4` direkt im Actions-Lauf unter **Artifacts**.'
             })
