@@ -117,3 +117,13 @@ Du hast Zugriff auf fal.ai über MCP. Mein hartes Gesamtbudget beträgt maximal 
 
 Bestätige mir kurz, dass du alle Regeln verstanden hast, und warte auf meinen ersten Video-Auftrag.
 - **Cel-Shaded Toon / Stickman Story Preset:** When requested, use bold black outlines, vibrant cel-shaded colors, expressive character reactions, dynamic camera angles/cuts every few seconds, dramatic lighting/weather effects, and large high-contrast captions positioned in the lower-middle area with colored keyword highlights.
+## Mandatory 8-Block Short-Form Script Structure
+Write every video script strictly following these 8 sequential blocks (adapt the pacing naturally to the length of the script):
+1. **Hook:** Immediate pattern-interrupt claim, surprising number, or "what if" question with zero slow intro.
+2. **Lead:** Raise the stakes and establish relevance right after the hook so viewers commit to watching further.
+3. **Body 1:** First concrete piece of value, fact, or story beat.
+4. **Open Loop 1:** One short curiosity line ("But that's not even the craziest part...") that teases the next reveal without giving it away.
+5. **Body 2:** Second piece of value that resolves Open Loop 1 and raises the tension.
+6. **Open Loop 2:** Second curiosity line building anticipation for the final reveal.
+7. **Body 3:** Final, strongest payoff block that resolves Open Loop 2.
+8. **CTA:** One clear, punchy call-to-action at the very end ("Save this before...", "Comment...", "Follow for...").
