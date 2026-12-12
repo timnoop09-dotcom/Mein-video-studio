@@ -1,4 +1,4 @@
-name: Auto Video Generator (Free API)
+name: Auto Video Generator (1-Request API + MP4 Render)
 
 on:
   issues:
@@ -22,10 +22,9 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Remotion-Grundgerüst einmalig anlegen (spart API-Quota)
+      - name: Remotion-Grundgerüst anlegen (falls nicht vorhanden)
         run: |
           if [ ! -f "package.json" ]; then
-            echo "Erstelle Remotion-Basisprojekt ohne KI-Quota..."
             cat << 'EOF' > package.json
           {
             "name": "mein-video-studio",
@@ -70,33 +69,73 @@ jobs:
             );
           };
           EOF
-            cat << 'EOF' > src/Video.tsx
-          import React from 'react';
-          import { AbsoluteFill } from 'remotion';
-
-          export const MainVideo: React.FC = () => {
-            return (
-              <AbsoluteFill style={{ backgroundColor: '#09090b', color: '#fff', justifyContent: 'center', alignItems: 'center', fontSize: 60 }}>
-                Video Platzhalter
-              </AbsoluteFill>
-            );
-          };
-          EOF
           fi
 
-      - name: Pakete & Gemini CLI installieren
-        run: |
-          npm install
-          npm install -g @google/gemini-cli
+      - name: Remotion-Pakete installieren
+        run: npm install
 
-      - name: Video-Code gezielt mit Gemini 2.5 Flash erstellen
+      - name: Video-Code per 1-Request API generieren
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
           TOPIC: ${{ github.event.issue.title }}
           DETAILS: ${{ github.event.issue.body }}
         run: |
-          gemini -m gemini-2.5-flash -p "Lies CLAUDE.md und dynamics.md. Das Remotion-Projekt ist bereits fertig eingerichtet (Entry: src/index.ts, Root: src/Root.tsx mit Composition id='MainVideo' 1080x1920 30fps). Ändere NICHT package.json oder src/index.ts. Schreibe das vollständige, animierte Remotion-Video zum Thema '$TOPIC' (Details: '$DETAILS') direkt in src/Video.tsx (und passe in src/Root.tsx nur durationInFrames an, falls nötig). Halte dich strikt an die 8-Blöcke-Struktur ohne feste Zeitangaben." --yolo --skip-trust
+          node -e '
+          const fs = require("fs");
+
+          async function run() {
+            const key = process.env.GEMINI_API_KEY;
+            const topic = process.env.TOPIC || "";
+            const details = process.env.DETAILS || "";
+            const claude = fs.existsSync("CLAUDE.md") ? fs.readFileSync("CLAUDE.md", "utf8") : "";
+            const dynamics = fs.existsSync("dynamics.md") ? fs.readFileSync("dynamics.md", "utf8") : "";
+
+            const prompt = `Du bist ein Remotion-Experte. Erstelle eine vollständige, fehlerfreie React-TypeScript-Datei für src/Video.tsx.
+          Vorgaben aus CLAUDE.md:\n${claude}\n
+          Vorgaben aus dynamics.md:\n${dynamics}\n
+          Thema: ${topic}
+          Details: ${details}
+          Technische Anforderungen:
+          - Exportiere exakt: export const MainVideo: React.FC = () => { ... }
+          - Nutze nur Standard-Imports aus "react" und "remotion" (AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring).
+          - Format: 1080x1920 (Hochformat), 30 fps, insgesamt 900 Frames (30 Sekunden), aufgeteilt in die 8-Blöcke-Struktur.
+          - Gib AUSSCHLIESSLICH reinen TypeScript/TSX-Code zurück, ohne Markdown-Codeblöcke (\`\`\`) und ohne Erklärungen.`;
+
+            const models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+            let code = null;
+
+            for (const model of models) {
+              console.log("Versuche Modell:", model);
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { temperature: 0.7 }
+                })
+              });
+              const data = await res.json();
+              if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
+                code = data.candidates[0].content.parts[0].text;
+                console.log("Erfolgreich mit Modell:", model);
+                break;
+              } else {
+                console.warn(`Modell ${model} fehlgeschlagen (${res.status}):`, data.error?.message || res.statusText);
+              }
+            }
+
+            if (!code) {
+              throw new Error("Alle Modelle haben ein Limit erreicht oder einen Fehler gemeldet.");
+            }
+
+            code = code.replace(/^```[a-zA-Z]*\n?/gm, "").replace(/```$/gm, "").trim();
+            fs.mkdirSync("src", { recursive: true });
+            fs.writeFileSync("src/Video.tsx", code, "utf8");
+            console.log("src/Video.tsx erfolgreich geschrieben.");
+          }
+
+          run().catch(err => { console.error(err); process.exit(1); });
+          '
 
       - name: MP4-Video rendern
         run: |
