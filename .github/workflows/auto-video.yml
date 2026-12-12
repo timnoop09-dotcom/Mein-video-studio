@@ -34,55 +34,6 @@ jobs:
       - name: Video-Code mit kostenloser KI erstellen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TOPIC: ${{ github.event.issue.title }}
-          DETAILS: ${{ github.event.issue.body }}
-        run: |
-          gemini -p "Schau dir die Struktur im Repository an (falls vorhanden CLAUDE.md und dynamics.md). Erstelle oder aktualisiere ein vollständiges Remotion-Video-Skript/Projekt zum Thema: $TOPIC. Details: $DETAILS. Halte dich strikt an die 8-Blöcke-Struktur ohne feste Zeitangaben." --yolo
-
-      - name: Änderungen auf GitHub speichern
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
-          git push
-
-      - name: Im Issue Bescheid geben
-        uses: actions/github-script@v7
-        with:
-          script: |
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: '✅ Video-Code wurde erstellt und gepusht!'
-            })
-jobs:
-  build-video:
-    if: contains(github.event.issue.title, '[VIDEO]')
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Repository laden
-        uses: actions/checkout@v4
-
-      - name: Node.js einrichten
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Pakete & CLI installieren
-        run: |
-          if [ -f "package.json" ]; then
-            npm install
-          else
-            echo "Keine package.json im Root gefunden – überspringe npm install"
-          fi
-          npm install -g @google/gemini-cli
-
-      - name: Video-Code mit kostenloser KI erstellen
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"
           TOPIC: ${{ github.event.issue.title }}
           DETAILS: ${{ github.event.issue.body }}
