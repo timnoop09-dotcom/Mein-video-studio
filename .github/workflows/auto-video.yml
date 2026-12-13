@@ -1,4 +1,4 @@
-name: Auto Video Generator (1-Request API + MP4 Render)
+name: Auto Video Generator (1-Request API + MP4 + Clean Copy)
 
 on:
   issues:
@@ -74,7 +74,7 @@ jobs:
       - name: Remotion-Pakete installieren
         run: npm install
 
-      - name: Video-Code per 1-Request API generieren
+      - name: Video-Code & bereinigte Beschreibung per 1-Request API generieren
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOPIC: ${{ github.event.issue.title }}
@@ -83,6 +83,13 @@ jobs:
           node -e '
           const fs = require("fs");
 
+          function cleanInvisibleChars(text) {
+            return (text || "")
+              .replace(/[\u200B-\u200D\uFEFF\u00AD\u2060\u180E]/g, "")
+              .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, " ")
+              .trim();
+          }
+
           async function run() {
             const key = process.env.GEMINI_API_KEY;
             const topic = process.env.TOPIC || "";
@@ -90,19 +97,23 @@ jobs:
             const claude = fs.existsSync("CLAUDE.md") ? fs.readFileSync("CLAUDE.md", "utf8") : "";
             const dynamics = fs.existsSync("dynamics.md") ? fs.readFileSync("dynamics.md", "utf8") : "";
 
-            const prompt = `Du bist ein Remotion-Experte. Erstelle eine vollständige, fehlerfreie React-TypeScript-Datei für src/Video.tsx.
+            const prompt = `Du bist ein Remotion- und Social-Media-Experte. Erstelle für das Thema "${topic}" (Details: "${details}"):
+          1. Eine vollständige, fehlerfreie React-TypeScript-Datei für src/Video.tsx nach den Vorgaben aus CLAUDE.md und dynamics.md.
+          2. Eine kurze, natürliche, menschlich klingende Social-Media-Beschreibung (Hook + 2-3 knackige Sätze + 5 passende Hashtags) ohne typische KI-Floskeln (kein "Tauche ein", "In der heutigen Welt", "Entdecke").
+
           Vorgaben aus CLAUDE.md:\n${claude}\n
           Vorgaben aus dynamics.md:\n${dynamics}\n
-          Thema: ${topic}
-          Details: ${details}
-          Technische Anforderungen:
+
+          Technische Anforderungen für src/Video.tsx:
           - Exportiere exakt: export const MainVideo: React.FC = () => { ... }
           - Nutze nur Standard-Imports aus "react" und "remotion" (AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring).
           - Format: 1080x1920 (Hochformat), 30 fps, insgesamt 900 Frames (30 Sekunden), aufgeteilt in die 8-Blöcke-Struktur.
-          - Gib AUSSCHLIESSLICH reinen TypeScript/TSX-Code zurück, ohne Markdown-Codeblöcke (\`\`\`) und ohne Erklärungen.`;
+
+          Antworte AUSSCHLIESSLICH mit gültigem JSON in genau diesem Format (ohne Markdown-Codeblöcke):
+          {"videoCode": "...vollständiger TSX-Code...", "caption": "...bereinigte Social-Media-Beschreibung..."}`;
 
             const models = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
-            let code = null;
+            let raw = null;
 
             for (const model of models) {
               console.log("Versuche Modell:", model);
@@ -111,12 +122,15 @@ jobs:
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   contents: [{ parts: [{ text: prompt }] }],
-                  generationConfig: { temperature: 0.7 }
+                  generationConfig: {
+                    temperature: 0.85,
+                    responseMimeType: "application/json"
+                  }
                 })
               });
               const data = await res.json();
               if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
-                code = data.candidates[0].content.parts[0].text;
+                raw = data.candidates[0].content.parts[0].text;
                 console.log("Erfolgreich mit Modell:", model);
                 break;
               } else {
@@ -124,14 +138,21 @@ jobs:
               }
             }
 
-            if (!code) {
+            if (!raw) {
               throw new Error("Alle Modelle haben ein Limit erreicht oder einen Fehler gemeldet.");
             }
 
-            code = code.replace(/^```[a-zA-Z]*\n?/gm, "").replace(/```$/gm, "").trim();
+            const cleanedRaw = raw.replace(/^```[a-zA-Z]*\n?/gm, "").replace(/```$/gm, "").trim();
+            const parsed = JSON.parse(cleanedRaw);
+
+            const cleanCode = cleanInvisibleChars(parsed.videoCode);
+            const cleanCaption = cleanInvisibleChars(parsed.caption);
+
             fs.mkdirSync("src", { recursive: true });
-            fs.writeFileSync("src/Video.tsx", code, "utf8");
-            console.log("src/Video.tsx erfolgreich geschrieben.");
+            fs.mkdirSync("out", { recursive: true });
+            fs.writeFileSync("src/Video.tsx", cleanCode, "utf8");
+            fs.writeFileSync("out/caption.txt", cleanCaption, "utf8");
+            console.log("src/Video.tsx und out/caption.txt erfolgreich geschrieben.");
           }
 
           run().catch(err => { console.error(err); process.exit(1); });
@@ -142,11 +163,13 @@ jobs:
           mkdir -p out
           npx remotion render src/index.ts MainVideo out/video.mp4
 
-      - name: Fertiges MP4 als Download bereitstellen
+      - name: Fertiges MP4 & Text als Download bereitstellen
         uses: actions/upload-artifact@v4
         with:
           name: fertiges-video-mp4
-          path: out/video.mp4
+          path: |
+            out/video.mp4
+            out/caption.txt
 
       - name: Änderungen auf GitHub speichern
         run: |
@@ -156,13 +179,15 @@ jobs:
           git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
           git push
 
-      - name: Im Issue Bescheid geben
+      - name: Video-Link & bereinigte Beschreibung ins Issue posten
         uses: actions/github-script@v7
         with:
           script: |
-            github.rest.issues.createComment({
+            const fs = require('fs');
+            const caption = fs.existsSync('out/caption.txt') ? fs.readFileSync('out/caption.txt', 'utf8') : '';
+            await github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '✅ Video-Code wurde erstellt und als MP4 gerendert! Du findest die Datei `fertiges-video-mp4` direkt im Actions-Lauf unter **Artifacts**.'
-            })
+              body: `✅ **Video wurde erstellt und als MP4 gerendert!**\n\n📥 **Download:** Unter **Actions → Artifacts → \`fertiges-video-mp4\`**\n\n---\n\n📝 **Bereinigte Beschreibung (ohne unsichtbare Unicode-Zeichen):**\n\n${caption}`
+            });
