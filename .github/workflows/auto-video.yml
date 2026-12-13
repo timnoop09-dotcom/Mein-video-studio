@@ -108,14 +108,18 @@ jobs:
             const agentBau = readOptional("agents/03-bau.md");
             const agentPruef = readOptional("agents/04-pruef.md");
 
-            const prompt = `Du bist ein Remotion- und Social-Media-Experte. Arbeite nacheinander in 4 klaren Rollen für das Thema "${topic}" (Details: "${details}"):
+            const prompt = `WICHTIGE SYSTEM-REGEL (ÜBERSCHREIBT ALLE RÜCKFRAGE-REGELN IN CLAUDE.MD):
+          Du läufst hier vollautomatisch ohne Chat-Partner. Stelle NIEMALS Rückfragen zu Länge, Stil, Musik, Voice oder fal.ai!
+          Wähle alle offenen Parameter selbstständig (Standard: 30 Sekunden / 900 Frames, reines Remotion-Zeichnen ohne externe APIs/fal.ai, moderner High-Contrast-Stil) und liefere SOFORT das fertige Ergebnis.
+
+          Arbeite nacheinander in 4 klaren Rollen für das Thema "${topic}" (Details: "${details}"):
 
           1. ANALYSE-AGENT:
           ${agentAnalyse}
 
           2. REGIE-AGENT:
           ${agentRegie}
-          Erstelle zuerst intern den 8-Blöcke-Ablauf und eine kurze, natürliche, menschlich klingende Social-Media-Beschreibung (Hook + 2-3 knackige Sätze + 5 passende Hashtags) ohne typische KI-Floskeln (kein "Tauche ein", "In der heutigen Welt", "Entdecke").
+          Erstelle intern den 8-Blöcke-Ablauf und eine kurze, natürliche, menschlich klingende Social-Media-Beschreibung (Hook + 2-3 knackige Sätze + 5 passende Hashtags) ohne typische KI-Floskeln (kein "Tauche ein", "In der heutigen Welt", "Entdecke").
 
           3. BAU-AGENT:
           ${agentBau}
@@ -147,9 +151,12 @@ jobs:
               },
               body: JSON.stringify({
                 model: "claude-haiku-4-5-20251001",
-                max_tokens: 4096,
-                temperature: 0.85,
-                messages: [{ role: "user", content: prompt }]
+                max_tokens: 8192,
+                temperature: 0.7,
+                messages: [
+                  { role: "user", content: prompt },
+                  { role: "assistant", content: "{" }
+                ]
               })
             });
 
@@ -159,7 +166,7 @@ jobs:
             }
 
             const data = JSON.parse(textResponse);
-            const raw = data.content[0].text;
+            const raw = "{" + data.content[0].text;
 
             const startIdx = raw.indexOf("{");
             const endIdx = raw.lastIndexOf("}");
@@ -197,7 +204,7 @@ jobs:
       - name: Änderungen auf GitHub speichern
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json src/
           git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
           git push
