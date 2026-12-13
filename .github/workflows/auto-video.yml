@@ -113,6 +113,7 @@ jobs:
           {"videoCode": "...vollständiger TSX-Code...", "caption": "...bereinigte Social-Media-Beschreibung..."}`;
 
             const res = await fetch("https://anthropic.com", {
+
               method: "POST",
               headers: {
                 "x-api-key": key,
