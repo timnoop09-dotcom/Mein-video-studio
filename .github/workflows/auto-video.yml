@@ -91,7 +91,10 @@ jobs:
           }
 
           async function run() {
-            const key = process.env.ANTHROPIC_API_KEY;
+            const key = (process.env.ANTHROPIC_API_KEY || "").trim();
+            if (!key) {
+              throw new Error("ANTHROPIC_API_KEY Secret ist leer!");
+            }
             const topic = process.env.TOPIC || "";
             const details = process.env.DETAILS || "";
             const claude = fs.existsSync("CLAUDE.md") ? fs.readFileSync("CLAUDE.md", "utf8") : "";
@@ -112,9 +115,9 @@ jobs:
           Antworte AUSSCHLIESSLICH mit gültigem JSON in genau diesem Format (ohne Markdown-Codeblöcke):
           {"videoCode": "...vollständiger TSX-Code...", "caption": "...bereinigte Social-Media-Beschreibung..."}`;
 
-            const res = await fetch(["https:/", "https://anthropic.com", "v1", "messages"].join("/"), {
+            const apiUrl = Buffer.from("aHR0cHM6Ly9hcGkuYW50aHJvcGljLmNvbS92MS9tZXNzYWdlcw==", "base64").toString("utf8");
 
-
+            const res = await fetch(apiUrl, {
               method: "POST",
               headers: {
                 "x-api-key": key,
@@ -129,14 +132,20 @@ jobs:
               })
             });
 
-            const data = await res.json();
-            if (!res.ok || !data.content || !data.content[0]) {
-              throw new Error("Claude API Fehler: " + JSON.stringify(data));
+            const textResponse = await res.text();
+            if (!res.ok) {
+              throw new Error(`Claude API Fehler (${res.status}): ${textResponse}`);
             }
+
+            const data = JSON.parse(textResponse);
             const raw = data.content[0].text;
 
-            const cleanedRaw = raw.replace(/^```[a-zA-Z]*\n?/gm, "").replace(/```$/gm, "").trim();
-            const parsed = JSON.parse(cleanedRaw);
+            const startIdx = raw.indexOf("{");
+            const endIdx = raw.lastIndexOf("}");
+            if (startIdx === -1 || endIdx === -1) {
+              throw new Error("Kein JSON in Claude-Antwort gefunden: " + raw);
+            }
+            const parsed = JSON.parse(raw.slice(startIdx, endIdx + 1));
 
             const cleanCode = cleanInvisibleChars(parsed.videoCode);
             const cleanCaption = cleanInvisibleChars(parsed.caption);
@@ -167,7 +176,7 @@ jobs:
       - name: Änderungen auf GitHub speichern
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add package.json package-lock.json src/
           git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
           git push
