@@ -1,359 +1,314 @@
 import React from 'react';
-import {
-  AbsoluteFill,
-  Sequence,
-  useCurrentFrame,
-  useVideoConfig,
-  interpolate,
-  spring,
-  Easing,
-} from 'remotion';
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
-interface SceneProps {
-  duration: number;
-}
+const COLORS = {
+  bg: '#0B1021',
+  bgGradient: '#162040',
+  textMain: '#FFFFFF',
+  cyan: '#38BDF8',
+  gold: '#FBBF24',
+  coral: '#FB7185',
+  green: '#34D399',
+};
 
-const TextOverlay: React.FC<{
+const TextBlock: React.FC<{
   text: string;
   highlightWord?: string;
+  highlightColor?: string;
+  startFrame: number;
   duration: number;
-  delay: number;
-}> = ({ text, highlightWord, duration, delay }) => {
+  fontSize?: number;
+}> = ({ text, highlightWord, highlightColor = COLORS.cyan, startFrame, duration, fontSize = 48 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const sceneFrame = Math.max(0, frame - delay);
-  const isActive = sceneFrame < duration;
+  const isVisible = frame >= startFrame && frame < startFrame + duration;
+  const progress = Math.max(0, Math.min(1, (frame - startFrame) / 10));
 
-  const opacity = isActive
-    ? interpolate(sceneFrame, [0, 10, duration - 10, duration], [0, 1, 1, 0], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-      })
-    : 0;
+  if (!isVisible) return null;
 
-  const scale = isActive
-    ? spring({
-        frame: sceneFrame,
-        fps,
-        config: { damping: 0.8, mass: 1, stiffness: 100 },
-      })
-    : 0.9;
+  const parts = highlightWord
+    ? text.split(new RegExp(`(${highlightWord})`, 'gi'))
+    : [text];
 
-  const renderText = () => {
-    if (!highlightWord) return text;
-    const parts = text.split(new RegExp(`(${highlightWord})`, 'gi'));
-    return (
-      <span>
+  return (
+    <AbsoluteFill
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: progress,
+        transform: `scale(${0.95 + progress * 0.05})`,
+      }}
+    >
+      <div
+        style={{
+          fontSize,
+          fontWeight: 'bold',
+          fontFamily: 'Inter, sans-serif',
+          color: COLORS.textMain,
+          textAlign: 'center',
+          maxWidth: '90%',
+          textShadow: '0 2px 8px rgba(0,0,0,0.6)',
+          lineHeight: 1.2,
+        }}
+      >
         {parts.map((part, i) =>
-          part.toLowerCase() === highlightWord.toLowerCase() ? (
-            <span key={i} style={{ color: '#38BDF8', textShadow: '0 0 20px #38BDF8' }}>
+          highlightWord && part.toLowerCase() === highlightWord.toLowerCase() ? (
+            <span key={i} style={{ color: highlightColor, textShadow: `0 0 12px ${highlightColor}80` }}>
               {part}
             </span>
           ) : (
             <span key={i}>{part}</span>
           )
         )}
-      </span>
-    );
-  };
-
-  return (
-    <AbsoluteFill
-      style={{
-        display: 'flex',
-        alignItems: 'flex-start',
-        justifyContent: 'center',
-        paddingTop: 60,
-        opacity,
-        transform: `scale(${scale})`,
-      }}
-    >
-      <div
-        style={{
-          fontSize: 56,
-          fontWeight: 'bold',
-          color: '#FFFFFF',
-          textAlign: 'center',
-          maxWidth: 900,
-          lineHeight: 1.3,
-          fontFamily: 'Inter, sans-serif',
-          textShadow: '0 2px 10px rgba(0,0,0,0.5)',
-          letterSpacing: -0.5,
-        }}
-      >
-        {renderText()}
       </div>
     </AbsoluteFill>
   );
 };
 
-const Background: React.FC<{ color?: string }> = ({ color = '#0B1021' }) => (
-  <AbsoluteFill
-    style={{
-      background: `linear-gradient(135deg, ${color} 0%, #162040 100%)`,
-      overflow: 'hidden',
-    }}
-  >
+const AnimatedCircle: React.FC<{
+  startFrame: number;
+  duration: number;
+  color: string;
+  size: number;
+  x: number;
+  y: number;
+}> = ({ startFrame, duration, color, size, x, y }) => {
+  const frame = useCurrentFrame();
+  const isVisible = frame >= startFrame && frame < startFrame + duration;
+  const progress = Math.max(0, Math.min(1, (frame - startFrame) / duration));
+
+  if (!isVisible) return null;
+
+  return (
     <div
       style={{
         position: 'absolute',
-        width: '100%',
-        height: '100%',
-        opacity: 0.15,
-        backgroundImage:
-          'radial-gradient(2px 2px at 20% 30%, #38BDF8, rgba(56,189,248,0)),radial-gradient(2px 2px at 60% 70%, #FBBF24, rgba(251,191,36,0)),radial-gradient(1px 1px at 50% 50%, #FB7185, rgba(251,113,133,0))',
-        backgroundSize: '200% 200%',
-        backgroundRepeat: 'repeat',
+        left: `${x}%`,
+        top: `${y}%`,
+        width: size,
+        height: size,
+        borderRadius: '50%',
+        backgroundColor: color,
+        opacity: progress * 0.7,
+        transform: `translate(-50%, -50%) scale(${0.5 + progress * 0.5})`,
+        boxShadow: `0 0 ${20 * progress}px ${color}`,
       }}
     />
-  </AbsoluteFill>
-);
+  );
+};
 
-const IllustratedElement: React.FC<{
-  type: 'circle' | 'icon' | 'wave';
-  delay: number;
-  duration: number;
-}> = ({ type, delay, duration }) => {
+const BrainVisualization: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
   const frame = useCurrentFrame();
-  const sceneFrame = Math.max(0, frame - delay);
-  const isActive = sceneFrame < duration;
+  const isVisible = frame >= startFrame && frame < startFrame + duration;
+  const progress = Math.max(0, Math.min(1, (frame - startFrame) / duration));
 
-  const opacity = isActive
-    ? interpolate(sceneFrame, [0, 15, duration - 15, duration], [0, 1, 1, 0], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-      })
-    : 0;
+  if (!isVisible) return null;
 
-  const scale = isActive
-    ? spring({
-        frame: sceneFrame,
-        fps: 30,
-        config: { damping: 0.7, mass: 1, stiffness: 120 },
-      })
-    : 0.8;
+  return (
+    <AbsoluteFill
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <svg width="300" height="300" viewBox="0 0 300 300" style={{ opacity: progress }}>
+        {/* Brain outline */}
+        <circle cx="150" cy="150" r="80" fill="none" stroke={COLORS.cyan} strokeWidth="2" opacity="0.5" />
+        {/* Inner neurons */}
+        {[0, 1, 2, 3].map((i) => (
+          <circle
+            key={i}
+            cx={150 + 50 * Math.cos((i / 4) * Math.PI * 2)}
+            cy={150 + 50 * Math.sin((i / 4) * Math.PI * 2)}
+            r="6"
+            fill={COLORS.gold}
+            opacity={0.3 + progress * 0.4}
+          />
+        ))}
+        {/* Pulsing glow */}
+        <circle
+          cx="150"
+          cy="150"
+          r={70 + 10 * Math.sin(progress * Math.PI * 2)}
+          fill="none"
+          stroke={COLORS.coral}
+          strokeWidth="1"
+          opacity={0.2 * progress}
+        />
+      </svg>
+    </AbsoluteFill>
+  );
+};
 
-  const translateY = isActive
-    ? interpolate(sceneFrame, [0, duration], [30, -20], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-      })
-    : 0;
+const SunMoonCycle: React.FC<{ startFrame: number; duration: number }> = ({ startFrame, duration }) => {
+  const frame = useCurrentFrame();
+  const isVisible = frame >= startFrame && frame < startFrame + duration;
+  const progress = Math.max(0, Math.min(1, (frame - startFrame) / duration));
 
-  if (type === 'circle') {
-    return (
-      <AbsoluteFill
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity,
-          transform: `scale(${scale}) translateY(${translateY}px)`,
-        }}
-      >
+  if (!isVisible) return null;
+
+  const sunX = 20 + progress * 60;
+  const moonOpacity = Math.sin(progress * Math.PI);
+
+  return (
+    <AbsoluteFill
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div style={{ position: 'relative', width: '200px', height: '200px' }}>
+        {/* Sun */}
         <div
           style={{
-            width: 240,
-            height: 240,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle at 30% 30%, #38BDF8, #162040)',
-            boxShadow: '0 0 60px rgba(56,189,248,0.4), inset -20px -20px 60px rgba(0,0,0,0.3)',
             position: 'absolute',
-            bottom: 100,
+            left: `${sunX}%`,
+            top: '20%',
+            width: '60px',
+            height: '60px',
+            borderRadius: '50%',
+            backgroundColor: COLORS.gold,
+            boxShadow: `0 0 40px ${COLORS.gold}`,
+            transform: 'translate(-50%, -50%)',
           }}
         />
-      </AbsoluteFill>
-    );
-  }
-
-  if (type === 'wave') {
-    return (
-      <AbsoluteFill
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'center',
-          opacity,
-        }}
-      >
-        <svg width="1080" height="300" style={{ position: 'absolute', bottom: 0 }}>
-          <defs>
-            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" style={{ stopColor: '#FBBF24', stopOpacity: 0.6 }} />
-              <stop offset="100%" style={{ stopColor: '#FB7185', stopOpacity: 0.2 }} />
-            </linearGradient>
-          </defs>
-          <path
-            d={`M 0 150 Q 270 100 540 150 T 1080 150 L 1080 300 L 0 300 Z`}
-            fill="url(#waveGrad)"
-            style={{
-              filter: 'drop-shadow(0 -4px 10px rgba(251,113,133,0.3))',
-              transform: `translateY(${translateY * 0.5}px)`,
-            }}
-          />
-        </svg>
-      </AbsoluteFill>
-    );
-  }
-
-  return null;
-};
-
-const HookScene: React.FC = () => {
-  const delay = 0;
-  const duration = 150;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="circle" delay={delay} duration={duration} />
-      <TextOverlay
-        text="Testing Complete"
-        highlightWord="Testing"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const LeadScene: React.FC = () => {
-  const delay = 150;
-  const duration = 150;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="wave" delay={delay} duration={duration} />
-      <TextOverlay
-        text="Video 5 is now live"
-        highlightWord="live"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const Body1Scene: React.FC = () => {
-  const delay = 300;
-  const duration = 150;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="circle" delay={delay} duration={duration} />
-      <TextOverlay
-        text="All systems nominal"
-        highlightWord="nominal"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const OpenLoop1Scene: React.FC = () => {
-  const delay = 450;
-  const duration = 120;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="wave" delay={delay} duration={duration} />
-      <TextOverlay
-        text="But what comes next?"
-        highlightWord="next"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const Body2Scene: React.FC = () => {
-  const delay = 570;
-  const duration = 150;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="circle" delay={delay} duration={duration} />
-      <TextOverlay
-        text="Pushing boundaries forward"
-        highlightWord="forward"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const OpenLoop2Scene: React.FC = () => {
-  const delay = 720;
-  const duration = 120;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="wave" delay={delay} duration={duration} />
-      <TextOverlay
-        text="The reveal awaits"
-        highlightWord="reveal"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const Body3Scene: React.FC = () => {
-  const delay = 840;
-  const duration = 150;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="circle" delay={delay} duration={duration} />
-      <TextOverlay
-        text="Success unlocked"
-        highlightWord="Success"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
-  );
-};
-
-const CTAScene: React.FC = () => {
-  const delay = 990;
-  const duration = 150;
-
-  return (
-    <Sequence from={delay} durationInFrames={duration}>
-      <Background />
-      <IllustratedElement type="wave" delay={delay} duration={duration} />
-      <TextOverlay
-        text="Follow for Test 6"
-        highlightWord="Follow"
-        duration={duration}
-        delay={delay}
-      />
-    </Sequence>
+        {/* Moon */}
+        <div
+          style={{
+            position: 'absolute',
+            right: `${20 - progress * 60}%`,
+            top: '20%',
+            width: '50px',
+            height: '50px',
+            borderRadius: '50%',
+            backgroundColor: COLORS.cyan,
+            opacity: moonOpacity * 0.6,
+            boxShadow: `0 0 30px ${COLORS.cyan}`,
+            transform: 'translate(50%, -50%)',
+          }}
+        />
+      </div>
+    </AbsoluteFill>
   );
 };
 
 export const MainVideo: React.FC = () => {
   return (
-    <AbsoluteFill style={{ background: '#0B1021' }}>
-      <HookScene />
-      <LeadScene />
-      <Body1Scene />
-      <OpenLoop1Scene />
-      <Body2Scene />
-      <OpenLoop2Scene />
-      <Body3Scene />
-      <CTAScene />
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(135deg, ${COLORS.bg} 0%, ${COLORS.bgGradient} 100%)`,
+        fontFamily: 'Inter, sans-serif',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Block 1: Hook (0–112 frames / 3.7s) */}
+      <Sequence from={0} durationInFrames={112}>
+        <TextBlock
+          text="Your brain works differently at night."
+          highlightWord="differently"
+          highlightColor={COLORS.coral}
+          startFrame={0}
+          duration={112}
+          fontSize={52}
+        />
+        <BrainVisualization startFrame={20} duration={92} />
+      </Sequence>
+
+      {/* Block 2: Lead (112–224 frames / 3.7s) */}
+      <Sequence from={112} durationInFrames={112}>
+        <TextBlock
+          text="Decision-making, creativity, and risk-taking all shift."
+          highlightWord="creativity"
+          highlightColor={COLORS.green}
+          startFrame={0}
+          duration={112}
+          fontSize={48}
+        />
+        <AnimatedCircle startFrame={30} duration={82} color={COLORS.gold} size={80} x={25} y={70} />
+        <AnimatedCircle startFrame={40} duration={72} color={COLORS.cyan} size={60} x={75} y={65} />
+      </Sequence>
+
+      {/* Block 3: Body 1 (224–336 frames / 3.7s) */}
+      <Sequence from={224} durationInFrames={112}>
+        <TextBlock
+          text="At night, your prefrontal cortex slows down."
+          highlightWord="prefrontal cortex"
+          highlightColor={COLORS.cyan}
+          startFrame={0}
+          duration={112}
+          fontSize={48}
+        />
+        <BrainVisualization startFrame={20} duration={92} />
+      </Sequence>
+
+      {/* Block 4: Open Loop 1 (336–448 frames / 3.7s) */}
+      <Sequence from={336} durationInFrames={112}>
+        <TextBlock
+          text="But there's one thing your brain gets better at."
+          highlightWord="better"
+          highlightColor={COLORS.gold}
+          startFrame={0}
+          duration={112}
+          fontSize={50}
+        />
+        <AnimatedCircle startFrame={30} duration={82} color={COLORS.coral} size={70} x={50} y={70} />
+      </Sequence>
+
+      {/* Block 5: Body 2 (448–560 frames / 3.7s) */}
+      <Sequence from={448} durationInFrames={112}>
+        <TextBlock
+          text="Your brain makes creative connections at night."
+          highlightWord="creative"
+          highlightColor={COLORS.green}
+          startFrame={0}
+          duration={112}
+          fontSize={48}
+        />
+        <BrainVisualization startFrame={20} duration={92} />
+      </Sequence>
+
+      {/* Block 6: Open Loop 2 (560–672 frames / 3.7s) */}
+      <Sequence from={560} durationInFrames={112}>
+        <TextBlock
+          text="Why? Your emotional brain takes over."
+          highlightWord="emotional"
+          highlightColor={COLORS.coral}
+          startFrame={0}
+          duration={112}
+          fontSize={50}
+        />
+        <AnimatedCircle startFrame={30} duration={82} color={COLORS.gold} size={75} x={50} y={70} />
+      </Sequence>
+
+      {/* Block 7: Body 3 (672–784 frames / 3.7s) */}
+      <Sequence from={672} durationInFrames={112}>
+        <TextBlock
+          text="Less logic. More ideas. That's why you dream better solutions."
+          highlightWord="solutions"
+          highlightColor={COLORS.green}
+          startFrame={0}
+          duration={112}
+          fontSize={46}
+        />
+        <SunMoonCycle startFrame={20} duration={92} />
+      </Sequence>
+
+      {/* Block 8: CTA (784–900 frames / 3.9s) */}
+      <Sequence from={784} durationInFrames={116}>
+        <TextBlock
+          text="Save this. Sleep on your next big decision."
+          highlightWord="decision"
+          highlightColor={COLORS.cyan}
+          startFrame={0}
+          duration={116}
+          fontSize={50}
+        />
+        <AnimatedCircle startFrame={30} duration={86} color={COLORS.gold} size={90} x={50} y={70} />
+      </Sequence>
     </AbsoluteFill>
   );
 };
+
+export default MainVideo;
