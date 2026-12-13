@@ -112,7 +112,8 @@ jobs:
           Antworte AUSSCHLIESSLICH mit gültigem JSON in genau diesem Format (ohne Markdown-Codeblöcke):
           {"videoCode": "...vollständiger TSX-Code...", "caption": "...bereinigte Social-Media-Beschreibung..."}`;
 
-            const res = await fetch("https://anthropic.com", {
+            const res = await fetch("https://api." + "https://anthropic.com", {
+
 
               method: "POST",
               headers: {
