@@ -1,4 +1,4 @@
-name: Auto Video Generator (1-Request API + MP4 + Clean Copy)
+name: Auto Video Generator (4-Agenten + 1-Request API + Clean Copy)
 
 on:
   issues:
@@ -83,6 +83,10 @@ jobs:
           node -e '
           const fs = require("fs");
 
+          function readOptional(filePath) {
+            return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
+          }
+
           function cleanInvisibleChars(text) {
             return (text || "")
               .replace(/[\u200B-\u200D\uFEFF\u00AD\u2060\u180E]/g, "")
@@ -97,12 +101,29 @@ jobs:
             }
             const topic = process.env.TOPIC || "";
             const details = process.env.DETAILS || "";
-            const claude = fs.existsSync("CLAUDE.md") ? fs.readFileSync("CLAUDE.md", "utf8") : "";
-            const dynamics = fs.existsSync("dynamics.md") ? fs.readFileSync("dynamics.md", "utf8") : "";
+            const claude = readOptional("CLAUDE.md");
+            const dynamics = readOptional("dynamics.md");
+            const agentAnalyse = readOptional("agents/01-analyse.md");
+            const agentRegie = readOptional("agents/02-regie.md");
+            const agentBau = readOptional("agents/03-bau.md");
+            const agentPruef = readOptional("agents/04-pruef.md");
 
-            const prompt = `Du bist ein Remotion- und Social-Media-Experte. Erstelle für das Thema "${topic}" (Details: "${details}"):
-          1. Eine vollständige, fehlerfreie React-TypeScript-Datei für src/Video.tsx nach den Vorgaben aus CLAUDE.md und dynamics.md.
-          2. Eine kurze, natürliche, menschlich klingende Social-Media-Beschreibung (Hook + 2-3 knackige Sätze + 5 passende Hashtags) ohne typische KI-Floskeln (kein "Tauche ein", "In der heutigen Welt", "Entdecke").
+            const prompt = `Du bist ein Remotion- und Social-Media-Experte. Arbeite nacheinander in 4 klaren Rollen für das Thema "${topic}" (Details: "${details}"):
+
+          1. ANALYSE-AGENT:
+          ${agentAnalyse}
+
+          2. REGIE-AGENT:
+          ${agentRegie}
+          Erstelle zuerst intern den 8-Blöcke-Ablauf und eine kurze, natürliche, menschlich klingende Social-Media-Beschreibung (Hook + 2-3 knackige Sätze + 5 passende Hashtags) ohne typische KI-Floskeln (kein "Tauche ein", "In der heutigen Welt", "Entdecke").
+
+          3. BAU-AGENT:
+          ${agentBau}
+          Erstelle eine vollständige, fehlerfreie React-TypeScript-Datei für src/Video.tsx nach den Vorgaben aus CLAUDE.md und dynamics.md.
+
+          4. PRÜF-AGENT:
+          ${agentPruef}
+          Prüfe den Code und die Beschreibung vor der Ausgabe auf Fehler und bereinige alle Texte.
 
           Vorgaben aus CLAUDE.md:\n${claude}\n
           Vorgaben aus dynamics.md:\n${dynamics}\n
