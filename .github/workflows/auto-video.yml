@@ -180,7 +180,10 @@ jobs:
             }
             const parsed = JSON.parse(raw.slice(startIdx, endIdx + 1));
 
-            const cleanCode = cleanInvisibleChars(parsed.videoCode);
+            let cleanCode = cleanInvisibleChars(parsed.videoCode);
+            if (/=\\"/.test(cleanCode) || /\\n\s/.test(cleanCode)) {
+              cleanCode = cleanCode.replace(/\\"/g, "\"").replace(/\\n/g, "\n");
+            }
             const cleanCaption = cleanInvisibleChars(parsed.caption);
 
             fs.mkdirSync("src", { recursive: true });
