@@ -112,6 +112,8 @@ jobs:
           Du läufst hier vollautomatisch ohne Chat-Partner. Stelle NIEMALS Rückfragen zu Länge, Stil, Musik, Voice oder fal.ai!
           Wähle alle offenen Parameter selbstständig (Standard: 30 Sekunden / 900 Frames, reines Remotion-Zeichnen ohne externe APIs/fal.ai, moderner High-Contrast-Stil) und liefere SOFORT das fertige Ergebnis.
 
+          THEMEN-REGEL: Das Video ist NUR eine KI-Pixar-/Cartoon-Story mit Konflikt und Twist, ein What-if (Thema im Mittelpunkt) oder True Crime (respektvoll, keine echten Personen). Passt das Thema nicht dazu, forme es selbst zu einer passenden What-if- oder Story-Variante um.
+
           Arbeite nacheinander in 4 klaren Rollen für das Thema "${topic}" (Details: "${details}"):
 
           1. ANALYSE-AGENT:
