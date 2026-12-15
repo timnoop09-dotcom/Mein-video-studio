@@ -3,6 +3,9 @@ name: Auto Video Generator (4-Agenten + 1-Request API + Clean Copy)
 on:
   issues:
     types: [opened]
+  schedule:
+    - cron: '15 18 * * *'   # Notfall-Video 1x täglich ca. 19:15 Uhr deutscher Zeit
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -10,7 +13,7 @@ permissions:
 
 jobs:
   build-video:
-    if: contains(github.event.issue.title, '[VIDEO]')
+    if: github.event_name != 'issues' || contains(github.event.issue.title, '[VIDEO]')
     runs-on: ubuntu-latest
 
     steps:
@@ -77,8 +80,8 @@ jobs:
       - name: Video-Code & bereinigte Beschreibung per 1-Request API generieren
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          TOPIC: ${{ github.event.issue.title }}
-          DETAILS: ${{ github.event.issue.body }}
+          TOPIC: ${{ github.event.issue.title || '[VIDEO] Notfall-Video: What-if mit klarem Motiv im Mittelpunkt oder Cartoon-Story mit Twist (Thema selbst wählen)' }}
+          DETAILS: ${{ github.event.issue.body || 'Automatisches Notfall-Video ohne Issue. Wähle selbst ein sehr spannendes oder sehr lehrreiches Thema.' }}
         run: |
           node -e '
           const fs = require("fs");
@@ -208,10 +211,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json src/
-          git commit -m "Auto-Video: ${{ github.event.issue.title }}" || exit 0
+          git commit -m "Auto-Video: ${{ github.event.issue.title || 'Notfall-Video (Zeitplan)' }}" || exit 0
           git push
 
       - name: Video-Link & bereinigte Beschreibung ins Issue posten
+        if: github.event_name == 'issues'
         uses: actions/github-script@v7
         with:
           script: |
