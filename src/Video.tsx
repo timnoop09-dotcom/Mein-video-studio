@@ -3,59 +3,86 @@ import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, s
 
 const COLORS = {
   bg: '#0B1021',
-  text: '#FFFFFF',
+  bgGradient: '#162040',
+  textMain: '#FFFFFF',
   cyan: '#38BDF8',
-  coral: '#FB7185',
   gold: '#FBBF24',
+  coral: '#FB7185',
   green: '#34D399',
 };
 
 const TextBlock: React.FC<{
   text: string;
-  highlight?: string;
+  highlightWord?: string;
   highlightColor?: string;
   startFrame: number;
   duration: number;
-}> = ({ text, highlight, highlightColor = COLORS.cyan, startFrame, duration }) => {
+  fontSize?: number;
+}> = ({
+  text,
+  highlightWord,
+  highlightColor = COLORS.cyan,
+  startFrame,
+  duration,
+  fontSize = 48,
+}) => {
   const frame = useCurrentFrame();
   const isActive = frame >= startFrame && frame < startFrame + duration;
-  const progress = Math.max(0, Math.min(1, (frame - startFrame) / 15));
 
-  const opacity = isActive ? interpolate(progress, [0, 1], [0, 1]) : 0;
-  const scale = isActive ? interpolate(progress, [0, 1], [0.95, 1]) : 0.95;
+  if (!isActive) return null;
 
-  const parts = text.split(new RegExp(`(${highlight})`, 'gi'));
+  const progress = (frame - startFrame) / duration;
+  const opacity = spring({
+    fps: 30,
+    frame: frame - startFrame,
+    config: { damping: 0.8, mass: 1, overshootClamping: false },
+    durationInFrames: 15,
+  });
+
+  const parts = highlightWord
+    ? text.split(new RegExp(`(${highlightWord})`, 'gi'))
+    : [text];
 
   return (
     <Sequence from={startFrame} durationInFrames={duration}>
       <AbsoluteFill
         style={{
-          justifyContent: 'flex-start',
-          alignItems: 'center',
-          paddingTop: 120,
-          opacity,
-          transform: `scale(${scale})`,
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'center',
+          paddingTop: 80,
+          paddingLeft: 60,
+          paddingRight: 60,
+          opacity: Math.min(opacity, 1),
         }}
       >
         <div
           style={{
-            fontSize: 54,
-            fontWeight: 'bold',
-            color: COLORS.text,
             textAlign: 'center',
-            lineHeight: 1.3,
-            maxWidth: '90%',
             fontFamily: 'Inter, sans-serif',
-            textShadow: '0 2px 10px rgba(0,0,0,0.5)',
+            fontWeight: 'bold',
+            color: COLORS.textMain,
+            fontSize,
+            lineHeight: 1.3,
+            textShadow: '0 2px 8px rgba(0,0,0,0.6)',
+            maxWidth: '90%',
           }}
         >
-          {parts.map((part, i) =>
-            part.toLowerCase() === highlight?.toLowerCase() ? (
-              <span key={i} style={{ color: highlightColor }}>
+          {parts.map((part, idx) =>
+            highlightWord &&
+            part.toLowerCase() === highlightWord.toLowerCase() ? (
+              <span
+                key={idx}
+                style={{
+                  color: highlightColor,
+                  textShadow: `0 0 12px ${highlightColor}80`,
+                  fontWeight: 900,
+                }}
+              >
                 {part}
               </span>
             ) : (
-              <span key={i}>{part}</span>
+              <span key={idx}>{part}</span>
             )
           )}
         </div>
@@ -67,161 +94,342 @@ const TextBlock: React.FC<{
 const AnimatedShape: React.FC<{
   startFrame: number;
   duration: number;
-}> = ({ startFrame, duration }) => {
+  type: 'circle' | 'square' | 'wave';
+  color: string;
+}> = ({ startFrame, duration, type, color }) => {
   const frame = useCurrentFrame();
   const isActive = frame >= startFrame && frame < startFrame + duration;
+
+  if (!isActive) return null;
+
   const progress = (frame - startFrame) / duration;
+  const scale = spring({
+    fps: 30,
+    frame: frame - startFrame,
+    config: { damping: 0.7, mass: 1.2 },
+    durationInFrames: 20,
+  });
 
-  const scale = isActive ? spring({ frame: frame - startFrame, fps: 30, config: { damping: 0.8 } }) : 0;
-  const rotation = isActive ? progress * 360 : 0;
-  const y = isActive ? interpolate(progress, [0, 1], [-200, 0]) : -200;
+  const rotation = progress * 360;
+  const yOffset = Math.sin(progress * Math.PI * 2) * 40;
 
-  return (
-    <Sequence from={startFrame} durationInFrames={duration}>
+  if (type === 'circle') {
+    return (
       <AbsoluteFill
         style={{
-          justifyContent: 'center',
+          display: 'flex',
           alignItems: 'center',
-          pointerEvents: 'none',
+          justifyContent: 'center',
         }}
       >
         <div
           style={{
-            width: 300,
-            height: 300,
-            borderRadius: '50%',
-            background: `radial-gradient(circle at 30% 30%, ${COLORS.cyan}, ${COLORS.coral})`,
-            opacity: 0.6,
-            transform: `scale(${scale}) rotate(${rotation}deg) translateY(${y}px)`,
-            filter: 'blur(2px)',
-          }}
-        />
-      </AbsoluteFill>
-    </Sequence>
-  );
-};
-
-const Particle: React.FC<{
-  startFrame: number;
-  duration: number;
-  delay: number;
-  color: string;
-}> = ({ startFrame, duration, delay, color }) => {
-  const frame = useCurrentFrame();
-  const isActive = frame >= startFrame + delay && frame < startFrame + duration;
-  const progress = Math.max(0, (frame - startFrame - delay) / (duration - delay));
-
-  const x = Math.sin(progress * Math.PI * 4) * 150;
-  const y = progress * 400;
-  const opacity = isActive ? interpolate(progress, [0, 0.8, 1], [1, 1, 0]) : 0;
-
-  return (
-    <Sequence from={startFrame} durationInFrames={duration}>
-      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', pointerEvents: 'none' }}>
-        <div
-          style={{
-            position: 'absolute',
-            width: 12,
-            height: 12,
+            width: 120 * scale,
+            height: 120 * scale,
             borderRadius: '50%',
             background: color,
-            opacity,
-            transform: `translate(${x}px, ${y}px)`,
-            boxShadow: `0 0 20px ${color}`,
+            boxShadow: `0 0 30px ${color}80`,
+            transform: `rotate(${rotation}deg) translateY(${yOffset}px)`,
           }}
         />
       </AbsoluteFill>
-    </Sequence>
+    );
+  }
+
+  if (type === 'wave') {
+    return (
+      <AbsoluteFill
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <svg
+          width="300"
+          height="150"
+          viewBox="0 0 300 150"
+          style={{
+            filter: `drop-shadow(0 0 20px ${color}60)`,
+          }}
+        >
+          <path
+            d={`M 0,${75 + Math.sin(progress * Math.PI * 4) * 20} Q 75,${50 + Math.sin((progress + 0.25) * Math.PI * 4) * 20} 150,${75 + Math.sin((progress + 0.5) * Math.PI * 4) * 20} T 300,${75 + Math.sin((progress + 1) * Math.PI * 4) * 20}`}
+            stroke={color}
+            strokeWidth="3"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+
+  return null;
+};
+
+const Background: React.FC = () => {
+  const frame = useCurrentFrame();
+  const rotation = (frame / 30) * 0.5;
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(135deg, ${COLORS.bg} 0%, ${COLORS.bgGradient} 100%)`,
+        overflow: 'hidden',
+      }}
+    >
+      {/* Animated background particles */}
+      {[...Array(8)].map((_, i) => (
+        <div
+          key={i}
+          style={{
+            position: 'absolute',
+            width: 2,
+            height: 2,
+            background: COLORS.cyan,
+            borderRadius: '50%',
+            opacity: 0.3,
+            left: `${(i * 12.5 + (frame % 30) * 2) % 100}%`,
+            top: `${(i * 12.5) % 100}%`,
+            filter: 'blur(0.5px)',
+          }}
+        />
+      ))}
+    </AbsoluteFill>
   );
 };
 
 export const MainVideo: React.FC = () => {
-  const { width, height } = useVideoConfig();
+  const { width, height, fps, durationInFrames } = useVideoConfig();
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, overflow: 'hidden' }}>
-      {/* Block 1: Hook (0-112 frames) */}
-      <TextBlock
-        text="What if Earth stopped rotating?"
-        highlight="stopped rotating"
-        highlightColor={COLORS.coral}
-        startFrame={0}
-        duration={112}
-      />
-      <AnimatedShape startFrame={0} duration={112} />
+    <AbsoluteFill style={{ width, height, overflow: 'hidden' }}>
+      <Background />
 
-      {/* Block 2: Lead (112-224 frames) */}
-      <TextBlock
-        text="In 24 hours, civilization collapses."
-        highlight="24 hours"
-        highlightColor={COLORS.gold}
-        startFrame={112}
-        duration={112}
-      />
-      <Particle startFrame={112} duration={112} delay={20} color={COLORS.cyan} />
-      <Particle startFrame={112} duration={112} delay={40} color={COLORS.gold} />
+      {/* Block 1: Hook (0-112 frames, ~3.7s) */}
+      <Sequence from={0} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="What if the Sun"
+            highlightWord="Sun"
+            highlightColor={COLORS.gold}
+            startFrame={0}
+            duration={56}
+            fontSize={56}
+          />
+          <TextBlock
+            text="suddenly disappeared?"
+            highlightWord="disappeared"
+            highlightColor={COLORS.coral}
+            startFrame={56}
+            duration={56}
+            fontSize={56}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={0}
+          duration={56}
+          type="circle"
+          color={COLORS.gold}
+        />
+      </Sequence>
 
-      {/* Block 3: Body 1 (224-336 frames) */}
-      <TextBlock
-        text="One side bakes at 250°F, the other freezes at -250°F."
-        highlight="bakes"
-        highlightColor={COLORS.coral}
-        startFrame={224}
-        duration={112}
-      />
-      <Particle startFrame={224} duration={112} delay={0} color={COLORS.coral} />
-      <Particle startFrame={224} duration={112} delay={30} color={COLORS.green} />
+      {/* Block 2: Lead – Immediate consequence (112-224 frames, ~3.7s) */}
+      <Sequence from={112} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="In 8 minutes:"
+            highlightWord="8 minutes"
+            highlightColor={COLORS.coral}
+            startFrame={112}
+            duration={56}
+            fontSize={52}
+          />
+          <TextBlock
+            text="Earth goes dark"
+            highlightWord="dark"
+            highlightColor={COLORS.cyan}
+            startFrame={168}
+            duration={56}
+            fontSize={52}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={112}
+          duration={112}
+          type="wave"
+          color={COLORS.cyan}
+        />
+      </Sequence>
 
-      {/* Block 4: Open Loop 1 (336-420 frames) */}
-      <TextBlock
-        text="But the worst part? The atmosphere rips apart."
-        highlight="atmosphere"
-        highlightColor={COLORS.green}
-        startFrame={336}
-        duration={84}
-      />
+      {/* Block 3: Body 1 – Temperature collapse (224-336 frames, ~3.7s) */}
+      <Sequence from={224} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="Temperature drops"
+            highlightWord="drops"
+            highlightColor={COLORS.cyan}
+            startFrame={224}
+            duration={56}
+            fontSize={52}
+          />
+          <TextBlock
+            text="50°C per hour"
+            highlightWord="50°C"
+            highlightColor={COLORS.coral}
+            startFrame={280}
+            duration={56}
+            fontSize={52}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={224}
+          duration={112}
+          type="circle"
+          color={COLORS.coral}
+        />
+      </Sequence>
 
-      {/* Block 5: Body 2 (420-532 frames) */}
-      <TextBlock
-        text="Winds reach 1,000 mph. Oceans drain into space."
-        highlight="1,000 mph"
-        highlightColor={COLORS.cyan}
-        startFrame={420}
-        duration={112}
-      />
-      <Particle startFrame={420} duration={112} delay={15} color={COLORS.cyan} />
-      <Particle startFrame={420} duration={112} delay={45} color={COLORS.coral} />
+      {/* Block 4: Open Loop 1 – Survival question (336-448 frames, ~3.7s) */}
+      <Sequence from={336} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="But here's the twist:"
+            highlightWord="twist"
+            highlightColor={COLORS.green}
+            startFrame={336}
+            duration={56}
+            fontSize={52}
+          />
+          <TextBlock
+            text="We might survive"
+            highlightWord="survive"
+            highlightColor={COLORS.green}
+            startFrame={392}
+            duration={56}
+            fontSize={52}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={336}
+          duration={112}
+          type="wave"
+          color={COLORS.green}
+        />
+      </Sequence>
 
-      {/* Block 6: Open Loop 2 (532-616 frames) */}
-      <TextBlock
-        text="Humanity has exactly one hour to escape."
-        highlight="one hour"
-        highlightColor={COLORS.gold}
-        startFrame={532}
-        duration={84}
-      />
+      {/* Block 5: Body 2 – How we survive (448-560 frames, ~3.7s) */}
+      <Sequence from={448} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="Earth's core heat"
+            highlightWord="core heat"
+            highlightColor={COLORS.gold}
+            startFrame={448}
+            duration={56}
+            fontSize={52}
+          />
+          <TextBlock
+            text="keeps us alive for weeks"
+            highlightWord="weeks"
+            highlightColor={COLORS.cyan}
+            startFrame={504}
+            duration={56}
+            fontSize={52}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={448}
+          duration={112}
+          type="circle"
+          color={COLORS.gold}
+        />
+      </Sequence>
 
-      {/* Block 7: Body 3 (616-728 frames) */}
-      <TextBlock
-        text="Only the wealthy reach the bunkers. The rest face oblivion."
-        highlight="bunkers"
-        highlightColor={COLORS.coral}
-        startFrame={616}
-        duration={112}
-      />
-      <Particle startFrame={616} duration={112} delay={10} color={COLORS.green} />
-      <Particle startFrame={616} duration={112} delay={40} color={COLORS.gold} />
-      <Particle startFrame={616} duration={112} delay={70} color={COLORS.cyan} />
+      {/* Block 6: Open Loop 2 – The real danger (560-672 frames, ~3.7s) */}
+      <Sequence from={560} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="The REAL threat:"
+            highlightWord="REAL threat"
+            highlightColor={COLORS.coral}
+            startFrame={560}
+            duration={56}
+            fontSize={52}
+          />
+          <TextBlock
+            text="Earth leaves orbit"
+            highlightWord="leaves orbit"
+            highlightColor={COLORS.cyan}
+            startFrame={616}
+            duration={56}
+            fontSize={52}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={560}
+          duration={112}
+          type="wave"
+          color={COLORS.coral}
+        />
+      </Sequence>
 
-      {/* Block 8: CTA (728-900 frames) */}
-      <TextBlock
-        text="Could you survive? Comment below."
-        highlight="survive"
-        highlightColor={COLORS.green}
-        startFrame={728}
-        duration={172}
-      />
-      <AnimatedShape startFrame={728} duration={172} />
+      {/* Block 7: Body 3 – Final revelation (672-784 frames, ~3.7s) */}
+      <Sequence from={672} durationInFrames={112}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="Drifting into space"
+            highlightWord="space"
+            highlightColor={COLORS.cyan}
+            startFrame={672}
+            duration={56}
+            fontSize={52}
+          />
+          <TextBlock
+            text="We'd freeze in days"
+            highlightWord="freeze"
+            highlightColor={COLORS.coral}
+            startFrame={728}
+            duration={56}
+            fontSize={52}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={672}
+          duration={112}
+          type="circle"
+          color={COLORS.cyan}
+        />
+      </Sequence>
+
+      {/* Block 8: CTA – Call to action (784-900 frames, ~3.8s) */}
+      <Sequence from={784} durationInFrames={116}>
+        <AbsoluteFill style={{ background: 'transparent' }}>
+          <TextBlock
+            text="The Sun isn't just light."
+            highlightWord="light"
+            highlightColor={COLORS.gold}
+            startFrame={784}
+            duration={58}
+            fontSize={48}
+          />
+          <TextBlock
+            text="It's our anchor."
+            highlightWord="anchor"
+            highlightColor={COLORS.green}
+            startFrame={842}
+            duration={58}
+            fontSize={48}
+          />
+        </AbsoluteFill>
+        <AnimatedShape
+          startFrame={784}
+          duration={116}
+          type="circle"
+          color={COLORS.gold}
+        />
+      </Sequence>
     </AbsoluteFill>
   );
 };
