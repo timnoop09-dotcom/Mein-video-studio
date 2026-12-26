@@ -2,62 +2,205 @@ import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
 const COLORS = {
-  bg: '#0B1021',
-  bgLight: '#162040',
-  text: '#FFFFFF',
+  darkBg: '#0B1021',
+  lightText: '#FFFFFF',
   cyan: '#38BDF8',
-  gold: '#FBBF24',
   coral: '#FB7185',
+  gold: '#FBBF24',
   green: '#34D399',
 };
 
-interface TextProps {
-  children: string;
-  size?: number;
-  color?: string;
-  y?: number;
-  opacity?: number;
-}
+const TextBlock: React.FC<{
+  text: string;
+  highlightWord?: string;
+  highlightColor?: string;
+  startFrame: number;
+  duration: number;
+}> = ({ text, highlightWord, highlightColor = COLORS.cyan, startFrame, duration }) => {
+  const frame = useCurrentFrame();
+  const relativeFrame = frame - startFrame;
+  const isActive = relativeFrame >= 0 && relativeFrame < duration;
 
-const TextBlock: React.FC<TextProps> = ({ children, size = 48, color = COLORS.text, y = 200, opacity = 1 }) => (
-  <div
-    style={{
-      position: 'absolute',
-      top: y,
-      left: 60,
-      right: 60,
-      fontSize: size,
-      fontFamily: 'Inter, sans-serif',
-      fontWeight: 'bold',
-      color,
-      textAlign: 'center',
-      opacity,
-      lineHeight: '1.3',
-      textShadow: '0 2px 8px rgba(0,0,0,0.5)',
-    }}
-  >
-    {children}
-  </div>
-);
+  if (!isActive) return null;
 
-const GradientBg: React.FC = () => (
-  <div
-    style={{
-      position: 'absolute',
-      width: '100%',
-      height: '100%',
-      background: `linear-gradient(135deg, ${COLORS.bg} 0%, ${COLORS.bgLight} 100%)`,
-      zIndex: -1,
-    }}
-  />
-);
+  const opacity = interpolate(relativeFrame, [0, 10, duration - 10, duration], [0, 1, 1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
-const ParticleField: React.FC<{ frame: number }> = ({ frame }) => {
-  const particles = Array.from({ length: 12 }).map((_, i) => {
+  const scale = spring({
+    frame: relativeFrame,
+    fps: 30,
+    config: { damping: 0.8, mass: 1, stiffness: 100 },
+    durationInFrames: 20,
+  });
+
+  const parts = highlightWord ? text.split(new RegExp(`(${highlightWord})`, 'gi')) : [text];
+
+  return (
+    <Sequence from={startFrame} durationInFrames={duration}>
+      <AbsoluteFill
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity,
+          transform: `scale(${0.95 + scale * 0.08})`,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 72,
+            fontWeight: 'bold',
+            color: COLORS.lightText,
+            textAlign: 'center',
+            lineHeight: 1.3,
+            maxWidth: '90%',
+            textShadow: '0 4px 12px rgba(0,0,0,0.6)',
+            fontFamily: 'Inter, sans-serif',
+          }}
+        >
+          {parts.map((part, i) =>
+            part.toLowerCase() === highlightWord?.toLowerCase() ? (
+              <span key={i} style={{ color: highlightColor }}>{
+                part
+              }</span>
+            ) : (
+              <span key={i}>{part}</span>
+            )
+          )}
+        </div>
+      </AbsoluteFill>
+    </Sequence>
+  );
+};
+
+const AnimatedShape: React.FC<{
+  startFrame: number;
+  duration: number;
+  type: 'circle' | 'wave' | 'meteor';
+}> = ({ startFrame, duration, type }) => {
+  const frame = useCurrentFrame();
+  const relativeFrame = frame - startFrame;
+  const isActive = relativeFrame >= 0 && relativeFrame < duration;
+
+  if (!isActive) return null;
+
+  const progress = relativeFrame / duration;
+
+  if (type === 'circle') {
+    const scale = interpolate(progress, [0, 0.5, 1], [0.3, 1.2, 0.8]);
+    const opacity = interpolate(progress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
+
+    return (
+      <Sequence from={startFrame} durationInFrames={duration}>
+        <AbsoluteFill
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: 200,
+              height: 200,
+              borderRadius: '50%',
+              background: `radial-gradient(circle, ${COLORS.cyan}, ${COLORS.coral})`,
+              opacity,
+              transform: `scale(${scale})`,
+              filter: 'blur(1px)',
+              boxShadow: `0 0 40px ${COLORS.cyan}`,
+            }}
+          />
+        </AbsoluteFill>
+      </Sequence>
+    );
+  }
+
+  if (type === 'wave') {
+    const yOffset = interpolate(progress, [0, 1], [100, -100], { extrapolateRight: 'clamp' });
+    const opacity = interpolate(progress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+
+    return (
+      <Sequence from={startFrame} durationInFrames={duration}>
+        <AbsoluteFill
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity,
+          }}
+        >
+          <svg width="400" height="200" viewBox="0 0 400 200" style={{ transform: `translateY(${yOffset}px)` }}>
+            <path
+              d="M 0,100 Q 100,50 200,100 T 400,100"
+              stroke={COLORS.cyan}
+              strokeWidth="3"
+              fill="none"
+              opacity="0.8"
+            />
+            <path
+              d="M 0,120 Q 100,70 200,120 T 400,120"
+              stroke={COLORS.gold}
+              strokeWidth="2"
+              fill="none"
+              opacity="0.6"
+            />
+          </svg>
+        </AbsoluteFill>
+      </Sequence>
+    );
+  }
+
+  if (type === 'meteor') {
+    const xPos = interpolate(progress, [0, 1], [1080, -200]);
+    const yPos = interpolate(progress, [0, 1], [-100, 1920]);
+    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
+    const rotation = progress * 360;
+
+    return (
+      <Sequence from={startFrame} durationInFrames={duration}>
+        <AbsoluteFill style={{ overflow: 'hidden' }}>
+          <div
+            style={{
+              position: 'absolute',
+              left: xPos,
+              top: yPos,
+              width: 60,
+              height: 60,
+              background: `radial-gradient(circle, ${COLORS.coral}, ${COLORS.gold})`,
+              borderRadius: '50%',
+              opacity,
+              transform: `rotate(${rotation}deg)`,
+              boxShadow: `0 0 30px ${COLORS.coral}`,
+            }}
+          />
+        </AbsoluteFill>
+      </Sequence>
+    );
+  }
+
+  return null;
+};
+
+const GlowingParticles: React.FC<{
+  startFrame: number;
+  duration: number;
+  color: string;
+}> = ({ startFrame, duration, color }) => {
+  const frame = useCurrentFrame();
+  const relativeFrame = frame - startFrame;
+  const isActive = relativeFrame >= 0 && relativeFrame < duration;
+
+  if (!isActive) return null;
+
+  const particles = Array.from({ length: 12 }, (_, i) => {
     const angle = (i / 12) * Math.PI * 2;
-    const radius = 150 + Math.sin(frame / 30 + i) * 50;
-    const x = 540 + Math.cos(angle) * radius;
-    const y = 960 + Math.sin(angle) * radius;
+    const distance = 100 + (relativeFrame / duration) * 150;
+    const x = Math.cos(angle) * distance + 540;
+    const y = Math.sin(angle) * distance + 960;
+
     return (
       <div
         key={i}
@@ -65,326 +208,146 @@ const ParticleField: React.FC<{ frame: number }> = ({ frame }) => {
           position: 'absolute',
           left: x,
           top: y,
-          width: 4,
-          height: 4,
+          width: 8,
+          height: 8,
           borderRadius: '50%',
-          background: COLORS.cyan,
-          opacity: 0.3 + Math.sin(frame / 20 + i) * 0.3,
-          boxShadow: `0 0 8px ${COLORS.cyan}`,
+          background: color,
+          opacity: interpolate(relativeFrame / duration, [0, 0.5, 1], [1, 0.6, 0]),
+          boxShadow: `0 0 12px ${color}`,
         }}
       />
     );
   });
-  return <>{particles}</>;
-};
-
-const Block1_Hook: React.FC = () => {
-  const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const scale = interpolate(frame, [0, 20], [0.8, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: `translate(-50%, -50%) scale(${scale})`,
-          opacity,
-        }}
-      >
-        <TextBlock size={56} color={COLORS.cyan}>
-          What if Earth
-        </TextBlock>
-        <TextBlock size={56} color={COLORS.text} y={280}>
-          stopped rotating?
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 100,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: 200,
-          height: 200,
-          borderRadius: '50%',
-          background: `radial-gradient(circle at 30% 30%, ${COLORS.gold}, ${COLORS.coral})`,
-          opacity: 0.4,
-          filter: 'blur(40px)',
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block2_Lead: React.FC = () => {
-  const frame = useCurrentFrame();
-  const slideIn = interpolate(frame, [0, 20], [-100, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const opacity = interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ transform: `translateX(${slideIn}px)`, opacity }}>
-        <TextBlock size={44} color={COLORS.text} y={300}>
-          In 24 hours, every continent
-        </TextBlock>
-        <TextBlock size={44} color={COLORS.coral} y={420}>
-          would freeze solid
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          top: 150,
-          right: 60,
-          width: 120,
-          height: 120,
-          borderRadius: '50%',
-          border: `3px solid ${COLORS.cyan}`,
-          opacity: 0.5,
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block3_Body1: React.FC = () => {
-  const frame = useCurrentFrame();
-  const scale = spring({ fps: 30, frame, from: 0.9, to: 1, config: { damping: 0.8 } });
-  const opacity = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ transform: `scale(${scale})`, opacity }}>
-        <TextBlock size={42} color={COLORS.text} y={250}>
-          One side always faces
-        </TextBlock>
-        <TextBlock size={42} color={COLORS.green} y={360}>
-          the Sun
-        </TextBlock>
-        <TextBlock size={36} color={COLORS.text} y={480}>
-          Temperature: 250°C
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 200,
-          left: 60,
-          width: 80,
-          height: 80,
-          borderRadius: '50%',
-          background: COLORS.gold,
-          opacity: 0.3,
-          filter: 'blur(30px)',
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block4_Loop1: React.FC = () => {
-  const frame = useCurrentFrame();
-  const bounce = spring({ fps: 30, frame, from: 0, to: 1, config: { damping: 0.6 } });
-  const y = interpolate(bounce, [0, 1], [600, 400]);
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ position: 'absolute', top: y, left: 60, right: 60 }}>
-        <TextBlock size={40} color={COLORS.coral}>
-          But the other side?
-        </TextBlock>
-        <TextBlock size={40} color={COLORS.text} y={120}>
-          Absolute darkness.
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          right: 100,
-          width: 150,
-          height: 150,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0,0,0,0.8) 0%, transparent 70%)',
-          opacity: 0.6,
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block5_Body2: React.FC = () => {
-  const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const rotate = interpolate(frame, [0, 100], [0, 360]);
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ opacity }}>
-        <TextBlock size={42} color={COLORS.text} y={280}>
-          Minus 150°C. Frozen
-        </TextBlock>
-        <TextBlock size={42} color={COLORS.cyan} y={390}>
-          methane oceans
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          top: 150,
-          left: '50%',
-          transform: `translateX(-50%) rotate(${rotate}deg)`,
-          width: 100,
-          height: 100,
-          borderRadius: '50%',
-          border: `2px solid ${COLORS.cyan}`,
-          opacity: 0.3,
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block6_Loop2: React.FC = () => {
-  const frame = useCurrentFrame();
-  const slideUp = interpolate(frame, [0, 25], [200, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const opacity = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ transform: `translateY(${slideUp}px)`, opacity }}>
-        <TextBlock size={40} color={COLORS.gold}>
-          Humanity has 72 hours
-        </TextBlock>
-        <TextBlock size={40} color={COLORS.text} y={120}>
-          before the last breath
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 150,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: 200,
-          height: 2,
-          background: `linear-gradient(90deg, transparent, ${COLORS.coral}, transparent)`,
-          opacity: 0.6,
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block7_Body3: React.FC = () => {
-  const frame = useCurrentFrame();
-  const scale = spring({ fps: 30, frame, from: 0.5, to: 1, config: { damping: 0.7 } });
-  const opacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ transform: `scale(${scale})`, opacity }}>
-        <TextBlock size={44} color={COLORS.coral} y={250}>
-          Underground cities
-        </TextBlock>
-        <TextBlock size={44} color={COLORS.text} y={360}>
-          become the only refuge
-        </TextBlock>
-        <TextBlock size={32} color={COLORS.green} y={480}>
-          But can we survive in the dark?
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: 60,
-          width: 120,
-          height: 120,
-          borderRadius: '8px',
-          background: `linear-gradient(45deg, ${COLORS.cyan}, ${COLORS.gold})`,
-          opacity: 0.2,
-          filter: 'blur(25px)',
-        }}
-      />
-    </AbsoluteFill>
-  );
-};
-
-const Block8_CTA: React.FC = () => {
-  const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const scale = spring({ fps: 30, frame, from: 0.9, to: 1, config: { damping: 0.8 } });
-
-  return (
-    <AbsoluteFill style={{ background: `linear-gradient(135deg, ${COLORS.bg}, ${COLORS.bgLight})` }}>
-      <ParticleField frame={frame} />
-      <div style={{ transform: `scale(${scale})`, opacity }}>
-        <TextBlock size={48} color={COLORS.cyan} y={350}>
-          Would you survive?
-        </TextBlock>
-        <TextBlock size={36} color={COLORS.text} y={500}>
-          Comment your answer below
-        </TextBlock>
-        <TextBlock size={32} color={COLORS.coral} y={620}>
-          Follow for more What-ifs
-        </TextBlock>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: '30%',
-          background: `linear-gradient(to top, ${COLORS.cyan}, transparent)`,
-          opacity: 0.1,
-        }}
-      />
-    </AbsoluteFill>
+    <Sequence from={startFrame} durationInFrames={duration}>
+      <AbsoluteFill style={{ pointerEvents: 'none' }}>{particles}</AbsoluteFill>
+    </Sequence>
   );
 };
 
 export const MainVideo: React.FC = () => {
-  const { durationInFrames } = useVideoConfig();
-
-  const blockDuration = 112; // ~3.7 seconds per block
+  const { width, height, fps, durationInFrames } = useVideoConfig();
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, overflow: 'hidden' }}>
-      <Sequence from={0} durationInFrames={blockDuration}>
-        <Block1_Hook />
-      </Sequence>
-      <Sequence from={blockDuration} durationInFrames={blockDuration}>
-        <Block2_Lead />
-      </Sequence>
-      <Sequence from={blockDuration * 2} durationInFrames={blockDuration}>
-        <Block3_Body1 />
-      </Sequence>
-      <Sequence from={blockDuration * 3} durationInFrames={blockDuration}>
-        <Block4_Loop1 />
-      </Sequence>
-      <Sequence from={blockDuration * 4} durationInFrames={blockDuration}>
-        <Block5_Body2 />
-      </Sequence>
-      <Sequence from={blockDuration * 5} durationInFrames={blockDuration}>
-        <Block6_Loop2 />
-      </Sequence>
-      <Sequence from={blockDuration * 6} durationInFrames={blockDuration}>
-        <Block7_Body3 />
-      </Sequence>
-      <Sequence from={blockDuration * 7} durationInFrames={blockDuration}>
-        <Block8_CTA />
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(135deg, ${COLORS.darkBg} 0%, #1a2847 100%)`,
+        fontFamily: 'Inter, sans-serif',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Block 1: Hook (0-112 frames) */}
+      <TextBlock
+        text="What if gravity"
+        highlightWord="gravity"
+        highlightColor={COLORS.coral}
+        startFrame={0}
+        duration={112}
+      />
+      <AnimatedShape startFrame={0} duration={112} type="circle" />
+
+      {/* Block 2: Lead (112-224 frames) */}
+      <TextBlock
+        text="suddenly reversed?"
+        highlightWord="reversed"
+        highlightColor={COLORS.cyan}
+        startFrame={112}
+        duration={112}
+      />
+      <AnimatedShape startFrame={112} duration={112} type="wave" />
+      <GlowingParticles startFrame={112} duration={112} color={COLORS.cyan} />
+
+      {/* Block 3: Body 1 (224-336 frames) */}
+      <TextBlock
+        text="Everything falls UP"
+        highlightWord="UP"
+        highlightColor={COLORS.gold}
+        startFrame={224}
+        duration={112}
+      />
+      <AnimatedShape startFrame={224} duration={112} type="meteor" />
+
+      {/* Block 4: Open Loop 1 (336-420 frames) */}
+      <TextBlock
+        text="But there's a catch..."
+        highlightWord="catch"
+        highlightColor={COLORS.green}
+        startFrame={336}
+        duration={84}
+      />
+      <GlowingParticles startFrame={336} duration={84} color={COLORS.coral} />
+
+      {/* Block 5: Body 2 (420-532 frames) */}
+      <TextBlock
+        text="The atmosphere ESCAPES"
+        highlightWord="ESCAPES"
+        highlightColor={COLORS.coral}
+        startFrame={420}
+        duration={112}
+      />
+      <AnimatedShape startFrame={420} duration={112} type="wave" />
+      <GlowingParticles startFrame={420} duration={112} color={COLORS.gold} />
+
+      {/* Block 6: Open Loop 2 (532-616 frames) */}
+      <TextBlock
+        text="Humanity has 8 minutes..."
+        highlightWord="8 minutes"
+        highlightColor={COLORS.cyan}
+        startFrame={532}
+        duration={84}
+      />
+      <AnimatedShape startFrame={532} duration={84} type="circle" />
+
+      {/* Block 7: Body 3 - The Twist (616-728 frames) */}
+      <TextBlock
+        text="...to reach the edge"
+        highlightWord="edge"
+        highlightColor={COLORS.gold}
+        startFrame={616}
+        duration={112}
+      />
+      <AnimatedShape startFrame={616} duration={112} type="meteor" />
+      <GlowingParticles startFrame={616} duration={112} color={COLORS.cyan} />
+
+      {/* Block 8: CTA (728-900 frames) */}
+      <TextBlock
+        text="Could we survive?"
+        highlightWord="survive"
+        highlightColor={COLORS.green}
+        startFrame={728}
+        duration={172}
+      />
+      <AnimatedShape startFrame={728} duration={172} type="circle" />
+      <GlowingParticles startFrame={728} duration={172} color={COLORS.coral} />
+
+      {/* Final branding frame */}
+      <Sequence from={850} durationInFrames={50}>
+        <AbsoluteFill
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: interpolate(
+              (900 - 850) / 50,
+              [0, 1],
+              [0, 1],
+              { extrapolateRight: 'clamp' }
+            ),
+          }}
+        >
+          <div
+            style={{
+              fontSize: 48,
+              fontWeight: 'bold',
+              color: COLORS.cyan,
+              textAlign: 'center',
+              textShadow: '0 4px 12px rgba(0,0,0,0.6)',
+            }}
+          >
+            Follow for more What-ifs
+          </div>
+        </AbsoluteFill>
       </Sequence>
     </AbsoluteFill>
   );
