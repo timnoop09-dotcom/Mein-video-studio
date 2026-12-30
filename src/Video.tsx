@@ -1,529 +1,259 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 
-const MainVideo: React.FC = () => {
+const COLORS = {
+  bg: '#0B1021',
+  bgGradient: '#162040',
+  textPrimary: '#FFFFFF',
+  cyan: '#38BDF8',
+  coral: '#FB7185',
+  gold: '#FBBF24',
+  green: '#34D399',
+};
+
+const TextBlock: React.FC<{
+  text: string;
+  highlightWord?: string;
+  highlightColor?: string;
+  startFrame: number;
+  duration: number;
+}> = ({ text, highlightWord, highlightColor = COLORS.cyan, startFrame, duration }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames, fps } = useVideoConfig();
+  const relFrame = frame - startFrame;
+  const isActive = relFrame >= 0 && relFrame < duration;
+  const opacity = isActive ? interpolate(relFrame, [0, 10, duration - 10, duration], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 0;
+  const scale = isActive ? interpolate(relFrame, [0, 15], [0.9, 1], { extrapolateRight: 'clamp' }) : 0.9;
 
-  // Color palette
-  const colors = {
-    bg: '#0B1021',
-    textMain: '#FFFFFF',
-    accent1: '#38BDF8', // Cyan
-    accent2: '#FB7185', // Coral
-    accent3: '#FBBF24', // Gold
-  };
-
-  // Block timing (900 frames total, ~112 frames per block)
-  const blockDurations = [112, 112, 112, 112, 112, 112, 112, 112];
-  let blockStarts = [0];
-  for (let i = 1; i < blockDurations.length; i++) {
-    blockStarts.push(blockStarts[i - 1] + blockDurations[i - 1]);
-  }
-
-  const getBlockProgress = (blockIndex: number) => {
-    const start = blockStarts[blockIndex];
-    const end = start + blockDurations[blockIndex];
-    if (frame < start || frame >= end) return -1;
-    return (frame - start) / blockDurations[blockIndex];
-  };
-
-  // Animated counter component
-  const AnimatedCounter = ({ value, duration }: { value: number; duration: number }) => {
-    const displayValue = Math.floor(interpolate(frame, [0, duration], [0, value]));
-    return <span>{displayValue}</span>;
-  };
-
-  // Breathing idle animation for elements
-  const breathe = (baseScale: number = 1) => {
-    return baseScale + Math.sin(frame * 0.03) * 0.02;
-  };
-
-  // Spring pop for text emphasis
-  const popScale = (blockIndex: number) => {
-    const progress = getBlockProgress(blockIndex);
-    if (progress < 0 || progress > 0.15) return 1;
-    return 1 + spring({ frame: frame - blockStarts[blockIndex], fps, config: { damping: 8, mass: 0.5 } }) * 0.15;
-  };
-
-  // Glow effect for accent words
-  const GlowText = ({ text, color, scale = 1 }: { text: string; color: string; scale?: number }) => (
-    <span
-      style={{
-        color,
-        textShadow: `0 0 20px ${color}, 0 0 40px ${color}`,
-        transform: `scale(${scale})`,
-        display: 'inline-block',
-        fontWeight: 'bold',
-      }}
-    >
-      {text}
-    </span>
-  );
-
-  // Scene: Block 1 - Hook (What if gravity disappeared?)
-  const Block1 = () => {
-    const progress = getBlockProgress(0);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const scale = interpolate(progress, [0, 0.2], [0.8, 1]);
-
-    return (
-      <Sequence from={blockStarts[0]} durationInFrames={blockDurations[0]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          {/* Background gradient effect */}
-          <div
-            style={{
-              position: 'absolute',
-              width: '100%',
-              height: '100%',
-              background: `radial-gradient(circle at 50% 50%, ${colors.accent1}20 0%, transparent 70%)`,
-            }}
-          />
-          {/* Main text */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: `translate(-50%, -50%) scale(${scale})`,
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 72,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-                lineHeight: 1.2,
-                marginBottom: 20,
-              }}
-            >
-              What if{' '}
-              <GlowText text="gravity" color={colors.accent1} scale={popScale(0)} />
-              {' '}disappeared?
-            </div>
-          </div>
-          {/* Floating particles */}
-          {[...Array(5)].map((_, i) => (
-            <div
-              key={i}
-              style={{
-                position: 'absolute',
-                width: 8,
-                height: 8,
-                borderRadius: '50%',
-                background: colors.accent1,
-                left: `${20 + i * 15}%`,
-                top: `${30 + Math.sin(frame * 0.02 + i) * 20}%`,
-                opacity: 0.6,
-              }}
-            />
-          ))}
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 2 - Lead (Gravity holds everything together)
-  const Block2 = () => {
-    const progress = getBlockProgress(1);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const yPos = interpolate(progress, [0, 1], [100, 0]);
-
-    return (
-      <Sequence from={blockStarts[1]} durationInFrames={blockDurations[1]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: `translate(-50%, calc(-50% + ${yPos}px))`,
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 56,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-                lineHeight: 1.3,
-              }}
-            >
-              Gravity holds us to Earth, keeps planets in orbit, and shapes the universe.
-            </div>
-            <div
-              style={{
-                fontSize: 48,
-                color: colors.accent2,
-                fontWeight: 'bold',
-                marginTop: 20,
-                textShadow: `0 0 20px ${colors.accent2}`,
-              }}
-            >
-              Without it? Chaos.
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 3 - Body 1 (Earth flies away)
-  const Block3 = () => {
-    const progress = getBlockProgress(2);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const earthX = interpolate(progress, [0, 0.5, 1], [0, 100, 400]);
-    const earthRotation = frame * 2;
-
-    return (
-      <Sequence from={blockStarts[2]} durationInFrames={blockDurations[2]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          {/* Earth planet */}
-          <div
-            style={{
-              position: 'absolute',
-              left: `calc(20% + ${earthX}px)`,
-              top: '40%',
-              width: 120,
-              height: 120,
-              borderRadius: '50%',
-              background: `radial-gradient(circle at 35% 35%, #4ade80, #22c55e)`,
-              boxShadow: `0 0 60px ${colors.accent3}, inset -20px -20px 40px rgba(0,0,0,0.3)`,
-              transform: `rotate(${earthRotation}deg)`,
-            }}
-          >
-            {/* Ocean spots */}
-            <div
-              style={{
-                position: 'absolute',
-                width: 40,
-                height: 50,
-                background: '#38BDF8',
-                borderRadius: '50%',
-                top: '20%',
-                left: '30%',
-                opacity: 0.7,
-              }}
-            />
-          </div>
-          {/* Text */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '20%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 52,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-              }}
-            >
-              In one second, Earth would{' '}
-              <GlowText text="drift away" color={colors.accent2} /> from the Sun.
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 4 - Open Loop 1 (But that's not the worst part)
-  const Block4 = () => {
-    const progress = getBlockProgress(3);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const scale = breathe(1);
-
-    return (
-      <Sequence from={blockStarts[3]} durationInFrames={blockDurations[3]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: `translate(-50%, -50%) scale(${scale})`,
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 60,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-                lineHeight: 1.3,
-              }}
-            >
-              But that's not even the
-              <div style={{ color: colors.accent1, marginTop: 10 }}>craziest part.</div>
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 5 - Body 2 (Your body explodes)
-  const Block5 = () => {
-    const progress = getBlockProgress(4);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const particleCount = 12;
-    const particles = [...Array(particleCount)].map((_, i) => {
-      const angle = (i / particleCount) * Math.PI * 2;
-      const distance = interpolate(progress, [0.3, 1], [0, 300]);
-      const x = Math.cos(angle) * distance;
-      const y = Math.sin(angle) * distance;
-      return { x, y };
-    });
-
-    return (
-      <Sequence from={blockStarts[4]} durationInFrames={blockDurations[4]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          {/* Explosion particles */}
-          {particles.map((p, i) => (
-            <div
-              key={i}
-              style={{
-                position: 'absolute',
-                width: 20,
-                height: 20,
-                borderRadius: '50%',
-                background: colors.accent2,
-                left: `calc(50% + ${p.x}px)`,
-                top: `calc(45% + ${p.y}px)`,
-                boxShadow: `0 0 20px ${colors.accent2}`,
-                opacity: 0.8,
-              }}
-            />
-          ))}
-          {/* Text */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '20%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 56,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-                lineHeight: 1.3,
-              }}
-            >
-              Your body would <GlowText text="explode." color={colors.accent2} />
-            </div>
-            <div
-              style={{
-                fontSize: 40,
-                color: colors.accent3,
-                marginTop: 15,
-                fontFamily: 'Inter',
-              }}
-            >
-              Instantly.
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 6 - Open Loop 2 (Why?)
-  const Block6 = () => {
-    const progress = getBlockProgress(5);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const questionScale = interpolate(progress, [0.2, 0.4], [0.5, 1]);
-
-    return (
-      <Sequence from={blockStarts[5]} durationInFrames={blockDurations[5]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: `translate(-50%, -50%) scale(${questionScale})`,
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 80,
-                fontWeight: 'bold',
-                color: colors.accent1,
-                fontFamily: 'Inter',
-                textShadow: `0 0 40px ${colors.accent1}`,
-              }}
-            >
-              Why?
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 7 - Body 3 (The twist: pressure inside)
-  const Block7 = () => {
-    const progress = getBlockProgress(6);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const bodyScale = interpolate(progress, [0, 0.4], [1, 1.1]);
-
-    return (
-      <Sequence from={blockStarts[6]} durationInFrames={blockDurations[6]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          {/* Pressure waves */}
-          {[1, 2, 3].map((ring) => (
-            <div
-              key={ring}
-              style={{
-                position: 'absolute',
-                width: 200 + ring * 100,
-                height: 200 + ring * 100,
-                borderRadius: '50%',
-                border: `2px solid ${colors.accent2}`,
-                left: '50%',
-                top: '50%',
-                transform: 'translate(-50%, -50%)',
-                opacity: 0.3 - ring * 0.08,
-              }}
-            />
-          ))}
-          {/* Text */}
-          <div
-            style={{
-              position: 'absolute',
-              top: '15%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 52,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-                lineHeight: 1.3,
-              }}
-            >
-              Atmospheric pressure pushes <GlowText text="inward" color={colors.accent2} /> on us constantly.
-            </div>
-            <div
-              style={{
-                fontSize: 48,
-                color: colors.accent3,
-                marginTop: 20,
-                fontFamily: 'Inter',
-              }}
-            >
-              Without gravity, that pressure has nowhere to go.
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
-
-  // Scene: Block 8 - CTA & Conclusion
-  const Block8 = () => {
-    const progress = getBlockProgress(7);
-    if (progress < 0) return null;
-
-    const opacity = interpolate(progress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
-    const finalScale = interpolate(progress, [0, 0.3], [0.8, 1]);
-
-    return (
-      <Sequence from={blockStarts[7]} durationInFrames={blockDurations[7]}>
-        <AbsoluteFill style={{ background: colors.bg, opacity }}>
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: `translate(-50%, -50%) scale(${finalScale})`,
-              textAlign: 'center',
-              width: '90%',
-            }}
-          >
-            <div
-              style={{
-                fontSize: 56,
-                fontWeight: 'bold',
-                color: colors.textMain,
-                fontFamily: 'Inter',
-                lineHeight: 1.4,
-                marginBottom: 20,
-              }}
-            >
-              Gravity isn't just a force—it's what keeps us <GlowText text="alive." color={colors.accent1} />
-            </div>
-            <div
-              style={{
-                fontSize: 44,
-                color: colors.accent3,
-                fontFamily: 'Inter',
-                fontWeight: 'bold',
-                marginTop: 30,
-                textShadow: `0 0 20px ${colors.accent3}`,
-              }}
-            >
-              Follow for more impossible scenarios.
-            </div>
-          </div>
-        </AbsoluteFill>
-      </Sequence>
-    );
-  };
+  const parts = text.split(new RegExp(`(${highlightWord || 'NOMATCH'})`, 'gi'));
 
   return (
-    <AbsoluteFill style={{ background: colors.bg }}>
-      <Block1 />
-      <Block2 />
-      <Block3 />
-      <Block4 />
-      <Block5 />
-      <Block6 />
-      <Block7 />
-      <Block8 />
-    </AbsoluteFill>
+    <Sequence from={startFrame} durationInFrames={duration}>
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'flex-start', paddingTop: 120 }}>
+        <div
+          style={{
+            fontSize: 54,
+            fontWeight: 'bold',
+            fontFamily: 'Inter, sans-serif',
+            color: COLORS.textPrimary,
+            textAlign: 'center',
+            maxWidth: '90%',
+            lineHeight: 1.3,
+            opacity,
+            transform: `scale(${scale})`,
+            textShadow: '0 2px 10px rgba(0,0,0,0.6)',
+          }}
+        >
+          {parts.map((part, i) =>
+            part.toLowerCase() === highlightWord?.toLowerCase() ? (
+              <span key={i} style={{ color: highlightColor, fontWeight: 900, textShadow: `0 0 20px ${highlightColor}80` }}>
+                {part}
+              </span>
+            ) : (
+              <span key={i}>{part}</span>
+            )
+          )}
+        </div>
+      </AbsoluteFill>
+    </Sequence>
   );
 };
 
-export { MainVideo };
+const AnimatedShape: React.FC<{
+  startFrame: number;
+  duration: number;
+  type: 'meteor' | 'earth' | 'wave';
+}> = ({ startFrame, duration, type }) => {
+  const frame = useCurrentFrame();
+  const relFrame = frame - startFrame;
+  const progress = Math.min(relFrame / duration, 1);
+
+  if (type === 'meteor') {
+    const x = interpolate(progress, [0, 1], [1000, 100], { extrapolateRight: 'clamp' });
+    const y = interpolate(progress, [0, 1], [-200, 600], { extrapolateRight: 'clamp' });
+    const rotation = progress * 720;
+    const scale = interpolate(progress, [0, 0.8, 1], [0.5, 1, 0.9]);
+    const opacity = interpolate(progress, [0.9, 1], [1, 0], { extrapolateLeft: 'clamp' });
+
+    return (
+      <Sequence from={startFrame} durationInFrames={duration}>
+        <div
+          style={{
+            position: 'absolute',
+            left: x,
+            top: y,
+            width: 80,
+            height: 80,
+            borderRadius: '50%',
+            background: `radial-gradient(circle at 30% 30%, ${COLORS.coral}, ${COLORS.gold})`,
+            boxShadow: `0 0 40px ${COLORS.coral}, 0 0 80px ${COLORS.coral}80`,
+            transform: `rotate(${rotation}deg) scale(${scale})`,
+            opacity,
+          }}
+        />
+      </Sequence>
+    );
+  }
+
+  if (type === 'earth') {
+    const scale = interpolate(progress, [0, 0.5, 1], [0.3, 1.1, 1]);
+    const opacity = interpolate(progress, [0, 0.2, 0.8, 1], [0, 1, 1, 0.7]);
+
+    return (
+      <Sequence from={startFrame} durationInFrames={duration}>
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: '50%',
+            transform: `translate(-50%, -50%) scale(${scale})`,
+            width: 300,
+            height: 300,
+            borderRadius: '50%',
+            background: `radial-gradient(circle at 35% 35%, ${COLORS.cyan}, #1E40AF)`,
+            boxShadow: `0 0 60px ${COLORS.cyan}60, inset -20px -20px 60px rgba(0,0,0,0.4)`,
+            opacity,
+          }}
+        />
+      </Sequence>
+    );
+  }
+
+  if (type === 'wave') {
+    const offsetX = (progress * 200) % 200;
+    return (
+      <Sequence from={startFrame} durationInFrames={duration}>
+        <svg style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: 200, opacity: 0.6 }}>
+          <defs>
+            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor={COLORS.cyan} stopOpacity="0.8" />
+              <stop offset="100%" stopColor={COLORS.cyan} stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path
+            d={`M 0 100 Q 50 ${50 + Math.sin(progress * Math.PI * 4) * 20} 100 100 T 200 100 T 300 100 T 400 100 T 500 100 T 600 100 T 700 100 T 800 100 T 900 100 T 1000 100 T 1100 100 L 1100 200 L 0 200 Z`}
+            fill="url(#waveGrad)"
+            transform={`translateX(${offsetX})`}
+          />
+        </svg>
+      </Sequence>
+    );
+  }
+
+  return null;
+};
+
+const Background: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background: `linear-gradient(135deg, ${COLORS.bg} 0%, ${COLORS.bgGradient} 100%)`,
+      overflow: 'hidden',
+    }}
+  >
+    {[...Array(20)].map((_, i) => (
+      <div
+        key={i}
+        style={{
+          position: 'absolute',
+          width: Math.random() * 4 + 1,
+          height: Math.random() * 4 + 1,
+          borderRadius: '50%',
+          background: COLORS.cyan,
+          left: `${Math.random() * 100}%`,
+          top: `${Math.random() * 100}%`,
+          opacity: Math.random() * 0.6 + 0.2,
+          boxShadow: `0 0 ${Math.random() * 20 + 10}px ${COLORS.cyan}`,
+        }}
+      />
+    ))}
+  </AbsoluteFill>
+);
+
+export const MainVideo: React.FC = () => {
+  const { durationInFrames } = useVideoConfig();
+
+  return (
+    <AbsoluteFill style={{ width: 1080, height: 1920, overflow: 'hidden' }}>
+      <Background />
+
+      {/* Block 1: Hook (0-112 frames) */}
+      <TextBlock
+        text="A meteor is heading for Earth."
+        highlightWord="meteor"
+        highlightColor={COLORS.coral}
+        startFrame={0}
+        duration={112}
+      />
+      <AnimatedShape startFrame={30} duration={82} type="meteor" />
+
+      {/* Block 2: Lead (112-224 frames) */}
+      <TextBlock
+        text="NASA has 24 hours to stop it."
+        highlightWord="24 hours"
+        highlightColor={COLORS.gold}
+        startFrame={112}
+        duration={112}
+      />
+      <AnimatedShape startFrame={130} duration={94} type="earth" />
+
+      {/* Block 3: Body 1 (224-336 frames) */}
+      <TextBlock
+        text="But their only weapon is broken."
+        highlightWord="broken"
+        highlightColor={COLORS.coral}
+        startFrame={224}
+        duration={112}
+      />
+      <AnimatedShape startFrame={250} duration={86} type="meteor" />
+
+      {/* Block 4: Open Loop 1 (336-448 frames) */}
+      <TextBlock
+        text="Then a teenager finds the solution."
+        highlightWord="teenager"
+        highlightColor={COLORS.green}
+        startFrame={336}
+        duration={112}
+      />
+      <AnimatedShape startFrame={360} duration={88} type="earth" />
+
+      {/* Block 5: Body 2 (448-560 frames) */}
+      <TextBlock
+        text="She rewrites the entire code in minutes."
+        highlightWord="code"
+        highlightColor={COLORS.cyan}
+        startFrame={448}
+        duration={112}
+      />
+      <AnimatedShape startFrame={470} duration={90} type="wave" />
+
+      {/* Block 6: Open Loop 2 (560-672 frames) */}
+      <TextBlock
+        text="The missile launches... but something's wrong."
+        highlightWord="wrong"
+        highlightColor={COLORS.coral}
+        startFrame={560}
+        duration={112}
+      />
+      <AnimatedShape startFrame={590} duration={82} type="meteor" />
+
+      {/* Block 7: Body 3 / Twist (672-784 frames) */}
+      <TextBlock
+        text="The meteor wasn't a threat. It was a message."
+        highlightWord="message"
+        highlightColor={COLORS.gold}
+        startFrame={672}
+        duration={112}
+      />
+      <AnimatedShape startFrame={700} duration={84} type="earth" />
+
+      {/* Block 8: CTA (784-900 frames) */}
+      <TextBlock
+        text="What would you have done?"
+        highlightWord="you"
+        highlightColor={COLORS.cyan}
+        startFrame={784}
+        duration={116}
+      />
+      <AnimatedShape startFrame={800} duration={100} type="wave" />
+    </AbsoluteFill>
+  );
+};
